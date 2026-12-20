@@ -306,8 +306,52 @@ tr.bucket-row td { background: var(--surface-2); font-weight: 800; color: var(--
 }
 
 /* SVG Spacing Ruler */
-.ruler-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.ruler-wrap { overflow: visible; }
+.ruler-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .spacing-ruler { width: 100%; min-width: 520px; height: auto; display: block; color: var(--muted); }
+.ruler-help { margin-bottom: 8px; }
+.ruler-help > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  list-style: none;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  background: var(--surface-2);
+  border: 1px solid var(--border-hi);
+  border-radius: 6px;
+  padding: 4px 9px;
+  user-select: none;
+}
+.ruler-help > summary::-webkit-details-marker { display: none; }
+.ruler-help > summary:hover, .ruler-help[open] > summary { color: var(--text-strong); border-color: var(--accent-good); }
+.help-q {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--accent-good-bg);
+  color: var(--accent-good);
+  font-size: 11px;
+  font-weight: 800;
+}
+.ruler-help-body {
+  margin-top: 7px;
+  padding: 8px 11px;
+  background: var(--surface-2);
+  border: 1px solid var(--border-hi);
+  border-left: 3px solid var(--accent-good);
+  border-radius: 6px;
+  font-size: 12.5px;
+  color: var(--text);
+}
+.ruler-help-body ul { margin: 0; padding-left: 17px; }
+.ruler-help-body li { margin-bottom: 4px; }
+.ruler-help-body li:last-child { margin-bottom: 0; }
 
 /* Coaching Pillar Additions (External Focus Cue, 3-Slot Drill, Export Button) */
 .cue-box {

@@ -306,8 +306,52 @@ tr.bucket-row td { background: var(--surface-2); font-weight: 800; color: var(--
 }
 
 /* SVG Spacing Ruler */
-.ruler-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.ruler-wrap { overflow: visible; }
+.ruler-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .spacing-ruler { width: 100%; min-width: 520px; height: auto; display: block; color: var(--muted); }
+.ruler-help { margin-bottom: 8px; }
+.ruler-help > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  list-style: none;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  background: var(--surface-2);
+  border: 1px solid var(--border-hi);
+  border-radius: 6px;
+  padding: 4px 9px;
+  user-select: none;
+}
+.ruler-help > summary::-webkit-details-marker { display: none; }
+.ruler-help > summary:hover, .ruler-help[open] > summary { color: var(--text-strong); border-color: var(--accent-good); }
+.help-q {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--accent-good-bg);
+  color: var(--accent-good);
+  font-size: 11px;
+  font-weight: 800;
+}
+.ruler-help-body {
+  margin-top: 7px;
+  padding: 8px 11px;
+  background: var(--surface-2);
+  border: 1px solid var(--border-hi);
+  border-left: 3px solid var(--accent-good);
+  border-radius: 6px;
+  font-size: 12.5px;
+  color: var(--text);
+}
+.ruler-help-body ul { margin: 0; padding-left: 17px; }
+.ruler-help-body li { margin-bottom: 4px; }
+.ruler-help-body li:last-child { margin-bottom: 0; }
 
 /* Coaching Pillar Additions (External Focus Cue, 3-Slot Drill, Export Button) */
 .cue-box {
@@ -570,7 +614,7 @@ tr.bucket-row td { background: var(--surface-2); font-weight: 800; color: var(--
       <h2>Training Room Poke Ranges (Floor Squares)</h2>
       <span class="sec-sub">1.0 sq = 1 SF6 Training Room grid square · Hover bars for startup &amp; on-block</span>
     </div>
-    <div class="card ruler-wrap"><svg viewBox="0 0 760 210" class="spacing-ruler" role="img" aria-label="Training Room Spacing Ruler: Rashid vs Terry"><text x="8" y="68" font-size="10.5" font-weight="800" fill="var(--accent-good)">RASHID</text><text x="8" y="146" font-size="10.5" font-weight="800" fill="var(--accent-danger)">TERRY</text><line x1="108.0" y1="24" x2="108.0" y2="178" stroke="currentColor" stroke-opacity="0.28" stroke-dasharray="" /><text x="108.0" y="195" text-anchor="middle" font-size="10.5" fill="var(--muted)" font-family="ui-monospace,Consolas,monospace">0.0 sq</text><line x1="216.6" y1="24" x2="216.6" y2="178" stroke="currentColor" stroke-opacity="0.12" stroke-dasharray="3,3" /><text x="216.6" y="195" text-anchor="middle" font-size="10.5" fill="var(--muted)" font-family="ui-monospace,Consolas,monospace">0.5 sq</text><line x1="325.1" y1="24" x2="325.1" y2="178" stroke="currentColor" stroke-opacity="0.28" stroke-dasharray="" /><text x="325.1" y="195" text-anchor="middle" font-size="10.5" fill="var(--muted)" font-family="ui-monospace,Consolas,monospace">1.0 sq</text><line x1="433.7" y1="24" x2="433.7" y2="178" stroke="currentColor" stroke-opacity="0.12" stroke-dasharray="3,3" /><text x="433.7" y="195" text-anchor="middle" font-size="10.5" fill="var(--muted)" font-family="ui-monospace,Consolas,monospace">1.5 sq</text><line x1="542.3" y1="24" x2="542.3" y2="178" stroke="currentColor" stroke-opacity="0.28" stroke-dasharray="" /><text x="542.3" y="195" text-anchor="middle" font-size="10.5" fill="var(--muted)" font-family="ui-monospace,Consolas,monospace">2.0 sq</text><line x1="650.9" y1="24" x2="650.9" y2="178" stroke="currentColor" stroke-opacity="0.12" stroke-dasharray="3,3" /><text x="650.9" y="195" text-anchor="middle" font-size="10.5" fill="var(--muted)" font-family="ui-monospace,Consolas,monospace">2.5 sq</text><rect x="517.5" y="24" width="73.8" height="154" fill="var(--warn)" fill-opacity="0.12" stroke="var(--warn)" stroke-opacity="0.45" stroke-dasharray="4,2" /><text x="554.4" y="16" text-anchor="middle" font-size="10" font-weight="700" fill="var(--warn)">⚠ Spaced-Safe Zone (2MK)</text><g><title>Rashid 2MK: 1.41 sq (7f, oB -5)</title><rect x="108" y="36" width="305.1" height="11" rx="3" fill="var(--accent-good)" fill-opacity="0.78" /><text x="100" y="45" text-anchor="end" font-size="11" font-weight="700" fill="var(--accent-good)">2MK</text><text x="418.1" y="45" font-size="10" fill="var(--text)" font-family="ui-monospace,Consolas,monospace">1.41 sq</text></g><g><title>Rashid 5HP: 1.45 sq (9f, oB -4)</title><rect x="108" y="52" width="314.6" height="11" rx="3" fill="var(--accent-good)" fill-opacity="0.78" /><text x="100" y="61" text-anchor="end" font-size="11" font-weight="700" fill="var(--accent-good)">5HP</text><text x="427.6" y="61" font-size="10" fill="var(--text)" font-family="ui-monospace,Consolas,monospace">1.45 sq</text></g><g><title>Rashid 5MK: 1.58 sq (8f, oB -3)</title><rect x="108" y="68" width="342.7" height="11" rx="3" fill="var(--accent-good)" fill-opacity="0.78" /><text x="100" y="77" text-anchor="end" font-size="11" font-weight="700" fill="var(--accent-good)">5MK</text><text x="455.7" y="77" font-size="10" fill="var(--text)" font-family="ui-monospace,Consolas,monospace">1.58 sq</text></g><g><title>Rashid 5HK: 1.96 sq (13f, oB -5)</title><rect x="108" y="84" width="426.5" height="11" rx="3" fill="var(--accent-good)" fill-opacity="0.78" /><text x="100" y="93" text-anchor="end" font-size="11" font-weight="700" fill="var(--accent-good)">5HK</text><text x="539.5" y="93" font-size="10" fill="var(--text)" font-family="ui-monospace,Consolas,monospace">1.96 sq</text></g><line x1="108" y1="104" x2="716" y2="104" stroke="var(--border-hi)" stroke-width="1.5" /><g><title>Terry 5LK: 1.19 sq (5f, oB -2)</title><rect x="108" y="114" width="258.4" height="11" rx="3" fill="var(--accent-danger)" fill-opacity="0.78" /><text x="100" y="123" text-anchor="end" font-size="11" font-weight="700" fill="var(--accent-danger)">5LK</text><text x="371.4" y="123" font-size="10" fill="var(--text)" font-family="ui-monospace,Consolas,monospace">1.19 sq</text></g><g><title>Terry 2MK: 1.50 sq (8f, oB -6)</title><rect x="108" y="130" width="325.9" height="11" rx="3" fill="var(--accent-danger)" fill-opacity="0.78" /><text x="100" y="139" text-anchor="end" font-size="11" font-weight="700" fill="var(--accent-danger)">2MK</text><text x="438.9" y="139" font-size="10" fill="var(--text)" font-family="ui-monospace,Consolas,monospace">1.50 sq</text></g><g><title>Terry 5HP: 1.25 sq (9f, oB +1)</title><rect x="108" y="146" width="270.3" height="11" rx="3" fill="var(--accent-danger)" fill-opacity="0.78" /><text x="100" y="155" text-anchor="end" font-size="11" font-weight="700" fill="var(--accent-danger)">5HP</text><text x="383.3" y="155" font-size="10" fill="var(--text)" font-family="ui-monospace,Consolas,monospace">1.25 sq</text></g><g><title>Terry 5HK: 1.80 sq (12f, oB -4)</title><rect x="108" y="162" width="391.3" height="11" rx="3" fill="var(--accent-danger)" fill-opacity="0.78" /><text x="100" y="171" text-anchor="end" font-size="11" font-weight="700" fill="var(--accent-danger)">5HK</text><text x="504.3" y="171" font-size="10" fill="var(--text)" font-family="ui-monospace,Consolas,monospace">1.80 sq</text></g></svg></div>
+    <div class="card ruler-wrap"><details class="ruler-help"><summary title="Shows pre-block neutral poke reach in Training Room floor squares (1.0 sq = 1 grid square). Click/tap for full explanation."><span class="help-q">?</span> How to read this graph</summary><div class="ruler-help-body"><ul><li><strong style="color:var(--accent-good);">Blue (Rashid)</strong> vs. <strong style="color:var(--accent-danger);">Orange (Terry)</strong> bars show each normal&#x27;s <strong>pre-block neutral reach</strong> in SF6 Training Room floor squares (<code>1.0 sq</code> = 1 grid square, from <code>SF6FrameData.json</code>). Longer bar = reaches further before contact; hover any bar for startup &amp; on-block frames.</li><li><strong style="color:var(--warn);">⚠ Yellow Spaced-Safe Tip (5HK, oB -4):</strong> The outer tip of Terry&#x27;s 5HK (1.35–1.80 sq). Point-blank it&#x27;s punishable (5LP), but blocking inside this tip range adds 0.70 sq pushback so Rashid&#x27;s punish whiffs — hold block or take space instead of mashing lights.</li></ul></div></details><div class="ruler-scroll"><svg viewBox="0 0 760 210" class="spacing-ruler" role="img" aria-label="Training Room Spacing Ruler: Rashid vs Terry"><text x="8" y="68" font-size="10.5" font-weight="800" fill="var(--accent-good)">RASHID</text><text x="8" y="146" font-size="10.5" font-weight="800" fill="var(--accent-danger)">TERRY</text><line x1="108.0" y1="24" x2="108.0" y2="178" stroke="currentColor" stroke-opacity="0.28" stroke-dasharray="" /><text x="108.0" y="195" text-anchor="middle" font-size="10.5" fill="var(--muted)" font-family="ui-monospace,Consolas,monospace">0.0 sq</text><line x1="216.6" y1="24" x2="216.6" y2="178" stroke="currentColor" stroke-opacity="0.12" stroke-dasharray="3,3" /><text x="216.6" y="195" text-anchor="middle" font-size="10.5" fill="var(--muted)" font-family="ui-monospace,Consolas,monospace">0.5 sq</text><line x1="325.1" y1="24" x2="325.1" y2="178" stroke="currentColor" stroke-opacity="0.28" stroke-dasharray="" /><text x="325.1" y="195" text-anchor="middle" font-size="10.5" fill="var(--muted)" font-family="ui-monospace,Consolas,monospace">1.0 sq</text><line x1="433.7" y1="24" x2="433.7" y2="178" stroke="currentColor" stroke-opacity="0.12" stroke-dasharray="3,3" /><text x="433.7" y="195" text-anchor="middle" font-size="10.5" fill="var(--muted)" font-family="ui-monospace,Consolas,monospace">1.5 sq</text><line x1="542.3" y1="24" x2="542.3" y2="178" stroke="currentColor" stroke-opacity="0.28" stroke-dasharray="" /><text x="542.3" y="195" text-anchor="middle" font-size="10.5" fill="var(--muted)" font-family="ui-monospace,Consolas,monospace">2.0 sq</text><line x1="650.9" y1="24" x2="650.9" y2="178" stroke="currentColor" stroke-opacity="0.12" stroke-dasharray="3,3" /><text x="650.9" y="195" text-anchor="middle" font-size="10.5" fill="var(--muted)" font-family="ui-monospace,Consolas,monospace">2.5 sq</text><g class="spaced-safe-zone"><title>Terry 5HK (oB -4): punishable point-blank (5LP), but blocking at its outer tip (1.35–1.80 sq) (+0.70 sq block pushback) leaves Rashid&#x27;s punish out of reach.</title><rect x="401.1" y="24" width="97.7" height="154" fill="var(--warn)" fill-opacity="0.12" stroke="var(--warn)" stroke-opacity="0.45" stroke-dasharray="4,2" /><text x="450.0" y="16" text-anchor="middle" font-size="10" font-weight="700" fill="var(--warn)">⚠ Spaced-Safe Tip (5HK)</text></g><g><title>Rashid 2MK: 1.41 sq (7f, oB -5)</title><rect x="108" y="36" width="305.1" height="11" rx="3" fill="var(--accent-good)" fill-opacity="0.78" /><text x="100" y="45" text-anchor="end" font-size="11" font-weight="700" fill="var(--accent-good)">2MK</text><text x="418.1" y="45" font-size="10" fill="var(--text)" font-family="ui-monospace,Consolas,monospace">1.41 sq</text></g><g><title>Rashid 5HP: 1.45 sq (9f, oB -4)</title><rect x="108" y="52" width="314.6" height="11" rx="3" fill="var(--accent-good)" fill-opacity="0.78" /><text x="100" y="61" text-anchor="end" font-size="11" font-weight="700" fill="var(--accent-good)">5HP</text><text x="427.6" y="61" font-size="10" fill="var(--text)" font-family="ui-monospace,Consolas,monospace">1.45 sq</text></g><g><title>Rashid 5MK: 1.58 sq (8f, oB -3)</title><rect x="108" y="68" width="342.7" height="11" rx="3" fill="var(--accent-good)" fill-opacity="0.78" /><text x="100" y="77" text-anchor="end" font-size="11" font-weight="700" fill="var(--accent-good)">5MK</text><text x="455.7" y="77" font-size="10" fill="var(--text)" font-family="ui-monospace,Consolas,monospace">1.58 sq</text></g><g><title>Rashid 5HK: 1.96 sq (13f, oB -5)</title><rect x="108" y="84" width="426.5" height="11" rx="3" fill="var(--accent-good)" fill-opacity="0.78" /><text x="100" y="93" text-anchor="end" font-size="11" font-weight="700" fill="var(--accent-good)">5HK</text><text x="539.5" y="93" font-size="10" fill="var(--text)" font-family="ui-monospace,Consolas,monospace">1.96 sq</text></g><line x1="108" y1="104" x2="716" y2="104" stroke="var(--border-hi)" stroke-width="1.5" /><g><title>Terry 5LK: 1.19 sq (5f, oB -2)</title><rect x="108" y="114" width="258.4" height="11" rx="3" fill="var(--accent-danger)" fill-opacity="0.78" /><text x="100" y="123" text-anchor="end" font-size="11" font-weight="700" fill="var(--accent-danger)">5LK</text><text x="371.4" y="123" font-size="10" fill="var(--text)" font-family="ui-monospace,Consolas,monospace">1.19 sq</text></g><g><title>Terry 2MK: 1.50 sq (8f, oB -6)</title><rect x="108" y="130" width="325.9" height="11" rx="3" fill="var(--accent-danger)" fill-opacity="0.78" /><text x="100" y="139" text-anchor="end" font-size="11" font-weight="700" fill="var(--accent-danger)">2MK</text><text x="438.9" y="139" font-size="10" fill="var(--text)" font-family="ui-monospace,Consolas,monospace">1.50 sq</text></g><g><title>Terry 5HP: 1.25 sq (9f, oB +1)</title><rect x="108" y="146" width="270.3" height="11" rx="3" fill="var(--accent-danger)" fill-opacity="0.78" /><text x="100" y="155" text-anchor="end" font-size="11" font-weight="700" fill="var(--accent-danger)">5HP</text><text x="383.3" y="155" font-size="10" fill="var(--text)" font-family="ui-monospace,Consolas,monospace">1.25 sq</text></g><g><title>Terry 5HK: 1.80 sq (12f, oB -4)</title><rect x="108" y="162" width="391.3" height="11" rx="3" fill="var(--accent-danger)" fill-opacity="0.78" /><text x="100" y="171" text-anchor="end" font-size="11" font-weight="700" fill="var(--accent-danger)">5HK</text><text x="504.3" y="171" font-size="10" fill="var(--text)" font-family="ui-monospace,Consolas,monospace">1.80 sq</text></g></svg></div></div>
 
     <div class="sec-head">
       <span class="sec-num">GEOMETRY</span>
@@ -660,7 +704,7 @@ tr.bucket-row td { background: var(--surface-2); font-weight: 800; color: var(--
     "online_blocked": true,
     "require_runtime_safety_lua": true
   },
-  "generated_at": "2026-12-20 13:52:32",
+  "generated_at": "2026-12-20 14:24:17",
   "opponent_profile": {
     "player": "HighMR_Terry",
     "character": "Terry",
