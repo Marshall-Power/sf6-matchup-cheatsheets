@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rashid vs. Terry — SF6 3-Tier Matchup Cheatsheet</title>
+<style>
+:root {
+  --bg: #0b0f17;
+  --surface: #121824;
+  --surface-2: #192233;
+  --border: #243045;
+  --border-hi: #334155;
+  --text: #e5ecf6;
+  --text-strong: #f8fafc;
+  --muted: #94a3b8;
+  /* Max 3 colorblind-safe semantic accents */
+  --accent-good: #38bdf8;       /* Cyan/Blue: Punish / Rashid Advantage (⚡) */
+  --accent-good-bg: rgba(56, 189, 248, 0.13);
+  --accent-danger: #f97316;     /* Warm Coral/Orange: Danger / Opp Plus (⛔) */
+  --accent-danger-bg: rgba(249, 115, 22, 0.15);
+  --warn: #eab308;              /* Amber: Warning / Spaced-Safe (⚠) */
+  --warn-bg: rgba(234, 179, 8, 0.14);
+}
+[data-theme="light"] {
+  --bg: #f4f6f9;
+  --surface: #ffffff;
+  --surface-2: #eef2f7;
+  --border: #d5dde8;
+  --border-hi: #b6c3d4;
+  --text: #1e293b;
+  --text-strong: #0f172a;
+  --muted: #475569;
+  --accent-good: #0284c7;
+  --accent-good-bg: rgba(2, 132, 199, 0.10);
+  --accent-danger: #c2410c;
+  --accent-danger-bg: rgba(194, 65, 12, 0.10);
+  --warn: #a16207;
+  --warn-bg: rgba(161, 98, 7, 0.12);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', Roboto, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+a { color: var(--accent-good); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Sticky Topbar */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border-hi);
+  padding: 8px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.topbar-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.nav-btn, .tab-btn, .seg-btn {
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--border-hi);
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.nav-btn:hover, .tab-btn:hover, .seg-btn:hover { border-color: var(--accent-good); color: var(--accent-good); text-decoration: none; }
+.tab-btn.active, .seg-btn.active {
+  background: var(--accent-good);
+  color: #0b0f17;
+  border-color: var(--accent-good);
+}
+[data-theme="light"] .tab-btn.active, [data-theme="light"] .seg-btn.active { color: #ffffff; }
+.quick-select {
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--border-hi);
+  border-radius: 6px;
+  padding: 5px 9px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.kbd {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 10px;
+  opacity: 0.75;
+  padding: 0 4px;
+  border-radius: 3px;
+  border: 1px solid currentColor;
+}
+
+.wrap { max-width: 1240px; margin: 0 auto; padding: 14px 16px 40px; }
+
+/* Hero */
+.hero {
+  background: var(--surface);
+  border: 1px solid var(--border-hi);
+  border-left: 4px solid var(--accent-good);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+}
+.hero-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.hero h1 { margin: 0; font-size: 22px; font-weight: 800; color: var(--text-strong); letter-spacing: -0.3px; }
+.hero h1 .r { color: var(--accent-good); }
+.hero h1 .vs { color: var(--muted); font-weight: 500; font-size: 16px; margin: 0 5px; }
+.hero h1 .o { color: var(--accent-danger); }
+.hero-badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+.badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.35px;
+  padding: 2.5px 8px;
+  border-radius: 5px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.badge-danger { background: var(--accent-danger-bg); color: var(--accent-danger); border: 1px solid var(--accent-danger); }
+.badge-good { background: var(--accent-good-bg); color: var(--accent-good); border: 1px solid var(--accent-good); }
+.badge-warn { background: var(--warn-bg); color: var(--warn); border: 1px solid var(--warn); }
+.badge-neutral { background: var(--surface-2); color: var(--muted); border: 1px solid var(--border-hi); }
+
+.stats-strip { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+.stat-pill {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 4px 9px;
+  font-size: 12px;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.stat-pill strong { color: var(--text-strong); }
+
+/* Tier Panels */
+.tier-panel { display: none; }
+.tier-panel.active { display: block; }
+
+/* Tier 1 VS-Screen Typography (16px-18px scannable in <=10s) */
+#tier-1 { font-size: 16px; }
+#tier-1 .trigger-card {
+  background: var(--surface);
+  border: 2px solid var(--accent-good);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+}
+#tier-1 .trigger-list { list-style: none; margin: 8px 0 0 0; padding: 0; display: grid; gap: 8px; }
+#tier-1 .trigger-list li {
+  background: var(--surface-2);
+  border-left: 4px solid var(--accent-good);
+  border-radius: 6px;
+  padding: 9px 12px;
+  font-size: 17px;
+  line-height: 1.35;
+}
+#tier-1 .trigger-if { font-weight: 800; color: var(--accent-danger); }
+#tier-1 .trigger-then { font-weight: 700; color: var(--text-strong); }
+
+/* Audience Mode */
+body[data-audience="elite"] .ranked-only { display: none; }
+.ranked-only {
+  margin-top: 6px;
+  padding: 6px 9px;
+  border-left: 3px solid var(--warn);
+  background: var(--warn-bg);
+  border-radius: 4px;
+  font-size: 12.5px;
+}
+
+/* Section Headers */
+.sec-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 18px 0 10px 0;
+  padding-bottom: 6px;
+  border-bottom: 1.5px solid var(--border-hi);
+}
+.sec-num {
+  background: var(--surface-2);
+  color: var(--accent-good);
+  border: 1px solid var(--accent-good);
+  font-weight: 900;
+  font-size: 11px;
+  padding: 2px 7px;
+  border-radius: 4px;
+}
+.sec-head h2 { margin: 0; font-size: 15.5px; font-weight: 800; color: var(--text-strong); }
+.sec-sub { margin-left: auto; font-size: 12px; color: var(--muted); }
+
+/* Grids & Cards */
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 860px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+  min-width: 0;
+}
+.card.c-good { border-top: 3px solid var(--accent-good); }
+.card.c-danger { border-top: 3px solid var(--accent-danger); }
+.card.c-warn { border-top: 3px solid var(--warn); }
+
+.card-title {
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-strong);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.card ul { margin: 4px 0 0 0; padding-left: 17px; }
+.card li { margin-bottom: 5px; }
+.card p { margin: 0 0 6px 0; }
+.kv { display: flex; justify-content: space-between; gap: 8px; padding: 4px 0; border-bottom: 1px dashed var(--border); font-size: 13px; }
+.kv:last-child { border-bottom: none; }
+.mono { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; font-size: 12px; font-variant-numeric: tabular-nums; }
+.plus { color: var(--accent-danger); font-weight: 800; font-family: ui-monospace, Consolas, monospace; }
+.minus { color: var(--accent-good); font-weight: 800; font-family: ui-monospace, Consolas, monospace; }
+.warn-txt { color: var(--warn); font-weight: 700; }
+
+/* Tables */
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+th {
+  text-align: left;
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 7px 8px;
+  border-bottom: 1px solid var(--border-hi);
+}
+td { padding: 6px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+tr.bucket-row td { background: var(--surface-2); font-weight: 800; color: var(--text-strong); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.4px; }
+
+/* Common 0-100% Scale Horizontal Bars */
+.bar-row { display: grid; grid-template-columns: minmax(120px, 168px) 1fr 48px; align-items: center; gap: 8px; margin-bottom: 6px; font-size: 12px; }
+.bar-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bar-track { background: var(--surface-2); height: 9px; border-radius: 4px; overflow: hidden; border: 1px solid var(--border); }
+.bar-fill { height: 100%; border-radius: 3px; background: var(--accent-good); }
+.bar-fill.danger { background: var(--accent-danger); }
+.bar-fill.warn { background: var(--warn); }
+.bar-val { text-align: right; font-weight: 700; font-family: ui-monospace, Consolas, monospace; font-variant-numeric: tabular-nums; }
+.bar-sub { font-size: 11px; color: var(--muted); margin-top: 6px; }
+
+.chip-list { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
+.chip {
+  background: var(--surface-2);
+  border: 1px solid var(--border-hi);
+  border-radius: 5px;
+  padding: 3px 7px;
+  font-size: 12px;
+  color: var(--text);
+}
+
+/* SVG Spacing Ruler */
+.ruler-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.spacing-ruler { width: 100%; min-width: 520px; height: auto; display: block; color: var(--muted); }
+
+/* Coaching Pillar Additions (External Focus Cue, 3-Slot Drill, Export Button) */
+.cue-box {
+  margin-top: 8px;
+  padding: 7px 10px;
+  border-left: 3px solid var(--accent-good);
+  background: var(--accent-good-bg);
+  border-radius: 5px;
+  font-size: 12.5px;
+}
+.dont-box {
+  margin-top: 9px;
+  padding: 8px 10px;
+  border-left: 3px solid var(--accent-danger);
+  background: var(--accent-danger-bg);
+  border-radius: 5px;
+  font-size: 12.5px;
+}
+.dont-box ul { margin: 4px 0 0 0; padding-left: 17px; }
+.dont-box li { margin-bottom: 3px; }
+.slot-card {
+  background: var(--surface-2);
+  border: 1px solid var(--border-hi);
+  border-radius: 7px;
+  padding: 9px 11px;
+}
+.slot-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--text-strong);
+  margin-bottom: 4px;
+}
+.export-btn {
+  background: var(--accent-good);
+  color: #0b0f17;
+  border: 1px solid var(--accent-good);
+  border-radius: 6px;
+  padding: 6px 11px;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+[data-theme="light"] .export-btn { color: #ffffff; }
+.export-btn:hover { opacity: 0.9; }
+.sub-note { font-size: 11.5px; color: var(--muted); margin-top: 6px; }
+
+.footer {
+  margin-top: 24px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  font-size: 11.5px;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+@media print {
+  .topbar { display: none !important; }
+  .tier-panel { display: block !important; page-break-inside: avoid; }
+  body { background: #fff !important; color: #0f172a !important; font-size: 11.5px; }
+  .card, .hero { background: #fff !important; border-color: #cbd5e1 !important; break-inside: avoid; }
+}
+</style>
+</head>
+<body data-audience="elite">
+<div class="topbar">
+  <div class="topbar-group">
+    <a class="nav-btn" href="index.html">← All 32 Matchups</a>
+    <select class="quick-select" aria-label="Switch Matchup" onchange="if(this.value) location.href=this.value;">
+      <option value="index.html">⚡ Roster Hub (All 32)</option><option value="rashid_vs_aki.html">vs. A.K.I.</option><option value="rashid_vs_akuma.html">vs. Akuma</option><option value="rashid_vs_alex.html">vs. Alex</option><option value="rashid_vs_arjun.html">vs. Arjun</option><option value="rashid_vs_blanka.html">vs. Blanka</option><option value="rashid_vs_c_viper.html">vs. C.Viper</option><option value="rashid_vs_cammy.html">vs. Cammy</option><option value="rashid_vs_chun_li.html">vs. Chun-Li</option><option value="rashid_vs_dee_jay.html">vs. Dee Jay</option><option value="rashid_vs_dhalsim.html">vs. Dhalsim</option><option value="rashid_vs_e_honda.html">vs. E.Honda</option><option value="rashid_vs_ed.html">vs. Ed</option><option value="rashid_vs_elena.html">vs. Elena</option><option value="rashid_vs_guile.html">vs. Guile</option><option value="rashid_vs_ingrid.html">vs. Ingrid</option><option value="rashid_vs_jp.html">vs. JP</option><option value="rashid_vs_jamie.html">vs. Jamie</option><option value="rashid_vs_juri.html">vs. Juri</option><option value="rashid_vs_ken.html">vs. Ken</option><option value="rashid_vs_kimberly.html">vs. Kimberly</option><option value="rashid_vs_lily.html">vs. Lily</option><option value="rashid_vs_luke.html">vs. Luke</option><option value="rashid_vs_m_bison.html">vs. M.Bison</option><option value="rashid_vs_mai.html">vs. Mai</option><option value="rashid_vs_manon.html">vs. Manon</option><option value="rashid_vs_marisa.html">vs. Marisa</option><option value="rashid_vs_rashid.html">vs. Rashid</option><option value="rashid_vs_ryu.html">vs. Ryu</option><option value="rashid_vs_sagat.html">vs. Sagat</option><option value="rashid_vs_terry.html" selected>vs. Terry</option><option value="rashid_vs_yasmine.html">vs. Yasmine</option><option value="rashid_vs_zangief.html">vs. Zangief</option>
+    </select>
+  </div>
+  <div class="topbar-group" role="tablist" aria-label="Cheatsheet Tiers">
+    <button class="tab-btn active" data-tier="1" role="tab"><span class="kbd">1</span> VS Screen (≤10s)</button>
+    <button class="tab-btn" data-tier="2" role="tab"><span class="kbd">2</span> Between Games</button>
+    <button class="tab-btn" data-tier="3" role="tab"><span class="kbd">3</span> Lab &amp; Telemetry</button>
+  </div>
+  <div class="topbar-group">
+    <button class="seg-btn aud-btn active" data-aud="elite" title="Terse tournament triggers">Elite</button>
+    <button class="seg-btn aud-btn" data-aud="ranked" title="Adds Ranked <1700 MR explanations">Ranked (&lt;1700)</button>
+    <button class="nav-btn" id="theme-toggle" type="button">☀ Light</button>
+    <button class="nav-btn" type="button" onclick="window.print()">Print / PDF</button>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="hero">
+    <div class="hero-top">
+      <h1><span class="r">RASHID</span><span class="vs">vs.</span><span class="o">TERRY</span></h1>
+      <div class="hero-badges">
+        <span class="badge badge-danger">⛔ 6F OD DP</span>
+        <span class="badge badge-good">WR: 56.4% (95% CI 50.3–62.3%)</span>
+        <span class="badge badge-neutral">Elo-adj: +4.5% (exp 51.9%)</span>
+        <span class="badge badge-neutral">106 Replays · 257 Rounds</span>
+        <span class="badge badge-warn" title="Fewer than 300 independent replays — treat WR as exploratory">⚠ Exploratory (n&lt;300)</span>
+      </div>
+    </div>
+    <div class="stats-strip">
+      <div class="stat-pill">HP: <strong>10,000</strong></div>
+      <div class="stat-pill">Walk: <strong>Opp faster (0.048 vs 0.045)</strong></div>
+      <div class="stat-pill">Dash: <strong>19f</strong> F / <strong>23f</strong> B</div>
+      <div class="stat-pill">Sample Avg MR: <strong>1896</strong> vs <strong>1876</strong> (10% 2000+)</div>
+    </div>
+  </div>
+
+  <!-- TIER 1: VS SCREEN (<=10s, <=40w core triggers, concise 1-line gameplan + round start, NO raw engine units) -->
+  <section id="tier-1" class="tier-panel active" aria-label="VS Screen Brief">
+    <div class="card c-good" id="vs-general-gameplan" style="margin-bottom:12px;"><div class="card-title"><span>⚡ General Gameplan</span><span class="badge badge-warn">Drive-Rush &amp; Forward Pressure</span></div><p style="margin:0;font-size:16.5px;font-weight:700;color:var(--text-strong);line-height:1.35;">Hop LP Wave w/ 6HK; backdash Burning Knuckle; low-parry HP Round Wave; crouch-block SA3.</p></div>
+    <div class="card c-good" id="vs-round-start" style="margin-bottom:12px;">
+      <div class="card-title">⚡ Round-Start Tendencies</div>
+      <div class="grid-2" style="gap:6px 14px;font-size:13.5px;">
+        <div><strong>Terry Opens:</strong> <strong>LP/MP Power Wave</strong> (18.6%) · <strong>Raw Drive Rush</strong> (17.1%) · <strong>MP Burning Knuckle</strong> (10.5%)</div>
+        <div><strong>Rashid Opens:</strong> <strong>Whirlwind Shot</strong> (28.5%) · <strong>Raw Drive Rush</strong> (18.5%) · <strong>Backdash</strong> (15.0%)</div>
+      </div>
+    </div>
+    <div class="trigger-card">
+      <div class="card-title">⚡ Core 3 Matchup Triggers <span class="badge badge-good">36w</span></div>
+      <ul id="vs-core-triggers" class="trigger-list"><li><span class="trigger-if">⛔ If HP Round Wave (236HP)</span> → <span class="trigger-then">⚡ hold Down-Back + Parry (low strike); jump/6HK LP Wave.</span></li><li><span class="trigger-if">⛔ If Burning Knuckle (214P) / SA3</span> → <span class="trigger-then">⚡ backdash/PP Knuckle; crouch-block SA3 for charged WWS punish.</span></li><li><span class="trigger-if">⛔ If knockdown oki</span> → <span class="trigger-then">⚡ safejump OD Rising Tackle ([2]8PP).</span></li></ul>
+    </div>
+    <div class="grid-2">
+      <div class="card c-warn">
+        <div class="card-title">⛔ Turn Rule (Plus oB)</div>
+        <div id="plus-on-block-chips" class="chip-list"><span class="chip" title="1-hit stationary projectile hitbox that still counts as a Strike for the purpose of being Perfect Parried, but otherwise functions as a projectile attack">⛔ HP Round Wave <span class="mono" style="color:var(--muted);">(236HP)</span> <span class="plus">+5</span></span><span class="chip" title="Fully invincible and has no collision during entire start-up and active frames (this can be utilized to avoid every Reversal attempt in the game except for…">⛔ Passing Sway &gt; Jumping Lariat <span class="mono" style="color:var(--muted);">(5MP&gt;MK&gt;MP)</span> <span class="plus">+3</span></span><span class="chip" title="2-hit combo / buffer / pressure tool that&#x27;s very easily hit confirmed if both hits connect">⛔ Stand HP <span class="mono" style="color:var(--muted);">(5HP)</span> <span class="plus">+1</span></span></div>
+      </div>
+      <div class="card c-danger">
+        <div class="card-title">⛔ Reversal &amp; Modern Alert <span class="badge badge-danger">⛔ 6F OD DP</span></div>
+        <p style="margin:0;font-size:15px;">Modern SA1 (7f) checks 236K/Ysaar</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIER 2: BETWEEN GAMES -->
+  <section id="tier-2" class="tier-panel" aria-label="Between Games Adjustments">
+    <div class="sec-head"><span class="sec-num">GAMEPLAN</span><h2>General Gameplan &amp; Empirical Playstyle vs. Terry</h2><span class="sec-sub">60-FPS Replay Fingerprint (106 replays · 257 rounds · Ranks 1–32)</span></div><div class="grid-2"><div class="card c-good"><div class="card-title">⚡ Rashid General Gameplan</div><p style="margin:0;font-size:13.3px;">Terry plays high-poke, high-Drive-Rush ground pressure with Power Wave, Burning Knuckle, and HP Round Wave. Hop LP Power Wave with 6HK, backdash at Knuckle spacing to whiff-punish, low-parry HP Round Wave, save Ysaar for knockdowns vs SA1 Buster Wolf, and crouch-block SA3 for a huge punish.</p><div class="cue-box"><strong>📈 Winning Rashid Telemetry:</strong> Walk-Fwd in Wins: <strong>4.8%</strong> vs <strong>3.8%</strong> in Losses (+1.0%) · Terry cornered <strong>+16.2%</strong> more in Rashid wins (34.0% vs 17.8%) · Top-impact Rashid tools: <strong>5MP</strong> (+592), <strong>Fwd Jump</strong> (+497).</div></div><div class="card c-warn"><div class="card-title"><span>⚠ How Terry Empirically Plays</span><span class="badge badge-warn">Drive-Rush &amp; Forward Pressure</span></div><div class="chip-list"><span class="chip">Walk-Back: <strong>7.4%</strong> <span style="color:var(--muted);">#15</span></span><span class="chip">Walk-Fwd: <strong>6.5%</strong> <span style="color:var(--muted);">#15</span></span><span class="chip">Retreat Ratio: <strong>53.1%</strong></span><span class="chip">Avg Range: <strong>1.67 sq</strong> <span style="color:var(--muted);">#19</span></span><span class="chip">Projectiles: <strong>2.04/rnd</strong> <span style="color:var(--muted);">#13</span></span><span class="chip">Raw DR: <strong>1.73/rnd</strong> <span class="plus">#4</span></span><span class="chip">Fwd Jumps: <strong>0.75/rnd</strong> <span class="minus">#27</span></span><span class="chip">Whiff-Punishes: <strong>0.71/rnd</strong> (5.0% <span style="color:var(--muted);">#7</span>)</span><span class="chip">Poke Volume: <strong>12.06/rnd</strong> <span class="plus">#3</span></span></div><div class="sub-note">Ranks are #1 (highest) to #32 (lowest) across all SF6 matchups vs. Classic Rashid.</div></div></div>
+
+    <div class="sec-head">
+      <span class="sec-num">KIT &amp; GIMMICKS</span>
+      <h2>Terry Kit Summary, Matchup Traps &amp; Wakeup Protocol</h2>
+      <span class="sec-sub">Plain-English kit guide + canonical SF6FrameData.json reversals</span>
+    </div>
+    <div class="grid-2">
+      <div class="card c-warn">
+        <div class="card-title">⚠ What Terry&#x27;s Kit Does (Plain English)</div>
+        <ul><li>HP Round Wave (236HP): Slow 29f +5 oB wave that hits LOW and counts as a STRIKE for Perfect Parry (hold Down-Back + Parry for full PP freeze!).</li><li>Burning Knuckle (214P) &amp; Crack Shoot (214K): Unspaced Knuckle is punishable (-6/-8), spaced hits cause screen shake (+2/+5); Crack Shoot is NOT an overhead.</li><li>SA1 Buster Wolf (236236K) &amp; SA3 Crouch-Whiff: 7f Buster Wolf travels ~80% screen to punish neutral Ysaar; crouch-blocking SA3 makes the last hit whiff at -53 oB!</li></ul>
+        <div class="dont-box"><strong>⛔ Don&#x27;t Do This (Matchup Traps):</strong><ul><li>NEVER pop raw neutral Ysaar when Terry has SA1 Buster Wolf (7f, travels ~80% screen) — it punishes on reaction.</li><li>NEVER stand-block HP Round Wave (236HP) — it hits LOW!</li><li>Don&#x27;t stand-block SA3 — crouch-blocking makes the final hit whiff at -53 oB for a full-charge WWS punish!</li></ul></div>
+      </div>
+      <div class="card c-danger">
+        <div class="card-title">⛔ Reversal, Oki &amp; Post-Throw Protocol <span class="badge badge-danger">⛔ 6F OD DP</span></div>
+        <p><strong>OD Reversal:</strong> <strong>OD Rising Tackle</strong> (623PP) <span class="mono">6f · oB -42 · f1–10 full invuln</span></p>
+        <p><strong>Invuln Supers:</strong> <span class="badge badge-neutral">SA1</span> <strong>Buster Wolf</strong> <span class="mono" style="color:var(--muted);">(236236K)</span> (7f, -26) · <span class="badge badge-neutral">SA3</span> <strong>Rising Fang</strong> <span class="mono" style="color:var(--muted);">(236236P)</span> (8(2)f, -50(-53)) · <span class="badge badge-neutral">SA2</span> <strong>Power Geyser</strong> <span class="mono" style="color:var(--muted);">(214214P)</span> (13f, -27) · <span class="badge badge-neutral">SA3</span> <strong>Triple Geyser</strong> <span class="mono" style="color:var(--muted);">(214214P &gt; 5PP)</span> (13+22+14f, N/A)</p>
+        <p style="margin:6px 0 0 0;"><strong>Oki Rule:</strong> Respect 6f OD reversal: lead oki with safejumps (OD Eagle Spike → j.HK, OD Cyclone setups).</p>
+        <p style="margin:6px 0 0 0;"><strong>Post-Throw &amp; Wakeup Truth:</strong> Safejump OD Rising Tackle ([2]8PP) on knockdown. Only activate Ysaar off knockdowns when he has SA1.</p>
+      </div>
+    </div>
+
+    <div class="sec-head"><span class="sec-num">RASHID PLAYBOOK</span><h2>Rashid-Specific Matchup Rules (WWS/Ysaar · Air · Guard · System)</h2><span class="sec-sub">Situation → Exact Rashid Answer · SF6 2026-12-17 Patch</span></div><div class="grid-2"><div class="card c-good"><div class="card-title">⚡ Whirlwind Shot (236K) &amp; Ysaar (SA2) Rules</div><p style="margin:0;font-size:13px;">Hop over low LP Power Wave (236LP) with Rashid&#x27;s 6HK (low-crush!), win space with 2-hit OD WWS, or Parry &gt; DR / preemptive 214MK against predictable waves.</p></div><div class="card c-good"><div class="card-title">⚡ Air, Anti-Air &amp; Wall-Jump Rules</div><p style="margin:0;font-size:13px;">Anti-air standard jumps with 236HP / 2MP; remember Crack Shoot is NOT an overhead (crouch-block, backdash, or Perfect Parry it).</p></div><div class="card c-warn"><div class="card-title">⚠ Default Guard &amp; Neutral Pokes</div><p style="margin:0;font-size:13px;">Backdash at Burning Knuckle spacing to whiff-punish its recovery, and respect screen-shake spaced Knuckle (+2/+5). Punish close LP/OD Quick Burn (-5) with 5LP/5LK and unspaced MP/HP Knuckle (-6/-8) with 5MP/2MK.</p></div><div class="card c-danger"><div class="card-title">⛔ SF6 System Counterplay (Parry · DI · DRev · Supers)</div><p style="margin:0;font-size:13px;">Hold Down-Back + Parry vs slow HP Round Wave (236HP) for Strike Perfect Parry freeze! Crouch-block SA3 for a -53 full-charge WWS punish.</p></div></div>
+    <div class="sec-head"><span class="sec-num">SPECIALS L/M/H/OD</span><h2>Signature Specials — Strength-by-Strength Breakdown</h2><span class="sec-sub">100% live from SF6FrameData.json · Know which strength is plus, safe, or punishable</span></div><div class="card table-wrap"><table><thead><tr><th>Special &amp; Input</th><th>Startup</th><th>On Block</th><th>Rashid Answer &amp; Key Property</th></tr></thead><tbody><tr class="bucket-row"><td colspan="4">⚡ Burning Knuckle (L / M / H / OD Breakdown)</td></tr><tr><td><strong>MP Burning Knuckle</strong> <span class="mono" style="color:var(--muted);">(214MP)</span></td><td class="mono">14f</td><td class="minus">-6(2)</td><td style="font-size:12.5px;"><strong>Punish:</strong> 5MP / 2MP (6f). <span style="color:var(--muted);">Faster but shorter range and less active frames compared to the slower HP version (Terry does not lift his arms…</span></td></tr><tr><td><strong>HP Burning Knuckle</strong> <span class="mono" style="color:var(--muted);">(214HP)</span></td><td class="mono">23f</td><td class="minus">-8(5)</td><td style="font-size:12.5px;"><strong>Punish:</strong> 5MK (8f) · 5MP/2MP (6f). <span style="color:var(--muted);">Slower but further range and more active frames compared to the faster MP version (Terry lifts up his arms before…</span></td></tr><tr><td><strong>OD Burning Knuckle</strong> <span class="mono" style="color:var(--muted);">(214MPHP)</span></td><td class="mono">19f</td><td class="minus">-8(5)</td><td style="font-size:12.5px;"><strong>Punish:</strong> 5MK (8f) · 5MP/2MP (6f). <span style="color:var(--muted);">Puts the opponent into a limited juggle state on hit</span></td></tr><tr class="bucket-row"><td colspan="4">⚡ Crack Shoot (L / M / H / OD Breakdown)</td></tr><tr><td><strong>LK Crack Shoot</strong> <span class="mono" style="color:var(--muted);">(214LK)</span></td><td class="mono">16(18)f</td><td class="mono">-3</td><td style="font-size:12.5px;"><strong>Safe / Turn-End:</strong> take your turn or check spacing. <span style="color:var(--muted);">Airborne on frames 7-23 (Forced Knockdown state)</span></td></tr><tr><td><strong>MK Crack Shoot</strong> <span class="mono" style="color:var(--muted);">(214MK)</span></td><td class="mono">17(22)f</td><td class="mono">-3</td><td style="font-size:12.5px;"><strong>Safe / Turn-End:</strong> take your turn or check spacing. <span style="color:var(--muted);">Airborne on frames 9-25 (Forced Knockdown state)</span></td></tr><tr><td><strong>HK Crack Shoot</strong> <span class="mono" style="color:var(--muted);">(214HK)</span></td><td class="mono">23(30)f</td><td class="mono">-1</td><td style="font-size:12.5px;"><strong>Safe / Turn-End:</strong> take your turn or check spacing. <span style="color:var(--muted);">Lower body is projectile invincible on frames 14-31</span></td></tr><tr><td><strong>OD Crack Shoot</strong> <span class="mono" style="color:var(--muted);">(214KK)</span></td><td class="mono">20(21)f</td><td class="mono">-2</td><td style="font-size:12.5px;"><strong>Safe / Turn-End:</strong> take your turn or check spacing. <span style="color:var(--muted);">Airborne on frames 8-25 (Forced Knockdown state)</span></td></tr><tr class="bucket-row"><td colspan="4">⚡ Power Wave (L / M / H / OD Breakdown)</td></tr><tr><td><strong>LP Power Wave</strong> <span class="mono" style="color:var(--muted);">(236LP)</span></td><td class="mono">14f</td><td class="minus">-9</td><td style="font-size:12.5px;"><strong>Punish:</strong> 5HP (9f) · 2HK (9f). <span style="color:var(--muted);">1-hit projectile</span></td></tr><tr><td><strong>MP Power Wave</strong> <span class="mono" style="color:var(--muted);">(236MP)</span></td><td class="mono">16f</td><td class="minus">-6</td><td style="font-size:12.5px;"><strong>Punish:</strong> 5MP / 2MP (6f). <span style="color:var(--muted);">1-hit projectile</span></td></tr><tr><td><strong>OD Power Wave</strong> <span class="mono" style="color:var(--muted);">(236PP)</span></td><td class="mono">15f</td><td class="mono">-2</td><td style="font-size:12.5px;"><strong>Safe / Turn-End:</strong> take your turn or check spacing. <span style="color:var(--muted);">2-hit OD projectile</span></td></tr><tr class="bucket-row"><td colspan="4">⚡ Quick Burn (L / M / H / OD Breakdown)</td></tr><tr><td><strong>LP Quick Burn</strong> <span class="mono" style="color:var(--muted);">(214LP)</span></td><td class="mono">10f</td><td class="minus">-5</td><td style="font-size:12.5px;"><strong>Punish:</strong> 2LP (5f) · 5LP/5LK (4f). <span style="color:var(--muted);">Second hit is an Overhead (effectively 22 frame start-up if the first hit whiffs) with decent range that can also…</span></td></tr><tr><td><strong>OD Quick Burn</strong> <span class="mono" style="color:var(--muted);">(214LPMP or LPHP)</span></td><td class="mono">10f</td><td class="minus">-5</td><td style="font-size:12.5px;"><strong>Punish:</strong> 2LP (5f) · 5LP/5LK (4f). <span style="color:var(--muted);">Second hit is an Overhead (effectively 22 frame start-up if the first hit whiffs)</span></td></tr><tr class="bucket-row"><td colspan="4">⚡ Rising Tackle (L / M / H / OD Breakdown)</td></tr><tr><td><strong>LP Rising Tackle</strong> <span class="mono" style="color:var(--muted);">(623LP)</span></td><td class="mono">5f</td><td class="minus">-23</td><td style="font-size:12.5px;"><strong>Punish:</strong> 5HK PC (13f) / 5HP PC (9f) → Full Combo. <span style="color:var(--muted);">Invincible to airborne strikes on frames 1-14</span></td></tr><tr><td><strong>MP Rising Tackle</strong> <span class="mono" style="color:var(--muted);">(623MP)</span></td><td class="mono">6f</td><td class="minus">-26</td><td style="font-size:12.5px;"><strong>Punish:</strong> 5HK PC (13f) / 5HP PC (9f) → Full Combo. <span style="color:var(--muted);">Invincible to airborne strikes on frames 1-10</span></td></tr><tr><td><strong>HP Rising Tackle</strong> <span class="mono" style="color:var(--muted);">(623HP)</span></td><td class="mono">7f</td><td class="minus">-36(-40)</td><td style="font-size:12.5px;"><strong>Punish:</strong> 5HK PC (13f) / 5HP PC (9f) → Full Combo. <span style="color:var(--muted);">Invincible to airborne strikes on frames 1-8</span></td></tr><tr><td><strong>OD Rising Tackle</strong> <span class="mono" style="color:var(--muted);">(623PP)</span></td><td class="mono">6f</td><td class="minus">-42</td><td style="font-size:12.5px;"><strong>Punish:</strong> 5HK PC (13f) / 5HP PC (9f) → Full Combo. <span style="color:var(--muted);">Fully invincible on frames 1-10</span></td></tr></tbody></table></div>
+
+    <div class="sec-head">
+      <span class="sec-num">PLUS FRAMES</span>
+      <h2>Do Not Mash (Grounded Plus-on-Block) &amp; Top Replay Threats</h2>
+      <span class="sec-sub">Canonical SF6FrameData.json · Hover any chip for move property</span>
+    </div>
+    <div class="grid-2">
+      <div class="card c-warn">
+        <div class="card-title">⛔ Do Not Mash — Grounded Plus-on-Block</div>
+        <div class="chip-list plus-on-block-list"><span class="chip" title="1-hit stationary projectile hitbox that still counts as a Strike for the purpose of being Perfect Parried, but otherwise functions as a projectile attack">⛔ HP Round Wave <span class="mono" style="color:var(--muted);">(236HP)</span> <span class="plus">+5</span> <span style="color:var(--muted);">(29f)</span></span><span class="chip" title="Fully invincible and has no collision during entire start-up and active frames (this can be utilized to avoid every Reversal attempt in the game except for…">⛔ Passing Sway &gt; Jumping Lariat <span class="mono" style="color:var(--muted);">(5MP &gt; MK &gt; MP)</span> <span class="plus">+3</span> <span style="color:var(--muted);">(24f)</span></span><span class="chip" title="2-hit combo / buffer / pressure tool that&#x27;s very easily hit confirmed if both hits connect">⛔ Stand HP <span class="mono" style="color:var(--muted);">(5HP)</span> <span class="plus">+1</span> <span style="color:var(--muted);">(9f)</span></span></div>
+      </div>
+      <div class="card">
+        <div class="card-title">⚠ Top Empirical Threats Hitting Rashid</div>
+        <div class="kv"><span><strong>Power Wave / Special</strong></span><span class="mono">1.86/rnd · 800 dmg</span></div><div class="kv"><span><strong>Fwd Throw</strong></span><span class="mono">1.17/rnd · 1065 dmg</span></div><div class="kv"><span><strong>2MK</strong></span><span class="mono">0.40/rnd · 1564 dmg</span></div><div class="kv"><span><strong>2MP</strong></span><span class="mono">0.36/rnd · 1568 dmg</span></div>
+      </div>
+    </div>
+
+    
+    <div class="sec-head"><span class="sec-num">DISCORD LAB</span><h2>Verified Rashid Matchup Tech vs. Terry</h2><span class="sec-sub">Cross-checked against SF6FrameData.json + 2026-12-17 Patch</span></div><div class="grid-2"><div class="card c-good"><div class="card-title" style="text-transform:none;font-size:13px;"><span><span class="badge badge-good" style="margin-right:6px;">⚡ PUNISH</span>Crouch-block SA3 for Charged WWS; punish -5/-6/-8</span><span class="mono" style="color:var(--muted);">2024-09</span></div><p style="font-size:12.8px;">Crouch-blocking SA3 makes the last hit whiff at -53 oB, letting Rashid punish with full-charge WWS (53f). Punish close 214LP/OD Quick Burn (-5 oB) with 4f 5LP/5LK, and unspaced 214MP (-6)/214HP (-8) with 5MP/2MK.</p><p style="margin:0;font-size:11.5px;color:var(--muted);border-top:1px solid var(--border);padding-top:5px;"><strong style="color:var(--accent-good);">✓ Verified:</strong> Terry SA3 oB=-53 on crouch (last hit whiffs) vs Rashid WWS lvl 3 st=53; Quick Burn oB=-5; 214MP oB=-6(+2), 214HP oB=-8(+5); Rashid 5LP/5LK st=4, 5MP st=6, 2MK st=7.</p></div><div class="card c-good"><div class="card-title" style="text-transform:none;font-size:13px;"><span><span class="badge badge-good" style="margin-right:6px;">⚡ GAP</span>Low-parry HP Round Wave (+5 oB Low Strike-PP)</span><span class="mono" style="color:var(--muted);">2025-07</span></div><p style="font-size:12.8px;">HP Round Wave (236HP, 29f, +5 oB) hits Low and counts as a Strike for Perfect Parry. Always crouch-block or hold Down-Back + Parry to get the PP screen freeze and full punish.</p><p style="margin:0;font-size:11.5px;color:var(--muted);border-top:1px solid var(--border);padding-top:5px;"><strong style="color:var(--accent-good);">✓ Verified:</strong> Terry 236HP st=29 oB=+5 lvl=L extraInfo=&#x27;counts as a Strike for the purpose of being Perfect Parried&#x27;.</p></div><div class="card c-good"><div class="card-title" style="text-transform:none;font-size:13px;"><span><span class="badge badge-good" style="margin-right:6px;">⚡ NEUTRAL</span>Backdash/PP Burning Knuckle &amp; Crack Shoot</span><span class="mono" style="color:var(--muted);">2025-11</span></div><p style="font-size:12.8px;">Respect Burning Knuckle screen shake (+2/+5 oB), and backdash at Knuckle spacing to whiff punish its 17-20f rec. Crack Shoot (-3/-3/-1/-2 oB) is not an overhead—Perfect Parry or backdash it.</p><p style="margin:0;font-size:11.5px;color:var(--muted);border-top:1px solid var(--border);padding-top:5px;"><strong style="color:var(--accent-good);">✓ Verified:</strong> Terry 214MP/HP/OD rec=20/17/17 oB=-6(+2)/-8(+5)/-8(+5) (screen shake when plus); 214LK/MK/HK/KK lvl=H oB=-3/-3/-1/-2.</p></div><div class="card c-good"><div class="card-title" style="text-transform:none;font-size:13px;"><span><span class="badge badge-good" style="margin-right:6px;">⚡ PROJECTILE</span>Beat Power Wave with OD WWS, 6HK, or Parry DR</span><span class="mono" style="color:var(--muted);">2026-05</span></div><p style="font-size:12.8px;">LP Power Wave (14f, -9 oB) travels low—hop over it with 6HK (low-crush f7-19), win space with 2-hit OD WWS (17f), or Parry &gt; DR / preemptive 214MK (21f) against predictable 48-49f Power Wave spam.</p><p style="margin:0;font-size:11.5px;color:var(--muted);border-top:1px solid var(--border);padding-top:5px;"><strong style="color:var(--accent-good);">✓ Verified:</strong> Terry 236LP st=14 tot=49 oB=-9 (goes under fireballs), 236MP st=16 tot=48 oB=-6; Rashid 6HK low-crush f7-19, 236KK st=17 2-hit, 214MK st=21 airborne f12-38.</p></div><div class="card c-good"><div class="card-title" style="text-transform:none;font-size:13px;"><span><span class="badge badge-good" style="margin-right:6px;">⚡ YSAAR</span>Never raw Ysaar in neutral vs Buster Wolf</span><span class="mono" style="color:var(--muted);">2025-11</span></div><p style="font-size:12.8px;">Terry&#x27;s SA1 Buster Wolf (7f, strike/throw invuln f1-8, travels ~80% screen) punishes round-start or neutral Ysaar (11f) on reaction. Only pop Ysaar off knockdowns or safe pressure.</p><p style="margin:0;font-size:11.5px;color:var(--muted);border-top:1px solid var(--border);padding-top:5px;"><strong style="color:var(--accent-good);">✓ Verified:</strong> Terry SA1 st=7 invuln f1-8 rng=1.762~3.862; Rashid Ysaar st=11 no invuln.</p></div></div>
+
+    <div class="sec-head">
+      <span class="sec-num">PUNISHES</span>
+      <h2>Guaranteed Block Punishes &amp; Spaced-Safe Traps</h2>
+      <span class="sec-sub">Canonical SF6FrameData.json · Rashid 4f=5LP/5LK, 6f=5MP/2MP, 7f=2MK, 8f=5MK, 9f=5HP, 12f=2HP, 13f=5HK</span>
+    </div>
+    <div class="card table-wrap">
+      <table>
+        <thead><tr><th>Opponent Move</th><th>Type</th><th>Startup</th><th>On Block</th><th>Rashid Optimal Punish</th></tr></thead>
+        <tbody><tr class="bucket-row"><td colspan="5">⚡ -13f &amp; Worse — Full Punish Counter Combos (5HK / 5HP PC)</td></tr><tr><td><strong>Rising Fang</strong> <span class="mono" style="color:var(--muted);">236236P</span></td><td><span class="badge badge-neutral">SUPER</span></td><td class="mono">8(2)f</td><td class="minus">-50(-53)</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>OD Rising Tackle</strong> <span class="mono" style="color:var(--muted);">623PP</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">6f</td><td class="minus">-42</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>HP Rising Tackle</strong> <span class="mono" style="color:var(--muted);">623HP</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">7f</td><td class="minus">-36(-40)</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>Power Geyser</strong> <span class="mono" style="color:var(--muted);">214214P</span></td><td><span class="badge badge-neutral">SUPER</span></td><td class="mono">13f</td><td class="minus">-27</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>MP Rising Tackle</strong> <span class="mono" style="color:var(--muted);">623MP</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">6f</td><td class="minus">-26</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>Buster Wolf</strong> <span class="mono" style="color:var(--muted);">236236K</span></td><td><span class="badge badge-neutral">SUPER</span></td><td class="mono">7f</td><td class="minus">-26</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>LP Rising Tackle</strong> <span class="mono" style="color:var(--muted);">623LP</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">5f</td><td class="minus">-23</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>HK Power Charge</strong> <span class="mono" style="color:var(--muted);">236HK</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">25f</td><td class="minus">-16(-8)</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>Fire Kick</strong> <span class="mono" style="color:var(--muted);">2MK &gt; 2HK</span></td><td><span class="badge badge-neutral">NORMAL</span></td><td class="mono">13f</td><td class="minus">-16</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>OD Power Charge</strong> <span class="mono" style="color:var(--muted);">236KK</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">19f</td><td class="minus">-14(-7)</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>Power Shoot</strong> <span class="mono" style="color:var(--muted);">5MP &gt; HK</span></td><td><span class="badge badge-neutral">NORMAL</span></td><td class="mono">18f</td><td class="minus">-14</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr class="bucket-row"><td colspan="5">⚡ -7f to -12f — Medium / Heavy Punishes (2MK / 5MK / 5HP / 2HP)</td></tr><tr><td><strong>Passing Sway</strong> <span class="mono" style="color:var(--muted);">5MP &gt; MK</span></td><td><span class="badge badge-neutral">NORMAL</span></td><td class="mono">13f</td><td class="minus">-12</td><td>2HP (12f) · 5HP (9f) → Full Combo</td></tr><tr><td><strong>MK Power Charge</strong> <span class="mono" style="color:var(--muted);">236MK</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">20f</td><td class="minus">-11(-6)</td><td>5HP (9f) · 2HK (9f)</td></tr><tr><td><strong>Crouch HK</strong> <span class="mono" style="color:var(--muted);">2HK</span></td><td><span class="badge badge-neutral">NORMAL</span></td><td class="mono">10f</td><td class="minus">-11</td><td>5HP (9f) · 2HK (9f)</td></tr><tr><td><strong>LK Power Charge</strong> <span class="mono" style="color:var(--muted);">236LK</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">14f</td><td class="minus">-9(-5)</td><td>5HP (9f) · 2HK (9f)</td></tr><tr><td><strong>LP Power Wave</strong> <span class="mono" style="color:var(--muted);">236LP</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">14f</td><td class="minus">-9</td><td>5HP (9f) · 2HK (9f)</td></tr><tr><td><strong>HP Burning Knuckle</strong> <span class="mono" style="color:var(--muted);">214HP</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">23f</td><td class="minus">-8(5)</td><td>5MK (8f) · 5MP/2MP (6f)</td></tr><tr><td><strong>OD Burning Knuckle</strong> <span class="mono" style="color:var(--muted);">214MPHP</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">19f</td><td class="minus">-8(5)</td><td>5MK (8f) · 5MP/2MP (6f)</td></tr><tr class="bucket-row"><td colspan="5">⚡ -4f to -6f — Fast Light / Medium Punishes (5LP / 5LK / 5MP / 2MP)</td></tr><tr><td><strong>MP Burning Knuckle</strong> <span class="mono" style="color:var(--muted);">214MP</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">14f</td><td class="minus">-6(2)</td><td>5MP / 2MP (6f)</td></tr><tr><td><strong>MP Power Wave</strong> <span class="mono" style="color:var(--muted);">236MP</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">16f</td><td class="minus">-6</td><td>5MP / 2MP (6f)</td></tr><tr><td><strong>Crouch MK</strong> <span class="mono" style="color:var(--muted);">2MK</span> <span class="badge badge-warn" title="Whiffs at max tip — hold block or walk in if spaced">⚠ SPACED-SAFE</span></td><td><span class="badge badge-neutral">NORMAL</span></td><td class="mono">8f</td><td class="minus">-6</td><td>5MP / 2MP (6f)</td></tr><tr><td><strong>LP Quick Burn</strong> <span class="mono" style="color:var(--muted);">214LP</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">10f</td><td class="minus">-5</td><td>2LP (5f) · 5LP/5LK (4f)</td></tr><tr><td><strong>Power Drive</strong> <span class="mono" style="color:var(--muted);">5MP &gt; HP</span></td><td><span class="badge badge-neutral">NORMAL</span></td><td class="mono">15f</td><td class="minus">-5</td><td>2LP (5f) · 5LP/5LK (4f)</td></tr><tr><td><strong>Crouch HP</strong> <span class="mono" style="color:var(--muted);">2HP</span></td><td><span class="badge badge-neutral">NORMAL</span></td><td class="mono">8f</td><td class="minus">-4(-6)</td><td>5LP / 5LK (4f)</td></tr><tr><td><strong>Stand HK</strong> <span class="mono" style="color:var(--muted);">5HK</span> <span class="badge badge-warn" title="Whiffs at max tip — hold block or walk in if spaced">⚠ SPACED-SAFE</span></td><td><span class="badge badge-neutral">NORMAL</span></td><td class="mono">12f</td><td class="minus">-4</td><td>5LP / 5LK (4f)</td></tr></tbody>
+      </table>
+    </div>
+
+    <div class="sec-head">
+      <span class="sec-num">BURNOUT +4F</span>
+      <h2>Burnout Protocol &amp; Corner DI Checkmate</h2>
+      <span class="sec-sub">Burnout adds +4f blockstun (+8f with Drive Rush)</span>
+    </div>
+    <div class="grid-2">
+      <div class="card c-good">
+        <div class="card-title">⚡ Rashid Offense (Terry in Burnout)</div>
+        <p style="font-size:12.5px;">These Rashid moves flip from minus/even to <strong>plus on block</strong>; DR normals → Corner DI checkmate unless Terry spends an invincible Super:</p>
+        <div class="chip-list"><span class="chip">⚡ <strong>236LP</strong> (-3 → <span class="minus">+1</span>)</span><span class="chip">⚡ <strong>236K (lvl 2)</strong> (0 → <span class="minus">+4</span>)</span><span class="chip">⚡ <strong>236KK</strong> (-2 → <span class="minus">+2</span>)</span><span class="chip">⚡ <strong>214HP</strong> (-2 → <span class="minus">+2</span>)</span><span class="chip">⚡ <strong>5LP</strong> (-1 → <span class="minus">+3</span>)</span><span class="chip">⚡ <strong>5LK</strong> (-1 → <span class="minus">+3</span>)</span><span class="chip">⚡ <strong>2LP</strong> (-1 → <span class="minus">+3</span>)</span></div>
+        <p style="margin-top:8px;font-size:12.5px;"><strong>Terry Corner DI Escapes:</strong> <strong>SA1 Buster Wolf</strong> <span class="mono" style="color:var(--muted);">(236236K)</span> (7f), <strong>SA3 Rising Fang</strong> <span class="mono" style="color:var(--muted);">(236236P)</span> (8(2)f), <strong>SA2 Power Geyser</strong> <span class="mono" style="color:var(--muted);">(214214P)</span> (13f), <strong>SA3 Triple Geyser</strong> <span class="mono" style="color:var(--muted);">(214214P &gt; 5PP)</span> (13+22+14f)</p>
+      </div>
+      <div class="card c-danger">
+        <div class="card-title">⛔ Terry Loops (Rashid in Burnout)</div>
+        <p style="font-size:12.5px;">Watch these Terry moves flipping to <strong>plus on block</strong> if Rashid burns out:</p>
+        <div class="chip-list"><span class="chip">⛔ <strong>214HK</strong> (-1 → <span class="plus">+3</span>)</span><span class="chip">⛔ <strong>236PP</strong> (-2 → <span class="plus">+2</span>)</span><span class="chip">⛔ <strong>214KK</strong> (-2 → <span class="plus">+2</span>)</span><span class="chip">⛔ <strong>214MK</strong> (-3 → <span class="plus">+1</span>)</span><span class="chip">⛔ <strong>214LK</strong> (-3 → <span class="plus">+1</span>)</span><span class="chip">⛔ <strong>2MP</strong> (-1 → <span class="plus">+3</span>)</span></div>
+      </div>
+    </div>
+
+    <div class="sec-head">
+      <span class="sec-num">MODERN DELTA</span>
+      <h2>Modern Controls Delta vs. Terry</h2>
+      <span class="sec-sub">4–7f faster DP · 6–10f faster Super reactions</span>
+    </div>
+    <div class="card c-warn">
+      <p><strong>⛔ 1-Button Reaction Threats:</strong> 1-button SA1 Buster Wolf (7f, 6–10f faster reaction) threatens charged 236K / raw Ysaar; 1-button SP specials cut 4–7f off reversal &amp; AA reactions.</p>
+      <p style="margin:0;"><strong>⚠ Kit &amp; Shortcut Differences:</strong> 1-button Rising Tackle &amp; SA1/SA3 punish jumps and charged projectiles reliably.</p>
+    </div>
+
+    <div class="sec-head">
+      <span class="sec-num">MENTAL STACK</span>
+      <h2>Reaction-Window Grouping (60 FPS + ~3.5f Lag)</h2>
+      <span class="sec-sub">Group threats by human reactability</span>
+    </div>
+    <div class="grid-3">
+      <div class="card c-danger">
+        <div class="card-title">⛔ Default Block / Read (≤15f)</div>
+        <ul><li><strong>Throw</strong> <span class="mono" style="color:var(--muted);">(LP+LK)</span> <span class="mono">(5f, oB Tech)</span></li><li><strong>Stand LK</strong> <span class="mono" style="color:var(--muted);">(5LK)</span> <span class="mono">(5f, oB -2)</span></li><li><strong>Crouch MK</strong> <span class="mono" style="color:var(--muted);">(2MK)</span> <span class="mono">(8f, oB -6)</span></li><li><strong>Stand HP</strong> <span class="mono" style="color:var(--muted);">(5HP)</span> <span class="mono">(9f, oB +1)</span></li><li><strong>Stand HK</strong> <span class="mono" style="color:var(--muted);">(5HK)</span> <span class="mono">(12f, oB -4)</span></li></ul>
+      </div>
+      <div class="card c-warn">
+        <div class="card-title">⚠ Mental-Stack Sensitive (19–26f)</div>
+        <ul><li><strong>Hammer Punch [Overhead]</strong> <span class="mono" style="color:var(--muted);">(6HP)</span> <span class="mono">(22f, oB -3)</span></li><li><strong>HP Burning Knuckle</strong> <span class="mono" style="color:var(--muted);">(214HP)</span> <span class="mono">(23f, oB -8(5))</span></li><li><strong>OD Burning Knuckle</strong> <span class="mono" style="color:var(--muted);">(214MPHP)</span> <span class="mono">(19f, oB -8(5))</span></li><li><strong>HK Crack Shoot</strong> <span class="mono" style="color:var(--muted);">(214HK)</span> <span class="mono">(23(30)f, oB -1)</span></li><li><strong>OD Crack Shoot</strong> <span class="mono" style="color:var(--muted);">(214KK)</span> <span class="mono">(20(21)f, oB -2)</span></li></ul>
+      </div>
+      <div class="card c-good">
+        <div class="card-title">⚡ Reliably Reactable (≥30f / Flash)</div>
+        <ul><li><strong>Forward Jump</strong> <span class="mono" style="color:var(--muted);">(9)</span> <span class="mono">(~45f, oB AA w/ 236HP / 236MP / j.MP)</span></li></ul>
+      </div>
+    </div>
+
+    <div class="sec-head">
+      <span class="sec-num">KNOWLEDGE CHECKS</span>
+      <h2>Signature Gimmicks &amp; Exact Rashid Answers</h2>
+      <span class="sec-sub">100% interpolated from SF6FrameData.json</span>
+    </div>
+    <div class="grid-2"><div class="card c-warn"><div class="card-title" style="text-transform:none;font-size:13.5px;">⚡ HP Round Wave (29f · 236HP, oB +5)</div><p style="margin:0;font-size:13px;">Opponent is +5 on block — hold block or tap Perfect Parry on slow windup instead of mashing lights. 1-hit stationary projectile hitbox that still counts as a Strike for the purpose of being Perfect Parried, but otherwise functions as a projectile attack</p><div class="ranked-only"><strong>Ranked (&lt;1700 MR) Note:</strong> Terry uses HP Round Wave (236HP, +5 oB) to keep their turn. Respect the plus frames or Perfect Parry predictable timings.</div></div><div class="card c-warn"><div class="card-title" style="text-transform:none;font-size:13.5px;">⚡ HK Power Charge (236HK · 25f, oB -16(-8))</div><p style="margin:0;font-size:13px;">Punishable on block (-16(-8)): 5HK PC (13f) / 5HP PC (9f) → Full Combo.</p><div class="ranked-only"><strong>Ranked (&lt;1700 MR) Note:</strong> Don&#x27;t let Terry get away with blocked HK Power Charge (236HK). Lab the exact spacing and punish consistently with 5HK PC (13f) / 5HP PC (9f) → Full Combo.</div></div><div class="card c-warn"><div class="card-title" style="text-transform:none;font-size:13.5px;">⚡ Crouch MK (2MK · 8f, 1.50 sq, oB -6)</div><p style="margin:0;font-size:13px;">Respect Crouch MK spacing; whiff-punish with Rashid 5MK/5HP/5HK or step back out of tip range.</p><div class="ranked-only"><strong>Ranked (&lt;1700 MR) Note:</strong> Crouch-block at mid-range against Terry&#x27;s Crouch MK (2MK) and avoid walking forward mindlessly into its tip.</div></div><div class="card c-warn"><div class="card-title" style="text-transform:none;font-size:13.5px;">⚡ Stand HK (5HK · 12f, 1.80 sq, oB -4)</div><p style="margin:0;font-size:13px;">Respect Stand HK spacing; whiff-punish with Rashid 5MK/5HP/5HK or step back out of tip range.</p><div class="ranked-only"><strong>Ranked (&lt;1700 MR) Note:</strong> Crouch-block at mid-range against Terry&#x27;s Stand HK (5HK) and avoid walking forward mindlessly into its tip.</div></div></div>
+  </section>
+
+  <!-- TIER 3: LAB & TELEMETRY -->
+  <section id="tier-3" class="tier-panel" aria-label="Lab and Telemetry">
+    <div class="sec-head">
+      <span class="sec-num">SPACING RULER</span>
+      <h2>Training Room Poke Ranges (Floor Squares)</h2>
+      <span class="sec-sub">1.0 sq = 1 SF6 Training Room grid square · Hover bars for startup &amp; on-block</span>
+    </div>
+    <div class="card ruler-wrap"><svg viewBox="0 0 760 210" class="spacing-ruler" role="img" aria-label="Training Room Spacing Ruler: Rashid vs Terry"><text x="8" y="68" font-size="10.5" font-weight="800" fill="var(--accent-good)">RASHID</text><text x="8" y="146" font-size="10.5" font-weight="800" fill="var(--accent-danger)">TERRY</text><line x1="108.0" y1="24" x2="108.0" y2="178" stroke="currentColor" stroke-opacity="0.28" stroke-dasharray="" /><text x="108.0" y="195" text-anchor="middle" font-size="10.5" fill="var(--muted)" font-family="ui-monospace,Consolas,monospace">0.0 sq</text><line x1="216.6" y1="24" x2="216.6" y2="178" stroke="currentColor" stroke-opacity="0.12" stroke-dasharray="3,3" /><text x="216.6" y="195" text-anchor="middle" font-size="10.5" fill="var(--muted)" font-family="ui-monospace,Consolas,monospace">0.5 sq</text><line x1="325.1" y1="24" x2="325.1" y2="178" stroke="currentColor" stroke-opacity="0.28" stroke-dasharray="" /><text x="325.1" y="195" text-anchor="middle" font-size="10.5" fill="var(--muted)" font-family="ui-monospace,Consolas,monospace">1.0 sq</text><line x1="433.7" y1="24" x2="433.7" y2="178" stroke="currentColor" stroke-opacity="0.12" stroke-dasharray="3,3" /><text x="433.7" y="195" text-anchor="middle" font-size="10.5" fill="var(--muted)" font-family="ui-monospace,Consolas,monospace">1.5 sq</text><line x1="542.3" y1="24" x2="542.3" y2="178" stroke="currentColor" stroke-opacity="0.28" stroke-dasharray="" /><text x="542.3" y="195" text-anchor="middle" font-size="10.5" fill="var(--muted)" font-family="ui-monospace,Consolas,monospace">2.0 sq</text><line x1="650.9" y1="24" x2="650.9" y2="178" stroke="currentColor" stroke-opacity="0.12" stroke-dasharray="3,3" /><text x="650.9" y="195" text-anchor="middle" font-size="10.5" fill="var(--muted)" font-family="ui-monospace,Consolas,monospace">2.5 sq</text><rect x="517.5" y="24" width="73.8" height="154" fill="var(--warn)" fill-opacity="0.12" stroke="var(--warn)" stroke-opacity="0.45" stroke-dasharray="4,2" /><text x="554.4" y="16" text-anchor="middle" font-size="10" font-weight="700" fill="var(--warn)">⚠ Spaced-Safe Zone (2MK)</text><g><title>Rashid 2MK: 1.41 sq (7f, oB -5)</title><rect x="108" y="36" width="305.1" height="11" rx="3" fill="var(--accent-good)" fill-opacity="0.78" /><text x="100" y="45" text-anchor="end" font-size="11" font-weight="700" fill="var(--accent-good)">2MK</text><text x="418.1" y="45" font-size="10" fill="var(--text)" font-family="ui-monospace,Consolas,monospace">1.41 sq</text></g><g><title>Rashid 5HP: 1.45 sq (9f, oB -4)</title><rect x="108" y="52" width="314.6" height="11" rx="3" fill="var(--accent-good)" fill-opacity="0.78" /><text x="100" y="61" text-anchor="end" font-size="11" font-weight="700" fill="var(--accent-good)">5HP</text><text x="427.6" y="61" font-size="10" fill="var(--text)" font-family="ui-monospace,Consolas,monospace">1.45 sq</text></g><g><title>Rashid 5MK: 1.58 sq (8f, oB -3)</title><rect x="108" y="68" width="342.7" height="11" rx="3" fill="var(--accent-good)" fill-opacity="0.78" /><text x="100" y="77" text-anchor="end" font-size="11" font-weight="700" fill="var(--accent-good)">5MK</text><text x="455.7" y="77" font-size="10" fill="var(--text)" font-family="ui-monospace,Consolas,monospace">1.58 sq</text></g><g><title>Rashid 5HK: 1.96 sq (13f, oB -5)</title><rect x="108" y="84" width="426.5" height="11" rx="3" fill="var(--accent-good)" fill-opacity="0.78" /><text x="100" y="93" text-anchor="end" font-size="11" font-weight="700" fill="var(--accent-good)">5HK</text><text x="539.5" y="93" font-size="10" fill="var(--text)" font-family="ui-monospace,Consolas,monospace">1.96 sq</text></g><line x1="108" y1="104" x2="716" y2="104" stroke="var(--border-hi)" stroke-width="1.5" /><g><title>Terry 5LK: 1.19 sq (5f, oB -2)</title><rect x="108" y="114" width="258.4" height="11" rx="3" fill="var(--accent-danger)" fill-opacity="0.78" /><text x="100" y="123" text-anchor="end" font-size="11" font-weight="700" fill="var(--accent-danger)">5LK</text><text x="371.4" y="123" font-size="10" fill="var(--text)" font-family="ui-monospace,Consolas,monospace">1.19 sq</text></g><g><title>Terry 2MK: 1.50 sq (8f, oB -6)</title><rect x="108" y="130" width="325.9" height="11" rx="3" fill="var(--accent-danger)" fill-opacity="0.78" /><text x="100" y="139" text-anchor="end" font-size="11" font-weight="700" fill="var(--accent-danger)">2MK</text><text x="438.9" y="139" font-size="10" fill="var(--text)" font-family="ui-monospace,Consolas,monospace">1.50 sq</text></g><g><title>Terry 5HP: 1.25 sq (9f, oB +1)</title><rect x="108" y="146" width="270.3" height="11" rx="3" fill="var(--accent-danger)" fill-opacity="0.78" /><text x="100" y="155" text-anchor="end" font-size="11" font-weight="700" fill="var(--accent-danger)">5HP</text><text x="383.3" y="155" font-size="10" fill="var(--text)" font-family="ui-monospace,Consolas,monospace">1.25 sq</text></g><g><title>Terry 5HK: 1.80 sq (12f, oB -4)</title><rect x="108" y="162" width="391.3" height="11" rx="3" fill="var(--accent-danger)" fill-opacity="0.78" /><text x="100" y="171" text-anchor="end" font-size="11" font-weight="700" fill="var(--accent-danger)">5HK</text><text x="504.3" y="171" font-size="10" fill="var(--text)" font-family="ui-monospace,Consolas,monospace">1.80 sq</text></g></svg></div>
+
+    <div class="sec-head">
+      <span class="sec-num">GEOMETRY</span>
+      <h2>Footsie Geometry &amp; Post-Block Reach</h2>
+      <span class="sec-sub">Unified engine hitbox/hurtbox math (step_back_f = 0)</span>
+    </div>
+    <div class="grid-2">
+      <div class="card c-good">
+        <div class="card-title">⚡ Rashid Offense — Walk-Back Whiff-Punish Traps</div>
+        <ul><li><strong class="mono">5HP</strong> (oB -4) → <span class="mono">walkb:4f</span> → Terry <strong>2MK</strong> whiffs by <span class="mono">0.12 sq</span> → Rashid <strong style="color:var(--accent-good);">5HK PC</strong> <span style="color:var(--accent-danger);">[watch 5HK]</span></li><li><strong class="mono">2HP</strong> (oB -4) → <span class="mono">walkb:4f</span> → Terry <strong>2MK</strong> whiffs by <span class="mono">0.12 sq</span> → Rashid <strong style="color:var(--accent-good);">5HK PC</strong> <span style="color:var(--accent-danger);">[watch 5HK]</span></li><li><strong class="mono">5HK</strong> (oB -5) → <span class="mono">walkb:4f</span> → Terry <strong>2MK</strong> whiffs by <span class="mono">0.13 sq</span> → Rashid <strong style="color:var(--accent-good);">5HK PC</strong> <span style="color:var(--accent-danger);">[watch 5HK]</span></li><li><strong class="mono">2MK</strong> (oB -5) → <span class="mono">walkb:4f</span> → Terry <strong>2MK</strong> whiffs by <span class="mono">0.12 sq</span> → Rashid <strong style="color:var(--accent-good);">5HK PC</strong> <span style="color:var(--accent-danger);">[watch 5HK]</span></li><li><strong class="mono">5LP</strong> (oB -1) → <span class="mono">walkb:4f</span> → Terry <strong>2MK</strong> whiffs by <span class="mono">0.12 sq</span> → Rashid <strong style="color:var(--accent-good);">2HP PC</strong> <span style="color:var(--accent-danger);">[watch 5HK]</span></li><li><strong class="mono">5MK</strong> (oB -3) → <span class="mono">walkb:4f</span> → Terry <strong>2MK</strong> whiffs by <span class="mono">0.12 sq</span> → Rashid <strong style="color:var(--accent-good);">2HP PC</strong> <span style="color:var(--accent-danger);">[watch 5HK]</span></li></ul>
+      </div>
+      <div class="card c-warn">
+        <div class="card-title">⚠ Defense — Post-Block Reach vs. Terry</div>
+        <ul><li>After blocking Terry <strong class="mono">5MP</strong> (oB -3, d=1.85 sq): Reaches: <strong style="color:var(--accent-good);">2LP, 5MP, 2MP, 5MK, 2MK, 5HP, 5HK</strong> · Whiffs: <strong style="color:var(--accent-danger);">None</strong></li><li>After blocking Terry <strong class="mono">2MP</strong> (oB -1, d=1.85 sq): Reaches: <strong style="color:var(--accent-good);">2LP, 5MP, 2MP, 5MK, 2MK, 5HP, 5HK</strong> · Whiffs: <strong style="color:var(--accent-danger);">None</strong></li><li>After blocking Terry <strong class="mono">5MK</strong> (oB -2, d=2.14 sq): Reaches: <strong style="color:var(--accent-good);">2LP, 5MP, 2MP, 5MK, 2MK, 5HP, 5HK</strong> · Whiffs: <strong style="color:var(--accent-danger);">None</strong></li><li>After blocking Terry <strong class="mono">2MK</strong> (oB -6, d=2.11 sq): Reaches: <strong style="color:var(--accent-good);">2LP, 5MP, 2MP, 5MK, 2MK, 5HP, 5HK</strong> · Whiffs: <strong style="color:var(--accent-danger);">None</strong></li><li>After blocking Terry <strong class="mono">5HP</strong> (oB -1, d=2.01 sq): Reaches: <strong style="color:var(--accent-good);">2LP, 5MP, 2MP, 5MK, 2MK, 5HP, 5HK</strong> · Whiffs: <strong style="color:var(--accent-danger);">None</strong></li><li>After blocking Terry <strong class="mono">2HP</strong> (oB -8, d=1.67 sq): Reaches: <strong style="color:var(--accent-good);">2LP, 5MP, 2MP, 5MK, 2MK, 5HP, 5HK</strong> · Whiffs: <strong style="color:var(--accent-danger);">None</strong></li></ul>
+      </div>
+    </div>
+
+    <div class="sec-head"><span class="sec-num">NASH LP SOLVER</span><h2>Vitality-Calibrated Corner Okizeme &amp; Burnout Checkmate Equilibrium</h2><span class="sec-sub">10,000 HP (standard) · Invincible OD DP (-40f on block)</span></div><div class="grid-3"><div class="card c-good"><div class="card-title">⚡ Mid-Round Corner Oki <span class="badge badge-good">EV +487 HP-eq</span></div><div class="bar-row" title="Meaty Strike: 28.9% (Exact Mid-Round Nash attacker mix)"><div class="bar-label">Meaty Strike</div><div class="bar-track"><div class="bar-fill " style="width:28.9%"></div></div><div class="bar-val">28.9%</div></div><div class="bar-row" title="Throw: 27.9% (Exact Mid-Round Nash attacker mix)"><div class="bar-label">Throw</div><div class="bar-track"><div class="bar-fill " style="width:27.9%"></div></div><div class="bar-val">27.9%</div></div><div class="bar-row" title="Shimmy: 43.2% (Exact Mid-Round Nash attacker mix)"><div class="bar-label">Shimmy</div><div class="bar-track"><div class="bar-fill " style="width:43.2%"></div></div><div class="bar-val">43.2%</div></div><div class="sub-note">Optimal Terry Delay Tech: <strong>0.0%</strong> · Season 4 Throw-Tech (+0.5 Drive / 0 SA).</div></div><div class="card c-danger"><div class="card-title">⛔ Lethal Corner Oki <span class="badge badge-danger">EV +681 HP-eq</span></div><div class="bar-row" title="Meaty Strike: 30.4% (Exact Lethal Nash attacker mix)"><div class="bar-label">Meaty Strike</div><div class="bar-track"><div class="bar-fill danger" style="width:30.4%"></div></div><div class="bar-val">30.4%</div></div><div class="bar-row" title="Throw: 33.8% (Exact Lethal Nash attacker mix)"><div class="bar-label">Throw</div><div class="bar-track"><div class="bar-fill danger" style="width:33.8%"></div></div><div class="bar-val">33.8%</div></div><div class="bar-row" title="Shimmy: 35.8% (Exact Lethal Nash attacker mix)"><div class="bar-label">Shimmy</div><div class="bar-track"><div class="bar-fill danger" style="width:35.8%"></div></div><div class="bar-val">35.8%</div></div><div class="sub-note">At lethal shimmy risk, optimal Terry Delay Tech collapses to <strong>0.0%</strong> &amp; Block rises to <strong>61.6%</strong> — throw more!</div></div><div class="card c-warn"><div class="card-title">⚠ Burnout Checkmate (4×4) <span class="badge badge-warn">EV +833 HP-eq</span></div><div class="bar-row" title="Corner DI Stun: 21.8% (Burnout 4x4 Checkmate Nash mix)"><div class="bar-label">Corner DI Stun</div><div class="bar-track"><div class="bar-fill warn" style="width:21.8%"></div></div><div class="bar-val">21.8%</div></div><div class="bar-row" title="Chip Special / SA Blockstring: 10.9% (Burnout 4x4 Checkmate Nash mix)"><div class="bar-label">Chip Special / SA Blockstring</div><div class="bar-track"><div class="bar-fill warn" style="width:10.9%"></div></div><div class="bar-val">10.9%</div></div><div class="bar-row" title="Frame-Trap / Throw: 0.0% (Burnout 4x4 Checkmate Nash mix)"><div class="bar-label">Frame-Trap / Throw</div><div class="bar-track"><div class="bar-fill warn" style="width:0.0%"></div></div><div class="bar-val">0.0%</div></div><div class="bar-row" title="Bait Super / Hold Space: 67.3% (Burnout 4x4 Checkmate Nash mix)"><div class="bar-label">Bait Super / Hold Space</div><div class="bar-track"><div class="bar-fill warn" style="width:67.3%"></div></div><div class="bar-val">67.3%</div></div><div class="sub-note">Assumes Terry at 2,500 HP with invincible Super.</div></div></div>
+
+    <div class="sec-head">
+      <span class="sec-num">ANTI-AIR &amp; KIT</span>
+      <h2>Anti-Airs, DI-able Pokes, Highs &amp; Command Throws</h2>
+      <span class="sec-sub">Opp Forward Jumps: 0.75/rnd · Rashid AA Hits: 0.39/rnd</span>
+    </div>
+    <div class="grid-3">
+      <div class="card c-good">
+        <div class="card-title">⚡ Anti-Air &amp; Cross-Up Map</div>
+        <p><strong>Cross-Up Threats:</strong> <span class="warn-txt">j.MK</span> — use <strong>j.MP</strong> or <strong>crosscut 236HP</strong>.</p>
+        <p><strong>Front Jump-Ins (236HP / 236MP Mixer):</strong> j.HP, j.HK, j.LP, j.MP, j.LK</p>
+        <div style="margin-top:6px;font-size:11.5px;color:var(--muted);font-weight:700;">EMPIRICAL RASHID AA HITS:</div>
+        <div class="chip-list"><span class="chip">⚡ <strong>H Mixer</strong> (33)</span><span class="chip">⚡ <strong>Whirlwind Shot</strong> (14)</span><span class="chip">⚡ <strong>2MP</strong> (10)</span><span class="chip">⚡ <strong>M Mixer</strong> (8)</span><span class="chip">⚡ <strong>OD Mixer</strong> (8)</span></div>
+      </div>
+      <div class="card c-warn">
+        <div class="card-title">⚠ DI-able Pokes &amp; Duckable Highs</div>
+        <p><strong>Non-Cancelable (DI-Vulnerable):</strong></p>
+        <div class="chip-list"><span class="chip" title="Stand MK (9f, oB -2)">5MK (9f)</span><span class="chip" title="Stand HK (12f, oB -4)">5HK (12f)</span><span class="chip" title="Crouch HK (10f, oB -11)">2HK (10f)</span><span class="chip" title="Hammer Punch (22f, oB -3)">6HP (22f)</span></div>
+        
+        <p style="margin-top:8px;"><strong>Duckable Highs (Crouch &amp; PC):</strong></p>
+        <div class="chip-list"><span class="chip">⚡ <strong>HP Rising Tackle (7f, oB -36(-40))</strong></span><span class="chip">⚡ <strong>Rising Fang (8(2)f, oB -50(-53))</strong></span><span class="chip">⚡ <strong>Rising Fang (Critical Art) (8(2)f, oB -50(-53))</strong></span><span class="chip">⚡ <strong>5LP (4f)</strong></span></div>
+      </div>
+      <div class="card c-danger">
+        <div class="card-title">⛔ Command Throws &amp; Special Kit</div>
+        <ul><li><span class="badge badge-neutral">THROWS</span> Standard 5f techable forward/back throws only (no unblockable command grab).</li><li><span class="badge badge-good">PROJECTILES</span> <strong>LP Power Wave</strong> <span class="mono" style="color:var(--muted);">(236LP)</span> (14f, oB -9), <strong>MP Power Wave</strong> <span class="mono" style="color:var(--muted);">(236MP)</span> (16f, oB -6), <strong>HP Round Wave</strong> <span class="mono" style="color:var(--muted);">(236HP)</span> (29f, oB +5), <strong>OD Power Wave</strong> <span class="mono" style="color:var(--muted);">(236PP)</span> (15f, oB -2)</li></ul>
+      </div>
+    </div>
+
+    <div class="sec-head">
+      <span class="sec-num">TELEMETRY</span>
+      <h2>High-MR Replay Telemetry (Common 0–100% Scale)</h2>
+      <span class="sec-sub">Empirically mined from 106 Classic Rashid replays (510 corner wakeups)</span>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-title">Rashid Corner Oki Mix</div>
+        <div class="bar-row" title="Meaty Strike: 37.8% (n=193/510, 95% CI 33.7–42.1%)"><div class="bar-label">Meaty Strike</div><div class="bar-track"><div class="bar-fill " style="width:37.8%"></div></div><div class="bar-val">37.8%</div></div><div class="bar-row" title="Shimmy / Walk-Back: 17.6% (n=90/510, 95% CI 14.6–21.2%)"><div class="bar-label">Shimmy / Walk-Back</div><div class="bar-track"><div class="bar-fill " style="width:17.6%"></div></div><div class="bar-val">17.6%</div></div><div class="bar-row" title="Delayed Strike / Frame-Trap: 17.6% (n=90/510, 95% CI 14.6–21.2%)"><div class="bar-label">Delayed Strike / Frame-Trap</div><div class="bar-track"><div class="bar-fill " style="width:17.6%"></div></div><div class="bar-val">17.6%</div></div><div class="bar-row" title="Immediate Throw: 12.5% (n=64/510, 95% CI 10.0–15.7%)"><div class="bar-label">Immediate Throw</div><div class="bar-track"><div class="bar-fill " style="width:12.5%"></div></div><div class="bar-val">12.5%</div></div><div class="bar-row" title="Safe-Jump / Air: 10.6% (n=54/510, 95% CI 8.2–13.6%)"><div class="bar-label">Safe-Jump / Air</div><div class="bar-track"><div class="bar-fill " style="width:10.6%"></div></div><div class="bar-val">10.6%</div></div><div class="bar-row" title="Hold Space / Bait: 3.7% (n=19/510, 95% CI 2.4–5.7%)"><div class="bar-label">Hold Space / Bait</div><div class="bar-track"><div class="bar-fill " style="width:3.7%"></div></div><div class="bar-val">3.7%</div></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Terry Corner Wakeup Habits</div>
+        <div class="bar-row" title="Block: 64.1% (n=327/510, 95% CI 59.9–68.2%)"><div class="bar-label">Block</div><div class="bar-track"><div class="bar-fill warn" style="width:64.1%"></div></div><div class="bar-val">64.1%</div></div><div class="bar-row" title="Wakeup Parry: 9.6% (n=49/510, 95% CI 7.3–12.5%)"><div class="bar-label">Wakeup Parry</div><div class="bar-track"><div class="bar-fill warn" style="width:9.6%"></div></div><div class="bar-val">9.6%</div></div><div class="bar-row" title="Mash: 8.4% (n=43/510, 95% CI 6.3–11.2%)"><div class="bar-label">Mash</div><div class="bar-track"><div class="bar-fill warn" style="width:8.4%"></div></div><div class="bar-val">8.4%</div></div><div class="bar-row" title="OD/Super Reversal: 8.0% (n=41/510, 95% CI 6.0–10.7%)"><div class="bar-label">OD/Super Reversal</div><div class="bar-track"><div class="bar-fill warn" style="width:8.0%"></div></div><div class="bar-val">8.0%</div></div><div class="bar-row" title="Jump / Backdash: 5.3% (n=27/510, 95% CI 3.7–7.6%)"><div class="bar-label">Jump / Backdash</div><div class="bar-track"><div class="bar-fill warn" style="width:5.3%"></div></div><div class="bar-val">5.3%</div></div><div class="bar-row" title="Throw / Tech: 4.5% (n=23/510, 95% CI 3.0–6.7%)"><div class="bar-label">Throw / Tech</div><div class="bar-track"><div class="bar-fill warn" style="width:4.5%"></div></div><div class="bar-val">4.5%</div></div>
+        <div class="bar-sub"><strong>Meter-Conditioned Reversals (RMP + Wilson 95% CI):</strong> OD Reversal (drive ≥ 2 bars): <strong>8.4%</strong> (n=37/438, Wilson CI 6.2–11.4%, RMP 8.5% · prior wt 80%) · Super Reversal (super ≥ 1 bar): <strong>1.1%</strong> (n=4/361)</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Terry Most-Used Neutral Moves</div>
+        <div class="bar-row" title="Drive Rush: 10.7% (n=586 neutral uses)"><div class="bar-label">Drive Rush</div><div class="bar-track"><div class="bar-fill danger" style="width:10.7%"></div></div><div class="bar-val">10.7%</div></div><div class="bar-row" title="5LP: 9.0% (n=489 neutral uses)"><div class="bar-label">5LP</div><div class="bar-track"><div class="bar-fill danger" style="width:9.0%"></div></div><div class="bar-val">9.0%</div></div><div class="bar-row" title="Power Wave / Special: 8.6% (n=469 neutral uses)"><div class="bar-label">Power Wave / Special</div><div class="bar-track"><div class="bar-fill danger" style="width:8.6%"></div></div><div class="bar-val">8.6%</div></div><div class="bar-row" title="LP/MP Power Wave: 8.0% (n=437 neutral uses)"><div class="bar-label">LP/MP Power Wave</div><div class="bar-track"><div class="bar-fill danger" style="width:8.0%"></div></div><div class="bar-val">8.0%</div></div><div class="bar-row" title="2MK: 7.3% (n=396 neutral uses)"><div class="bar-label">2MK</div><div class="bar-track"><div class="bar-fill danger" style="width:7.3%"></div></div><div class="bar-val">7.3%</div></div><div class="bar-row" title="5HP: 6.9% (n=374 neutral uses)"><div class="bar-label">5HP</div><div class="bar-track"><div class="bar-fill danger" style="width:6.9%"></div></div><div class="bar-val">6.9%</div></div>
+      </div>
+    </div>
+    <div class="card c-good" style="margin-top:12px;">
+      <div class="card-title">⚡ Rashid Neutral Core (Share · 4s Composite Impact Score: HP + Drive + Corner Push)</div>
+      <div class="chip-list"><span class="chip" title="4s Net HP: +127 | Drive: +0.08 bars | Corner Push: -0.51 sq"><strong>Whirlwind Shot</strong> 15.6% · Score +111</span><span class="chip" title="4s Net HP: +236 | Drive: +0.19 bars | Corner Push: +0.63 sq"><strong>5LP</strong> 9.6% · Score +318</span><span class="chip" title="4s Net HP: +450 | Drive: -0.71 bars | Corner Push: +1.14 sq"><strong>Drive Rush</strong> 6.8% · Score +368</span><span class="chip" title="4s Net HP: +376 | Drive: -0.08 bars | Corner Push: +2.11 sq"><strong>Fwd Jump</strong> 5.1% · Score +497</span><span class="chip" title="4s Net HP: +534 | Drive: +0.03 bars | Corner Push: +0.81 sq"><strong>5MP</strong> 4.7% · Score +592</span></div>
+    </div>
+    <div class="card c-good" style="margin-top:12px;">
+      <div class="card-title">⚡ Round-Start Tendencies &amp; Ysaar (SA2) Conversion</div>
+      <p><strong>Rashid Opens:</strong> <strong>Whirlwind Shot</strong> (28.5%) · <strong>Raw Drive Rush</strong> (18.5%) · <strong>Backdash</strong> (15.0%)</p>
+      <p><strong>Terry Opens:</strong> <strong>LP/MP Power Wave</strong> (18.6%) · <strong>Raw Drive Rush</strong> (17.1%) · <strong>MP Burning Knuckle</strong> (10.5%)</p>
+      <p style="margin:0;font-size:12.5px;color:var(--muted);"><strong>Ysaar (SA2):</strong> Cast <strong>0.12/replay</strong> (10/13 casts) · <strong>76.9%</strong> open-up rate (95% Wilson CI 49.7–91.8%) <span class="badge badge-warn">Low-n (n&lt;30)</span></p>
+    </div>
+
+    <div class="sec-head"><span class="sec-num">TRAINING DRILL</span><h2>3-Slot Native SF6 Training Mode Drill vs. Terry</h2><span class="sec-sub">Cowan ≤ 4 Chunks · Adaptive 7/10 Challenge Point Gate (Zero Reset-to-Zero)</span></div><div class="card c-good"><div class="card-title"><span>⚡ Native 3-Slot Corner Wakeup Drill (Weighted to 100%)</span><button type="button" class="export-btn" id="sf6-tools-download" data-filename="sf6_tools_rashid_vs_terry_slots.json">⬇ Download SF6_Tools Slot JSON</button></div><div class="grid-3"><div class="slot-card"><div class="slot-head"><span>Slot 1: Block</span><span class="badge badge-good">78%</span></div><div style="font-size:12px;color:var(--muted);">Block</div></div><div class="slot-card"><div class="slot-head"><span>Slot 2: Parry</span><span class="badge badge-good">12%</span></div><div style="font-size:12px;color:var(--muted);">Parry</div></div><div class="slot-card"><div class="slot-head"><span>Slot 3: OD/Super</span><span class="badge badge-good">10%</span></div><div style="font-size:12px;color:var(--muted);">OD/Super (623PP (OD Rising Tackle))</div></div></div><div class="cue-box"><strong>👁 External Focus Cue (Where to Look):</strong> Watch Terry&#x27;s corner wakeup startup silhouette on P1 &amp; P2 sides — execute safejump/shimmy cleanly without autopiloting.</div><div style="margin-top:9px;font-size:12.5px;"><strong>Native 10-Slot Wake-Up Reversal Menu (No Mod Required):</strong></div><div class="chip-list"><span class="chip" title="Set Guard: Guard After First Hit + Do Nothing"><strong>Slots 1–6</strong>: Block (60%)</span><span class="chip" title="Assign directly in Wake-Up Reversal"><strong>Slot 7</strong>: Parry (10%)</span><span class="chip" title="Assign directly in Wake-Up Reversal"><strong>Slot 8</strong>: OD/Super (623PP (OD Rising Tackle)) (10%)</span><span class="chip" title="Assign directly in Wake-Up Reversal"><strong>Slot 9</strong>: Mash (4f) (10%)</span><span class="chip" title="Record in Dummy Recording Slot first, then assign to Wake-Up Reversal"><strong>Slot 10</strong>: Jump/Backdash (10%)</span></div><ul style="font-size:12.5px;margin-top:8px;"><li><strong>Stage 1 · Core Contrast (Top 2 Wakeup Habits):</strong> Enable ONLY Block + Parry first so your primary exploit read (e.g. shimmy vs. meaty) stabilizes cleanly. <span class="mono" style="color:var(--accent-good);">[Gate: 7 out of 10 clean conversions (~70%) on both corners.]</span></li><li><strong>Stage 2 · 3-Slot Native Mix (Top 3 Habits):</strong> Add the 3rd branch (Block + Parry + OD/Super) and alternate Left/Right corners. <span class="mono" style="color:var(--accent-good);">[Gate: 7 out of 10 clean conversions (~70%–80%) on both corners.]</span></li><li><strong>Stage 3 · Replay Takeover &amp; Optional PC Mod Export (All Slots):</strong> Run 5 min in SF6 Replay Takeover on the Module 6 Smart Replay Reel, or export all 5 weighted slots (66% Block, 10% Parry, 9% OD/Super, 9% Mash (4f), 6% Jump/Backdash) to SF6_Tools / Mechanical Training. <span class="mono" style="color:var(--accent-good);">[Gate: 75%+ clean reads across 20 knockdowns (no reset-to-zero forfeit).]</span></li></ul><script type="application/json" id="sf6-tools-slot-json">{
+  "format": "SF6_Tools/RecordingSlotManager/v1.0",
+  "compatible_scripts": [
+    "SF6_RecordingSlotManager.lua",
+    "TrainingReactions_v1.0.lua",
+    "RuntimeSafety.lua"
+  ],
+  "runtime_safety": {
+    "training_mode_only": true,
+    "online_blocked": true,
+    "require_runtime_safety_lua": true
+  },
+  "generated_at": "2026-12-20 13:49:26",
+  "opponent_profile": {
+    "player": "HighMR_Terry",
+    "character": "Terry",
+    "control_type": "Classic",
+    "scenario": "Corner Wakeup Reaction Drill",
+    "distribution_summary": "66% Block, 10% Parry, 9% OD/Super, 9% Mash (4f), 6% Jump/Backdash"
+  },
+  "slot_count": 5,
+  "slots": [
+    {
+      "slot_index": 1,
+      "enabled": true,
+      "option": "Block",
+      "label": "Block",
+      "weight_pct": 66,
+      "weight_prob": 0.66,
+      "trigger": "on_wakeup_recovery",
+      "playback_timing_offset_frames": 0,
+      "inputs": [
+        {
+          "dir": "1",
+          "buttons": [],
+          "frames": 30,
+          "note": "Pure crouch-block"
+        }
+      ]
+    },
+    {
+      "slot_index": 2,
+      "enabled": true,
+      "option": "Parry",
+      "label": "Parry",
+      "weight_pct": 10,
+      "weight_prob": 0.1,
+      "trigger": "on_wakeup_recovery",
+      "playback_timing_offset_frames": 0,
+      "inputs": [
+        {
+          "dir": "4",
+          "buttons": [
+            "MP",
+            "MK"
+          ],
+          "frames": 8,
+          "note": "Directional Perfect Parry attempt"
+        },
+        {
+          "dir": "1",
+          "buttons": [],
+          "frames": 16
+        }
+      ]
+    },
+    {
+      "slot_index": 3,
+      "enabled": true,
+      "option": "OD/Super",
+      "label": "OD/Super (623PP (OD Rising Tackle))",
+      "weight_pct": 9,
+      "weight_prob": 0.09,
+      "trigger": "on_wakeup_recovery",
+      "playback_timing_offset_frames": 0,
+      "inputs": [
+        {
+          "dir": "6",
+          "buttons": [],
+          "frames": 2
+        },
+        {
+          "dir": "2",
+          "buttons": [],
+          "frames": 2
+        },
+        {
+          "dir": "3",
+          "buttons": [
+            "LP",
+            "MP"
+          ],
+          "frames": 4,
+          "note": "Frame-1 623PP (OD Rising Tackle) buffer"
+        },
+        {
+          "dir": "1",
+          "buttons": [],
+          "frames": 18
+        }
+      ]
+    },
+    {
+      "slot_index": 4,
+      "enabled": true,
+      "option": "Mash (4f)",
+      "label": "Mash (4f)",
+      "weight_pct": 9,
+      "weight_prob": 0.09,
+      "trigger": "on_wakeup_recovery",
+      "playback_timing_offset_frames": 0,
+      "inputs": [
+        {
+          "dir": "1",
+          "buttons": [
+            "LP"
+          ],
+          "frames": 3,
+          "note": "4-frame wakeup jab check"
+        },
+        {
+          "dir": "1",
+          "buttons": [],
+          "frames": 16
+        }
+      ]
+    },
+    {
+      "slot_index": 5,
+      "enabled": true,
+      "option": "Jump/Backdash",
+      "label": "Jump/Backdash",
+      "weight_pct": 6,
+      "weight_prob": 0.06,
+      "trigger": "on_wakeup_recovery",
+      "playback_timing_offset_frames": 0,
+      "inputs": [
+        {
+          "dir": "9",
+          "buttons": [],
+          "frames": 6,
+          "note": "Forward jump-out escape"
+        },
+        {
+          "dir": "5",
+          "buttons": [],
+          "frames": 20
+        }
+      ]
+    }
+  ],
+  "native_3_slots": [
+    {
+      "slot_index": 1,
+      "option": "Block",
+      "label": "Block",
+      "weight_pct": 78
+    },
+    {
+      "slot_index": 2,
+      "option": "Parry",
+      "label": "Parry",
+      "weight_pct": 12
+    },
+    {
+      "slot_index": 3,
+      "option": "OD/Super",
+      "label": "OD/Super (623PP (OD Rising Tackle))",
+      "weight_pct": 10
+    }
+  ],
+  "native_sf6_10slot_wakeup_reversal": [
+    {
+      "slots": "Slots 1\u20136",
+      "slot_count": 6,
+      "pct": 60,
+      "option": "Block",
+      "label": "Block",
+      "native_setup_note": "Set Guard: Guard After First Hit + Do Nothing"
+    },
+    {
+      "slots": "Slot 7",
+      "slot_count": 1,
+      "pct": 10,
+      "option": "Parry",
+      "label": "Parry",
+      "native_setup_note": "Assign directly in Wake-Up Reversal"
+    },
+    {
+      "slots": "Slot 8",
+      "slot_count": 1,
+      "pct": 10,
+      "option": "OD/Super",
+      "label": "OD/Super (623PP (OD Rising Tackle))",
+      "native_setup_note": "Assign directly in Wake-Up Reversal"
+    },
+    {
+      "slots": "Slot 9",
+      "slot_count": 1,
+      "pct": 10,
+      "option": "Mash (4f)",
+      "label": "Mash (4f)",
+      "native_setup_note": "Assign directly in Wake-Up Reversal"
+    },
+    {
+      "slots": "Slot 10",
+      "slot_count": 1,
+      "pct": 10,
+      "option": "Jump/Backdash",
+      "label": "Jump/Backdash",
+      "native_setup_note": "Record in Dummy Recording Slot first, then assign to Wake-Up Reversal"
+    }
+  ],
+  "challenge_point_ramp": [
+    {
+      "stage": 1,
+      "label": "Stage 1 \u00b7 Core Contrast (Top 2 Wakeup Habits)",
+      "instruction": "Enable ONLY Block + Parry first so your primary exploit read (e.g. shimmy vs. meaty) stabilizes cleanly.",
+      "advancement_gate": "7 out of 10 clean conversions (~70%) on both corners."
+    },
+    {
+      "stage": 2,
+      "label": "Stage 2 \u00b7 3-Slot Native Mix (Top 3 Habits)",
+      "instruction": "Add the 3rd branch (Block + Parry + OD/Super) and alternate Left/Right corners.",
+      "advancement_gate": "7 out of 10 clean conversions (~70%\u201380%) on both corners."
+    },
+    {
+      "stage": 3,
+      "label": "Stage 3 \u00b7 Replay Takeover & Optional PC Mod Export (All Slots)",
+      "instruction": "Run 5 min in SF6 Replay Takeover on the Module 6 Smart Replay Reel, or export all 5 weighted slots (66% Block, 10% Parry, 9% OD/Super, 9% Mash (4f), 6% Jump/Backdash) to SF6_Tools / Mechanical Training.",
+      "advancement_gate": "75%+ clean reads across 20 knockdowns (no reset-to-zero forfeit)."
+    }
+  ],
+  "drill_protocol": "Load into Training Mode via SF6_RecordingSlotManager.lua (66% Block, 10% Parry, 9% OD/Super, 9% Mash (4f), 6% Jump/Backdash) OR build natively in SF6 Reversal Settings -> Wake-Up Reversal using the 10 duplicate slots above (Guard: Guard After First Hit). Progress through Stage 1 (Top 2) -> Stage 2 (Top 3) -> Stage 3 (Full 25-knockdown set) per Guadagnoli & Lee (2004)."
+}</script></div>
+    <div class="card c-warn" style="margin-top:12px;"><div class="card-title">Verified Engine-Geometry Matchup Notes</div><ul><li>Rashid vs. Terry Midrange Defense (Engine-Verified): Terry 2MK (-6, d_post=2.11u): reaches: 5MK (+0.66u), 2MK (+0.49u) | Terry 5MK (-2, d_post=2.14u): reaches: 5MK (+0.63u), 2MK (+0.46u). (Terry 2MP (-1, d_post=1.85u): reaches: 5MK (+0.92u), 2MK (+0.74u))</li><li>Rashid Offense vs. Terry (Engine-Verified): 5HP (-4) +walkb:4f -&gt; Terry 2MK whiffs 0.12u -&gt; Rashid 5HK PC [watch 5HK] | 2HP (-4) +walkb:4f -&gt; Terry 2MK whiffs 0.12u -&gt; Rashid 5HK PC [watch 5HK]. Use Rashid 5MK (+0.83u disjoint) &amp; 2MP (+1, 0.69u hurtbox) over 5MP (0.94u).</li><li>Rashid Oki vs. Terry (Engine-Verified): 214KK (+43f) -&gt; j.HK (3f margin vs 6f OD Rising Tackle) | 236HP (+40f) -&gt; j.HK (0f margin vs 6f OD Rising Tackle). Late-active meaties: L Eagle Spike (+25f) -&gt; dash -&gt; 2LP (+7 oH, unlocks 5MP) or M Mixer (+30f) -&gt; 5LK -&gt; 2HP (+7 oH, unlocks 5MP).</li><li>Rashid vs. Terry Ideal Spacing: Play at max 5MK range (just outside Terry 2MK) — your 5MK (+0.83u disjoint) reaches while Terry 2MK whiffs. Avoid hovering right at Terry&#x27;s max 5MK tip.</li></ul></div>
+    <details class="card c-danger" style="margin-top:11px;cursor:pointer;"><summary style="font-size:12.5px;font-weight:700;color:var(--accent-danger);">⚠ Outdated / Debunked Discord Claims Caught (1) — click to inspect</summary><ul style="margin:8px 0 0 18px;padding:0;font-size:12px;"><li><strong style="color:var(--accent-danger);">⛔ Myth/Outdated:</strong> All versions of Crack Shoot have 18f of recovery. <span style="color:var(--muted);">— <em>Ground truth shows LK (4+14=18f) and MK (2+16=18f) have 18f recovery, while HK (1+18=19f) and OD (2+17=19f) have 19f recovery.</em></span></li></ul></details>
+  </section>
+
+  <div class="footer">
+    <span>Rashid Matchup Cheatsheets · Single Source: SF6FrameData.json + SuperCombo Pushback + LP Nash Solver + 2,579 Classic Rashid Replays</span>
+    <span>Zero hardcoded frame data · True 0–100% chart scale · RMP + 95% Wilson CIs</span>
+  </div>
+</div>
+<script>
+(function() {
+  const root = document.documentElement;
+  const body = document.body;
+  const savedTheme = localStorage.getItem('sf6_cs_theme') || 'dark';
+  root.setAttribute('data-theme', savedTheme);
+
+  const savedAud = localStorage.getItem('sf6_cs_audience') || 'elite';
+  body.setAttribute('data-audience', savedAud);
+
+  function setTier(n) {
+    document.querySelectorAll('.tier-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    const panel = document.getElementById('tier-' + n);
+    const btn = document.querySelector('.tab-btn[data-tier="' + n + '"]');
+    if (panel) panel.classList.add('active');
+    if (btn) btn.classList.add('active');
+  }
+
+  function updateControls() {
+    const themeBtn = document.getElementById('theme-toggle');
+    if (themeBtn) {
+      const cur = root.getAttribute('data-theme') || 'dark';
+      themeBtn.textContent = cur === 'dark' ? '☀ Light' : '☾ Dark';
+    }
+    const aud = body.getAttribute('data-audience') || 'elite';
+    document.querySelectorAll('.aud-btn').forEach(b => {
+      b.classList.toggle('active', b.getAttribute('data-aud') === aud);
+    });
+  }
+
+  document.querySelectorAll('.tab-btn').forEach(b => {
+    b.addEventListener('click', () => setTier(b.getAttribute('data-tier')));
+  });
+  document.querySelectorAll('.aud-btn').forEach(b => {
+    b.addEventListener('click', () => {
+      const a = b.getAttribute('data-aud');
+      body.setAttribute('data-audience', a);
+      localStorage.setItem('sf6_cs_audience', a);
+      updateControls();
+    });
+  });
+  const themeBtn = document.getElementById('theme-toggle');
+  if (themeBtn) {
+    themeBtn.addEventListener('click', () => {
+      const next = (root.getAttribute('data-theme') === 'dark') ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('sf6_cs_theme', next);
+      updateControls();
+    });
+  }
+  document.addEventListener('keydown', (e) => {
+    if (e.target && (e.target.tagName === 'SELECT' || e.target.tagName === 'INPUT')) return;
+    if (e.key === '1' || e.key === '2' || e.key === '3') setTier(e.key);
+  });
+
+  const dlBtn = document.getElementById('sf6-tools-download');
+  const dlData = document.getElementById('sf6-tools-slot-json');
+  if (dlBtn && dlData) {
+    dlBtn.addEventListener('click', () => {
+      const fname = dlBtn.getAttribute('data-filename') || 'sf6_tools_matchup_slots.json';
+      const blob = new Blob([dlData.textContent || '{}'], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = fname;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      const prev = dlBtn.textContent;
+      dlBtn.textContent = '✓ Downloaded JSON';
+      setTimeout(() => { dlBtn.textContent = prev; }, 1800);
+    });
+  }
+  updateControls();
+})();
+</script>
+</body>
+</html>

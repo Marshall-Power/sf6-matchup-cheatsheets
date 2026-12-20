@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rashid vs. Juri — SF6 3-Tier Matchup Cheatsheet</title>
+<style>
+:root {
+  --bg: #0b0f17;
+  --surface: #121824;
+  --surface-2: #192233;
+  --border: #243045;
+  --border-hi: #334155;
+  --text: #e5ecf6;
+  --text-strong: #f8fafc;
+  --muted: #94a3b8;
+  /* Max 3 colorblind-safe semantic accents */
+  --accent-good: #38bdf8;       /* Cyan/Blue: Punish / Rashid Advantage (⚡) */
+  --accent-good-bg: rgba(56, 189, 248, 0.13);
+  --accent-danger: #f97316;     /* Warm Coral/Orange: Danger / Opp Plus (⛔) */
+  --accent-danger-bg: rgba(249, 115, 22, 0.15);
+  --warn: #eab308;              /* Amber: Warning / Spaced-Safe (⚠) */
+  --warn-bg: rgba(234, 179, 8, 0.14);
+}
+[data-theme="light"] {
+  --bg: #f4f6f9;
+  --surface: #ffffff;
+  --surface-2: #eef2f7;
+  --border: #d5dde8;
+  --border-hi: #b6c3d4;
+  --text: #1e293b;
+  --text-strong: #0f172a;
+  --muted: #475569;
+  --accent-good: #0284c7;
+  --accent-good-bg: rgba(2, 132, 199, 0.10);
+  --accent-danger: #c2410c;
+  --accent-danger-bg: rgba(194, 65, 12, 0.10);
+  --warn: #a16207;
+  --warn-bg: rgba(161, 98, 7, 0.12);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', Roboto, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+a { color: var(--accent-good); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Sticky Topbar */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border-hi);
+  padding: 8px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.topbar-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.nav-btn, .tab-btn, .seg-btn {
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--border-hi);
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.nav-btn:hover, .tab-btn:hover, .seg-btn:hover { border-color: var(--accent-good); color: var(--accent-good); text-decoration: none; }
+.tab-btn.active, .seg-btn.active {
+  background: var(--accent-good);
+  color: #0b0f17;
+  border-color: var(--accent-good);
+}
+[data-theme="light"] .tab-btn.active, [data-theme="light"] .seg-btn.active { color: #ffffff; }
+.quick-select {
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--border-hi);
+  border-radius: 6px;
+  padding: 5px 9px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.kbd {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 10px;
+  opacity: 0.75;
+  padding: 0 4px;
+  border-radius: 3px;
+  border: 1px solid currentColor;
+}
+
+.wrap { max-width: 1240px; margin: 0 auto; padding: 14px 16px 40px; }
+
+/* Hero */
+.hero {
+  background: var(--surface);
+  border: 1px solid var(--border-hi);
+  border-left: 4px solid var(--accent-good);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+}
+.hero-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.hero h1 { margin: 0; font-size: 22px; font-weight: 800; color: var(--text-strong); letter-spacing: -0.3px; }
+.hero h1 .r { color: var(--accent-good); }
+.hero h1 .vs { color: var(--muted); font-weight: 500; font-size: 16px; margin: 0 5px; }
+.hero h1 .o { color: var(--accent-danger); }
+.hero-badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+.badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.35px;
+  padding: 2.5px 8px;
+  border-radius: 5px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.badge-danger { background: var(--accent-danger-bg); color: var(--accent-danger); border: 1px solid var(--accent-danger); }
+.badge-good { background: var(--accent-good-bg); color: var(--accent-good); border: 1px solid var(--accent-good); }
+.badge-warn { background: var(--warn-bg); color: var(--warn); border: 1px solid var(--warn); }
+.badge-neutral { background: var(--surface-2); color: var(--muted); border: 1px solid var(--border-hi); }
+
+.stats-strip { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+.stat-pill {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 4px 9px;
+  font-size: 12px;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.stat-pill strong { color: var(--text-strong); }
+
+/* Tier Panels */
+.tier-panel { display: none; }
+.tier-panel.active { display: block; }
+
+/* Tier 1 VS-Screen Typography (16px-18px scannable in <=10s) */
+#tier-1 { font-size: 16px; }
+#tier-1 .trigger-card {
+  background: var(--surface);
+  border: 2px solid var(--accent-good);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+}
+#tier-1 .trigger-list { list-style: none; margin: 8px 0 0 0; padding: 0; display: grid; gap: 8px; }
+#tier-1 .trigger-list li {
+  background: var(--surface-2);
+  border-left: 4px solid var(--accent-good);
+  border-radius: 6px;
+  padding: 9px 12px;
+  font-size: 17px;
+  line-height: 1.35;
+}
+#tier-1 .trigger-if { font-weight: 800; color: var(--accent-danger); }
+#tier-1 .trigger-then { font-weight: 700; color: var(--text-strong); }
+
+/* Audience Mode */
+body[data-audience="elite"] .ranked-only { display: none; }
+.ranked-only {
+  margin-top: 6px;
+  padding: 6px 9px;
+  border-left: 3px solid var(--warn);
+  background: var(--warn-bg);
+  border-radius: 4px;
+  font-size: 12.5px;
+}
+
+/* Section Headers */
+.sec-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 18px 0 10px 0;
+  padding-bottom: 6px;
+  border-bottom: 1.5px solid var(--border-hi);
+}
+.sec-num {
+  background: var(--surface-2);
+  color: var(--accent-good);
+  border: 1px solid var(--accent-good);
+  font-weight: 900;
+  font-size: 11px;
+  padding: 2px 7px;
+  border-radius: 4px;
+}
+.sec-head h2 { margin: 0; font-size: 15.5px; font-weight: 800; color: var(--text-strong); }
+.sec-sub { margin-left: auto; font-size: 12px; color: var(--muted); }
+
+/* Grids & Cards */
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 860px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+  min-width: 0;
+}
+.card.c-good { border-top: 3px solid var(--accent-good); }
+.card.c-danger { border-top: 3px solid var(--accent-danger); }
+.card.c-warn { border-top: 3px solid var(--warn); }
+
+.card-title {
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-strong);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.card ul { margin: 4px 0 0 0; padding-left: 17px; }
+.card li { margin-bottom: 5px; }
+.card p { margin: 0 0 6px 0; }
+.kv { display: flex; justify-content: space-between; gap: 8px; padding: 4px 0; border-bottom: 1px dashed var(--border); font-size: 13px; }
+.kv:last-child { border-bottom: none; }
+.mono { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; font-size: 12px; font-variant-numeric: tabular-nums; }
+.plus { color: var(--accent-danger); font-weight: 800; font-family: ui-monospace, Consolas, monospace; }
+.minus { color: var(--accent-good); font-weight: 800; font-family: ui-monospace, Consolas, monospace; }
+.warn-txt { color: var(--warn); font-weight: 700; }
+
+/* Tables */
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+th {
+  text-align: left;
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 7px 8px;
+  border-bottom: 1px solid var(--border-hi);
+}
+td { padding: 6px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+tr.bucket-row td { background: var(--surface-2); font-weight: 800; color: var(--text-strong); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.4px; }
+
+/* Common 0-100% Scale Horizontal Bars */
+.bar-row { display: grid; grid-template-columns: minmax(120px, 168px) 1fr 48px; align-items: center; gap: 8px; margin-bottom: 6px; font-size: 12px; }
+.bar-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bar-track { background: var(--surface-2); height: 9px; border-radius: 4px; overflow: hidden; border: 1px solid var(--border); }
+.bar-fill { height: 100%; border-radius: 3px; background: var(--accent-good); }
+.bar-fill.danger { background: var(--accent-danger); }
+.bar-fill.warn { background: var(--warn); }
+.bar-val { text-align: right; font-weight: 700; font-family: ui-monospace, Consolas, monospace; font-variant-numeric: tabular-nums; }
+.bar-sub { font-size: 11px; color: var(--muted); margin-top: 6px; }
+
+.chip-list { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
+.chip {
+  background: var(--surface-2);
+  border: 1px solid var(--border-hi);
+  border-radius: 5px;
+  padding: 3px 7px;
+  font-size: 12px;
+  color: var(--text);
+}
+
+/* SVG Spacing Ruler */
+.ruler-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.spacing-ruler { width: 100%; min-width: 520px; height: auto; display: block; color: var(--muted); }
+
+/* Coaching Pillar Additions (External Focus Cue, 3-Slot Drill, Export Button) */
+.cue-box {
+  margin-top: 8px;
+  padding: 7px 10px;
+  border-left: 3px solid var(--accent-good);
+  background: var(--accent-good-bg);
+  border-radius: 5px;
+  font-size: 12.5px;
+}
+.dont-box {
+  margin-top: 9px;
+  padding: 8px 10px;
+  border-left: 3px solid var(--accent-danger);
+  background: var(--accent-danger-bg);
+  border-radius: 5px;
+  font-size: 12.5px;
+}
+.dont-box ul { margin: 4px 0 0 0; padding-left: 17px; }
+.dont-box li { margin-bottom: 3px; }
+.slot-card {
+  background: var(--surface-2);
+  border: 1px solid var(--border-hi);
+  border-radius: 7px;
+  padding: 9px 11px;
+}
+.slot-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--text-strong);
+  margin-bottom: 4px;
+}
+.export-btn {
+  background: var(--accent-good);
+  color: #0b0f17;
+  border: 1px solid var(--accent-good);
+  border-radius: 6px;
+  padding: 6px 11px;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+[data-theme="light"] .export-btn { color: #ffffff; }
+.export-btn:hover { opacity: 0.9; }
+.sub-note { font-size: 11.5px; color: var(--muted); margin-top: 6px; }
+
+.footer {
+  margin-top: 24px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  font-size: 11.5px;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+@media print {
+  .topbar { display: none !important; }
+  .tier-panel { display: block !important; page-break-inside: avoid; }
+  body { background: #fff !important; color: #0f172a !important; font-size: 11.5px; }
+  .card, .hero { background: #fff !important; border-color: #cbd5e1 !important; break-inside: avoid; }
+}
+</style>
+</head>
+<body data-audience="elite">
+<div class="topbar">
+  <div class="topbar-group">
+    <a class="nav-btn" href="index.html">← All 32 Matchups</a>
+    <select class="quick-select" aria-label="Switch Matchup" onchange="if(this.value) location.href=this.value;">
+      <option value="index.html">⚡ Roster Hub (All 32)</option><option value="rashid_vs_aki.html">vs. A.K.I.</option><option value="rashid_vs_akuma.html">vs. Akuma</option><option value="rashid_vs_alex.html">vs. Alex</option><option value="rashid_vs_arjun.html">vs. Arjun</option><option value="rashid_vs_blanka.html">vs. Blanka</option><option value="rashid_vs_c_viper.html">vs. C.Viper</option><option value="rashid_vs_cammy.html">vs. Cammy</option><option value="rashid_vs_chun_li.html">vs. Chun-Li</option><option value="rashid_vs_dee_jay.html">vs. Dee Jay</option><option value="rashid_vs_dhalsim.html">vs. Dhalsim</option><option value="rashid_vs_e_honda.html">vs. E.Honda</option><option value="rashid_vs_ed.html">vs. Ed</option><option value="rashid_vs_elena.html">vs. Elena</option><option value="rashid_vs_guile.html">vs. Guile</option><option value="rashid_vs_ingrid.html">vs. Ingrid</option><option value="rashid_vs_jp.html">vs. JP</option><option value="rashid_vs_jamie.html">vs. Jamie</option><option value="rashid_vs_juri.html" selected>vs. Juri</option><option value="rashid_vs_ken.html">vs. Ken</option><option value="rashid_vs_kimberly.html">vs. Kimberly</option><option value="rashid_vs_lily.html">vs. Lily</option><option value="rashid_vs_luke.html">vs. Luke</option><option value="rashid_vs_m_bison.html">vs. M.Bison</option><option value="rashid_vs_mai.html">vs. Mai</option><option value="rashid_vs_manon.html">vs. Manon</option><option value="rashid_vs_marisa.html">vs. Marisa</option><option value="rashid_vs_rashid.html">vs. Rashid</option><option value="rashid_vs_ryu.html">vs. Ryu</option><option value="rashid_vs_sagat.html">vs. Sagat</option><option value="rashid_vs_terry.html">vs. Terry</option><option value="rashid_vs_yasmine.html">vs. Yasmine</option><option value="rashid_vs_zangief.html">vs. Zangief</option>
+    </select>
+  </div>
+  <div class="topbar-group" role="tablist" aria-label="Cheatsheet Tiers">
+    <button class="tab-btn active" data-tier="1" role="tab"><span class="kbd">1</span> VS Screen (≤10s)</button>
+    <button class="tab-btn" data-tier="2" role="tab"><span class="kbd">2</span> Between Games</button>
+    <button class="tab-btn" data-tier="3" role="tab"><span class="kbd">3</span> Lab &amp; Telemetry</button>
+  </div>
+  <div class="topbar-group">
+    <button class="seg-btn aud-btn active" data-aud="elite" title="Terse tournament triggers">Elite</button>
+    <button class="seg-btn aud-btn" data-aud="ranked" title="Adds Ranked <1700 MR explanations">Ranked (&lt;1700)</button>
+    <button class="nav-btn" id="theme-toggle" type="button">☀ Light</button>
+    <button class="nav-btn" type="button" onclick="window.print()">Print / PDF</button>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="hero">
+    <div class="hero-top">
+      <h1><span class="r">RASHID</span><span class="vs">vs.</span><span class="o">JURI</span></h1>
+      <div class="hero-badges">
+        <span class="badge badge-danger">⛔ 6F OD DP</span>
+        <span class="badge badge-good">WR: 54.7% (95% CI 46.7–62.4%)</span>
+        <span class="badge badge-neutral">Elo-adj: +0.0% (exp 54.7%)</span>
+        <span class="badge badge-neutral">61 Replays · 150 Rounds</span>
+        <span class="badge badge-warn" title="Fewer than 300 independent replays — treat WR as exploratory">⚠ Exploratory (n&lt;300)</span>
+      </div>
+    </div>
+    <div class="stats-strip">
+      <div class="stat-pill">HP: <strong>10,000</strong></div>
+      <div class="stat-pill">Walk: <strong>Opp faster (0.047 vs 0.045)</strong></div>
+      <div class="stat-pill">Dash: <strong>22f</strong> F / <strong>23f</strong> B</div>
+      <div class="stat-pill">Sample Avg MR: <strong>1919</strong> vs <strong>1870</strong> (14% 2000+)</div>
+    </div>
+  </div>
+
+  <!-- TIER 1: VS SCREEN (<=10s, <=40w core triggers, concise 1-line gameplan + round start, NO raw engine units) -->
+  <section id="tier-1" class="tier-panel active" aria-label="VS Screen Brief">
+    <div class="card c-good" id="vs-general-gameplan" style="margin-bottom:12px;"><div class="card-title"><span>⚡ General Gameplan</span><span class="badge badge-warn">Air-Approach &amp; Scramble Rushdown</span></div><p style="margin:0;font-size:16.5px;font-weight:700;color:var(--text-strong);line-height:1.35;">Check her long raw DR early w/ 2MK/6MP; punish close Fuhajin; defend calmly (no raw DI) in FSE.</p></div>
+    <div class="card c-good" id="vs-round-start" style="margin-bottom:12px;">
+      <div class="card-title">⚡ Round-Start Tendencies</div>
+      <div class="grid-2" style="gap:6px 14px;font-size:13.5px;">
+        <div><strong>Juri Opens:</strong> <strong>LK Fuhajin</strong> (16.5%) · <strong>Raw Drive Rush</strong> (15.5%) · <strong>Fwd Jump</strong> (13.4%)</div>
+        <div><strong>Rashid Opens:</strong> <strong>Raw Drive Rush</strong> (26.5%) · <strong>Whirlwind Shot</strong> (14.5%) · <strong>Backdash</strong> (13.7%)</div>
+      </div>
+    </div>
+    <div class="trigger-card">
+      <div class="card-title">⚡ Core 3 Matchup Triggers <span class="badge badge-good">36w</span></div>
+      <ul id="vs-core-triggers" class="trigger-list"><li><span class="trigger-if">⛔ If close blocked Fuhajin (214K)</span> → <span class="trigger-then">⚡ punish cleanly; check long Raw Drive Rush w/ 2MK/6MP.</span></li><li><span class="trigger-if">⛔ If Feng Shui Engine (SA2)</span> → <span class="trigger-then">⚡ do NOT raw-DI chain normals; defend calmly.</span></li><li><span class="trigger-if">⛔ If knockdown oki</span> → <span class="trigger-then">⚡ safejump OD Tensenrin (623KK); bait corner reversals.</span></li></ul>
+    </div>
+    <div class="grid-2">
+      <div class="card c-warn">
+        <div class="card-title">⛔ Turn Rule (Plus oB)</div>
+        <div id="plus-on-block-chips" class="chip-list"><span class="chip" title="Extremely strong combo / pressure / oki tool with strong + frames and 4 active frames meaning it can be up to +10/+5 when used as a meaty">⛔ Stand MP <span class="mono" style="color:var(--muted);">(5MP)</span> <span class="plus">+2</span></span></div>
+      </div>
+      <div class="card c-danger">
+        <div class="card-title">⛔ Reversal &amp; Modern Alert <span class="badge badge-danger">⛔ 6F OD DP</span></div>
+        <p style="margin:0;font-size:15px;">Modern SA1 (7f) checks 236K/Ysaar</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIER 2: BETWEEN GAMES -->
+  <section id="tier-2" class="tier-panel" aria-label="Between Games Adjustments">
+    <div class="sec-head"><span class="sec-num">GAMEPLAN</span><h2>General Gameplan &amp; Empirical Playstyle vs. Juri</h2><span class="sec-sub">60-FPS Replay Fingerprint (61 replays · 150 rounds · Ranks 1–32)</span></div><div class="grid-2"><div class="card c-good"><div class="card-title">⚡ Rashid General Gameplan</div><p style="margin:0;font-size:13.3px;">Juri plays mid-range Fuha store footsies with a huge raw Drive Rush and high jump pressure. Check her long raw DR early with 2MK/6MP, punish close blocked MK/HK Fuhajin, keep pressure tight in the corner, and defend calmly without raw-DI during SA2 Feng Shui Engine.</p><div class="cue-box"><strong>📈 Winning Rashid Telemetry:</strong> Walk-Fwd in Wins: <strong>4.7%</strong> vs <strong>4.7%</strong> in Losses (+0.1%) · Juri cornered <strong>+14.9%</strong> more in Rashid wins (33.1% vs 18.2%) · Top-impact Rashid tools: <strong>5LP</strong> (+472), <strong>Drive Rush</strong> (+368).</div></div><div class="card c-warn"><div class="card-title"><span>⚠ How Juri Empirically Plays</span><span class="badge badge-warn">Air-Approach &amp; Scramble Rushdown</span></div><div class="chip-list"><span class="chip">Walk-Back: <strong>7.6%</strong> <span style="color:var(--muted);">#13</span></span><span class="chip">Walk-Fwd: <strong>6.6%</strong> <span style="color:var(--muted);">#10</span></span><span class="chip">Retreat Ratio: <strong>53.6%</strong></span><span class="chip">Avg Range: <strong>1.70 sq</strong> <span style="color:var(--muted);">#15</span></span><span class="chip">Projectiles: <strong>1.08/rnd</strong> <span style="color:var(--muted);">#18</span></span><span class="chip">Raw DR: <strong>1.45/rnd</strong> <span style="color:var(--muted);">#9</span></span><span class="chip">Fwd Jumps: <strong>1.69/rnd</strong> <span class="plus">#5</span></span><span class="chip">Whiff-Punishes: <strong>0.65/rnd</strong> (6.0% <span style="color:var(--muted);">#17</span>)</span><span class="chip">Poke Volume: <strong>8.89/rnd</strong> <span style="color:var(--muted);">#22</span></span></div><div class="sub-note">Ranks are #1 (highest) to #32 (lowest) across all SF6 matchups vs. Classic Rashid.</div></div></div>
+
+    <div class="sec-head">
+      <span class="sec-num">KIT &amp; GIMMICKS</span>
+      <h2>Juri Kit Summary, Matchup Traps &amp; Wakeup Protocol</h2>
+      <span class="sec-sub">Plain-English kit guide + canonical SF6FrameData.json reversals</span>
+    </div>
+    <div class="grid-2">
+      <div class="card c-warn">
+        <div class="card-title">⚠ What Juri&#x27;s Kit Does (Plain English)</div>
+        <ul><li>Fuha Stocks (214K): Stores charges with Fuhajin (close blocked LK -4 / MK -6 / HK -8) to power up Saihasho low fireball, Ankensatsu, and Go Ohsatsu.</li><li>Long Raw Drive Rush: One of the longest/fastest raw Drive Rushes in SF6 — check it preemptively.</li><li>SA2 Feng Shui Engine (214214P): Install that lets her chain normals freely (making heavy pokes cancelable — DO NOT raw-DI during FSE!).</li></ul>
+        <div class="dont-box"><strong>⛔ Don&#x27;t Do This (Matchup Traps):</strong><ul><li>NEVER raw-DI Juri&#x27;s heavy pokes during SA2 Feng Shui Engine — chain-cancels let her counter-DI cleanly.</li><li>Don&#x27;t let close blocked MK (-6) / HK (-8) Fuhajin or Ankensatsu (-8) / Go Ohsatsu (-11/-12) go unpunished.</li><li>Don&#x27;t stand-block after an FSE safejump outside Burnout — crouch-blocking makes instant j.MP whiff.</li></ul></div>
+      </div>
+      <div class="card c-danger">
+        <div class="card-title">⛔ Reversal, Oki &amp; Post-Throw Protocol <span class="badge badge-danger">⛔ 6F OD DP</span></div>
+        <p><strong>OD Reversal:</strong> <strong>OD Tenserin</strong> (623PP) <span class="mono">6f · oB -48 · f1–9 full invuln</span></p>
+        <p><strong>Invuln Supers:</strong> <span class="badge badge-neutral">SA1</span> <strong>Sakkai Fuhazan (0 stock)</strong> <span class="mono" style="color:var(--muted);">(236236K)</span> (7f, -32) · <span class="badge badge-neutral">SA1</span> <strong>Sakkai Fuhazan (1 stock)</strong> <span class="mono" style="color:var(--muted);">(236236K (hold))</span> (7f, -32) · <span class="badge badge-neutral">SA3</span> <strong>Kaisen Dankai Raku</strong> <span class="mono" style="color:var(--muted);">(214214K)</span> (10f, -36)</p>
+        <p style="margin:6px 0 0 0;"><strong>Oki Rule:</strong> Respect 6f OD reversal: lead oki with safejumps (OD Eagle Spike → j.HK, OD Cyclone setups).</p>
+        <p style="margin:6px 0 0 0;"><strong>Post-Throw &amp; Wakeup Truth:</strong> Run safejumps vs OD Tensenrin (623KK) and watch corner reversals. Outside Burnout, crouch-block after FSE safejumps so instant j.MP whiffs.</p>
+      </div>
+    </div>
+
+    <div class="sec-head"><span class="sec-num">RASHID PLAYBOOK</span><h2>Rashid-Specific Matchup Rules (WWS/Ysaar · Air · Guard · System)</h2><span class="sec-sub">Situation → Exact Rashid Answer · SF6 2026-12-17 Patch</span></div><div class="grid-2"><div class="card c-good"><div class="card-title">⚡ Whirlwind Shot (236K) &amp; Ysaar (SA2) Rules</div><p style="margin:0;font-size:13px;">Stop mid-screen Saihasho (236LK) with DR 6HK (catches recovery or forces plus frames). Standard knockdown Ysaar works well.</p></div><div class="card c-good"><div class="card-title">⚡ Air, Anti-Air &amp; Wall-Jump Rules</div><p style="margin:0;font-size:13px;">Anti-air Juri&#x27;s cross-up j.HP and j.MK cleanly with buffed 236HP (H Mixer, hits cross-up). Also watch air divekick (Shiku-sen).</p></div><div class="card c-warn"><div class="card-title">⚠ Default Guard &amp; Neutral Pokes</div><p style="margin:0;font-size:13px;">Check her long raw Drive Rush on reaction with 2MK or 6MP buffered into 214MK, or backdash spaced DR 5MK to whiff-punish. Respect 5MP (+2 oB) and spaced 6HP.</p></div><div class="card c-danger"><div class="card-title">⛔ SF6 System Counterplay (Parry · DI · DRev · Supers)</div><p style="margin:0;font-size:13px;">When blocking or parrying SA1 (236236K), exploit the gap before the final wave with Rashid&#x27;s Side Flip (6KK) to pass through and land a full back-side punish!</p></div></div>
+    <div class="sec-head"><span class="sec-num">SPECIALS L/M/H/OD</span><h2>Signature Specials — Strength-by-Strength Breakdown</h2><span class="sec-sub">100% live from SF6FrameData.json · Know which strength is plus, safe, or punishable</span></div><div class="card table-wrap"><table><thead><tr><th>Special &amp; Input</th><th>Startup</th><th>On Block</th><th>Rashid Answer &amp; Key Property</th></tr></thead><tbody><tr class="bucket-row"><td colspan="4">⚡ Fuhajin (L / M / H / OD Breakdown)</td></tr><tr><td><strong>LK Fuhajin</strong> <span class="mono" style="color:var(--muted);">(214LK)</span></td><td class="mono">10f</td><td class="minus">-4</td><td style="font-size:12.5px;"><strong>Punish:</strong> 5LP / 5LK (4f). <span style="color:var(--muted);">Has a secondary 1-hit projectile hitbox durability on frames 8-13</span></td></tr><tr><td><strong>MK Fuhajin</strong> <span class="mono" style="color:var(--muted);">(214MK)</span></td><td class="mono">13f</td><td class="minus">-6</td><td style="font-size:12.5px;"><strong>Punish:</strong> 5MP / 2MP (6f). <span style="color:var(--muted);">Has a secondary 1-hit projectile hitbox durability on frames 11-16</span></td></tr><tr><td><strong>HK Fuhajin</strong> <span class="mono" style="color:var(--muted);">(214HK)</span></td><td class="mono">25f</td><td class="minus">-8</td><td style="font-size:12.5px;"><strong>Punish:</strong> 5MK (8f) · 5MP/2MP (6f). <span style="color:var(--muted);">Has a secondary 1-hit projectile hitbox durability on frames 14-19</span></td></tr><tr><td><strong>OD Fuhajin</strong> <span class="mono" style="color:var(--muted);">(214KK)</span></td><td class="mono">12f</td><td class="minus">-12</td><td style="font-size:12.5px;"><strong>Punish:</strong> 2HP (12f) · 5HP (9f) → Full Combo. <span style="color:var(--muted);">Has a secondary 2-hit OD Projectile hitbox durability on frames 10-17</span></td></tr><tr class="bucket-row"><td colspan="4">⚡ Saihasho (L / M / H / OD Breakdown)</td></tr><tr><td><strong>Saihasho</strong> <span class="mono" style="color:var(--muted);">(236LK)</span></td><td class="mono">16f</td><td class="minus">-8</td><td style="font-size:12.5px;"><strong>Punish:</strong> 5MK (8f) · 5MP/2MP (6f). <span style="color:var(--muted);">1-hit projectile</span></td></tr><tr><td><strong>OD Saihasho</strong> <span class="mono" style="color:var(--muted);">(236LKMK)</span></td><td class="mono">11f</td><td class="mono">-2</td><td style="font-size:12.5px;"><strong>Safe / Turn-End:</strong> take your turn or check spacing. <span style="color:var(--muted);">2-hit projectile (only second hit knocks down)</span></td></tr><tr class="bucket-row"><td colspan="4">⚡ Ankensatsu (L / M / H / OD Breakdown)</td></tr><tr><td><strong>Ankensatsu</strong> <span class="mono" style="color:var(--muted);">(236MK)</span></td><td class="mono">24f</td><td class="minus">-8</td><td style="font-size:12.5px;"><strong>Punish:</strong> 5MK (8f) · 5MP/2MP (6f). <span style="color:var(--muted);">Airborne low crush on frames 8-27 (Forced Knockdown state)</span></td></tr><tr><td><strong>OD Ankensatsu</strong> <span class="mono" style="color:var(--muted);">(236LKHK)</span></td><td class="mono">24f</td><td class="minus">-8</td><td style="font-size:12.5px;"><strong>Punish:</strong> 5MK (8f) · 5MP/2MP (6f). <span style="color:var(--muted);">Airborne low crush on frames 8-27 (Forced Knockdown state)</span></td></tr><tr class="bucket-row"><td colspan="4">⚡ Go Ohsatsu (L / M / H / OD Breakdown)</td></tr><tr><td><strong>Go Ohsatsu</strong> <span class="mono" style="color:var(--muted);">(236HK)</span></td><td class="mono">18f</td><td class="minus">-11</td><td style="font-size:12.5px;"><strong>Punish:</strong> 5HP (9f) · 2HK (9f). <span style="color:var(--muted);">Not cancelable into further QCF specials without using 1 Fuha stock</span></td></tr><tr><td><strong>OD Go Ohsatsu</strong> <span class="mono" style="color:var(--muted);">(236MKHK)</span></td><td class="mono">18f</td><td class="minus">-16</td><td style="font-size:12.5px;"><strong>Punish:</strong> 5HK PC (13f) / 5HP PC (9f) → Full Combo. <span style="color:var(--muted);">Cancelable into further OD QCF specials on hit / block at the cost of 1 Fuhajin stock and 1 bar of drive-gauge (OD)</span></td></tr><tr class="bucket-row"><td colspan="4">⚡ Tenserin (L / M / H / OD Breakdown)</td></tr><tr><td><strong>LP Tenserin</strong> <span class="mono" style="color:var(--muted);">(623LP)</span></td><td class="mono">11f</td><td class="minus">-8</td><td style="font-size:12.5px;"><strong>Punish:</strong> 5MK (8f) · 5MP/2MP (6f). <span style="color:var(--muted);">First two hits are cancelable into Level 3 Super</span></td></tr><tr><td><strong>MP Tenserin</strong> <span class="mono" style="color:var(--muted);">(623MP)</span></td><td class="mono">5f</td><td class="minus">-37</td><td style="font-size:12.5px;"><strong>Punish:</strong> 5HK PC (13f) / 5HP PC (9f) → Full Combo. <span style="color:var(--muted);">Invincible against airborne strikes on frames 1-8</span></td></tr><tr><td><strong>HP Tenserin</strong> <span class="mono" style="color:var(--muted);">(623HP)</span></td><td class="mono">5f</td><td class="minus">-37</td><td style="font-size:12.5px;"><strong>Punish:</strong> 5HK PC (13f) / 5HP PC (9f) → Full Combo. <span style="color:var(--muted);">Invincible against airborne strikes on frames 1-8</span></td></tr><tr><td><strong>OD Tenserin</strong> <span class="mono" style="color:var(--muted);">(623PP)</span></td><td class="mono">6f</td><td class="minus">-48</td><td style="font-size:12.5px;"><strong>Punish:</strong> 5HK PC (13f) / 5HP PC (9f) → Full Combo. <span style="color:var(--muted);">Fully invincible on frames 1-9</span></td></tr></tbody></table></div>
+
+    <div class="sec-head">
+      <span class="sec-num">PLUS FRAMES</span>
+      <h2>Do Not Mash (Grounded Plus-on-Block) &amp; Top Replay Threats</h2>
+      <span class="sec-sub">Canonical SF6FrameData.json · Hover any chip for move property</span>
+    </div>
+    <div class="grid-2">
+      <div class="card c-warn">
+        <div class="card-title">⛔ Do Not Mash — Grounded Plus-on-Block</div>
+        <div class="chip-list plus-on-block-list"><span class="chip" title="Extremely strong combo / pressure / oki tool with strong + frames and 4 active frames meaning it can be up to +10/+5 when used as a meaty">⛔ Stand MP <span class="mono" style="color:var(--muted);">(5MP)</span> <span class="plus">+2</span> <span style="color:var(--muted);">(6f)</span></span></div>
+      </div>
+      <div class="card">
+        <div class="card-title">⚠ Top Empirical Threats Hitting Rashid</div>
+        <div class="kv"><span><strong>Tensenrin</strong></span><span class="mono">0.93/rnd · 1015 dmg</span></div><div class="kv"><span><strong>Fwd Throw</strong></span><span class="mono">0.77/rnd · 1497 dmg</span></div><div class="kv"><span><strong>SA3 Kaisen Dankairaku</strong></span><span class="mono">0.61/rnd · 607 dmg</span></div><div class="kv"><span><strong>2MK</strong></span><span class="mono">0.40/rnd · 1170 dmg</span></div>
+      </div>
+    </div>
+
+    <div class="sec-head"><span class="sec-num">COUNTERPLAY</span><h2>Verified Matchup Counterplay &amp; External Focus Cues</h2><span class="sec-sub">SuperCombo Pushback-Gated · Wulf &amp; Lewthwaite OPTIMAL External Focus</span></div><div class="grid-2"><div class="card c-good"><div class="card-title" style="text-transform:none;font-size:13.5px;"><span>Fuhajin Stores (214K) &amp; Raw Drive Rush</span><span class="badge badge-good">⚡ VERIFIED COUNTERPLAY</span></div><div style="font-size:11.5px;color:var(--muted);margin-bottom:5px;">Spacing Zone: <strong>mid-range</strong></div><ul><li>Punish close blocked Fuhajin (-4f LK / -6f MK / -8f HK) with your verified 4f/6f punish</li><li>Check Juri&#x27;s fast Raw Drive Rush with a quick mid-poke or crouch-block cleanly</li><li>Anti-air Divekick (Shiku-sen) or punish blocked high divekick cleanly</li></ul><div class="cue-box"><strong>👁 External Focus Cue (Where to Look):</strong> Watch Juri&#x27;s dash-in flash and close 214K stores — check Raw DR early and punish close blocked Fuhajin.</div></div></div>
+    <div class="sec-head"><span class="sec-num">DISCORD LAB</span><h2>Verified Rashid Matchup Tech vs. Juri</h2><span class="sec-sub">Cross-checked against SF6FrameData.json + 2026-12-17 Patch</span></div><div class="grid-2"><div class="card c-good"><div class="card-title" style="text-transform:none;font-size:13px;"><span><span class="badge badge-good" style="margin-right:6px;">⚡ NEUTRAL</span>Check Juri&#x27;s long Drive Rush with 2MK/6MP or backdash</span><span class="mono" style="color:var(--muted);">2025-12</span></div><p style="font-size:12.8px;">Juri&#x27;s DR is one of the longest (3.999 max dist). Check raw DR on reaction with 2MK (7f) or 6MP (8f) buffered into 214MK, or backdash spaced DR 5MK to whiff-punish its 27f total.</p><p style="margin:0;font-size:11.5px;color:var(--muted);border-top:1px solid var(--border);padding-top:5px;"><strong style="color:var(--accent-good);">✓ Verified:</strong> Juri dRushDistMax=3.999, 5MK tot=27 (only 1st hit cancelable outside FSE); Rashid 2MK=7f, 6MP=8f (1st hit cancelable into 214MK).</p></div><div class="card c-good"><div class="card-title" style="text-transform:none;font-size:13px;"><span><span class="badge badge-good" style="margin-right:6px;">⚡ PUNISH</span>Punish MK/HK Fuhajin, Ankensatsu &amp; Go Ohsatsu</span><span class="mono" style="color:var(--muted);">2025-08</span></div><p style="font-size:12.8px;">Know Juri&#x27;s minus frames: 214LK is -4 oB (often safe at spacing), 214MK is -6 (5MP/2MP 6f), 214HK &amp; 236MK are -8 (6MP/5MK 8f), and 236HK is -11 (-12 stocked -&gt; 5HP 9f). Respect 5MP (+2 oB) and 6HP (-4 oB spaced).</p><p style="margin:0;font-size:11.5px;color:var(--muted);border-top:1px solid var(--border);padding-top:5px;"><strong style="color:var(--accent-good);">✓ Verified:</strong> Juri 214LK=-4, 214MK=-6, 214HK=-8, 236MK=-8, 236HK=-11 (-12 stocked), 5MP=+2, 6HP=-4. Rashid 5MP/2MP=6f, 6MP/5MK=8f, 5HP=9f.</p></div><div class="card c-good"><div class="card-title" style="text-transform:none;font-size:13px;"><span><span class="badge badge-good" style="margin-right:6px;">⚡ PROJECTILE</span>Punish mid-screen Saihasho with DR 6HK</span><span class="mono" style="color:var(--muted);">2023-09</span></div><p style="font-size:12.8px;">Stop Juri from throwing mid-screen Saihasho (236LK, 16f startup, 45f total) with DR 6HK (16f, +1~+4 oB, +7~+10 oH) to catch her recovery or force plus-frame pressure if she blocks late.</p><p style="margin:0;font-size:11.5px;color:var(--muted);border-top:1px solid var(--border);padding-top:5px;"><strong style="color:var(--accent-good);">✓ Verified:</strong> Saihasho [236LK] st=16, tot=45 (speed 0.028); Rashid DR 6HK st=16, oB=+1(+4), oH=+7(+10).</p></div><div class="card c-good"><div class="card-title" style="text-transform:none;font-size:13px;"><span><span class="badge badge-good" style="margin-right:6px;">⚡ PUNISH</span>Side Flip through blocked/parried SA1</span><span class="mono" style="color:var(--muted);">2025-05</span></div><p style="font-size:12.8px;">When blocking or parrying Juri&#x27;s SA1 (236236K, -32 oB), exploit the 42f gap before the final wave with Side Flip (6KK, 32f total, pass-through frames 8-23) to switch sides and land a full punish.</p><p style="margin:0;font-size:11.5px;color:var(--muted);border-top:1px solid var(--border);padding-top:5px;"><strong style="color:var(--accent-good);">✓ Verified:</strong> Sakkai Fuhazan [236236K] act=43(13)35(42)~, rec=58, oB=-32; Rashid Side Flip [6KK] tot=32, no collision boxes frames 8-23.</p></div><div class="card c-good"><div class="card-title" style="text-transform:none;font-size:13px;"><span><span class="badge badge-good" style="margin-right:6px;">⚡ ANTI_AIR</span>H Mixer vs cross-up j.HP &amp; crouch-block FSE j.MP</span><span class="mono" style="color:var(--muted);">2025-06</span></div><p style="font-size:12.8px;">Anti-air Juri&#x27;s cross-up j.HP (12f, 0~+7 oB, cannot hit deep) and j.MK (7f) with 236HP (H Mixer: air-invuln starts frame 5 as of 2026-12-17, hits cross-up). Outside Burnout, crouch-block after FSE safejump so instant j.MP whiffs.</p><p style="margin:0;font-size:11.5px;color:var(--muted);border-top:1px solid var(--border);padding-top:5px;"><strong style="color:var(--accent-good);">✓ Verified:</strong> Rashid 236HP air-invuln starts frame 5 (2026-12-17) and hits cross-up; Juri j.HP [8HP] st=12, oB=0~7; Juri j.MP [8MP] instant overhead only works on deep j.HK in Burnout.</p></div></div>
+
+    <div class="sec-head">
+      <span class="sec-num">PUNISHES</span>
+      <h2>Guaranteed Block Punishes &amp; Spaced-Safe Traps</h2>
+      <span class="sec-sub">Canonical SF6FrameData.json · Rashid 4f=5LP/5LK, 6f=5MP/2MP, 7f=2MK, 8f=5MK, 9f=5HP, 12f=2HP, 13f=5HK</span>
+    </div>
+    <div class="card table-wrap">
+      <table>
+        <thead><tr><th>Opponent Move</th><th>Type</th><th>Startup</th><th>On Block</th><th>Rashid Optimal Punish</th></tr></thead>
+        <tbody><tr class="bucket-row"><td colspan="5">⚡ -13f &amp; Worse — Full Punish Counter Combos (5HK / 5HP PC)</td></tr><tr><td><strong>OD Tenserin</strong> <span class="mono" style="color:var(--muted);">623PP</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">6f</td><td class="minus">-48</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>HP Tenserin</strong> <span class="mono" style="color:var(--muted);">623HP</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">5f</td><td class="minus">-37</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>MP Tenserin</strong> <span class="mono" style="color:var(--muted);">623MP</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">5f</td><td class="minus">-37</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>Kaisen Dankai Raku</strong> <span class="mono" style="color:var(--muted);">214214K</span></td><td><span class="badge badge-neutral">SUPER</span></td><td class="mono">10f</td><td class="minus">-36</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>Sakkai Fuhazan (0 stock)</strong> <span class="mono" style="color:var(--muted);">236236K</span></td><td><span class="badge badge-neutral">SUPER</span></td><td class="mono">7f</td><td class="minus">-32</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>Sakkai Fuhazan (1 stock)</strong> <span class="mono" style="color:var(--muted);">236236K (hold)</span></td><td><span class="badge badge-neutral">SUPER</span></td><td class="mono">7f</td><td class="minus">-32</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>Feng Shui Engine (dash)</strong> <span class="mono" style="color:var(--muted);">214214P (hold)</span></td><td><span class="badge badge-neutral">SUPER</span></td><td class="mono">9f</td><td class="minus">-17(-7)</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>OD Go Ohsatsu</strong> <span class="mono" style="color:var(--muted);">236MKHK</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">18f</td><td class="minus">-16</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>Death Crest 2</strong> <span class="mono" style="color:var(--muted);">5MP &gt; 4HP &gt; HP</span></td><td><span class="badge badge-neutral">NORMAL</span></td><td class="mono">17f</td><td class="minus">-16</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr class="bucket-row"><td colspan="5">⚡ -7f to -12f — Medium / Heavy Punishes (2MK / 5MK / 5HP / 2HP)</td></tr><tr><td><strong>Go Ohsatsu (stock)</strong> <span class="mono" style="color:var(--muted);">236HK (stock)</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">18f</td><td class="minus">-12</td><td>2HP (12f) · 5HP (9f) → Full Combo</td></tr><tr><td><strong>OD Fuhajin</strong> <span class="mono" style="color:var(--muted);">214KK</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">12f</td><td class="minus">-12</td><td>2HP (12f) · 5HP (9f) → Full Combo</td></tr><tr><td><strong>Go Ohsatsu</strong> <span class="mono" style="color:var(--muted);">236HK</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">18f</td><td class="minus">-11</td><td>5HP (9f) · 2HK (9f)</td></tr><tr><td><strong>Crouch HK</strong> <span class="mono" style="color:var(--muted);">2HK</span></td><td><span class="badge badge-neutral">NORMAL</span></td><td class="mono">10f</td><td class="minus">-11</td><td>5HP (9f) · 2HK (9f)</td></tr><tr><td><strong>Crouch HP</strong> <span class="mono" style="color:var(--muted);">2HP</span></td><td><span class="badge badge-neutral">NORMAL</span></td><td class="mono">8f</td><td class="minus">-11</td><td>5HP (9f) · 2HK (9f)</td></tr><tr><td><strong>OD Shiku-sen</strong> <span class="mono" style="color:var(--muted);">214KK (air)</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">16f</td><td class="minus">-10(-3)</td><td>5HP (9f) · 2HK (9f)</td></tr><tr><td><strong>Shiku-sen</strong> <span class="mono" style="color:var(--muted);">214K (air)</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">18f</td><td class="minus">-10(-3)</td><td>5HP (9f) · 2HK (9f)</td></tr><tr><td><strong>Ankensatsu</strong> <span class="mono" style="color:var(--muted);">236MK</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">24f</td><td class="minus">-8</td><td>5MK (8f) · 5MP/2MP (6f)</td></tr><tr><td><strong>Ankensatsu (stock)</strong> <span class="mono" style="color:var(--muted);">236MK (stock)</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">24f</td><td class="minus">-8</td><td>5MK (8f) · 5MP/2MP (6f)</td></tr><tr><td><strong>HK Fuhajin</strong> <span class="mono" style="color:var(--muted);">214HK</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">25f</td><td class="minus">-8</td><td>5MK (8f) · 5MP/2MP (6f)</td></tr><tr><td><strong>LP Tenserin</strong> <span class="mono" style="color:var(--muted);">623LP</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">11f</td><td class="minus">-8</td><td>5MK (8f) · 5MP/2MP (6f)</td></tr><tr><td><strong>OD Ankensatsu</strong> <span class="mono" style="color:var(--muted);">236LKHK</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">24f</td><td class="minus">-8</td><td>5MK (8f) · 5MP/2MP (6f)</td></tr><tr class="bucket-row"><td colspan="5">⚡ -4f to -6f — Fast Light / Medium Punishes (5LP / 5LK / 5MP / 2MP)</td></tr><tr><td><strong>Crouch MK</strong> <span class="mono" style="color:var(--muted);">2MK</span></td><td><span class="badge badge-neutral">NORMAL</span></td><td class="mono">8f</td><td class="minus">-6</td><td>5MP / 2MP (6f)</td></tr><tr><td><strong>Korenzan</strong> <span class="mono" style="color:var(--muted);">4HK</span></td><td><span class="badge badge-neutral">NORMAL</span></td><td class="mono">10*19f</td><td class="minus">-6</td><td>5MP / 2MP (6f)</td></tr><tr><td><strong>Stand HP</strong> <span class="mono" style="color:var(--muted);">5HP</span> <span class="badge badge-warn" title="Whiffs at max tip — hold block or walk in if spaced">⚠ SPACED-SAFE</span></td><td><span class="badge badge-neutral">NORMAL</span></td><td class="mono">10f</td><td class="minus">-5</td><td>2LP (5f) · 5LP/5LK (4f)</td></tr><tr><td><strong>Renko Kicks</strong> <span class="mono" style="color:var(--muted);">6HP</span></td><td><span class="badge badge-neutral">NORMAL</span></td><td class="mono">15*23f</td><td class="minus">-4</td><td>5LP / 5LK (4f)</td></tr><tr><td><strong>Stand MK</strong> <span class="mono" style="color:var(--muted);">5MK</span></td><td><span class="badge badge-neutral">NORMAL</span></td><td class="mono">5*8f</td><td class="minus">-4</td><td>5LP / 5LK (4f)</td></tr></tbody>
+      </table>
+    </div>
+
+    <div class="sec-head">
+      <span class="sec-num">BURNOUT +4F</span>
+      <h2>Burnout Protocol &amp; Corner DI Checkmate</h2>
+      <span class="sec-sub">Burnout adds +4f blockstun (+8f with Drive Rush)</span>
+    </div>
+    <div class="grid-2">
+      <div class="card c-good">
+        <div class="card-title">⚡ Rashid Offense (Juri in Burnout)</div>
+        <p style="font-size:12.5px;">These Rashid moves flip from minus/even to <strong>plus on block</strong>; DR normals → Corner DI checkmate unless Juri spends an invincible Super:</p>
+        <div class="chip-list"><span class="chip">⚡ <strong>236LP</strong> (-3 → <span class="minus">+1</span>)</span><span class="chip">⚡ <strong>236K (lvl 2)</strong> (0 → <span class="minus">+4</span>)</span><span class="chip">⚡ <strong>236KK</strong> (-2 → <span class="minus">+2</span>)</span><span class="chip">⚡ <strong>214HP</strong> (-2 → <span class="minus">+2</span>)</span><span class="chip">⚡ <strong>5LP</strong> (-1 → <span class="minus">+3</span>)</span><span class="chip">⚡ <strong>5LK</strong> (-1 → <span class="minus">+3</span>)</span><span class="chip">⚡ <strong>2LP</strong> (-1 → <span class="minus">+3</span>)</span></div>
+        <p style="margin-top:8px;font-size:12.5px;"><strong>Juri Corner DI Escapes:</strong> <strong>SA1 Sakkai Fuhazan (0 stock)</strong> <span class="mono" style="color:var(--muted);">(236236K)</span> (7f), <strong>SA1 Sakkai Fuhazan (1 stock)</strong> <span class="mono" style="color:var(--muted);">(236236K (hold))</span> (7f), <strong>SA3 Kaisen Dankai Raku</strong> <span class="mono" style="color:var(--muted);">(214214K)</span> (10f)</p>
+      </div>
+      <div class="card c-danger">
+        <div class="card-title">⛔ Juri Loops (Rashid in Burnout)</div>
+        <p style="font-size:12.5px;">Watch these Juri moves flipping to <strong>plus on block</strong> if Rashid burns out:</p>
+        <div class="chip-list"><span class="chip">⛔ <strong>236LKMK</strong> (-2 → <span class="plus">+2</span>)</span><span class="chip">⛔ <strong>236LK (stock)</strong> (-3 → <span class="plus">+1</span>)</span><span class="chip">⛔ <strong>2LP</strong> (-1 → <span class="plus">+3</span>)</span><span class="chip">⛔ <strong>2LK</strong> (-1 → <span class="plus">+3</span>)</span><span class="chip">⛔ <strong>2MP</strong> (-2 → <span class="plus">+2</span>)</span><span class="chip">⛔ <strong>5LP</strong> (-2 → <span class="plus">+2</span>)</span></div>
+      </div>
+    </div>
+
+    <div class="sec-head">
+      <span class="sec-num">MODERN DELTA</span>
+      <h2>Modern Controls Delta vs. Juri</h2>
+      <span class="sec-sub">4–7f faster DP · 6–10f faster Super reactions</span>
+    </div>
+    <div class="card c-warn">
+      <p><strong>⛔ 1-Button Reaction Threats:</strong> 1-button SA1 Sakkai Fuhazan (0 stock) (7f, 6–10f faster reaction) threatens charged 236K / raw Ysaar; 1-button SP specials cut 4–7f off reversal &amp; AA reactions.</p>
+      <p style="margin:0;"><strong>⚠ Kit &amp; Shortcut Differences:</strong> 1-button OD Tensenrin &amp; SA1/SA3; lacks Classic 5MK.</p>
+    </div>
+
+    <div class="sec-head">
+      <span class="sec-num">MENTAL STACK</span>
+      <h2>Reaction-Window Grouping (60 FPS + ~3.5f Lag)</h2>
+      <span class="sec-sub">Group threats by human reactability</span>
+    </div>
+    <div class="grid-3">
+      <div class="card c-danger">
+        <div class="card-title">⛔ Default Block / Read (≤15f)</div>
+        <ul><li><strong>Throw</strong> <span class="mono" style="color:var(--muted);">(LP+LK)</span> <span class="mono">(5f, oB Tech)</span></li><li><strong>Stand LK</strong> <span class="mono" style="color:var(--muted);">(5LK)</span> <span class="mono">(5f, oB -3)</span></li><li><strong>Crouch MK</strong> <span class="mono" style="color:var(--muted);">(2MK)</span> <span class="mono">(8f, oB -6)</span></li><li><strong>Stand HP</strong> <span class="mono" style="color:var(--muted);">(5HP)</span> <span class="mono">(10f, oB -5)</span></li><li><strong>Crouch MP</strong> <span class="mono" style="color:var(--muted);">(2MP)</span> <span class="mono">(6f, oB -2)</span></li></ul>
+      </div>
+      <div class="card c-warn">
+        <div class="card-title">⚠ Mental-Stack Sensitive (19–26f)</div>
+        <ul><li><strong>Senkai Kick [Overhead]</strong> <span class="mono" style="color:var(--muted);">(6MK)</span> <span class="mono">(21f, oB -3)</span></li><li><strong>HK Fuhajin</strong> <span class="mono" style="color:var(--muted);">(214HK)</span> <span class="mono">(25f, oB -8)</span></li><li><strong>Ankensatsu</strong> <span class="mono" style="color:var(--muted);">(236MK)</span> <span class="mono">(24f, oB -8)</span></li><li><strong>Ankensatsu (stock)</strong> <span class="mono" style="color:var(--muted);">(236MK (stock))</span> <span class="mono">(24f, oB -8)</span></li><li><strong>OD Ankensatsu</strong> <span class="mono" style="color:var(--muted);">(236LKHK)</span> <span class="mono">(24f, oB -8)</span></li></ul>
+      </div>
+      <div class="card c-good">
+        <div class="card-title">⚡ Reliably Reactable (≥30f / Flash)</div>
+        <ul><li><strong>Forward Jump</strong> <span class="mono" style="color:var(--muted);">(9)</span> <span class="mono">(~45f, oB AA w/ 236HP / 236MP / j.MP)</span></li></ul>
+      </div>
+    </div>
+
+    <div class="sec-head">
+      <span class="sec-num">KNOWLEDGE CHECKS</span>
+      <h2>Signature Gimmicks &amp; Exact Rashid Answers</h2>
+      <span class="sec-sub">100% interpolated from SF6FrameData.json</span>
+    </div>
+    <div class="grid-2"><div class="card c-warn"><div class="card-title" style="text-transform:none;font-size:13.5px;">⚡ Stand MP (6f · 5MP, oB +2)</div><p style="margin:0;font-size:13px;">Opponent is +2 on block — hold block or tap Perfect Parry on slow windup instead of mashing lights. Extremely strong combo / pressure / oki tool with strong + frames and 4 active frames meaning it can be up to +10/+5 when used as a meaty</p><div class="ranked-only"><strong>Ranked (&lt;1700 MR) Note:</strong> Juri uses Stand MP (5MP, +2 oB) to keep their turn. Respect the plus frames or Perfect Parry predictable timings.</div></div><div class="card c-warn"><div class="card-title" style="text-transform:none;font-size:13.5px;">⚡ OD Go Ohsatsu (236MKHK · 18f, oB -16)</div><p style="margin:0;font-size:13px;">Punishable on block (-16): 5HK PC (13f) / 5HP PC (9f) → Full Combo.</p><div class="ranked-only"><strong>Ranked (&lt;1700 MR) Note:</strong> Don&#x27;t let Juri get away with blocked OD Go Ohsatsu (236MKHK). Lab the exact spacing and punish consistently with 5HK PC (13f) / 5HP PC (9f) → Full Combo.</div></div><div class="card c-warn"><div class="card-title" style="text-transform:none;font-size:13.5px;">⚡ Crouch MK (2MK · 8f, 1.52 sq, oB -6)</div><p style="margin:0;font-size:13px;">Respect Crouch MK spacing; whiff-punish with Rashid 5MK/5HP/5HK or step back out of tip range.</p><div class="ranked-only"><strong>Ranked (&lt;1700 MR) Note:</strong> Crouch-block at mid-range against Juri&#x27;s Crouch MK (2MK) and avoid walking forward mindlessly into its tip.</div></div><div class="card c-warn"><div class="card-title" style="text-transform:none;font-size:13.5px;">⚡ Stand HK (5HK · 17f, 2.26 sq, oB -3(0))</div><p style="margin:0;font-size:13px;">Respect Stand HK spacing; whiff-punish with Rashid 5MK/5HP/5HK or step back out of tip range.</p><div class="ranked-only"><strong>Ranked (&lt;1700 MR) Note:</strong> Crouch-block at mid-range against Juri&#x27;s Stand HK (5HK) and avoid walking forward mindlessly into its tip.</div></div></div>
+  </section>
+
+  <!-- TIER 3: LAB & TELEMETRY -->
+  <section id="tier-3" class="tier-panel" aria-label="Lab and Telemetry">
+    <div class="sec-head">
+      <span class="sec-num">SPACING RULER</span>
+      <h2>Training Room Poke Ranges (Floor Squares)</h2>
+      <span class="sec-sub">1.0 sq = 1 SF6 Training Room grid square · Hover bars for startup &amp; on-block</span>
+    </div>
+    <div class="card ruler-wrap"><svg viewBox="0 0 760 210" class="spacing-ruler" role="img" aria-label="Training Room Spacing Ruler: Rashid vs Juri"><text x="8" y="68" font-size="10.5" font-weight="800" fill="var(--accent-good)">RASHID</text><text x="8" y="146" font-size="10.5" font-weight="800" fill="var(--accent-danger)">JURI</text><line x1="108.0" y1="24" x2="108.0" y2="178" stroke="currentColor" stroke-opacity="0.28" stroke-dasharray="" /><text x="108.0" y="195" text-anchor="middle" font-size="10.5" fill="var(--muted)" font-family="ui-monospace,Consolas,monospace">0.0 sq</text><line x1="216.6" y1="24" x2="216.6" y2="178" stroke="currentColor" stroke-opacity="0.12" stroke-dasharray="3,3" /><text x="216.6" y="195" text-anchor="middle" font-size="10.5" fill="var(--muted)" font-family="ui-monospace,Consolas,monospace">0.5 sq</text><line x1="325.1" y1="24" x2="325.1" y2="178" stroke="currentColor" stroke-opacity="0.28" stroke-dasharray="" /><text x="325.1" y="195" text-anchor="middle" font-size="10.5" fill="var(--muted)" font-family="ui-monospace,Consolas,monospace">1.0 sq</text><line x1="433.7" y1="24" x2="433.7" y2="178" stroke="currentColor" stroke-opacity="0.12" stroke-dasharray="3,3" /><text x="433.7" y="195" text-anchor="middle" font-size="10.5" fill="var(--muted)" font-family="ui-monospace,Consolas,monospace">1.5 sq</text><line x1="542.3" y1="24" x2="542.3" y2="178" stroke="currentColor" stroke-opacity="0.28" stroke-dasharray="" /><text x="542.3" y="195" text-anchor="middle" font-size="10.5" fill="var(--muted)" font-family="ui-monospace,Consolas,monospace">2.0 sq</text><line x1="650.9" y1="24" x2="650.9" y2="178" stroke="currentColor" stroke-opacity="0.12" stroke-dasharray="3,3" /><text x="650.9" y="195" text-anchor="middle" font-size="10.5" fill="var(--muted)" font-family="ui-monospace,Consolas,monospace">2.5 sq</text><rect x="425.0" y="24" width="73.8" height="154" fill="var(--warn)" fill-opacity="0.12" stroke="var(--warn)" stroke-opacity="0.45" stroke-dasharray="4,2" /><text x="461.9" y="16" text-anchor="middle" font-size="10" font-weight="700" fill="var(--warn)">⚠ Spaced-Safe Zone (Fuha)</text><g><title>Rashid 2MK: 1.41 sq (7f, oB -5)</title><rect x="108" y="36" width="305.1" height="11" rx="3" fill="var(--accent-good)" fill-opacity="0.78" /><text x="100" y="45" text-anchor="end" font-size="11" font-weight="700" fill="var(--accent-good)">2MK</text><text x="418.1" y="45" font-size="10" fill="var(--text)" font-family="ui-monospace,Consolas,monospace">1.41 sq</text></g><g><title>Rashid 5HP: 1.45 sq (9f, oB -4)</title><rect x="108" y="52" width="314.6" height="11" rx="3" fill="var(--accent-good)" fill-opacity="0.78" /><text x="100" y="61" text-anchor="end" font-size="11" font-weight="700" fill="var(--accent-good)">5HP</text><text x="427.6" y="61" font-size="10" fill="var(--text)" font-family="ui-monospace,Consolas,monospace">1.45 sq</text></g><g><title>Rashid 5MK: 1.58 sq (8f, oB -3)</title><rect x="108" y="68" width="342.7" height="11" rx="3" fill="var(--accent-good)" fill-opacity="0.78" /><text x="100" y="77" text-anchor="end" font-size="11" font-weight="700" fill="var(--accent-good)">5MK</text><text x="455.7" y="77" font-size="10" fill="var(--text)" font-family="ui-monospace,Consolas,monospace">1.58 sq</text></g><g><title>Rashid 5HK: 1.96 sq (13f, oB -5)</title><rect x="108" y="84" width="426.5" height="11" rx="3" fill="var(--accent-good)" fill-opacity="0.78" /><text x="100" y="93" text-anchor="end" font-size="11" font-weight="700" fill="var(--accent-good)">5HK</text><text x="539.5" y="93" font-size="10" fill="var(--text)" font-family="ui-monospace,Consolas,monospace">1.96 sq</text></g><line x1="108" y1="104" x2="716" y2="104" stroke="var(--border-hi)" stroke-width="1.5" /><g><title>Juri 5LK: 1.16 sq (5f, oB -3)</title><rect x="108" y="114" width="251.9" height="11" rx="3" fill="var(--accent-danger)" fill-opacity="0.78" /><text x="100" y="123" text-anchor="end" font-size="11" font-weight="700" fill="var(--accent-danger)">5LK</text><text x="364.9" y="123" font-size="10" fill="var(--text)" font-family="ui-monospace,Consolas,monospace">1.16 sq</text></g><g><title>Juri 2MK: 1.52 sq (8f, oB -6)</title><rect x="108" y="130" width="329.4" height="11" rx="3" fill="var(--accent-danger)" fill-opacity="0.78" /><text x="100" y="139" text-anchor="end" font-size="11" font-weight="700" fill="var(--accent-danger)">2MK</text><text x="442.4" y="139" font-size="10" fill="var(--text)" font-family="ui-monospace,Consolas,monospace">1.52 sq</text></g><g><title>Juri 5HP: 1.59 sq (10f, oB -5)</title><rect x="108" y="146" width="344.8" height="11" rx="3" fill="var(--accent-danger)" fill-opacity="0.78" /><text x="100" y="155" text-anchor="end" font-size="11" font-weight="700" fill="var(--accent-danger)">5HP</text><text x="457.8" y="155" font-size="10" fill="var(--text)" font-family="ui-monospace,Consolas,monospace">1.59 sq</text></g><g><title>Juri 5HK: 2.26 sq (17f, oB -3(0))</title><rect x="108" y="162" width="491.6" height="11" rx="3" fill="var(--accent-danger)" fill-opacity="0.78" /><text x="100" y="171" text-anchor="end" font-size="11" font-weight="700" fill="var(--accent-danger)">5HK</text><text x="604.6" y="171" font-size="10" fill="var(--text)" font-family="ui-monospace,Consolas,monospace">2.26 sq</text></g></svg></div>
+
+    <div class="sec-head">
+      <span class="sec-num">GEOMETRY</span>
+      <h2>Footsie Geometry &amp; Post-Block Reach</h2>
+      <span class="sec-sub">Unified engine hitbox/hurtbox math (step_back_f = 0)</span>
+    </div>
+    <div class="grid-2">
+      <div class="card c-good">
+        <div class="card-title">⚡ Rashid Offense — Walk-Back Whiff-Punish Traps</div>
+        <ul><li><strong class="mono">5HP</strong> (oB -4) → <span class="mono">walkb:4f</span> → Juri <strong>5HP</strong> whiffs by <span class="mono">0.12 sq</span> → Rashid <strong style="color:var(--accent-good);">5HK PC</strong> <span style="color:var(--accent-danger);">[watch 5HK]</span></li><li><strong class="mono">2HP</strong> (oB -4) → <span class="mono">walkb:4f</span> → Juri <strong>5HP</strong> whiffs by <span class="mono">0.12 sq</span> → Rashid <strong style="color:var(--accent-good);">5HK PC</strong> <span style="color:var(--accent-danger);">[watch 5HK]</span></li><li><strong class="mono">5MK</strong> (oB -3) → <span class="mono">walkb:4f</span> → Juri <strong>5MK</strong> whiffs by <span class="mono">0.12 sq</span> → Rashid <strong style="color:var(--accent-good);">5HK PC</strong> <span style="color:var(--accent-danger);">[watch 5HK]</span></li><li><strong class="mono">6HP</strong> (oB -3) → <span class="mono">walkb:4f</span> → Juri <strong>5MK</strong> whiffs by <span class="mono">0.12 sq</span> → Rashid <strong style="color:var(--accent-good);">5HK PC</strong> <span style="color:var(--accent-danger);">[watch 5HK]</span></li><li><strong class="mono">3HK</strong> (oB -3) → <span class="mono">walkb:4f</span> → Juri <strong>5MK</strong> whiffs by <span class="mono">0.12 sq</span> → Rashid <strong style="color:var(--accent-good);">5HK PC</strong> <span style="color:var(--accent-danger);">[watch 5HK]</span></li><li><strong class="mono">5HK</strong> (oB -5) → <span class="mono">walkb:4f</span> → Juri <strong>5MK</strong> whiffs by <span class="mono">0.12 sq</span> → Rashid <strong style="color:var(--accent-good);">5HK PC</strong> <span style="color:var(--accent-danger);">[watch 5HK]</span></li></ul>
+      </div>
+      <div class="card c-warn">
+        <div class="card-title">⚠ Defense — Post-Block Reach vs. Juri</div>
+        <ul><li>After blocking Juri <strong class="mono">5MP</strong> (oB 2, d=1.33 sq): Reaches: <strong style="color:var(--accent-good);">2LP, 5MP, 2MP, 5MK, 2MK, 5HP, 5HK</strong> · Whiffs: <strong style="color:var(--accent-danger);">None</strong></li><li>After blocking Juri <strong class="mono">2MP</strong> (oB -2, d=1.81 sq): Reaches: <strong style="color:var(--accent-good);">5MK, 5HP, 5HK</strong> · Whiffs: <strong style="color:var(--accent-danger);">2LP, 5MP, 2MP, 2MK</strong></li><li>After blocking Juri <strong class="mono">5MK</strong> (oB -8, d=1.57 sq): Reaches: <strong style="color:var(--accent-good);">5MK, 2MK, 5HP, 5HK</strong> · Whiffs: <strong style="color:var(--accent-danger);">2LP, 5MP, 2MP</strong></li><li>After blocking Juri <strong class="mono">5HP</strong> (oB -5, d=1.83 sq): Reaches: <strong style="color:var(--accent-good);">5MK, 5HP, 5HK</strong> · Whiffs: <strong style="color:var(--accent-danger);">2LP, 5MP, 2MP, 2MK</strong></li><li>After blocking Juri <strong class="mono">2HP</strong> (oB -11, d=1.53 sq): Reaches: <strong style="color:var(--accent-good);">2MP, 5MK, 2MK, 5HP, 5HK</strong> · Whiffs: <strong style="color:var(--accent-danger);">2LP, 5MP</strong></li><li>After blocking Juri <strong class="mono">6HP</strong> (oB -15, d=1.54 sq): Reaches: <strong style="color:var(--accent-good);">2MP, 5MK, 2MK, 5HP, 5HK</strong> · Whiffs: <strong style="color:var(--accent-danger);">2LP, 5MP</strong></li></ul>
+      </div>
+    </div>
+
+    <div class="sec-head"><span class="sec-num">NASH LP SOLVER</span><h2>Vitality-Calibrated Corner Okizeme &amp; Burnout Checkmate Equilibrium</h2><span class="sec-sub">10,000 HP (standard) · Invincible OD DP (-40f on block)</span></div><div class="grid-3"><div class="card c-good"><div class="card-title">⚡ Mid-Round Corner Oki <span class="badge badge-good">EV +487 HP-eq</span></div><div class="bar-row" title="Meaty Strike: 28.9% (Exact Mid-Round Nash attacker mix)"><div class="bar-label">Meaty Strike</div><div class="bar-track"><div class="bar-fill " style="width:28.9%"></div></div><div class="bar-val">28.9%</div></div><div class="bar-row" title="Throw: 27.9% (Exact Mid-Round Nash attacker mix)"><div class="bar-label">Throw</div><div class="bar-track"><div class="bar-fill " style="width:27.9%"></div></div><div class="bar-val">27.9%</div></div><div class="bar-row" title="Shimmy: 43.2% (Exact Mid-Round Nash attacker mix)"><div class="bar-label">Shimmy</div><div class="bar-track"><div class="bar-fill " style="width:43.2%"></div></div><div class="bar-val">43.2%</div></div><div class="sub-note">Optimal Juri Delay Tech: <strong>0.0%</strong> · Season 4 Throw-Tech (+0.5 Drive / 0 SA).</div></div><div class="card c-danger"><div class="card-title">⛔ Lethal Corner Oki <span class="badge badge-danger">EV +681 HP-eq</span></div><div class="bar-row" title="Meaty Strike: 30.4% (Exact Lethal Nash attacker mix)"><div class="bar-label">Meaty Strike</div><div class="bar-track"><div class="bar-fill danger" style="width:30.4%"></div></div><div class="bar-val">30.4%</div></div><div class="bar-row" title="Throw: 33.8% (Exact Lethal Nash attacker mix)"><div class="bar-label">Throw</div><div class="bar-track"><div class="bar-fill danger" style="width:33.8%"></div></div><div class="bar-val">33.8%</div></div><div class="bar-row" title="Shimmy: 35.8% (Exact Lethal Nash attacker mix)"><div class="bar-label">Shimmy</div><div class="bar-track"><div class="bar-fill danger" style="width:35.8%"></div></div><div class="bar-val">35.8%</div></div><div class="sub-note">At lethal shimmy risk, optimal Juri Delay Tech collapses to <strong>0.0%</strong> &amp; Block rises to <strong>61.6%</strong> — throw more!</div></div><div class="card c-warn"><div class="card-title">⚠ Burnout Checkmate (4×4) <span class="badge badge-warn">EV +833 HP-eq</span></div><div class="bar-row" title="Corner DI Stun: 21.8% (Burnout 4x4 Checkmate Nash mix)"><div class="bar-label">Corner DI Stun</div><div class="bar-track"><div class="bar-fill warn" style="width:21.8%"></div></div><div class="bar-val">21.8%</div></div><div class="bar-row" title="Chip Special / SA Blockstring: 10.9% (Burnout 4x4 Checkmate Nash mix)"><div class="bar-label">Chip Special / SA Blockstring</div><div class="bar-track"><div class="bar-fill warn" style="width:10.9%"></div></div><div class="bar-val">10.9%</div></div><div class="bar-row" title="Frame-Trap / Throw: 0.0% (Burnout 4x4 Checkmate Nash mix)"><div class="bar-label">Frame-Trap / Throw</div><div class="bar-track"><div class="bar-fill warn" style="width:0.0%"></div></div><div class="bar-val">0.0%</div></div><div class="bar-row" title="Bait Super / Hold Space: 67.3% (Burnout 4x4 Checkmate Nash mix)"><div class="bar-label">Bait Super / Hold Space</div><div class="bar-track"><div class="bar-fill warn" style="width:67.3%"></div></div><div class="bar-val">67.3%</div></div><div class="sub-note">Assumes Juri at 2,500 HP with invincible Super.</div></div></div>
+
+    <div class="sec-head">
+      <span class="sec-num">ANTI-AIR &amp; KIT</span>
+      <h2>Anti-Airs, DI-able Pokes, Highs &amp; Command Throws</h2>
+      <span class="sec-sub">Opp Forward Jumps: 1.69/rnd · Rashid AA Hits: 0.38/rnd</span>
+    </div>
+    <div class="grid-3">
+      <div class="card c-good">
+        <div class="card-title">⚡ Anti-Air &amp; Cross-Up Map</div>
+        <p><strong>Cross-Up Threats:</strong> <span class="warn-txt">j.LK, j.MK</span> — use <strong>j.MP</strong> or <strong>crosscut 236HP</strong>.</p>
+        <p><strong>Front Jump-Ins (236HP / 236MP Mixer):</strong> j.HP, j.MP, j.HK, j.LP</p>
+        <div style="margin-top:6px;font-size:11.5px;color:var(--muted);font-weight:700;">EMPIRICAL RASHID AA HITS:</div>
+        <div class="chip-list"><span class="chip">⚡ <strong>H Mixer</strong> (13)</span><span class="chip">⚡ <strong>OD Mixer</strong> (7)</span><span class="chip">⚡ <strong>j.HK</strong> (6)</span><span class="chip">⚡ <strong>AA Strike</strong> (5)</span><span class="chip">⚡ <strong>Whirlwind Shot</strong> (5)</span></div>
+      </div>
+      <div class="card c-warn">
+        <div class="card-title">⚠ DI-able Pokes &amp; Duckable Highs</div>
+        <p><strong>Non-Cancelable (DI-Vulnerable):</strong></p>
+        <div class="chip-list"><span class="chip" title="Stand HK (17f, oB -3)">5HK (17f)</span><span class="chip" title="Crouch HK (10f, oB -11)">2HK (10f)</span><span class="chip" title="Senkai Kick (21f, oB -3)">6MK (21f)</span></div>
+        <p class="sub-note" style="margin-top:4px;"><strong>⚠ FSE Caveat:</strong> During SA2 Feng Shui Engine, chain-combo 5HK/2HK/6MK become cancelable — do NOT raw-DI them during install.</p>
+        <p style="margin-top:8px;"><strong>Duckable Highs (Crouch &amp; PC):</strong></p>
+        <div class="chip-list"><span class="chip">⚡ <strong>HP Tenserin (5f, oB -37)</strong></span></div>
+      </div>
+      <div class="card c-danger">
+        <div class="card-title">⛔ Command Throws &amp; Special Kit</div>
+        <ul><li><span class="badge badge-neutral">THROWS</span> Standard 5f techable forward/back throws only (no unblockable command grab).</li><li><span class="badge badge-good">PROJECTILES</span> <strong>LK Fuhajin</strong> <span class="mono" style="color:var(--muted);">(214LK)</span> (10f, oB -4), <strong>MK Fuhajin</strong> <span class="mono" style="color:var(--muted);">(214MK)</span> (13f, oB -6), <strong>HK Fuhajin</strong> <span class="mono" style="color:var(--muted);">(214HK)</span> (25f, oB -8), <strong>OD Fuhajin</strong> <span class="mono" style="color:var(--muted);">(214KK)</span> (12f, oB -12)</li></ul>
+      </div>
+    </div>
+
+    <div class="sec-head">
+      <span class="sec-num">TELEMETRY</span>
+      <h2>High-MR Replay Telemetry (Common 0–100% Scale)</h2>
+      <span class="sec-sub">Empirically mined from 61 Classic Rashid replays (268 corner wakeups)</span>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-title">Rashid Corner Oki Mix</div>
+        <div class="bar-row" title="Meaty Strike: 35.1% (n=94/268, 95% CI 29.6–41.0%)"><div class="bar-label">Meaty Strike</div><div class="bar-track"><div class="bar-fill " style="width:35.1%"></div></div><div class="bar-val">35.1%</div></div><div class="bar-row" title="Shimmy / Walk-Back: 18.3% (n=49/268, 95% CI 14.1–23.3%)"><div class="bar-label">Shimmy / Walk-Back</div><div class="bar-track"><div class="bar-fill " style="width:18.3%"></div></div><div class="bar-val">18.3%</div></div><div class="bar-row" title="Delayed Strike / Frame-Trap: 16.4% (n=44/268, 95% CI 12.5–21.3%)"><div class="bar-label">Delayed Strike / Frame-Trap</div><div class="bar-track"><div class="bar-fill " style="width:16.4%"></div></div><div class="bar-val">16.4%</div></div><div class="bar-row" title="Safe-Jump / Air: 13.1% (n=35/268, 95% CI 9.5–17.6%)"><div class="bar-label">Safe-Jump / Air</div><div class="bar-track"><div class="bar-fill " style="width:13.1%"></div></div><div class="bar-val">13.1%</div></div><div class="bar-row" title="Immediate Throw: 10.8% (n=29/268, 95% CI 7.6–15.1%)"><div class="bar-label">Immediate Throw</div><div class="bar-track"><div class="bar-fill " style="width:10.8%"></div></div><div class="bar-val">10.8%</div></div><div class="bar-row" title="Hold Space / Bait: 6.3% (n=17/268, 95% CI 4.0–9.9%)"><div class="bar-label">Hold Space / Bait</div><div class="bar-track"><div class="bar-fill " style="width:6.3%"></div></div><div class="bar-val">6.3%</div></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Juri Corner Wakeup Habits</div>
+        <div class="bar-row" title="Block: 64.6% (n=173/268, 95% CI 58.7–70.0%)"><div class="bar-label">Block</div><div class="bar-track"><div class="bar-fill warn" style="width:64.6%"></div></div><div class="bar-val">64.6%</div></div><div class="bar-row" title="Throw / Tech: 9.3% (n=25/268, 95% CI 6.4–13.4%)"><div class="bar-label">Throw / Tech</div><div class="bar-track"><div class="bar-fill warn" style="width:9.3%"></div></div><div class="bar-val">9.3%</div></div><div class="bar-row" title="OD/Super Reversal: 8.2% (n=22/268, 95% CI 5.5–12.1%)"><div class="bar-label">OD/Super Reversal</div><div class="bar-track"><div class="bar-fill warn" style="width:8.2%"></div></div><div class="bar-val">8.2%</div></div><div class="bar-row" title="Wakeup Parry: 7.1% (n=19/268, 95% CI 4.6–10.8%)"><div class="bar-label">Wakeup Parry</div><div class="bar-track"><div class="bar-fill warn" style="width:7.1%"></div></div><div class="bar-val">7.1%</div></div><div class="bar-row" title="Mash: 5.6% (n=15/268, 95% CI 3.4–9.0%)"><div class="bar-label">Mash</div><div class="bar-track"><div class="bar-fill warn" style="width:5.6%"></div></div><div class="bar-val">5.6%</div></div><div class="bar-row" title="Jump / Backdash: 5.2% (n=14/268, 95% CI 3.1–8.6%)"><div class="bar-label">Jump / Backdash</div><div class="bar-track"><div class="bar-fill warn" style="width:5.2%"></div></div><div class="bar-val">5.2%</div></div>
+        <div class="bar-sub"><strong>Meter-Conditioned Reversals (RMP + Wilson 95% CI):</strong> OD Reversal (drive ≥ 2 bars): <strong>8.5%</strong> (n=19/224, Wilson CI 5.5–12.9%, RMP 8.5% · prior wt 80%) · Super Reversal (super ≥ 1 bar): <strong>1.6%</strong> (n=3/189)</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Juri Most-Used Neutral Moves</div>
+        <div class="bar-row" title="Drive Rush: 9.7% (n=283 neutral uses)"><div class="bar-label">Drive Rush</div><div class="bar-track"><div class="bar-fill danger" style="width:9.7%"></div></div><div class="bar-val">9.7%</div></div><div class="bar-row" title="5MP: 9.4% (n=276 neutral uses)"><div class="bar-label">5MP</div><div class="bar-track"><div class="bar-fill danger" style="width:9.4%"></div></div><div class="bar-val">9.4%</div></div><div class="bar-row" title="2MK: 7.5% (n=219 neutral uses)"><div class="bar-label">2MK</div><div class="bar-track"><div class="bar-fill danger" style="width:7.5%"></div></div><div class="bar-val">7.5%</div></div><div class="bar-row" title="LK Fuhajin: 7.1% (n=207 neutral uses)"><div class="bar-label">LK Fuhajin</div><div class="bar-track"><div class="bar-fill danger" style="width:7.1%"></div></div><div class="bar-val">7.1%</div></div><div class="bar-row" title="2MP: 6.1% (n=178 neutral uses)"><div class="bar-label">2MP</div><div class="bar-track"><div class="bar-fill danger" style="width:6.1%"></div></div><div class="bar-val">6.1%</div></div><div class="bar-row" title="5HP: 5.3% (n=154 neutral uses)"><div class="bar-label">5HP</div><div class="bar-track"><div class="bar-fill danger" style="width:5.3%"></div></div><div class="bar-val">5.3%</div></div>
+      </div>
+    </div>
+    <div class="card c-good" style="margin-top:12px;">
+      <div class="card-title">⚡ Rashid Neutral Core (Share · 4s Composite Impact Score: HP + Drive + Corner Push)</div>
+      <div class="chip-list"><span class="chip" title="4s Net HP: +39 | Drive: +0.16 bars | Corner Push: -0.45 sq"><strong>Whirlwind Shot</strong> 13.8% · Score +45</span><span class="chip" title="4s Net HP: +419 | Drive: -0.01 bars | Corner Push: +0.85 sq"><strong>5LP</strong> 8.3% · Score +472</span><span class="chip" title="4s Net HP: +441 | Drive: -0.77 bars | Corner Push: +1.49 sq"><strong>Drive Rush</strong> 6.4% · Score +368</span><span class="chip" title="4s Net HP: -81 | Drive: +0.16 bars | Corner Push: +1.51 sq"><strong>Fwd Jump</strong> 5.9% · Score +51</span><span class="chip" title="4s Net HP: +232 | Drive: -0.46 bars | Corner Push: +0.47 sq"><strong>2MK</strong> 4.7% · Score +163</span></div>
+    </div>
+    <div class="card c-good" style="margin-top:12px;">
+      <div class="card-title">⚡ Round-Start Tendencies &amp; Ysaar (SA2) Conversion</div>
+      <p><strong>Rashid Opens:</strong> <strong>Raw Drive Rush</strong> (26.5%) · <strong>Whirlwind Shot</strong> (14.5%) · <strong>Backdash</strong> (13.7%)</p>
+      <p><strong>Juri Opens:</strong> <strong>LK Fuhajin</strong> (16.5%) · <strong>Raw Drive Rush</strong> (15.5%) · <strong>Fwd Jump</strong> (13.4%)</p>
+      <p style="margin:0;font-size:12.5px;color:var(--muted);"><strong>Ysaar (SA2):</strong> Cast <strong>0.16/replay</strong> (5/10 casts) · <strong>50.0%</strong> open-up rate (95% Wilson CI 23.7–76.3%) <span class="badge badge-warn">Low-n (n&lt;30)</span></p>
+    </div>
+
+    <div class="sec-head"><span class="sec-num">TRAINING DRILL</span><h2>3-Slot Native SF6 Training Mode Drill vs. Juri</h2><span class="sec-sub">Cowan ≤ 4 Chunks · Adaptive 7/10 Challenge Point Gate (Zero Reset-to-Zero)</span></div><div class="card c-good"><div class="card-title"><span>⚡ Native 3-Slot Corner Wakeup Drill (Weighted to 100%)</span><button type="button" class="export-btn" id="sf6-tools-download" data-filename="sf6_tools_rashid_vs_juri_slots.json">⬇ Download SF6_Tools Slot JSON</button></div><div class="grid-3"><div class="slot-card"><div class="slot-head"><span>Slot 1: Block</span><span class="badge badge-good">78%</span></div><div style="font-size:12px;color:var(--muted);">Block</div></div><div class="slot-card"><div class="slot-head"><span>Slot 2: Delay Tech</span><span class="badge badge-good">11%</span></div><div style="font-size:12px;color:var(--muted);">Delay Tech</div></div><div class="slot-card"><div class="slot-head"><span>Slot 3: OD/Super</span><span class="badge badge-good">11%</span></div><div style="font-size:12px;color:var(--muted);">OD/Super (623PP (OD Tensenrin))</div></div></div><div class="cue-box"><strong>👁 External Focus Cue (Where to Look):</strong> Watch Juri&#x27;s dash-in flash and close 214K stores — check Raw DR early and punish close blocked Fuhajin.</div><div style="margin-top:9px;font-size:12.5px;"><strong>Native 10-Slot Wake-Up Reversal Menu (No Mod Required):</strong></div><div class="chip-list"><span class="chip" title="Set Guard: Guard After First Hit + Do Nothing"><strong>Slots 1–7</strong>: Block (70%)</span><span class="chip" title="Record in Dummy Recording Slot first, then assign to Wake-Up Reversal"><strong>Slot 8</strong>: Delay Tech (10%)</span><span class="chip" title="Assign directly in Wake-Up Reversal"><strong>Slot 9</strong>: OD/Super (623PP (OD Tensenrin)) (10%)</span><span class="chip" title="Assign directly in Wake-Up Reversal"><strong>Slot 10</strong>: Parry (10%)</span></div><ul style="font-size:12.5px;margin-top:8px;"><li><strong>Stage 1 · Core Contrast (Top 2 Wakeup Habits):</strong> Enable ONLY Block + Delay Tech first so your primary exploit read (e.g. shimmy vs. meaty) stabilizes cleanly. <span class="mono" style="color:var(--accent-good);">[Gate: 7 out of 10 clean conversions (~70%) on both corners.]</span></li><li><strong>Stage 2 · 3-Slot Native Mix (Top 3 Habits):</strong> Add the 3rd branch (Block + Delay Tech + OD/Super) and alternate Left/Right corners. <span class="mono" style="color:var(--accent-good);">[Gate: 7 out of 10 clean conversions (~70%–80%) on both corners.]</span></li><li><strong>Stage 3 · Replay Takeover &amp; Optional PC Mod Export (All Slots):</strong> Run 5 min in SF6 Replay Takeover on the Module 6 Smart Replay Reel, or export all 5 weighted slots (68% Block, 10% Delay Tech, 9% OD/Super, 7% Parry, 6% Mash (4f)) to SF6_Tools / Mechanical Training. <span class="mono" style="color:var(--accent-good);">[Gate: 75%+ clean reads across 20 knockdowns (no reset-to-zero forfeit).]</span></li></ul><script type="application/json" id="sf6-tools-slot-json">{
+  "format": "SF6_Tools/RecordingSlotManager/v1.0",
+  "compatible_scripts": [
+    "SF6_RecordingSlotManager.lua",
+    "TrainingReactions_v1.0.lua",
+    "RuntimeSafety.lua"
+  ],
+  "runtime_safety": {
+    "training_mode_only": true,
+    "online_blocked": true,
+    "require_runtime_safety_lua": true
+  },
+  "generated_at": "2026-12-20 13:49:26",
+  "opponent_profile": {
+    "player": "HighMR_Juri",
+    "character": "Juri",
+    "control_type": "Classic",
+    "scenario": "Corner Wakeup Reaction Drill",
+    "distribution_summary": "68% Block, 10% Delay Tech, 9% OD/Super, 7% Parry, 6% Mash (4f)"
+  },
+  "slot_count": 5,
+  "slots": [
+    {
+      "slot_index": 1,
+      "enabled": true,
+      "option": "Block",
+      "label": "Block",
+      "weight_pct": 68,
+      "weight_prob": 0.68,
+      "trigger": "on_wakeup_recovery",
+      "playback_timing_offset_frames": 0,
+      "inputs": [
+        {
+          "dir": "1",
+          "buttons": [],
+          "frames": 30,
+          "note": "Pure crouch-block"
+        }
+      ]
+    },
+    {
+      "slot_index": 2,
+      "enabled": true,
+      "option": "Delay Tech",
+      "label": "Delay Tech",
+      "weight_pct": 10,
+      "weight_prob": 0.1,
+      "trigger": "on_wakeup_recovery",
+      "playback_timing_offset_frames": 6,
+      "inputs": [
+        {
+          "dir": "1",
+          "buttons": [],
+          "frames": 6,
+          "note": "Hold down-back on wakeup frames 1-6"
+        },
+        {
+          "dir": "1",
+          "buttons": [
+            "LP",
+            "LK"
+          ],
+          "frames": 3,
+          "note": "Delayed throw-tech OS window (f7-f9)"
+        },
+        {
+          "dir": "1",
+          "buttons": [],
+          "frames": 15,
+          "note": "Return to crouch-block"
+        }
+      ]
+    },
+    {
+      "slot_index": 3,
+      "enabled": true,
+      "option": "OD/Super",
+      "label": "OD/Super (623PP (OD Tensenrin))",
+      "weight_pct": 9,
+      "weight_prob": 0.09,
+      "trigger": "on_wakeup_recovery",
+      "playback_timing_offset_frames": 0,
+      "inputs": [
+        {
+          "dir": "6",
+          "buttons": [],
+          "frames": 2
+        },
+        {
+          "dir": "2",
+          "buttons": [],
+          "frames": 2
+        },
+        {
+          "dir": "3",
+          "buttons": [
+            "LP",
+            "MP"
+          ],
+          "frames": 4,
+          "note": "Frame-1 623PP (OD Tensenrin) buffer"
+        },
+        {
+          "dir": "1",
+          "buttons": [],
+          "frames": 18
+        }
+      ]
+    },
+    {
+      "slot_index": 4,
+      "enabled": true,
+      "option": "Parry",
+      "label": "Parry",
+      "weight_pct": 7,
+      "weight_prob": 0.07,
+      "trigger": "on_wakeup_recovery",
+      "playback_timing_offset_frames": 0,
+      "inputs": [
+        {
+          "dir": "4",
+          "buttons": [
+            "MP",
+            "MK"
+          ],
+          "frames": 8,
+          "note": "Directional Perfect Parry attempt"
+        },
+        {
+          "dir": "1",
+          "buttons": [],
+          "frames": 16
+        }
+      ]
+    },
+    {
+      "slot_index": 5,
+      "enabled": true,
+      "option": "Mash (4f)",
+      "label": "Mash (4f)",
+      "weight_pct": 6,
+      "weight_prob": 0.06,
+      "trigger": "on_wakeup_recovery",
+      "playback_timing_offset_frames": 0,
+      "inputs": [
+        {
+          "dir": "1",
+          "buttons": [
+            "LP"
+          ],
+          "frames": 3,
+          "note": "4-frame wakeup jab check"
+        },
+        {
+          "dir": "1",
+          "buttons": [],
+          "frames": 16
+        }
+      ]
+    }
+  ],
+  "native_3_slots": [
+    {
+      "slot_index": 1,
+      "option": "Block",
+      "label": "Block",
+      "weight_pct": 78
+    },
+    {
+      "slot_index": 2,
+      "option": "Delay Tech",
+      "label": "Delay Tech",
+      "weight_pct": 11
+    },
+    {
+      "slot_index": 3,
+      "option": "OD/Super",
+      "label": "OD/Super (623PP (OD Tensenrin))",
+      "weight_pct": 11
+    }
+  ],
+  "native_sf6_10slot_wakeup_reversal": [
+    {
+      "slots": "Slots 1\u20137",
+      "slot_count": 7,
+      "pct": 70,
+      "option": "Block",
+      "label": "Block",
+      "native_setup_note": "Set Guard: Guard After First Hit + Do Nothing"
+    },
+    {
+      "slots": "Slot 8",
+      "slot_count": 1,
+      "pct": 10,
+      "option": "Delay Tech",
+      "label": "Delay Tech",
+      "native_setup_note": "Record in Dummy Recording Slot first, then assign to Wake-Up Reversal"
+    },
+    {
+      "slots": "Slot 9",
+      "slot_count": 1,
+      "pct": 10,
+      "option": "OD/Super",
+      "label": "OD/Super (623PP (OD Tensenrin))",
+      "native_setup_note": "Assign directly in Wake-Up Reversal"
+    },
+    {
+      "slots": "Slot 10",
+      "slot_count": 1,
+      "pct": 10,
+      "option": "Parry",
+      "label": "Parry",
+      "native_setup_note": "Assign directly in Wake-Up Reversal"
+    }
+  ],
+  "challenge_point_ramp": [
+    {
+      "stage": 1,
+      "label": "Stage 1 \u00b7 Core Contrast (Top 2 Wakeup Habits)",
+      "instruction": "Enable ONLY Block + Delay Tech first so your primary exploit read (e.g. shimmy vs. meaty) stabilizes cleanly.",
+      "advancement_gate": "7 out of 10 clean conversions (~70%) on both corners."
+    },
+    {
+      "stage": 2,
+      "label": "Stage 2 \u00b7 3-Slot Native Mix (Top 3 Habits)",
+      "instruction": "Add the 3rd branch (Block + Delay Tech + OD/Super) and alternate Left/Right corners.",
+      "advancement_gate": "7 out of 10 clean conversions (~70%\u201380%) on both corners."
+    },
+    {
+      "stage": 3,
+      "label": "Stage 3 \u00b7 Replay Takeover & Optional PC Mod Export (All Slots)",
+      "instruction": "Run 5 min in SF6 Replay Takeover on the Module 6 Smart Replay Reel, or export all 5 weighted slots (68% Block, 10% Delay Tech, 9% OD/Super, 7% Parry, 6% Mash (4f)) to SF6_Tools / Mechanical Training.",
+      "advancement_gate": "75%+ clean reads across 20 knockdowns (no reset-to-zero forfeit)."
+    }
+  ],
+  "drill_protocol": "Load into Training Mode via SF6_RecordingSlotManager.lua (68% Block, 10% Delay Tech, 9% OD/Super, 7% Parry, 6% Mash (4f)) OR build natively in SF6 Reversal Settings -> Wake-Up Reversal using the 10 duplicate slots above (Guard: Guard After First Hit). Progress through Stage 1 (Top 2) -> Stage 2 (Top 3) -> Stage 3 (Full 25-knockdown set) per Guadagnoli & Lee (2004)."
+}</script></div>
+    <div class="card c-warn" style="margin-top:12px;"><div class="card-title">Verified Engine-Geometry Matchup Notes</div><ul><li>Rashid vs. Juri Midrange Defense (Engine-Verified): Juri 5MK (-8, d_post=1.57u): reaches: 5MK (+0.40u), 2MK (+0.23u) | Juri 5HP (-5, d_post=1.83u): reaches: 5MK (+0.15u), 5HP (+0.02u); whiffs: 2MK (-0.03u -&gt; Juri 5MK PC). (Juri 2MP (-2, d_post=1.81u): reaches: 5MK (+0.17u), 5HP (+0.04u); whiffs: 2MK (-0.00u))</li><li>Rashid Offense vs. Juri (Engine-Verified): 5HP (-4) +walkb:4f -&gt; Juri 5HP whiffs 0.12u -&gt; Rashid 5HK PC [watch 5HK] | 2HP (-4) +walkb:4f -&gt; Juri 5HP whiffs 0.12u -&gt; Rashid 5HK PC [watch 5HK]. Use Rashid 5MK (+0.83u disjoint) &amp; 2MP (+1, 0.69u hurtbox) over 5MP (0.94u).</li><li>Rashid Oki vs. Juri (SF6FrameData.json-Verified): Back Throw (KD +24) -&gt; Forward Dash (18f, +6) -&gt; Meaty 2LP (+7 oH -&gt; 5MP); Grounded corner MK Eagle Spike (strictly KD +52..+54) -&gt; Whiff 5MK (29f whiff) -&gt; Forward Dash (18f, +5..+7) -&gt; Meaty 2MP/5MP (late/juggle M.Eagle at +56..+64 requires manual delay).</li><li>Rashid vs. Juri Ideal Spacing: Play just outside Juri 5MK (max 2HP / 5HK tip) to whiff-punish, or commit inside 2MP/5MK range. Avoid hovering right at Juri&#x27;s max 5MK tip or walking back upright into Juri 5HK.</li><li>Rashid vs. Juri Punishes &amp; DI (SF6FrameData.json-Verified): Non-cancelable DI-vulnerable normals are strictly 5HK (17f), 2HK (10f), 6MK (21f overhead) outside SA2 Feng Shui Engine (during FSE, chain-combo 5HK/2HK/6MK become cancelable) — do NOT raw-DI cancelable pokes (5HP, 2HP, 6HP, 4HK, 2MK). Key punishes: LK Fuhajin (214LK, -4 oB -&gt; 4f 5LK &gt; LK Eagle Spike / 5LP), MK Fuhajin (214MK, -6 oB -&gt; 6f 2MP / 5MP), HK Fuhajin (214HK, -8 oB -&gt; 2MP/5MP/2MK), Go Ohsatsu (236HK, -11 oB -&gt; 5HP/2HP).</li></ul></div>
+    <details class="card c-danger" style="margin-top:11px;cursor:pointer;"><summary style="font-size:12.5px;font-weight:700;color:var(--accent-danger);">⚠ Outdated / Debunked Discord Claims Caught (2) — click to inspect</summary><ul style="margin:8px 0 0 18px;padding:0;font-size:12px;"><li><strong style="color:var(--accent-danger);">⛔ Myth/Outdated:</strong> Juri&#x27;s light Fuha store is -5 on block. <span style="color:var(--muted);">— <em>LK Fuhajin [214LK] is -4 on block (MK is -6, HK is -8, OD is -12).</em></span></li><li><strong style="color:var(--accent-danger);">⛔ Myth/Outdated:</strong> Punish Counter Juri 5HK gives +42 knockdown. <span style="color:var(--muted);">— <em>Stand HK [5HK] Punish Counter launches grounded opponents for KD +48 (not +42).</em></span></li></ul></details>
+  </section>
+
+  <div class="footer">
+    <span>Rashid Matchup Cheatsheets · Single Source: SF6FrameData.json + SuperCombo Pushback + LP Nash Solver + 2,579 Classic Rashid Replays</span>
+    <span>Zero hardcoded frame data · True 0–100% chart scale · RMP + 95% Wilson CIs</span>
+  </div>
+</div>
+<script>
+(function() {
+  const root = document.documentElement;
+  const body = document.body;
+  const savedTheme = localStorage.getItem('sf6_cs_theme') || 'dark';
+  root.setAttribute('data-theme', savedTheme);
+
+  const savedAud = localStorage.getItem('sf6_cs_audience') || 'elite';
+  body.setAttribute('data-audience', savedAud);
+
+  function setTier(n) {
+    document.querySelectorAll('.tier-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    const panel = document.getElementById('tier-' + n);
+    const btn = document.querySelector('.tab-btn[data-tier="' + n + '"]');
+    if (panel) panel.classList.add('active');
+    if (btn) btn.classList.add('active');
+  }
+
+  function updateControls() {
+    const themeBtn = document.getElementById('theme-toggle');
+    if (themeBtn) {
+      const cur = root.getAttribute('data-theme') || 'dark';
+      themeBtn.textContent = cur === 'dark' ? '☀ Light' : '☾ Dark';
+    }
+    const aud = body.getAttribute('data-audience') || 'elite';
+    document.querySelectorAll('.aud-btn').forEach(b => {
+      b.classList.toggle('active', b.getAttribute('data-aud') === aud);
+    });
+  }
+
+  document.querySelectorAll('.tab-btn').forEach(b => {
+    b.addEventListener('click', () => setTier(b.getAttribute('data-tier')));
+  });
+  document.querySelectorAll('.aud-btn').forEach(b => {
+    b.addEventListener('click', () => {
+      const a = b.getAttribute('data-aud');
+      body.setAttribute('data-audience', a);
+      localStorage.setItem('sf6_cs_audience', a);
+      updateControls();
+    });
+  });
+  const themeBtn = document.getElementById('theme-toggle');
+  if (themeBtn) {
+    themeBtn.addEventListener('click', () => {
+      const next = (root.getAttribute('data-theme') === 'dark') ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('sf6_cs_theme', next);
+      updateControls();
+    });
+  }
+  document.addEventListener('keydown', (e) => {
+    if (e.target && (e.target.tagName === 'SELECT' || e.target.tagName === 'INPUT')) return;
+    if (e.key === '1' || e.key === '2' || e.key === '3') setTier(e.key);
+  });
+
+  const dlBtn = document.getElementById('sf6-tools-download');
+  const dlData = document.getElementById('sf6-tools-slot-json');
+  if (dlBtn && dlData) {
+    dlBtn.addEventListener('click', () => {
+      const fname = dlBtn.getAttribute('data-filename') || 'sf6_tools_matchup_slots.json';
+      const blob = new Blob([dlData.textContent || '{}'], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = fname;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      const prev = dlBtn.textContent;
+      dlBtn.textContent = '✓ Downloaded JSON';
+      setTimeout(() => { dlBtn.textContent = prev; }, 1800);
+    });
+  }
+  updateControls();
+})();
+</script>
+</body>
+</html>

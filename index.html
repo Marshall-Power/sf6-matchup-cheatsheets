@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rashid Matchup Cheatsheets — All 32 SF6 Matchups</title>
+<style>
+:root {
+  --bg: #0b0f17;
+  --surface: #121824;
+  --surface-2: #192233;
+  --border: #243045;
+  --border-hi: #334155;
+  --text: #e5ecf6;
+  --text-strong: #f8fafc;
+  --muted: #94a3b8;
+  /* Max 3 colorblind-safe semantic accents */
+  --accent-good: #38bdf8;       /* Cyan/Blue: Punish / Rashid Advantage (⚡) */
+  --accent-good-bg: rgba(56, 189, 248, 0.13);
+  --accent-danger: #f97316;     /* Warm Coral/Orange: Danger / Opp Plus (⛔) */
+  --accent-danger-bg: rgba(249, 115, 22, 0.15);
+  --warn: #eab308;              /* Amber: Warning / Spaced-Safe (⚠) */
+  --warn-bg: rgba(234, 179, 8, 0.14);
+}
+[data-theme="light"] {
+  --bg: #f4f6f9;
+  --surface: #ffffff;
+  --surface-2: #eef2f7;
+  --border: #d5dde8;
+  --border-hi: #b6c3d4;
+  --text: #1e293b;
+  --text-strong: #0f172a;
+  --muted: #475569;
+  --accent-good: #0284c7;
+  --accent-good-bg: rgba(2, 132, 199, 0.10);
+  --accent-danger: #c2410c;
+  --accent-danger-bg: rgba(194, 65, 12, 0.10);
+  --warn: #a16207;
+  --warn-bg: rgba(161, 98, 7, 0.12);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', Roboto, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+a { color: var(--accent-good); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Sticky Topbar */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border-hi);
+  padding: 8px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.topbar-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.nav-btn, .tab-btn, .seg-btn {
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--border-hi);
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.nav-btn:hover, .tab-btn:hover, .seg-btn:hover { border-color: var(--accent-good); color: var(--accent-good); text-decoration: none; }
+.tab-btn.active, .seg-btn.active {
+  background: var(--accent-good);
+  color: #0b0f17;
+  border-color: var(--accent-good);
+}
+[data-theme="light"] .tab-btn.active, [data-theme="light"] .seg-btn.active { color: #ffffff; }
+.quick-select {
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--border-hi);
+  border-radius: 6px;
+  padding: 5px 9px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.kbd {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 10px;
+  opacity: 0.75;
+  padding: 0 4px;
+  border-radius: 3px;
+  border: 1px solid currentColor;
+}
+
+.wrap { max-width: 1240px; margin: 0 auto; padding: 14px 16px 40px; }
+
+/* Hero */
+.hero {
+  background: var(--surface);
+  border: 1px solid var(--border-hi);
+  border-left: 4px solid var(--accent-good);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+}
+.hero-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.hero h1 { margin: 0; font-size: 22px; font-weight: 800; color: var(--text-strong); letter-spacing: -0.3px; }
+.hero h1 .r { color: var(--accent-good); }
+.hero h1 .vs { color: var(--muted); font-weight: 500; font-size: 16px; margin: 0 5px; }
+.hero h1 .o { color: var(--accent-danger); }
+.hero-badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+.badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.35px;
+  padding: 2.5px 8px;
+  border-radius: 5px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.badge-danger { background: var(--accent-danger-bg); color: var(--accent-danger); border: 1px solid var(--accent-danger); }
+.badge-good { background: var(--accent-good-bg); color: var(--accent-good); border: 1px solid var(--accent-good); }
+.badge-warn { background: var(--warn-bg); color: var(--warn); border: 1px solid var(--warn); }
+.badge-neutral { background: var(--surface-2); color: var(--muted); border: 1px solid var(--border-hi); }
+
+.stats-strip { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+.stat-pill {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 4px 9px;
+  font-size: 12px;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.stat-pill strong { color: var(--text-strong); }
+
+/* Tier Panels */
+.tier-panel { display: none; }
+.tier-panel.active { display: block; }
+
+/* Tier 1 VS-Screen Typography (16px-18px scannable in <=10s) */
+#tier-1 { font-size: 16px; }
+#tier-1 .trigger-card {
+  background: var(--surface);
+  border: 2px solid var(--accent-good);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+}
+#tier-1 .trigger-list { list-style: none; margin: 8px 0 0 0; padding: 0; display: grid; gap: 8px; }
+#tier-1 .trigger-list li {
+  background: var(--surface-2);
+  border-left: 4px solid var(--accent-good);
+  border-radius: 6px;
+  padding: 9px 12px;
+  font-size: 17px;
+  line-height: 1.35;
+}
+#tier-1 .trigger-if { font-weight: 800; color: var(--accent-danger); }
+#tier-1 .trigger-then { font-weight: 700; color: var(--text-strong); }
+
+/* Audience Mode */
+body[data-audience="elite"] .ranked-only { display: none; }
+.ranked-only {
+  margin-top: 6px;
+  padding: 6px 9px;
+  border-left: 3px solid var(--warn);
+  background: var(--warn-bg);
+  border-radius: 4px;
+  font-size: 12.5px;
+}
+
+/* Section Headers */
+.sec-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 18px 0 10px 0;
+  padding-bottom: 6px;
+  border-bottom: 1.5px solid var(--border-hi);
+}
+.sec-num {
+  background: var(--surface-2);
+  color: var(--accent-good);
+  border: 1px solid var(--accent-good);
+  font-weight: 900;
+  font-size: 11px;
+  padding: 2px 7px;
+  border-radius: 4px;
+}
+.sec-head h2 { margin: 0; font-size: 15.5px; font-weight: 800; color: var(--text-strong); }
+.sec-sub { margin-left: auto; font-size: 12px; color: var(--muted); }
+
+/* Grids & Cards */
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 860px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+  min-width: 0;
+}
+.card.c-good { border-top: 3px solid var(--accent-good); }
+.card.c-danger { border-top: 3px solid var(--accent-danger); }
+.card.c-warn { border-top: 3px solid var(--warn); }
+
+.card-title {
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-strong);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.card ul { margin: 4px 0 0 0; padding-left: 17px; }
+.card li { margin-bottom: 5px; }
+.card p { margin: 0 0 6px 0; }
+.kv { display: flex; justify-content: space-between; gap: 8px; padding: 4px 0; border-bottom: 1px dashed var(--border); font-size: 13px; }
+.kv:last-child { border-bottom: none; }
+.mono { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; font-size: 12px; font-variant-numeric: tabular-nums; }
+.plus { color: var(--accent-danger); font-weight: 800; font-family: ui-monospace, Consolas, monospace; }
+.minus { color: var(--accent-good); font-weight: 800; font-family: ui-monospace, Consolas, monospace; }
+.warn-txt { color: var(--warn); font-weight: 700; }
+
+/* Tables */
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+th {
+  text-align: left;
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 7px 8px;
+  border-bottom: 1px solid var(--border-hi);
+}
+td { padding: 6px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+tr.bucket-row td { background: var(--surface-2); font-weight: 800; color: var(--text-strong); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.4px; }
+
+/* Common 0-100% Scale Horizontal Bars */
+.bar-row { display: grid; grid-template-columns: minmax(120px, 168px) 1fr 48px; align-items: center; gap: 8px; margin-bottom: 6px; font-size: 12px; }
+.bar-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bar-track { background: var(--surface-2); height: 9px; border-radius: 4px; overflow: hidden; border: 1px solid var(--border); }
+.bar-fill { height: 100%; border-radius: 3px; background: var(--accent-good); }
+.bar-fill.danger { background: var(--accent-danger); }
+.bar-fill.warn { background: var(--warn); }
+.bar-val { text-align: right; font-weight: 700; font-family: ui-monospace, Consolas, monospace; font-variant-numeric: tabular-nums; }
+.bar-sub { font-size: 11px; color: var(--muted); margin-top: 6px; }
+
+.chip-list { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
+.chip {
+  background: var(--surface-2);
+  border: 1px solid var(--border-hi);
+  border-radius: 5px;
+  padding: 3px 7px;
+  font-size: 12px;
+  color: var(--text);
+}
+
+/* SVG Spacing Ruler */
+.ruler-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.spacing-ruler { width: 100%; min-width: 520px; height: auto; display: block; color: var(--muted); }
+
+/* Coaching Pillar Additions (External Focus Cue, 3-Slot Drill, Export Button) */
+.cue-box {
+  margin-top: 8px;
+  padding: 7px 10px;
+  border-left: 3px solid var(--accent-good);
+  background: var(--accent-good-bg);
+  border-radius: 5px;
+  font-size: 12.5px;
+}
+.dont-box {
+  margin-top: 9px;
+  padding: 8px 10px;
+  border-left: 3px solid var(--accent-danger);
+  background: var(--accent-danger-bg);
+  border-radius: 5px;
+  font-size: 12.5px;
+}
+.dont-box ul { margin: 4px 0 0 0; padding-left: 17px; }
+.dont-box li { margin-bottom: 3px; }
+.slot-card {
+  background: var(--surface-2);
+  border: 1px solid var(--border-hi);
+  border-radius: 7px;
+  padding: 9px 11px;
+}
+.slot-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--text-strong);
+  margin-bottom: 4px;
+}
+.export-btn {
+  background: var(--accent-good);
+  color: #0b0f17;
+  border: 1px solid var(--accent-good);
+  border-radius: 6px;
+  padding: 6px 11px;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+[data-theme="light"] .export-btn { color: #ffffff; }
+.export-btn:hover { opacity: 0.9; }
+.sub-note { font-size: 11.5px; color: var(--muted); margin-top: 6px; }
+
+.footer {
+  margin-top: 24px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  font-size: 11.5px;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+@media print {
+  .topbar { display: none !important; }
+  .tier-panel { display: block !important; page-break-inside: avoid; }
+  body { background: #fff !important; color: #0f172a !important; font-size: 11.5px; }
+  .card, .hero { background: #fff !important; border-color: #cbd5e1 !important; break-inside: avoid; }
+}
+</style>
+</head>
+<body data-audience="elite">
+<div class="topbar">
+  <div class="topbar-group">
+    <strong style="font-size:14px;color:var(--text-strong);">⚡ RASHID MATCHUP HUB (ALL 32)</strong>
+  </div>
+  <div class="topbar-group">
+    <button class="nav-btn" id="theme-toggle" type="button">☀ Light</button>
+  </div>
+</div>
+<div class="wrap">
+  <div class="hero">
+    <div class="hero-top">
+      <h1><span class="r">RASHID</span> <span class="vs">ALL 32 MATCHUPS</span></h1>
+      <div class="hero-badges">
+        <a class="badge badge-good" href="https://x.com/Marshall_Power" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">Made by @Marshall_Power ↗</a>
+        <span class="badge badge-good">2579 Classic Rashid Replays</span>
+        <span class="badge badge-neutral">SF6 2026-12-17 Patch · 3-Tier System</span>
+      </div>
+    </div>
+    <p style="margin:8px 0 0 0;font-size:13px;color:var(--muted);">
+      Made by <a href="https://x.com/Marshall_Power" target="_blank" rel="noopener noreferrer"><strong>@Marshall_Power</strong></a>.
+      Click any opponent for the 3-Tier Progressive Disclosure cheatsheet (1: VS Screen ≤10s · 2: Between Games · 3: Lab &amp; Telemetry).
+      All frame values compile from <code>SF6FrameData.json</code> with Elo-adjusted win rates and 95% Wilson CIs.
+    </p>
+  </div>
+  <div class="grid-3"><a class="card c-good" href="rashid_vs_aki.html" style="display:block;color:inherit;text-decoration:none;"><div class="card-title" style="font-size:14px;text-transform:none;"><span>vs. <strong>A.K.I.</strong></span><span class="badge badge-good">⚡ NO OD DP</span></div><div class="kv"><span>Round WR (95% CI)</span><span class="mono"><strong>65.6%</strong> (58.4–72.1%)</span></div><div class="kv"><span>Elo-Adj Diff</span><span class="mono">+8.8%</span></div><div class="kv"><span>Sample · HP</span><span class="mono">79 rep · 10,000 HP <span class="badge badge-warn">Exploratory</span></span></div></a><a class="card c-good" href="rashid_vs_akuma.html" style="display:block;color:inherit;text-decoration:none;"><div class="card-title" style="font-size:14px;text-transform:none;"><span>vs. <strong>Akuma</strong></span><span class="badge badge-danger">⛔ 6F OD DP</span></div><div class="kv"><span>Round WR (95% CI)</span><span class="mono"><strong>53.7%</strong> (48.3–59.1%)</span></div><div class="kv"><span>Elo-Adj Diff</span><span class="mono">-0.6%</span></div><div class="kv"><span>Sample · HP</span><span class="mono">131 rep · 9,000 HP <span class="badge badge-warn">Exploratory</span></span></div></a><a class="card c-good" href="rashid_vs_alex.html" style="display:block;color:inherit;text-decoration:none;"><div class="card-title" style="font-size:14px;text-transform:none;"><span>vs. <strong>Alex</strong></span><span class="badge badge-good">⚡ NO OD DP</span></div><div class="kv"><span>Round WR (95% CI)</span><span class="mono"><strong>61.3%</strong> (53.3–68.8%)</span></div><div class="kv"><span>Elo-Adj Diff</span><span class="mono">+5.0%</span></div><div class="kv"><span>Sample · HP</span><span class="mono">61 rep · 10,500 HP <span class="badge badge-warn">Exploratory</span></span></div></a><a class="card c-good" href="rashid_vs_arjun.html" style="display:block;color:inherit;text-decoration:none;"><div class="card-title" style="font-size:14px;text-transform:none;"><span>vs. <strong>Arjun</strong></span><span class="badge badge-good">⚡ NO OD DP</span></div><div class="kv"><span>Round WR (95% CI)</span><span class="mono"><strong>55.9%</strong> (47.5–64.0%)</span></div><div class="kv"><span>Elo-Adj Diff</span><span class="mono">-3.8%</span></div><div class="kv"><span>Sample · HP</span><span class="mono">57 rep · 10,500 HP <span class="badge badge-warn">Exploratory</span></span></div></a><a class="card c-good" href="rashid_vs_blanka.html" style="display:block;color:inherit;text-decoration:none;"><div class="card-title" style="font-size:14px;text-transform:none;"><span>vs. <strong>Blanka</strong></span><span class="badge badge-danger">⛔ 7F OD DP</span></div><div class="kv"><span>Round WR (95% CI)</span><span class="mono"><strong>50.9%</strong> (45.6–56.2%)</span></div><div class="kv"><span>Elo-Adj Diff</span><span class="mono">+1.0%</span></div><div class="kv"><span>Sample · HP</span><span class="mono">132 rep · 10,000 HP <span class="badge badge-warn">Exploratory</span></span></div></a><a class="card c-good" href="rashid_vs_c_viper.html" style="display:block;color:inherit;text-decoration:none;"><div class="card-title" style="font-size:14px;text-transform:none;"><span>vs. <strong>C.Viper</strong></span><span class="badge badge-good">⚡ NO OD DP</span></div><div class="kv"><span>Round WR (95% CI)</span><span class="mono"><strong>45.7%</strong> (39.8–51.7%)</span></div><div class="kv"><span>Elo-Adj Diff</span><span class="mono">-4.6%</span></div><div class="kv"><span>Sample · HP</span><span class="mono">110 rep · 10,000 HP <span class="badge badge-warn">Exploratory</span></span></div></a><a class="card c-good" href="rashid_vs_cammy.html" style="display:block;color:inherit;text-decoration:none;"><div class="card-title" style="font-size:14px;text-transform:none;"><span>vs. <strong>Cammy</strong></span><span class="badge badge-danger">⛔ 6F OD DP</span></div><div class="kv"><span>Round WR (95% CI)</span><span class="mono"><strong>49.7%</strong> (42.2–57.2%)</span></div><div class="kv"><span>Elo-Adj Diff</span><span class="mono">-6.6%</span></div><div class="kv"><span>Sample · HP</span><span class="mono">67 rep · 10,000 HP <span class="badge badge-warn">Exploratory</span></span></div></a><a class="card c-good" href="rashid_vs_chun_li.html" style="display:block;color:inherit;text-decoration:none;"><div class="card-title" style="font-size:14px;text-transform:none;"><span>vs. <strong>Chun-Li</strong></span><span class="badge badge-danger">⛔ 6F OD DP</span></div><div class="kv"><span>Round WR (95% CI)</span><span class="mono"><strong>49.8%</strong> (43.7–55.9%)</span></div><div class="kv"><span>Elo-Adj Diff</span><span class="mono">-3.8%</span></div><div class="kv"><span>Sample · HP</span><span class="mono">105 rep · 10,000 HP <span class="badge badge-warn">Exploratory</span></span></div></a><a class="card c-good" href="rashid_vs_dee_jay.html" style="display:block;color:inherit;text-decoration:none;"><div class="card-title" style="font-size:14px;text-transform:none;"><span>vs. <strong>Dee Jay</strong></span><span class="badge badge-danger">⛔ 6F OD DP</span></div><div class="kv"><span>Round WR (95% CI)</span><span class="mono"><strong>51.3%</strong> (43.4–59.1%)</span></div><div class="kv"><span>Elo-Adj Diff</span><span class="mono">-1.9%</span></div><div class="kv"><span>Sample · HP</span><span class="mono">61 rep · 10,000 HP <span class="badge badge-warn">Exploratory</span></span></div></a><a class="card c-good" href="rashid_vs_dhalsim.html" style="display:block;color:inherit;text-decoration:none;"><div class="card-title" style="font-size:14px;text-transform:none;"><span>vs. <strong>Dhalsim</strong></span><span class="badge badge-good">⚡ NO OD DP</span></div><div class="kv"><span>Round WR (95% CI)</span><span class="mono"><strong>54.8%</strong> (47.0–62.4%)</span></div><div class="kv"><span>Elo-Adj Diff</span><span class="mono">+1.0%</span></div><div class="kv"><span>Sample · HP</span><span class="mono">64 rep · 10,000 HP <span class="badge badge-warn">Exploratory</span></span></div></a><a class="card c-good" href="rashid_vs_e_honda.html" style="display:block;color:inherit;text-decoration:none;"><div class="card-title" style="font-size:14px;text-transform:none;"><span>vs. <strong>E.Honda</strong></span><span class="badge badge-good">⚡ NO OD DP</span></div><div class="kv"><span>Round WR (95% CI)</span><span class="mono"><strong>57.3%</strong> (49.7–64.6%)</span></div><div class="kv"><span>Elo-Adj Diff</span><span class="mono">+1.3%</span></div><div class="kv"><span>Sample · HP</span><span class="mono">64 rep · 10,500 HP <span class="badge badge-warn">Exploratory</span></span></div></a><a class="card c-good" href="rashid_vs_ed.html" style="display:block;color:inherit;text-decoration:none;"><div class="card-title" style="font-size:14px;text-transform:none;"><span>vs. <strong>Ed</strong></span><span class="badge badge-danger">⛔ 13F OD DP</span></div><div class="kv"><span>Round WR (95% CI)</span><span class="mono"><strong>54.6%</strong> (48.5–60.6%)</span></div><div class="kv"><span>Elo-Adj Diff</span><span class="mono">-1.7%</span></div><div class="kv"><span>Sample · HP</span><span class="mono">106 rep · 10,000 HP <span class="badge badge-warn">Exploratory</span></span></div></a><a class="card c-good" href="rashid_vs_elena.html" style="display:block;color:inherit;text-decoration:none;"><div class="card-title" style="font-size:14px;text-transform:none;"><span>vs. <strong>Elena</strong></span><span class="badge badge-danger">⛔ 6F OD DP</span></div><div class="kv"><span>Round WR (95% CI)</span><span class="mono"><strong>49.0%</strong> (41.3–56.8%)</span></div><div class="kv"><span>Elo-Adj Diff</span><span class="mono">-3.1%</span></div><div class="kv"><span>Sample · HP</span><span class="mono">63 rep · 10,000 HP <span class="badge badge-warn">Exploratory</span></span></div></a><a class="card c-good" href="rashid_vs_guile.html" style="display:block;color:inherit;text-decoration:none;"><div class="card-title" style="font-size:14px;text-transform:none;"><span>vs. <strong>Guile</strong></span><span class="badge badge-danger">⛔ 6F OD DP</span></div><div class="kv"><span>Round WR (95% CI)</span><span class="mono"><strong>51.7%</strong> (45.4–58.0%)</span></div><div class="kv"><span>Elo-Adj Diff</span><span class="mono">-1.0%</span></div><div class="kv"><span>Sample · HP</span><span class="mono">96 rep · 10,000 HP <span class="badge badge-warn">Exploratory</span></span></div></a><a class="card c-good" href="rashid_vs_ingrid.html" style="display:block;color:inherit;text-decoration:none;"><div class="card-title" style="font-size:14px;text-transform:none;"><span>vs. <strong>Ingrid</strong></span><span class="badge badge-danger">⛔ 1F OD COUNTER (22KK)</span></div><div class="kv"><span>Round WR (95% CI)</span><span class="mono"><strong>61.3%</strong> (53.7–68.5%)</span></div><div class="kv"><span>Elo-Adj Diff</span><span class="mono">+5.6%</span></div><div class="kv"><span>Sample · HP</span><span class="mono">66 rep · 10,000 HP <span class="badge badge-warn">Exploratory</span></span></div></a><a class="card c-good" href="rashid_vs_jp.html" style="display:block;color:inherit;text-decoration:none;"><div class="card-title" style="font-size:14px;text-transform:none;"><span>vs. <strong>JP</strong></span><span class="badge badge-danger">⛔ 1F OD COUNTER (22KK)</span></div><div class="kv"><span>Round WR (95% CI)</span><span class="mono"><strong>52.3%</strong> (44.4–60.0%)</span></div><div class="kv"><span>Elo-Adj Diff</span><span class="mono">+1.4%</span></div><div class="kv"><span>Sample · HP</span><span class="mono">63 rep · 10,000 HP <span class="badge badge-warn">Exploratory</span></span></div></a><a class="card c-good" href="rashid_vs_jamie.html" style="display:block;color:inherit;text-decoration:none;"><div class="card-title" style="font-size:14px;text-transform:none;"><span>vs. <strong>Jamie</strong></span><span class="badge badge-danger">⛔ 6F OD DP</span></div><div class="kv"><span>Round WR (95% CI)</span><span class="mono"><strong>54.8%</strong> (46.7–62.6%)</span></div><div class="kv"><span>Elo-Adj Diff</span><span class="mono">+3.1%</span></div><div class="kv"><span>Sample · HP</span><span class="mono">59 rep · 10,000 HP <span class="badge badge-warn">Exploratory</span></span></div></a><a class="card c-good" href="rashid_vs_juri.html" style="display:block;color:inherit;text-decoration:none;"><div class="card-title" style="font-size:14px;text-transform:none;"><span>vs. <strong>Juri</strong></span><span class="badge badge-danger">⛔ 6F OD DP</span></div><div class="kv"><span>Round WR (95% CI)</span><span class="mono"><strong>54.7%</strong> (46.7–62.4%)</span></div><div class="kv"><span>Elo-Adj Diff</span><span class="mono">+0.0%</span></div><div class="kv"><span>Sample · HP</span><span class="mono">61 rep · 10,000 HP <span class="badge badge-warn">Exploratory</span></span></div></a><a class="card c-good" href="rashid_vs_ken.html" style="display:block;color:inherit;text-decoration:none;"><div class="card-title" style="font-size:14px;text-transform:none;"><span>vs. <strong>Ken</strong></span><span class="badge badge-danger">⛔ 6F OD DP</span></div><div class="kv"><span>Round WR (95% CI)</span><span class="mono"><strong>60.8%</strong> (54.4–66.8%)</span></div><div class="kv"><span>Elo-Adj Diff</span><span class="mono">+2.4%</span></div><div class="kv"><span>Sample · HP</span><span class="mono">96 rep · 10,000 HP <span class="badge badge-warn">Exploratory</span></span></div></a><a class="card c-good" href="rashid_vs_kimberly.html" style="display:block;color:inherit;text-decoration:none;"><div class="card-title" style="font-size:14px;text-transform:none;"><span>vs. <strong>Kimberly</strong></span><span class="badge badge-good">⚡ NO OD DP</span></div><div class="kv"><span>Round WR (95% CI)</span><span class="mono"><strong>47.0%</strong> (42.0–52.0%)</span></div><div class="kv"><span>Elo-Adj Diff</span><span class="mono">+1.0%</span></div><div class="kv"><span>Sample · HP</span><span class="mono">151 rep · 10,000 HP <span class="badge badge-warn">Exploratory</span></span></div></a><a class="card c-good" href="rashid_vs_lily.html" style="display:block;color:inherit;text-decoration:none;"><div class="card-title" style="font-size:14px;text-transform:none;"><span>vs. <strong>Lily</strong></span><span class="badge badge-good">⚡ NO OD DP</span></div><div class="kv"><span>Round WR (95% CI)</span><span class="mono"><strong>50.3%</strong> (42.9–57.7%)</span></div><div class="kv"><span>Elo-Adj Diff</span><span class="mono">-2.1%</span></div><div class="kv"><span>Sample · HP</span><span class="mono">69 rep · 10,000 HP <span class="badge badge-warn">Exploratory</span></span></div></a><a class="card c-good" href="rashid_vs_luke.html" style="display:block;color:inherit;text-decoration:none;"><div class="card-title" style="font-size:14px;text-transform:none;"><span>vs. <strong>Luke</strong></span><span class="badge badge-danger">⛔ 6F OD DP</span></div><div class="kv"><span>Round WR (95% CI)</span><span class="mono"><strong>44.6%</strong> (37.0–52.4%)</span></div><div class="kv"><span>Elo-Adj Diff</span><span class="mono">-6.5%</span></div><div class="kv"><span>Sample · HP</span><span class="mono">64 rep · 10,000 HP <span class="badge badge-warn">Exploratory</span></span></div></a><a class="card c-good" href="rashid_vs_m_bison.html" style="display:block;color:inherit;text-decoration:none;"><div class="card-title" style="font-size:14px;text-transform:none;"><span>vs. <strong>M.Bison</strong></span><span class="badge badge-good">⚡ NO OD DP</span></div><div class="kv"><span>Round WR (95% CI)</span><span class="mono"><strong>52.6%</strong> (45.2–59.8%)</span></div><div class="kv"><span>Elo-Adj Diff</span><span class="mono">-1.4%</span></div><div class="kv"><span>Sample · HP</span><span class="mono">71 rep · 10,000 HP <span class="badge badge-warn">Exploratory</span></span></div></a><a class="card c-good" href="rashid_vs_mai.html" style="display:block;color:inherit;text-decoration:none;"><div class="card-title" style="font-size:14px;text-transform:none;"><span>vs. <strong>Mai</strong></span><span class="badge badge-danger">⛔ 6F OD DP</span></div><div class="kv"><span>Round WR (95% CI)</span><span class="mono"><strong>52.7%</strong> (46.6–58.8%)</span></div><div class="kv"><span>Elo-Adj Diff</span><span class="mono">-0.2%</span></div><div class="kv"><span>Sample · HP</span><span class="mono">101 rep · 10,000 HP <span class="badge badge-warn">Exploratory</span></span></div></a><a class="card c-good" href="rashid_vs_manon.html" style="display:block;color:inherit;text-decoration:none;"><div class="card-title" style="font-size:14px;text-transform:none;"><span>vs. <strong>Manon</strong></span><span class="badge badge-good">⚡ NO OD DP</span></div><div class="kv"><span>Round WR (95% CI)</span><span class="mono"><strong>51.3%</strong> (43.5–58.9%)</span></div><div class="kv"><span>Elo-Adj Diff</span><span class="mono">-4.8%</span></div><div class="kv"><span>Sample · HP</span><span class="mono">65 rep · 10,000 HP <span class="badge badge-warn">Exploratory</span></span></div></a><a class="card c-good" href="rashid_vs_marisa.html" style="display:block;color:inherit;text-decoration:none;"><div class="card-title" style="font-size:14px;text-transform:none;"><span>vs. <strong>Marisa</strong></span><span class="badge badge-warn">⚠ 1F OD ARMOR (214KK)</span></div><div class="kv"><span>Round WR (95% CI)</span><span class="mono"><strong>59.5%</strong> (51.8–66.7%)</span></div><div class="kv"><span>Elo-Adj Diff</span><span class="mono">+6.0%</span></div><div class="kv"><span>Sample · HP</span><span class="mono">70 rep · 10,500 HP <span class="badge badge-warn">Exploratory</span></span></div></a><a class="card c-good" href="rashid_vs_rashid.html" style="display:block;color:inherit;text-decoration:none;"><div class="card-title" style="font-size:14px;text-transform:none;"><span>vs. <strong>Rashid</strong></span><span class="badge badge-danger">⛔ 6F OD DP</span></div><div class="kv"><span>Round WR (95% CI)</span><span class="mono"><strong>45.5%</strong> (37.6–53.6%)</span></div><div class="kv"><span>Elo-Adj Diff</span><span class="mono">-4.1%</span></div><div class="kv"><span>Sample · HP</span><span class="mono">61 rep · 10,000 HP <span class="badge badge-warn">Exploratory</span></span></div></a><a class="card c-good" href="rashid_vs_ryu.html" style="display:block;color:inherit;text-decoration:none;"><div class="card-title" style="font-size:14px;text-transform:none;"><span>vs. <strong>Ryu</strong></span><span class="badge badge-danger">⛔ 6F OD DP</span></div><div class="kv"><span>Round WR (95% CI)</span><span class="mono"><strong>53.1%</strong> (46.6–59.6%)</span></div><div class="kv"><span>Elo-Adj Diff</span><span class="mono">-4.5%</span></div><div class="kv"><span>Sample · HP</span><span class="mono">94 rep · 10,000 HP <span class="badge badge-warn">Exploratory</span></span></div></a><a class="card c-good" href="rashid_vs_sagat.html" style="display:block;color:inherit;text-decoration:none;"><div class="card-title" style="font-size:14px;text-transform:none;"><span>vs. <strong>Sagat</strong></span><span class="badge badge-danger">⛔ 8F OD DP</span></div><div class="kv"><span>Round WR (95% CI)</span><span class="mono"><strong>62.5%</strong> (54.8–69.6%)</span></div><div class="kv"><span>Elo-Adj Diff</span><span class="mono">+1.6%</span></div><div class="kv"><span>Sample · HP</span><span class="mono">64 rep · 10,000 HP <span class="badge badge-warn">Exploratory</span></span></div></a><a class="card c-good" href="rashid_vs_terry.html" style="display:block;color:inherit;text-decoration:none;"><div class="card-title" style="font-size:14px;text-transform:none;"><span>vs. <strong>Terry</strong></span><span class="badge badge-danger">⛔ 6F OD DP</span></div><div class="kv"><span>Round WR (95% CI)</span><span class="mono"><strong>56.4%</strong> (50.3–62.3%)</span></div><div class="kv"><span>Elo-Adj Diff</span><span class="mono">+4.5%</span></div><div class="kv"><span>Sample · HP</span><span class="mono">106 rep · 10,000 HP <span class="badge badge-warn">Exploratory</span></span></div></a><a class="card c-good" href="rashid_vs_yasmine.html" style="display:block;color:inherit;text-decoration:none;"><div class="card-title" style="font-size:14px;text-transform:none;"><span>vs. <strong>Yasmine</strong></span><span class="badge badge-danger">⛔ 6F OD DP</span></div><div class="kv"><span>Round WR (95% CI)</span><span class="mono"><strong>48.3%</strong> (40.3–56.3%)</span></div><div class="kv"><span>Elo-Adj Diff</span><span class="mono">-4.6%</span></div><div class="kv"><span>Sample · HP</span><span class="mono">59 rep · 10,000 HP <span class="badge badge-warn">Exploratory</span></span></div></a><a class="card c-good" href="rashid_vs_zangief.html" style="display:block;color:inherit;text-decoration:none;"><div class="card-title" style="font-size:14px;text-transform:none;"><span>vs. <strong>Zangief</strong></span><span class="badge badge-good">⚡ NO OD DP</span></div><div class="kv"><span>Round WR (95% CI)</span><span class="mono"><strong>59.7%</strong> (51.7–67.3%)</span></div><div class="kv"><span>Elo-Adj Diff</span><span class="mono">+2.9%</span></div><div class="kv"><span>Sample · HP</span><span class="mono">63 rep · 11,000 HP <span class="badge badge-warn">Exploratory</span></span></div></a></div>
+  <div class="footer">
+    <span>Made by <a href="https://x.com/Marshall_Power" target="_blank" rel="noopener noreferrer"><strong>@Marshall_Power</strong></a> · Single Source: SF6FrameData.json + Engine Geometry + 2579 Replays</span>
+    <span>Zero hardcoded frame data</span>
+  </div>
+</div>
+<script>
+(function() {
+  const root = document.documentElement;
+  const body = document.body;
+  const savedTheme = localStorage.getItem('sf6_cs_theme') || 'dark';
+  root.setAttribute('data-theme', savedTheme);
+
+  const savedAud = localStorage.getItem('sf6_cs_audience') || 'elite';
+  body.setAttribute('data-audience', savedAud);
+
+  function setTier(n) {
+    document.querySelectorAll('.tier-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    const panel = document.getElementById('tier-' + n);
+    const btn = document.querySelector('.tab-btn[data-tier="' + n + '"]');
+    if (panel) panel.classList.add('active');
+    if (btn) btn.classList.add('active');
+  }
+
+  function updateControls() {
+    const themeBtn = document.getElementById('theme-toggle');
+    if (themeBtn) {
+      const cur = root.getAttribute('data-theme') || 'dark';
+      themeBtn.textContent = cur === 'dark' ? '☀ Light' : '☾ Dark';
+    }
+    const aud = body.getAttribute('data-audience') || 'elite';
+    document.querySelectorAll('.aud-btn').forEach(b => {
+      b.classList.toggle('active', b.getAttribute('data-aud') === aud);
+    });
+  }
+
+  document.querySelectorAll('.tab-btn').forEach(b => {
+    b.addEventListener('click', () => setTier(b.getAttribute('data-tier')));
+  });
+  document.querySelectorAll('.aud-btn').forEach(b => {
+    b.addEventListener('click', () => {
+      const a = b.getAttribute('data-aud');
+      body.setAttribute('data-audience', a);
+      localStorage.setItem('sf6_cs_audience', a);
+      updateControls();
+    });
+  });
+  const themeBtn = document.getElementById('theme-toggle');
+  if (themeBtn) {
+    themeBtn.addEventListener('click', () => {
+      const next = (root.getAttribute('data-theme') === 'dark') ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('sf6_cs_theme', next);
+      updateControls();
+    });
+  }
+  document.addEventListener('keydown', (e) => {
+    if (e.target && (e.target.tagName === 'SELECT' || e.target.tagName === 'INPUT')) return;
+    if (e.key === '1' || e.key === '2' || e.key === '3') setTier(e.key);
+  });
+
+  const dlBtn = document.getElementById('sf6-tools-download');
+  const dlData = document.getElementById('sf6-tools-slot-json');
+  if (dlBtn && dlData) {
+    dlBtn.addEventListener('click', () => {
+      const fname = dlBtn.getAttribute('data-filename') || 'sf6_tools_matchup_slots.json';
+      const blob = new Blob([dlData.textContent || '{}'], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = fname;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      const prev = dlBtn.textContent;
+      dlBtn.textContent = '✓ Downloaded JSON';
+      setTimeout(() => { dlBtn.textContent = prev; }, 1800);
+    });
+  }
+  updateControls();
+})();
+</script>
+</body>
+</html>
