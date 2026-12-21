@@ -232,7 +232,11 @@ code {
   border-radius: 2px;
   overflow-x: clip;
 }
-@media (max-width: 720px) { .ledger-wrap { overflow-x: auto; } }
+@media (max-width: 720px) {
+  .ledger-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .mu-ledger thead th { position: static; top: auto; }
+  .mu-ledger td, .mu-ledger thead th { padding: 6px 7px; font-size: 12px; }
+}
 .mu-ledger {
   width: 100%;
   border-collapse: collapse;

@@ -232,7 +232,11 @@ code {
   border-radius: 2px;
   overflow-x: clip;
 }
-@media (max-width: 720px) { .ledger-wrap { overflow-x: auto; } }
+@media (max-width: 720px) {
+  .ledger-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .mu-ledger thead th { position: static; top: auto; }
+  .mu-ledger td, .mu-ledger thead th { padding: 6px 7px; font-size: 12px; }
+}
 .mu-ledger {
   width: 100%;
   border-collapse: collapse;
@@ -943,7 +947,7 @@ tr.bucket-row td {
     "online_blocked": true,
     "require_runtime_safety_lua": true
   },
-  "generated_at": "2026-12-21 20:06:47",
+  "generated_at": "2026-12-21 20:24:17",
   "opponent_profile": {
     "player": "HighMR_Ingrid",
     "character": "Ingrid",
