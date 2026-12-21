@@ -6,193 +6,324 @@
 <title>Rashid vs. Alex — SF6 3-Tier Matchup Cheatsheet</title>
 <style>
 :root {
-  --bg: #0b0f17;
-  --surface: #121824;
-  --surface-2: #192233;
-  --border: #243045;
-  --border-hi: #334155;
-  --text: #e5ecf6;
-  --text-strong: #f8fafc;
-  --muted: #94a3b8;
-  /* Max 3 colorblind-safe semantic accents */
-  --accent-good: #38bdf8;       /* Cyan/Blue: Punish / Rashid Advantage (⚡) */
-  --accent-good-bg: rgba(56, 189, 248, 0.13);
-  --accent-danger: #f97316;     /* Warm Coral/Orange: Danger / Opp Plus (⛔) */
-  --accent-danger-bg: rgba(249, 115, 22, 0.15);
-  --warn: #eab308;              /* Amber: Warning / Spaced-Safe (⚠) */
-  --warn-bg: rgba(234, 179, 8, 0.14);
+  /* Japanese CRT / Arcade Service-Manual Charcoal (low-glare, zero neon) */
+  --bg: #131416;
+  --surface: #1a1c1f;
+  --surface-2: #222529;
+  --surface-hover: #272b30;
+  --border: #2c3036;
+  --border-hi: #434952;
+  --text: #d8dce2;
+  --text-strong: #f2f4f7;
+  --muted: #8b929c;
+  /* Max 3 colorblind-safe semantic accents (muted printed-manual ink) */
+  --accent-good: #5ca4cf;       /* Blueprint Steel Blue: Punish / Rashid Advantage */
+  --accent-good-bg: rgba(92, 164, 207, 0.11);
+  --accent-danger: #e06b42;     /* Service-Manual Vermilion: Danger / Opp Plus */
+  --accent-danger-bg: rgba(224, 107, 66, 0.12);
+  --warn: #c79a3b;              /* Archival Ochre: Warning / Spaced-Safe */
+  --warn-bg: rgba(199, 154, 59, 0.12);
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  --font-mono: 'Cascadia Mono', 'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+  --topbar-h: 42px;
 }
 [data-theme="light"] {
-  --bg: #f4f6f9;
-  --surface: #ffffff;
-  --surface-2: #eef2f7;
-  --border: #d5dde8;
-  --border-hi: #b6c3d4;
-  --text: #1e293b;
-  --text-strong: #0f172a;
-  --muted: #475569;
-  --accent-good: #0284c7;
-  --accent-good-bg: rgba(2, 132, 199, 0.10);
-  --accent-danger: #c2410c;
-  --accent-danger-bg: rgba(194, 65, 12, 0.10);
-  --warn: #a16207;
-  --warn-bg: rgba(161, 98, 7, 0.12);
+  /* Warm Archival Newsprint / Laminated Arcade Binder */
+  --bg: #f2ede3;
+  --surface: #faf7f0;
+  --surface-2: #ece5d8;
+  --surface-hover: #e5ddc9;
+  --border: #d4cbb8;
+  --border-hi: #a39780;
+  --text: #22201c;
+  --text-strong: #11100d;
+  --muted: #615b50;
+  --accent-good: #185a82;
+  --accent-good-bg: rgba(24, 90, 130, 0.09);
+  --accent-danger: #b83a14;
+  --accent-danger-bg: rgba(184, 58, 20, 0.09);
+  --warn: #8a600e;
+  --warn-bg: rgba(138, 96, 14, 0.10);
 }
 * { box-sizing: border-box; }
 body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', Roboto, sans-serif;
-  font-size: 14px;
-  line-height: 1.5;
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  line-height: 1.44;
   font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
 }
 a { color: var(--accent-good); text-decoration: none; }
 a:hover { text-decoration: underline; }
+code {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  background: var(--surface-2);
+  padding: 1px 4px;
+  border-radius: 2px;
+}
 
-/* Sticky Topbar */
+/* Sticky Service-Manual Topbar */
 .topbar {
   position: sticky;
   top: 0;
   z-index: 100;
+  min-height: var(--topbar-h);
   background: var(--surface);
   border-bottom: 1px solid var(--border-hi);
-  padding: 8px 16px;
+  padding: 6px 16px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
 }
-.topbar-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.topbar-group { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+.brand-mark {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-strong);
+  padding-right: 8px;
+  margin-right: 4px;
+  border-right: 1px solid var(--border-hi);
+}
 .nav-btn, .tab-btn, .seg-btn {
-  background: var(--surface-2);
+  background: transparent;
   color: var(--text);
   border: 1px solid var(--border-hi);
-  border-radius: 6px;
-  padding: 5px 10px;
+  border-radius: 2px;
+  padding: 4px 9px;
+  font-family: var(--font-sans);
   font-size: 12px;
   font-weight: 700;
+  letter-spacing: 0.01em;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   gap: 5px;
 }
-.nav-btn:hover, .tab-btn:hover, .seg-btn:hover { border-color: var(--accent-good); color: var(--accent-good); text-decoration: none; }
-.tab-btn.active, .seg-btn.active {
-  background: var(--accent-good);
-  color: #0b0f17;
+.nav-btn:hover, .tab-btn:hover, .seg-btn:hover {
+  background: var(--surface-2);
   border-color: var(--accent-good);
+  color: var(--text-strong);
+  text-decoration: none;
 }
-[data-theme="light"] .tab-btn.active, [data-theme="light"] .seg-btn.active { color: #ffffff; }
+.tab-btn.active, .seg-btn.active {
+  background: var(--text-strong);
+  color: var(--bg);
+  border-color: var(--text-strong);
+}
 .quick-select {
   background: var(--surface-2);
-  color: var(--text);
+  color: var(--text-strong);
   border: 1px solid var(--border-hi);
-  border-radius: 6px;
-  padding: 5px 9px;
-  font-size: 12.5px;
+  border-radius: 2px;
+  padding: 4px 8px;
+  font-family: var(--font-sans);
+  font-size: 12px;
   font-weight: 600;
 }
 .search-wrap {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
 .search-input {
   flex: 1;
-  max-width: 380px;
+  max-width: 420px;
   background: var(--surface);
   color: var(--text-strong);
   border: 1px solid var(--border-hi);
-  border-radius: 7px;
-  padding: 7px 11px;
-  font-size: 13px;
+  border-radius: 2px;
+  padding: 6px 10px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
   outline: none;
 }
 .search-input:focus {
   border-color: var(--accent-good);
-  box-shadow: 0 0 0 2px var(--accent-good-bg);
 }
-.search-input::placeholder { color: var(--muted); }
+.search-input::placeholder { color: var(--muted); font-family: var(--font-sans); }
 .kbd {
-  font-family: ui-monospace, Consolas, monospace;
+  font-family: var(--font-mono);
   font-size: 10px;
-  opacity: 0.75;
-  padding: 0 4px;
-  border-radius: 3px;
+  opacity: 0.78;
+  padding: 0 3px;
+  border-radius: 2px;
   border: 1px solid currentColor;
 }
 
 .wrap { max-width: 1240px; margin: 0 auto; padding: 14px 16px 40px; }
 
-/* Hero */
+/* Archival Spec Sheet Header (Hero) */
 .hero {
   background: var(--surface);
-  border: 1px solid var(--border-hi);
-  border-left: 4px solid var(--accent-good);
-  border-radius: 10px;
-  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-bottom: 2px solid var(--border-hi);
+  border-radius: 2px;
+  padding: 12px 16px;
   margin-bottom: 14px;
 }
-.hero-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
-.hero h1 { margin: 0; font-size: 22px; font-weight: 800; color: var(--text-strong); letter-spacing: -0.3px; }
+.hero-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 14px; }
+.hero h1 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--text-strong);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
 .hero h1 .r { color: var(--accent-good); }
-.hero h1 .vs { color: var(--muted); font-weight: 500; font-size: 16px; margin: 0 5px; }
+.hero h1 .vs { color: var(--muted); font-weight: 600; font-size: 13px; margin: 0 6px; text-transform: lowercase; }
 .hero h1 .o { color: var(--accent-danger); }
-.hero-badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.hero-badges { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
 
+/* Status Tags: reserve bordered tags strictly for reversal status & hard frame/trap states */
 .badge {
   display: inline-block;
+  font-family: var(--font-mono);
   font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.35px;
-  padding: 2.5px 8px;
-  border-radius: 5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  padding: 1.5px 6px;
+  border-radius: 2px;
   text-transform: uppercase;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
-.badge-danger { background: var(--accent-danger-bg); color: var(--accent-danger); border: 1px solid var(--accent-danger); }
-.badge-good { background: var(--accent-good-bg); color: var(--accent-good); border: 1px solid var(--accent-good); }
-.badge-warn { background: var(--warn-bg); color: var(--warn); border: 1px solid var(--warn); }
-.badge-neutral { background: var(--surface-2); color: var(--muted); border: 1px solid var(--border-hi); }
+.badge-good { background: var(--accent-good-bg); color: var(--accent-good); border: none; }
+.badge-danger { background: var(--accent-danger-bg); color: var(--accent-danger); border: none; }
+.badge-warn { background: var(--warn-bg); color: var(--warn); border: none; }
+.badge-neutral { background: transparent; color: var(--muted); border: none; padding: 1px 0; }
+.badge-rev { border: 1px solid currentColor; padding: 2px 7px; font-weight: 800; }
+.badge-hard { border: 1px solid currentColor; padding: 1.5px 6px; font-weight: 800; }
 
-.stats-strip { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+.stats-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-top: 9px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--muted);
+}
 .stat-pill {
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 4px 9px;
-  font-size: 12px;
-  color: var(--text);
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
-.stat-pill strong { color: var(--text-strong); }
+.stat-pill strong { color: var(--text-strong); font-weight: 700; }
+
+/* Matchup Hub Ledger Table */
+.ledger-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  overflow-x: clip;
+}
+@media (max-width: 720px) { .ledger-wrap { overflow-x: auto; } }
+.mu-ledger {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.mu-ledger thead th {
+  position: sticky;
+  top: var(--topbar-h);
+  z-index: 20;
+  background: var(--surface-2);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--border-hi);
+  white-space: nowrap;
+}
+.mu-ledger tbody tr.mu-row {
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+}
+.mu-ledger tbody tr.mu-row:last-child { border-bottom: none; }
+.mu-ledger tbody tr.mu-row:hover { background: var(--surface-hover); }
+.mu-ledger td {
+  padding: 6px 10px;
+  vertical-align: middle;
+  border-bottom: none;
+}
+.mu-char-link {
+  font-weight: 800;
+  color: var(--text-strong);
+  font-size: 13.5px;
+}
+.mu-ledger tbody tr.mu-row:hover .mu-char-link { color: var(--accent-good); text-decoration: underline; }
+.mu-arch {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 400;
+  line-height: 1.25;
+}
+.num-col { text-align: right; font-family: var(--font-mono); white-space: nowrap; }
+.wr-main { font-weight: 800; color: var(--text-strong); }
+.wr-ci { color: var(--muted); font-size: 11.5px; margin-left: 4px; }
+.elo-pos { color: var(--accent-good); font-weight: 700; }
+.elo-neg { color: var(--accent-danger); font-weight: 700; }
+.elo-flat { color: var(--muted); }
+.exp-mark {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--warn);
+  margin-left: 5px;
+  text-transform: uppercase;
+}
 
 /* Tier Panels */
 .tier-panel { display: none; }
 .tier-panel.active { display: block; }
 
-/* Tier 1 VS-Screen Typography (16px-18px scannable in <=10s) */
-#tier-1 { font-size: 16px; }
+/* Tier 1 VS-Screen — Laminated Arcade Cabinet Sticker (1080p/2nd-monitor distance) */
+#tier-1 { font-size: 15.5px; }
+#tier-1 #vs-general-gameplan {
+  border-left: 3px solid var(--accent-good);
+  padding: 10px 14px;
+  margin-bottom: 10px;
+}
+#tier-1 #vs-round-start {
+  padding: 8px 14px;
+  margin-bottom: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
 #tier-1 .trigger-card {
   background: var(--surface);
-  border: 2px solid var(--accent-good);
-  border-radius: 10px;
-  padding: 14px 16px;
-  margin-bottom: 14px;
+  border: 1.5px solid var(--border-hi);
+  border-radius: 2px;
+  padding: 11px 14px;
+  margin-bottom: 10px;
 }
-#tier-1 .trigger-list { list-style: none; margin: 8px 0 0 0; padding: 0; display: grid; gap: 8px; }
+#tier-1 .trigger-list { list-style: none; margin: 6px 0 0 0; padding: 0; display: grid; gap: 6px; }
 #tier-1 .trigger-list li {
   background: var(--surface-2);
   border-left: 4px solid var(--accent-good);
-  border-radius: 6px;
-  padding: 9px 12px;
+  border-radius: 0;
+  padding: 8px 12px;
   font-size: 17px;
-  line-height: 1.35;
+  line-height: 1.32;
 }
 #tier-1 .trigger-if { font-weight: 800; color: var(--accent-danger); }
 #tier-1 .trigger-then { font-weight: 700; color: var(--text-strong); }
@@ -201,107 +332,212 @@ a:hover { text-decoration: underline; }
 body[data-audience="elite"] .ranked-only { display: none; }
 .ranked-only {
   margin-top: 6px;
-  padding: 6px 9px;
+  padding: 6px 10px;
   border-left: 3px solid var(--warn);
   background: var(--warn-bg);
-  border-radius: 4px;
   font-size: 12.5px;
 }
 
-/* Section Headers */
+/* Editorial / Ledger Section Headers */
 .sec-head {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  margin: 18px 0 10px 0;
-  padding-bottom: 6px;
+  align-items: baseline;
+  gap: 6px 10px;
+  margin: 22px 0 8px 0;
+  padding-bottom: 5px;
   border-bottom: 1.5px solid var(--border-hi);
 }
 .sec-num {
-  background: var(--surface-2);
+  font-family: var(--font-mono);
+  background: transparent;
   color: var(--accent-good);
-  border: 1px solid var(--accent-good);
-  font-weight: 900;
-  font-size: 11px;
-  padding: 2px 7px;
-  border-radius: 4px;
+  border: none;
+  font-weight: 800;
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0;
 }
-.sec-head h2 { margin: 0; font-size: 15.5px; font-weight: 800; color: var(--text-strong); }
-.sec-sub { margin-left: auto; font-size: 12px; color: var(--muted); }
+.sec-head h2 {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--text-strong);
+  letter-spacing: 0.01em;
+}
+.sec-sub {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+}
 
-/* Grids & Cards */
-.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+/* Grids & Ledger Panels (zero border-top: 3px card-soup) */
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 @media (max-width: 860px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
 
 .card {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 12px 14px;
+  border-radius: 2px;
+  padding: 10px 13px;
   min-width: 0;
 }
-.card.c-good { border-top: 3px solid var(--accent-good); }
-.card.c-danger { border-top: 3px solid var(--accent-danger); }
-.card.c-warn { border-top: 3px solid var(--warn); }
+.card.c-good, .card.c-danger, .card.c-warn { border-top: 1px solid var(--border); }
+.card.callout-good { border-left: 3px solid var(--accent-good); }
+.card.callout-danger { border-left: 3px solid var(--accent-danger); }
+.card.callout-warn { border-left: 3px solid var(--warn); }
 
 .card-title {
-  font-size: 12px;
+  font-family: var(--font-mono);
+  font-size: 11px;
   font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
-  color: var(--text-strong);
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  padding-bottom: 5px;
   margin-bottom: 8px;
+  border-bottom: 1px solid var(--border);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 6px;
+  gap: 8px;
 }
-.card ul { margin: 4px 0 0 0; padding-left: 17px; }
-.card li { margin-bottom: 5px; }
+.card-title strong, .card-title > span:first-child { color: var(--text-strong); }
+.card ul { margin: 4px 0 0 0; padding-left: 16px; }
+.card li { margin-bottom: 4px; }
 .card p { margin: 0 0 6px 0; }
-.kv { display: flex; justify-content: space-between; gap: 8px; padding: 4px 0; border-bottom: 1px dashed var(--border); font-size: 13px; }
+.kv {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 12.5px;
+}
 .kv:last-child { border-bottom: none; }
-.mono { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; font-size: 12px; font-variant-numeric: tabular-nums; }
-.plus { color: var(--accent-danger); font-weight: 800; font-family: ui-monospace, Consolas, monospace; }
-.minus { color: var(--accent-good); font-weight: 800; font-family: ui-monospace, Consolas, monospace; }
+.mono { font-family: var(--font-mono); font-size: 12px; font-variant-numeric: tabular-nums; }
+.plus {
+  color: var(--accent-danger);
+  font-weight: 800;
+  font-family: var(--font-mono);
+  background: var(--accent-danger-bg);
+  padding: 0 4px;
+  border-radius: 2px;
+}
+.minus {
+  color: var(--accent-good);
+  font-weight: 800;
+  font-family: var(--font-mono);
+  background: var(--accent-good-bg);
+  padding: 0 4px;
+  border-radius: 2px;
+}
 .warn-txt { color: var(--warn); font-weight: 700; }
 
+/* Combo Ledger Entries (index.html Tab 2) */
+.combo-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.combo-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.combo-title {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--text-strong);
+}
+.combo-route {
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--text-strong);
+  background: var(--surface-2);
+  border-left: 3px solid var(--accent-good);
+  padding: 7px 10px;
+  margin: 0;
+  word-break: break-word;
+}
+.combo-card.c-danger .combo-route { border-left-color: var(--accent-danger); }
+.combo-card.c-warn .combo-route { border-left-color: var(--warn); }
+.combo-when {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+.combo-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px 12px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.combo-meta strong { color: var(--text-strong); }
+.combo-fd {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+}
+
 /* Tables */
-.table-wrap { overflow-x: auto; }
-table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+.table-wrap { overflow-x: auto; padding: 0; }
+table { width: 100%; border-collapse: collapse; font-size: 12.5px; font-variant-numeric: tabular-nums; }
 th {
   text-align: left;
   background: var(--surface-2);
   color: var(--muted);
-  font-size: 11px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
   font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
-  padding: 7px 8px;
+  letter-spacing: 0.06em;
+  padding: 6px 9px;
   border-bottom: 1px solid var(--border-hi);
 }
-td { padding: 6px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
-tr.bucket-row td { background: var(--surface-2); font-weight: 800; color: var(--text-strong); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.4px; }
+td { padding: 5px 9px; border-bottom: 1px solid var(--border); vertical-align: top; }
+tbody tr:last-child td { border-bottom: none; }
+tr.bucket-row td {
+  background: var(--surface-2);
+  font-family: var(--font-mono);
+  font-weight: 800;
+  color: var(--text-strong);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 5px 9px;
+}
 
 /* Common 0-100% Scale Horizontal Bars */
-.bar-row { display: grid; grid-template-columns: minmax(120px, 168px) 1fr 48px; align-items: center; gap: 8px; margin-bottom: 6px; font-size: 12px; }
+.bar-row { display: grid; grid-template-columns: minmax(115px, 164px) 1fr 48px; align-items: center; gap: 8px; margin-bottom: 5px; font-size: 12px; }
 .bar-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.bar-track { background: var(--surface-2); height: 9px; border-radius: 4px; overflow: hidden; border: 1px solid var(--border); }
-.bar-fill { height: 100%; border-radius: 3px; background: var(--accent-good); }
+.bar-track { background: var(--surface-2); height: 8px; border-radius: 1px; overflow: hidden; border: 1px solid var(--border); }
+.bar-fill { height: 100%; border-radius: 0; background: var(--accent-good); }
 .bar-fill.danger { background: var(--accent-danger); }
 .bar-fill.warn { background: var(--warn); }
-.bar-val { text-align: right; font-weight: 700; font-family: ui-monospace, Consolas, monospace; font-variant-numeric: tabular-nums; }
-.bar-sub { font-size: 11px; color: var(--muted); margin-top: 6px; }
+.bar-val { text-align: right; font-weight: 700; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.bar-sub { font-size: 11px; color: var(--muted); margin-top: 6px; font-family: var(--font-mono); }
 
-.chip-list { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
+/* Borderless Inline Ledger Tokens */
+.chip-list { display: flex; flex-wrap: wrap; gap: 4px 6px; margin-top: 4px; }
 .chip {
   background: var(--surface-2);
-  border: 1px solid var(--border-hi);
-  border-radius: 5px;
-  padding: 3px 7px;
-  font-size: 12px;
+  border: none;
+  border-radius: 2px;
+  padding: 2px 7px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
   color: var(--text);
 }
 
@@ -316,13 +552,14 @@ tr.bucket-row td { background: var(--surface-2); font-weight: 800; color: var(--
   gap: 6px;
   cursor: pointer;
   list-style: none;
-  font-size: 12px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
   font-weight: 700;
   color: var(--muted);
   background: var(--surface-2);
-  border: 1px solid var(--border-hi);
-  border-radius: 6px;
-  padding: 4px 9px;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  padding: 3px 8px;
   user-select: none;
 }
 .ruler-help > summary::-webkit-details-marker { display: none; }
@@ -331,85 +568,83 @@ tr.bucket-row td { background: var(--surface-2); font-weight: 800; color: var(--
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
+  width: 15px;
+  height: 15px;
+  border-radius: 2px;
   background: var(--accent-good-bg);
   color: var(--accent-good);
   font-size: 11px;
   font-weight: 800;
 }
 .ruler-help-body {
-  margin-top: 7px;
-  padding: 8px 11px;
+  margin-top: 6px;
+  padding: 7px 10px;
   background: var(--surface-2);
-  border: 1px solid var(--border-hi);
   border-left: 3px solid var(--accent-good);
-  border-radius: 6px;
-  font-size: 12.5px;
+  font-size: 12px;
   color: var(--text);
 }
-.ruler-help-body ul { margin: 0; padding-left: 17px; }
-.ruler-help-body li { margin-bottom: 4px; }
+.ruler-help-body ul { margin: 0; padding-left: 16px; }
+.ruler-help-body li { margin-bottom: 3px; }
 .ruler-help-body li:last-child { margin-bottom: 0; }
 
-/* Coaching Pillar Additions (External Focus Cue, 3-Slot Drill, Export Button) */
+/* Callouts & Training Drill Slots */
 .cue-box {
   margin-top: 8px;
   padding: 7px 10px;
   border-left: 3px solid var(--accent-good);
   background: var(--accent-good-bg);
-  border-radius: 5px;
   font-size: 12.5px;
 }
 .dont-box {
-  margin-top: 9px;
-  padding: 8px 10px;
+  margin-top: 8px;
+  padding: 7px 10px;
   border-left: 3px solid var(--accent-danger);
   background: var(--accent-danger-bg);
-  border-radius: 5px;
   font-size: 12.5px;
 }
-.dont-box ul { margin: 4px 0 0 0; padding-left: 17px; }
+.dont-box ul { margin: 4px 0 0 0; padding-left: 16px; }
 .dont-box li { margin-bottom: 3px; }
 .slot-card {
   background: var(--surface-2);
-  border: 1px solid var(--border-hi);
-  border-radius: 7px;
-  padding: 9px 11px;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  padding: 8px 10px;
 }
 .slot-head {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 6px;
-  font-size: 12.5px;
+  font-family: var(--font-mono);
+  font-size: 12px;
   font-weight: 800;
   color: var(--text-strong);
-  margin-bottom: 4px;
+  margin-bottom: 3px;
 }
 .export-btn {
-  background: var(--accent-good);
-  color: #0b0f17;
-  border: 1px solid var(--accent-good);
-  border-radius: 6px;
-  padding: 6px 11px;
-  font-size: 12px;
+  background: var(--text-strong);
+  color: var(--bg);
+  border: 1px solid var(--text-strong);
+  border-radius: 2px;
+  padding: 4px 10px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
   font-weight: 800;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   gap: 5px;
 }
-[data-theme="light"] .export-btn { color: #ffffff; }
-.export-btn:hover { opacity: 0.9; }
+.export-btn:hover { opacity: 0.88; }
 .sub-note { font-size: 11.5px; color: var(--muted); margin-top: 6px; }
 
 .footer {
-  margin-top: 24px;
-  padding-top: 10px;
-  border-top: 1px solid var(--border);
-  font-size: 11.5px;
+  margin-top: 22px;
+  padding-top: 9px;
+  border-top: 1px solid var(--border-hi);
+  font-family: var(--font-mono);
+  font-size: 11px;
   color: var(--muted);
   display: flex;
   justify-content: space-between;
@@ -420,8 +655,9 @@ tr.bucket-row td { background: var(--surface-2); font-weight: 800; color: var(--
 @media print {
   .topbar { display: none !important; }
   .tier-panel { display: block !important; page-break-inside: avoid; }
-  body { background: #fff !important; color: #0f172a !important; font-size: 11.5px; }
-  .card, .hero { background: #fff !important; border-color: #cbd5e1 !important; break-inside: avoid; }
+  body { background: #fff !important; color: #111 !important; font-size: 11px; }
+  .card, .hero, .ledger-wrap { background: #fff !important; border-color: #bbb !important; break-inside: avoid; }
+  .mu-ledger thead th { position: static !important; }
 }
 </style>
 </head>
@@ -430,7 +666,7 @@ tr.bucket-row td { background: var(--surface-2); font-weight: 800; color: var(--
   <div class="topbar-group">
     <a class="nav-btn" href="index.html">← All 32 Matchups</a>
     <select class="quick-select" aria-label="Switch Matchup" onchange="if(this.value) location.href=this.value;">
-      <option value="index.html">⚡ Roster Hub (All 32)</option><option value="rashid_vs_aki.html">vs. A.K.I.</option><option value="rashid_vs_akuma.html">vs. Akuma</option><option value="rashid_vs_alex.html" selected>vs. Alex</option><option value="rashid_vs_arjun.html">vs. Arjun</option><option value="rashid_vs_blanka.html">vs. Blanka</option><option value="rashid_vs_c_viper.html">vs. C.Viper</option><option value="rashid_vs_cammy.html">vs. Cammy</option><option value="rashid_vs_chun_li.html">vs. Chun-Li</option><option value="rashid_vs_dee_jay.html">vs. Dee Jay</option><option value="rashid_vs_dhalsim.html">vs. Dhalsim</option><option value="rashid_vs_e_honda.html">vs. E.Honda</option><option value="rashid_vs_ed.html">vs. Ed</option><option value="rashid_vs_elena.html">vs. Elena</option><option value="rashid_vs_guile.html">vs. Guile</option><option value="rashid_vs_ingrid.html">vs. Ingrid</option><option value="rashid_vs_jp.html">vs. JP</option><option value="rashid_vs_jamie.html">vs. Jamie</option><option value="rashid_vs_juri.html">vs. Juri</option><option value="rashid_vs_ken.html">vs. Ken</option><option value="rashid_vs_kimberly.html">vs. Kimberly</option><option value="rashid_vs_lily.html">vs. Lily</option><option value="rashid_vs_luke.html">vs. Luke</option><option value="rashid_vs_m_bison.html">vs. M.Bison</option><option value="rashid_vs_mai.html">vs. Mai</option><option value="rashid_vs_manon.html">vs. Manon</option><option value="rashid_vs_marisa.html">vs. Marisa</option><option value="rashid_vs_rashid.html">vs. Rashid</option><option value="rashid_vs_ryu.html">vs. Ryu</option><option value="rashid_vs_sagat.html">vs. Sagat</option><option value="rashid_vs_terry.html">vs. Terry</option><option value="rashid_vs_yasmine.html">vs. Yasmine</option><option value="rashid_vs_zangief.html">vs. Zangief</option>
+      <option value="index.html">Roster Hub (All 32)</option><option value="rashid_vs_aki.html">vs. A.K.I.</option><option value="rashid_vs_akuma.html">vs. Akuma</option><option value="rashid_vs_alex.html" selected>vs. Alex</option><option value="rashid_vs_arjun.html">vs. Arjun</option><option value="rashid_vs_blanka.html">vs. Blanka</option><option value="rashid_vs_c_viper.html">vs. C.Viper</option><option value="rashid_vs_cammy.html">vs. Cammy</option><option value="rashid_vs_chun_li.html">vs. Chun-Li</option><option value="rashid_vs_dee_jay.html">vs. Dee Jay</option><option value="rashid_vs_dhalsim.html">vs. Dhalsim</option><option value="rashid_vs_e_honda.html">vs. E.Honda</option><option value="rashid_vs_ed.html">vs. Ed</option><option value="rashid_vs_elena.html">vs. Elena</option><option value="rashid_vs_guile.html">vs. Guile</option><option value="rashid_vs_ingrid.html">vs. Ingrid</option><option value="rashid_vs_jp.html">vs. JP</option><option value="rashid_vs_jamie.html">vs. Jamie</option><option value="rashid_vs_juri.html">vs. Juri</option><option value="rashid_vs_ken.html">vs. Ken</option><option value="rashid_vs_kimberly.html">vs. Kimberly</option><option value="rashid_vs_lily.html">vs. Lily</option><option value="rashid_vs_luke.html">vs. Luke</option><option value="rashid_vs_m_bison.html">vs. M.Bison</option><option value="rashid_vs_mai.html">vs. Mai</option><option value="rashid_vs_manon.html">vs. Manon</option><option value="rashid_vs_marisa.html">vs. Marisa</option><option value="rashid_vs_rashid.html">vs. Rashid</option><option value="rashid_vs_ryu.html">vs. Ryu</option><option value="rashid_vs_sagat.html">vs. Sagat</option><option value="rashid_vs_terry.html">vs. Terry</option><option value="rashid_vs_yasmine.html">vs. Yasmine</option><option value="rashid_vs_zangief.html">vs. Zangief</option>
     </select>
   </div>
   <div class="topbar-group" role="tablist" aria-label="Cheatsheet Tiers">
@@ -451,11 +687,11 @@ tr.bucket-row td { background: var(--surface-2); font-weight: 800; color: var(--
     <div class="hero-top">
       <h1><span class="r">RASHID</span><span class="vs">vs.</span><span class="o">ALEX</span></h1>
       <div class="hero-badges">
-        <span class="badge badge-good">⚡ NO OD DP</span>
+        <span class="badge badge-good badge-rev">⚡ NO OD DP</span>
         <span class="badge badge-good">WR: 61.3% (95% CI 53.3–68.8%)</span>
         <span class="badge badge-neutral">Elo-adj: +5.0% (exp 56.3%)</span>
         <span class="badge badge-neutral">61 Replays · 150 Rounds</span>
-        <span class="badge badge-warn" title="Fewer than 300 independent replays — treat WR as exploratory">⚠ Exploratory (n&lt;300)</span>
+        <span class="badge badge-warn" title="Fewer than 300 independent replays — treat WR as exploratory">Exploratory (n&lt;300)</span>
       </div>
     </div>
     <div class="stats-strip">
@@ -468,33 +704,33 @@ tr.bucket-row td { background: var(--surface-2); font-weight: 800; color: var(--
 
   <!-- TIER 1: VS SCREEN (<=40w core triggers, full General Gameplan + round start, NO raw engine units) -->
   <section id="tier-1" class="tier-panel active" aria-label="VS Screen Brief">
-    <div class="card c-good" id="vs-general-gameplan" style="margin-bottom:12px;"><div class="card-title"><span>⚡ Rashid General Gameplan</span><span class="badge badge-warn">Midrange Footsies &amp; Burst Pressure</span></div><p style="margin:0;font-size:15px;font-weight:600;color:var(--text-strong);line-height:1.45;">Alex retreats into Prowler Stance (2PP) and heavy armored/charged pokes to bait reckless approaches. Walk him toward the corner, check low-profile Prowler with 5LK / L-M Eagle Spike, anti-air Air Stampede cleanly with 2MP, and bully his zero-OD-DP wakeup.</p></div>
-    <div class="card c-good" id="vs-round-start" style="margin-bottom:12px;">
-      <div class="card-title">⚡ Round-Start Tendencies</div>
+    <div class="card callout-good" id="vs-general-gameplan"><div class="card-title"><span>Rashid General Gameplan</span><span class="badge badge-warn">Midrange Footsies &amp; Burst Pressure</span></div><p style="margin:0;font-size:15px;font-weight:600;color:var(--text-strong);line-height:1.42;">Alex retreats into Prowler Stance (2PP) and heavy armored/charged pokes to bait reckless approaches. Walk him toward the corner, check low-profile Prowler with 5LK / L-M Eagle Spike, anti-air Air Stampede cleanly with 2MP, and bully his zero-OD-DP wakeup.</p></div>
+    <div class="card" id="vs-round-start">
+      <div class="card-title">Round-Start Tendencies</div>
       <div class="grid-2" style="gap:6px 14px;font-size:13.5px;">
         <div><strong>Alex Opens:</strong> <strong>Prowler Stance</strong> (30.7%) · <strong>Raw Drive Rush</strong> (11.0%) · <strong>5LK</strong> (7.1%)</div>
         <div><strong>Rashid Opens:</strong> <strong>Raw Drive Rush</strong> (20.3%) · <strong>Whirlwindshot Od</strong> (11.4%) · <strong>Backdash</strong> (10.6%)</div>
       </div>
     </div>
     <div class="trigger-card">
-      <div class="card-title">⚡ Core 3 Matchup Triggers <span class="badge badge-good">37w</span></div>
+      <div class="card-title"><span>Core 3 Matchup Triggers</span> <span class="badge badge-neutral">37w</span></div>
       <ul id="vs-core-triggers" class="trigger-list"><li><span class="trigger-if">⛔ If Prowler Stance (2PP)</span> → <span class="trigger-then">⚡ check low-profile with 5LK or L/M Eagle Spike.</span></li><li><span class="trigger-if">⛔ If Air Stampede (2PP&gt;5MK)</span> → <span class="trigger-then">⚡ anti-air with 2MP xx M Spike; jump 63214P grab reads.</span></li><li><span class="trigger-if">⛔ If knockdown oki</span> → <span class="trigger-then">⚡ no OD DP — loop meaties; safejump SA1.</span></li></ul>
     </div>
     <div class="grid-2">
-      <div class="card c-warn">
-        <div class="card-title">⛔ Turn Rule (Plus oB)</div>
-        <div id="plus-on-block-chips" class="chip-list"><span class="chip" title="Maintains the low profile from the initial stance on frames 1-6 (up to frame 16 when button is held) and also retains Crouch state on frames 1-14 (up to frame…">⛔ Heavy Lariat <span class="mono" style="color:var(--muted);">(2PP&gt;5HP)</span> <span class="plus">3(5)</span></span><span class="chip" title="Immediately loses low profile state and exits Prowler Stance (but retains Crouch status until airborne on frame 9)">⛔ Air Stampede <span class="mono" style="color:var(--muted);">(2PP&gt;5MK)</span> <span class="plus">+2</span></span><span class="chip" title="Puts opponent into a standing back turned state on hit">⛔ HP Flash Chop <span class="mono" style="color:var(--muted);">(236HP)</span> <span class="plus">+2</span></span></div>
+      <div class="card callout-warn">
+        <div class="card-title">Turn Rule (Plus oB)</div>
+        <div id="plus-on-block-chips" class="chip-list"><span class="chip" title="Maintains the low profile from the initial stance on frames 1-6 (up to frame 16 when button is held) and also retains Crouch state on frames 1-14 (up to frame…">Heavy Lariat <span class="mono" style="color:var(--muted);">(2PP&gt;5HP)</span> <span class="plus">3(5)</span></span><span class="chip" title="Immediately loses low profile state and exits Prowler Stance (but retains Crouch status until airborne on frame 9)">Air Stampede <span class="mono" style="color:var(--muted);">(2PP&gt;5MK)</span> <span class="plus">+2</span></span><span class="chip" title="Puts opponent into a standing back turned state on hit">HP Flash Chop <span class="mono" style="color:var(--muted);">(236HP)</span> <span class="plus">+2</span></span></div>
       </div>
-      <div class="card c-danger">
-        <div class="card-title">⛔ Reversal &amp; Modern Alert <span class="badge badge-good">⚡ NO OD DP</span></div>
-        <p style="margin:0;font-size:15px;">Modern SA1 (9f) checks 236K/Ysaar</p>
+      <div class="card callout-danger">
+        <div class="card-title"><span>Reversal &amp; Modern Alert</span> <span class="badge badge-good badge-rev">⚡ NO OD DP</span></div>
+        <p style="margin:0;font-size:15px;font-weight:600;color:var(--text-strong);">Modern SA1 (9f) checks 236K/Ysaar</p>
       </div>
     </div>
   </section>
 
   <!-- TIER 2: BETWEEN GAMES -->
   <section id="tier-2" class="tier-panel" aria-label="Between Games Adjustments">
-    <div class="sec-head"><span class="sec-num">PLAYSTYLE</span><h2>Empirical Playstyle &amp; Winning Telemetry vs. Alex</h2><span class="sec-sub">60-FPS Replay Fingerprint (61 replays · 150 rounds · Ranks 1–32)</span></div><div class="grid-2"><div class="card c-good"><div class="card-title">📈 Winning Rashid Telemetry</div><p style="margin:0;font-size:13.3px;">Top-impact Rashid tools: <strong>5MP</strong> (+780 — <span style="color:var(--muted);">46% pressure/frame trap, 19% close neutral, 13% post-DR</span>); <strong>Whirlwind Shot</strong> (+618 — <span style="color:var(--muted);">52% far zoning, 22% midrange zoning, 17% oki meaty</span>) · Alex cornered <strong>+20.1%</strong> more in Rashid wins (36.6% vs 16.5%) · Full-round Walk-Fwd: <strong>4.8%</strong> in Wins vs <strong>3.2%</strong> in Losses (+1.5%).</p><div class="sub-note" style="margin-top:6px;"><em>Correlation note:</em> Full-round Walk-Fwd &amp; corner share reflect winning-state pressure as well as neutral style — not a rule to blindly hold forward.</div></div><div class="card c-warn"><div class="card-title"><span>⚠ How Alex Empirically Plays</span><span class="badge badge-warn">Midrange Footsies &amp; Burst Pressure</span></div><div class="chip-list"><span class="chip">Walk-Back: <strong>6.0%</strong> <span class="minus">#27</span></span><span class="chip">Walk-Fwd: <strong>2.2%</strong> <span class="minus">#32</span></span><span class="chip">Retreat Ratio: <strong>72.8%</strong></span><span class="chip">Avg Range: <strong>1.58 sq</strong> <span class="minus">#27</span></span><span class="chip">Raw DR: <strong>1.29/rnd</strong> <span style="color:var(--muted);">#14</span></span><span class="chip">Fwd Jumps: <strong>0.92/rnd</strong> <span style="color:var(--muted);">#24</span></span><span class="chip">Whiff-Punishes: <strong>0.48/rnd</strong> (5.5% <span class="minus">#31</span>)</span><span class="chip">Poke Volume: <strong>16.26/rnd</strong> <span class="plus">#1</span></span></div><div class="sub-note">Ranks are #1 (highest) to #32 (lowest) across all SF6 matchups vs. Classic Rashid.</div></div></div>
+    <div class="sec-head"><span class="sec-num">PLAYSTYLE</span><h2>Empirical Playstyle &amp; Winning Telemetry vs. Alex</h2><span class="sec-sub">60-FPS Replay Fingerprint (61 replays · 150 rounds · Ranks 1–32)</span></div><div class="grid-2"><div class="card"><div class="card-title">Winning Rashid Telemetry</div><p style="margin:0;font-size:13px;">Top-impact Rashid tools: <strong>5MP</strong> (+780 — <span style="color:var(--muted);">46% pressure/frame trap, 19% close neutral, 13% post-DR</span>); <strong>Whirlwind Shot</strong> (+618 — <span style="color:var(--muted);">52% far zoning, 22% midrange zoning, 17% oki meaty</span>) · Alex cornered <strong>+20.1%</strong> more in Rashid wins (36.6% vs 16.5%) · Full-round Walk-Fwd: <strong>4.8%</strong> in Wins vs <strong>3.2%</strong> in Losses (+1.5%).</p><div class="sub-note" style="margin-top:6px;"><em>Correlation note:</em> Full-round Walk-Fwd &amp; corner share reflect winning-state pressure as well as neutral style — not a rule to blindly hold forward.</div></div><div class="card"><div class="card-title"><span>How Alex Empirically Plays</span><span class="badge badge-warn">Midrange Footsies &amp; Burst Pressure</span></div><div class="chip-list"><span class="chip">Walk-Back: <strong>6.0%</strong> <span class="minus">#27</span></span><span class="chip">Walk-Fwd: <strong>2.2%</strong> <span class="minus">#32</span></span><span class="chip">Retreat Ratio: <strong>72.8%</strong></span><span class="chip">Avg Range: <strong>1.58 sq</strong> <span class="minus">#27</span></span><span class="chip">Raw DR: <strong>1.29/rnd</strong> <span style="color:var(--muted);">#14</span></span><span class="chip">Fwd Jumps: <strong>0.92/rnd</strong> <span style="color:var(--muted);">#24</span></span><span class="chip">Whiff-Punishes: <strong>0.48/rnd</strong> (5.5% <span class="minus">#31</span>)</span><span class="chip">Poke Volume: <strong>16.26/rnd</strong> <span class="plus">#1</span></span></div><div class="sub-note">Ranks are #1 (highest) to #32 (lowest) across all SF6 matchups vs. Classic Rashid.</div></div></div>
 
     <div class="sec-head">
       <span class="sec-num">KIT &amp; GIMMICKS</span>
@@ -502,13 +738,13 @@ tr.bucket-row td { background: var(--surface-2); font-weight: 800; color: var(--
       <span class="sec-sub">Plain-English kit guide + canonical SF6FrameData.json reversals</span>
     </div>
     <div class="grid-2">
-      <div class="card c-warn">
-        <div class="card-title">⚠ What Alex&#x27;s Kit Does (Plain English)</div>
+      <div class="card">
+        <div class="card-title">What Alex&#x27;s Kit Does (Plain English)</div>
         <ul><li>Prowler Stance (2PP): Low-profile stance (cannot block, DI, or Super; Counter-Hit state) leading into Air Stampede overhead stomp (2PP&gt;5MK), Charged Heavy Lariat (2PP&gt;5HP, 2 hits armor), or command throw.</li><li>Power Bomb (63214P): Close-range unblockable command throw (plus OD Power Drop / Sledgecross follow-ups) with massive whiff recovery.</li><li>Drive-Shredding Charged Heavies: Charged 5HP and 5HK are plus on block and eat huge Drive gauge.</li></ul>
-        <div class="dont-box"><strong>⛔ Don&#x27;t Do This (Matchup Traps):</strong><ul><li>Don&#x27;t check Prowler Stance (2PP) with 5LP or 6MP — he low-profiles them; use 5LK, 2LP, or L/M Eagle Spike.</li><li>Don&#x27;t blind-Parry Air Stampede (2PP&gt;5MK) — short feints recover fast; anti-air it cleanly instead.</li><li>Don&#x27;t hold charged 236K inside stomp range where Prowler &gt; Air Stampede punishes it.</li></ul></div>
+        <div class="dont-box"><strong>Don&#x27;t Do This (Matchup Traps):</strong><ul><li>Don&#x27;t check Prowler Stance (2PP) with 5LP or 6MP — he low-profiles them; use 5LK, 2LP, or L/M Eagle Spike.</li><li>Don&#x27;t blind-Parry Air Stampede (2PP&gt;5MK) — short feints recover fast; anti-air it cleanly instead.</li><li>Don&#x27;t hold charged 236K inside stomp range where Prowler &gt; Air Stampede punishes it.</li></ul></div>
       </div>
-      <div class="card c-danger">
-        <div class="card-title">⛔ Reversal, Oki &amp; Post-Throw Protocol <span class="badge badge-good">⚡ NO OD DP</span></div>
+      <div class="card">
+        <div class="card-title"><span>Reversal, Oki &amp; Post-Throw Protocol</span> <span class="badge badge-good badge-rev">⚡ NO OD DP</span></div>
         <p><strong>OD Reversal:</strong> None (no frame-1 invincible OD DP)</p>
         <p><strong>Invuln Supers:</strong> <span class="badge badge-neutral">SA1</span> <strong>Raging Spear</strong> <span class="mono" style="color:var(--muted);">(236236K)</span> (9f, -38) · <span class="badge badge-neutral">SA3</span> <strong>The Final Prison</strong> <span class="mono" style="color:var(--muted);">(236236P)</span> (12f, -38) · <span class="badge badge-neutral">SA2</span> <strong>Sledgecross Hammer</strong> <span class="mono" style="color:var(--muted);">(214214P)</span> (13f, -29)</p>
         <p style="margin:6px 0 0 0;"><strong>Oki Rule:</strong> No OD DP — pressure wakeups aggressively with meaty strike/throw; watch invincible Supers.</p>
@@ -516,8 +752,8 @@ tr.bucket-row td { background: var(--surface-2); font-weight: 800; color: var(--
       </div>
     </div>
 
-    <div class="sec-head"><span class="sec-num">RASHID PLAYBOOK</span><h2>Rashid-Specific Matchup Rules (WWS/Ysaar · Air · Guard · System)</h2><span class="sec-sub">Situation → Exact Rashid Answer · SF6 2026-12-17 Patch</span></div><div class="grid-2"><div class="card c-good"><div class="card-title">⚡ Whirlwind Shot (236K) &amp; Ysaar (SA2) Rules</div><p style="margin:0;font-size:13px;">Don&#x27;t hold charged WWS inside Air Stampede range. During Ysaar pressure, watch for gamble OD Power Bomb (63214PP) — stay behind Ysaar or jump/backdash the second hit for a massive whiff punish.</p></div><div class="card c-good"><div class="card-title">⚡ Air, Anti-Air &amp; Wall-Jump Rules</div><p style="margin:0;font-size:13px;">Anti-air Air Stampede (2PP&gt;5MK) cleanly with 2MP xx M Eagle Spike (meterless juggle) or reaction OD Mixer / 236HP Mixer.</p></div><div class="card c-warn"><div class="card-title">⚠ Default Guard &amp; Neutral Pokes</div><p style="margin:0;font-size:13px;">Check close Prowler Stance with 5LK / 2LP, or OS 2LP xx MP Spinning Mixer (multi-hit shreds Charged Heavy Lariat&#x27;s 2-hit armor!). Interrupt charged 5HP/5HK early with 236LP / 5MK.</p></div><div class="card c-danger"><div class="card-title">⛔ SF6 System Counterplay (Parry · DI · DRev · Supers)</div><p style="margin:0;font-size:13px;">Perfect Parry or Drive Reversal charged 5HP/5HK so he doesn&#x27;t shred your Drive gauge. Jump or backdash close Power Bomb (63214P) reads — whiffed grab gives a massive Punish Counter.</p></div></div>
-    <div class="sec-head"><span class="sec-num">SPECIALS L/M/H/OD</span><h2>Signature Specials — Strength-by-Strength Breakdown</h2><span class="sec-sub">100% live from SF6FrameData.json · Know which strength is plus, safe, or punishable</span></div><div class="card table-wrap"><table><thead><tr><th>Special &amp; Input</th><th>Startup</th><th>On Block</th><th>Rashid Answer &amp; Key Property</th></tr></thead><tbody><tr class="bucket-row"><td colspan="4">⚡ Power Bomb (L / M / H / OD Breakdown)</td></tr><tr><td><strong>LP Power Bomb</strong> <span class="mono" style="color:var(--muted);">(63214LP)</span></td><td class="mono">9f</td><td class="plus">Unblockable</td><td style="font-size:12.5px;"><strong>Cmd Grab:</strong> neutral-jump or backdash on read (throw-tech loses). <span style="color:var(--muted);">Range: 1.24</span></td></tr><tr><td><strong>MP Power Bomb</strong> <span class="mono" style="color:var(--muted);">(63214MP)</span></td><td class="mono">7f</td><td class="plus">Unblockable</td><td style="font-size:12.5px;"><strong>Cmd Grab:</strong> neutral-jump or backdash on read (throw-tech loses). <span style="color:var(--muted);">Range: 1.04</span></td></tr><tr><td><strong>HP Power Bomb</strong> <span class="mono" style="color:var(--muted);">(63214HP)</span></td><td class="mono">5f</td><td class="plus">Unblockable</td><td style="font-size:12.5px;"><strong>Cmd Grab:</strong> neutral-jump or backdash on read (throw-tech loses). <span style="color:var(--muted);">Range: 0.90</span></td></tr><tr><td><strong>OD Power Bomb</strong> <span class="mono" style="color:var(--muted);">(63214PP)</span></td><td class="mono">5f</td><td class="plus">Unblockable</td><td style="font-size:12.5px;"><strong>Cmd Grab:</strong> neutral-jump or backdash on read (throw-tech loses). <span style="color:var(--muted);">Range: 1.14</span></td></tr><tr class="bucket-row"><td colspan="4">⚡ Flash Chop (L / M / H / OD Breakdown)</td></tr><tr><td><strong>HP Flash Chop</strong> <span class="mono" style="color:var(--muted);">(236HP)</span></td><td class="mono">26f</td><td class="plus">+2</td><td style="font-size:12.5px;"><strong>Plus oB:</strong> hold block or Perfect Parry slow windup. <span style="color:var(--muted);">Puts opponent into a standing back turned state on hit</span></td></tr><tr><td><strong>OD Flash Chop</strong> <span class="mono" style="color:var(--muted);">(236PP)</span></td><td class="mono">15f</td><td class="minus">-4</td><td style="font-size:12.5px;"><strong>Punish:</strong> 5LP / 5LK (4f). <span style="color:var(--muted);">Can transition into Prowler Stance on HIT only</span></td></tr><tr class="bucket-row"><td colspan="4">⚡ Flash Axe (L / M / H / OD Breakdown)</td></tr><tr><td><strong>LP Flash Axe</strong> <span class="mono" style="color:var(--muted);">(236LP)</span></td><td class="mono">13f</td><td class="minus">-4</td><td style="font-size:12.5px;"><strong>Punish:</strong> 5LP / 5LK (4f). <span style="color:var(--muted);">Has both a strike hitbox and a separate 1-hit projectile clash box during the active frames (13-15); this allows…</span></td></tr><tr><td><strong>MP Flash Axe</strong> <span class="mono" style="color:var(--muted);">(236MP)</span></td><td class="mono">17f</td><td class="minus">-6</td><td style="font-size:12.5px;"><strong>Punish:</strong> 5MP / 2MP (6f). <span style="color:var(--muted);">Can transition into Prowler Stance (d+PP) on HIT only</span></td></tr><tr class="bucket-row"><td colspan="4">⚡ Aerial Knee Smash (L / M / H / OD Breakdown)</td></tr><tr><td><strong>LK Aerial Knee Smash</strong> <span class="mono" style="color:var(--muted);">(623LK)</span></td><td class="mono">6f</td><td class="mono">—</td><td style="font-size:12.5px;"><span style="color:var(--muted);">Invincible to airborne strikes on frames 1-10</span></td></tr><tr><td><strong>MK Aerial Knee Smash</strong> <span class="mono" style="color:var(--muted);">(623MK)</span></td><td class="mono">8f</td><td class="mono">—</td><td style="font-size:12.5px;"><span style="color:var(--muted);">Invincible to airborne strikes on frames 1-16</span></td></tr><tr><td><strong>HK Aerial Knee Smash</strong> <span class="mono" style="color:var(--muted);">(623HK)</span></td><td class="mono">14f</td><td class="minus">-42</td><td style="font-size:12.5px;"><strong>Punish:</strong> 5HK PC (13f) / 5HP PC (9f) → Full Combo. <span style="color:var(--muted);">Invincible to airborne strikes on frames 1-21</span></td></tr><tr><td><strong>OD Aerial Knee Smash</strong> <span class="mono" style="color:var(--muted);">(623KK)</span></td><td class="mono">10f</td><td class="minus">-46</td><td style="font-size:12.5px;"><strong>Punish:</strong> 5HK PC (13f) / 5HP PC (9f) → Full Combo. <span style="color:var(--muted);">Invincible to airborne strikes on frames 1-17</span></td></tr></tbody></table></div>
+    <div class="sec-head"><span class="sec-num">RASHID PLAYBOOK</span><h2>Rashid-Specific Matchup Rules (WWS/Ysaar · Air · Guard · System)</h2><span class="sec-sub">Situation → Exact Rashid Answer · SF6 2026-12-17 Patch</span></div><div class="grid-2"><div class="card"><div class="card-title">Whirlwind Shot (236K) &amp; Ysaar (SA2) Rules</div><p style="margin:0;font-size:13px;">Don&#x27;t hold charged WWS inside Air Stampede range. During Ysaar pressure, watch for gamble OD Power Bomb (63214PP) — stay behind Ysaar or jump/backdash the second hit for a massive whiff punish.</p></div><div class="card"><div class="card-title">Air, Anti-Air &amp; Wall-Jump Rules</div><p style="margin:0;font-size:13px;">Anti-air Air Stampede (2PP&gt;5MK) cleanly with 2MP xx M Eagle Spike (meterless juggle) or reaction OD Mixer / 236HP Mixer.</p></div><div class="card"><div class="card-title">Default Guard &amp; Neutral Pokes</div><p style="margin:0;font-size:13px;">Check close Prowler Stance with 5LK / 2LP, or OS 2LP xx MP Spinning Mixer (multi-hit shreds Charged Heavy Lariat&#x27;s 2-hit armor!). Interrupt charged 5HP/5HK early with 236LP / 5MK.</p></div><div class="card"><div class="card-title">SF6 System Counterplay (Parry · DI · DRev · Supers)</div><p style="margin:0;font-size:13px;">Perfect Parry or Drive Reversal charged 5HP/5HK so he doesn&#x27;t shred your Drive gauge. Jump or backdash close Power Bomb (63214P) reads — whiffed grab gives a massive Punish Counter.</p></div></div>
+    <div class="sec-head"><span class="sec-num">SPECIALS L/M/H/OD</span><h2>Signature Specials — Strength-by-Strength Breakdown</h2><span class="sec-sub">100% live from SF6FrameData.json · Know which strength is plus, safe, or punishable</span></div><div class="card table-wrap"><table><thead><tr><th>Special &amp; Input</th><th>Startup</th><th>On Block</th><th>Rashid Answer &amp; Key Property</th></tr></thead><tbody><tr class="bucket-row"><td colspan="4">Power Bomb (L / M / H / OD Breakdown)</td></tr><tr><td><strong>LP Power Bomb</strong> <span class="mono" style="color:var(--muted);">(63214LP)</span></td><td class="mono">9f</td><td class="plus">Unblockable</td><td style="font-size:12.5px;"><strong>Cmd Grab:</strong> neutral-jump or backdash on read (throw-tech loses). <span style="color:var(--muted);">Range: 1.24</span></td></tr><tr><td><strong>MP Power Bomb</strong> <span class="mono" style="color:var(--muted);">(63214MP)</span></td><td class="mono">7f</td><td class="plus">Unblockable</td><td style="font-size:12.5px;"><strong>Cmd Grab:</strong> neutral-jump or backdash on read (throw-tech loses). <span style="color:var(--muted);">Range: 1.04</span></td></tr><tr><td><strong>HP Power Bomb</strong> <span class="mono" style="color:var(--muted);">(63214HP)</span></td><td class="mono">5f</td><td class="plus">Unblockable</td><td style="font-size:12.5px;"><strong>Cmd Grab:</strong> neutral-jump or backdash on read (throw-tech loses). <span style="color:var(--muted);">Range: 0.90</span></td></tr><tr><td><strong>OD Power Bomb</strong> <span class="mono" style="color:var(--muted);">(63214PP)</span></td><td class="mono">5f</td><td class="plus">Unblockable</td><td style="font-size:12.5px;"><strong>Cmd Grab:</strong> neutral-jump or backdash on read (throw-tech loses). <span style="color:var(--muted);">Range: 1.14</span></td></tr><tr class="bucket-row"><td colspan="4">Flash Chop (L / M / H / OD Breakdown)</td></tr><tr><td><strong>HP Flash Chop</strong> <span class="mono" style="color:var(--muted);">(236HP)</span></td><td class="mono">26f</td><td class="plus">+2</td><td style="font-size:12.5px;"><strong>Plus oB:</strong> hold block or Perfect Parry slow windup. <span style="color:var(--muted);">Puts opponent into a standing back turned state on hit</span></td></tr><tr><td><strong>OD Flash Chop</strong> <span class="mono" style="color:var(--muted);">(236PP)</span></td><td class="mono">15f</td><td class="minus">-4</td><td style="font-size:12.5px;"><strong>Punish:</strong> 5LP / 5LK (4f). <span style="color:var(--muted);">Can transition into Prowler Stance on HIT only</span></td></tr><tr class="bucket-row"><td colspan="4">Flash Axe (L / M / H / OD Breakdown)</td></tr><tr><td><strong>LP Flash Axe</strong> <span class="mono" style="color:var(--muted);">(236LP)</span></td><td class="mono">13f</td><td class="minus">-4</td><td style="font-size:12.5px;"><strong>Punish:</strong> 5LP / 5LK (4f). <span style="color:var(--muted);">Has both a strike hitbox and a separate 1-hit projectile clash box during the active frames (13-15); this allows…</span></td></tr><tr><td><strong>MP Flash Axe</strong> <span class="mono" style="color:var(--muted);">(236MP)</span></td><td class="mono">17f</td><td class="minus">-6</td><td style="font-size:12.5px;"><strong>Punish:</strong> 5MP / 2MP (6f). <span style="color:var(--muted);">Can transition into Prowler Stance (d+PP) on HIT only</span></td></tr><tr class="bucket-row"><td colspan="4">Aerial Knee Smash (L / M / H / OD Breakdown)</td></tr><tr><td><strong>LK Aerial Knee Smash</strong> <span class="mono" style="color:var(--muted);">(623LK)</span></td><td class="mono">6f</td><td class="mono">—</td><td style="font-size:12.5px;"><span style="color:var(--muted);">Invincible to airborne strikes on frames 1-10</span></td></tr><tr><td><strong>MK Aerial Knee Smash</strong> <span class="mono" style="color:var(--muted);">(623MK)</span></td><td class="mono">8f</td><td class="mono">—</td><td style="font-size:12.5px;"><span style="color:var(--muted);">Invincible to airborne strikes on frames 1-16</span></td></tr><tr><td><strong>HK Aerial Knee Smash</strong> <span class="mono" style="color:var(--muted);">(623HK)</span></td><td class="mono">14f</td><td class="minus">-42</td><td style="font-size:12.5px;"><strong>Punish:</strong> 5HK PC (13f) / 5HP PC (9f) → Full Combo. <span style="color:var(--muted);">Invincible to airborne strikes on frames 1-21</span></td></tr><tr><td><strong>OD Aerial Knee Smash</strong> <span class="mono" style="color:var(--muted);">(623KK)</span></td><td class="mono">10f</td><td class="minus">-46</td><td style="font-size:12.5px;"><strong>Punish:</strong> 5HK PC (13f) / 5HP PC (9f) → Full Combo. <span style="color:var(--muted);">Invincible to airborne strikes on frames 1-17</span></td></tr></tbody></table></div>
 
     <div class="sec-head">
       <span class="sec-num">PLUS FRAMES</span>
@@ -525,19 +761,19 @@ tr.bucket-row td { background: var(--surface-2); font-weight: 800; color: var(--
       <span class="sec-sub">Canonical SF6FrameData.json · Hover any chip for move property</span>
     </div>
     <div class="grid-2">
-      <div class="card c-warn">
-        <div class="card-title">⛔ Do Not Mash — Grounded Plus-on-Block</div>
-        <div class="chip-list plus-on-block-list"><span class="chip" title="Maintains the low profile from the initial stance on frames 1-6 (up to frame 16 when button is held) and also retains Crouch state on frames 1-14 (up to frame…">⛔ Heavy Lariat <span class="mono" style="color:var(--muted);">(2PP &gt; 5HP)</span> <span class="plus">3(5)</span> <span style="color:var(--muted);">(12(21)f)</span></span><span class="chip" title="Immediately loses low profile state and exits Prowler Stance (but retains Crouch status until airborne on frame 9)">⛔ Air Stampede <span class="mono" style="color:var(--muted);">(2PP &gt; 5MK)</span> <span class="plus">+2</span> <span style="color:var(--muted);">(30f)</span></span><span class="chip" title="Puts opponent into a standing back turned state on hit">⛔ HP Flash Chop <span class="mono" style="color:var(--muted);">(236HP)</span> <span class="plus">+2</span> <span style="color:var(--muted);">(26f)</span></span><span class="chip" title="Button must be held for 16 frames (results in uncharged version if released early)">⛔ Stand HK (hold) <span class="mono" style="color:var(--muted);">(5HK (hold))</span> <span class="plus">+2</span> <span style="color:var(--muted);">(25(8)f)</span></span><span class="chip" title="Button must be held for 16 frames (results in uncharged version if released early)">⛔ Stand HP (hold) <span class="mono" style="color:var(--muted);">(5HP (hold))</span> <span class="plus">+2</span> <span style="color:var(--muted);">(23(4)f)</span></span><span class="chip" title="Core combo and pressure tool with small pushback (similar to stand MP)">⛔ Oblique Stomp <span class="mono" style="color:var(--muted);">(4MK)</span> <span class="plus">+2</span> <span style="color:var(--muted);">(7f)</span></span><span class="chip" title="Fast long range jab that maintains the low profile Crouch state from the initial stance for the entire duration">⛔ Palm Jab <span class="mono" style="color:var(--muted);">(2PP &gt; 5LP)</span> <span class="plus">+1</span> <span style="color:var(--muted);">(4f)</span></span></div>
+      <div class="card">
+        <div class="card-title">Do Not Mash — Grounded Plus-on-Block</div>
+        <div class="chip-list plus-on-block-list"><span class="chip" title="Maintains the low profile from the initial stance on frames 1-6 (up to frame 16 when button is held) and also retains Crouch state on frames 1-14 (up to frame…">Heavy Lariat <span class="mono" style="color:var(--muted);">(2PP &gt; 5HP)</span> <span class="plus">3(5)</span> <span style="color:var(--muted);">(12(21)f)</span></span><span class="chip" title="Immediately loses low profile state and exits Prowler Stance (but retains Crouch status until airborne on frame 9)">Air Stampede <span class="mono" style="color:var(--muted);">(2PP &gt; 5MK)</span> <span class="plus">+2</span> <span style="color:var(--muted);">(30f)</span></span><span class="chip" title="Puts opponent into a standing back turned state on hit">HP Flash Chop <span class="mono" style="color:var(--muted);">(236HP)</span> <span class="plus">+2</span> <span style="color:var(--muted);">(26f)</span></span><span class="chip" title="Button must be held for 16 frames (results in uncharged version if released early)">Stand HK (hold) <span class="mono" style="color:var(--muted);">(5HK (hold))</span> <span class="plus">+2</span> <span style="color:var(--muted);">(25(8)f)</span></span><span class="chip" title="Button must be held for 16 frames (results in uncharged version if released early)">Stand HP (hold) <span class="mono" style="color:var(--muted);">(5HP (hold))</span> <span class="plus">+2</span> <span style="color:var(--muted);">(23(4)f)</span></span><span class="chip" title="Core combo and pressure tool with small pushback (similar to stand MP)">Oblique Stomp <span class="mono" style="color:var(--muted);">(4MK)</span> <span class="plus">+2</span> <span style="color:var(--muted);">(7f)</span></span><span class="chip" title="Fast long range jab that maintains the low profile Crouch state from the initial stance for the entire duration">Palm Jab <span class="mono" style="color:var(--muted);">(2PP &gt; 5LP)</span> <span class="plus">+1</span> <span style="color:var(--muted);">(4f)</span></span></div>
       </div>
       <div class="card">
-        <div class="card-title">⚠ Top Empirical Threats Hitting Rashid</div>
+        <div class="card-title">Top Empirical Threats Hitting Rashid</div>
         <div class="kv"><span><strong>Prowler Stance</strong></span><span class="mono">0.85/rnd · 1501 dmg</span></div><div class="kv"><span><strong>Power Bomb (Cmd Grab)</strong></span><span class="mono">0.32/rnd · 2508 dmg</span></div><div class="kv"><span><strong>5LP</strong></span><span class="mono">0.31/rnd · 916 dmg</span></div><div class="kv"><span><strong>Fwd Throw</strong></span><span class="mono">0.27/rnd · 1083 dmg</span></div>
       </div>
     </div>
 
     <div class="sec-head"><span class="sec-num">BLOCKSTRINGS</span><h2>Common Alex Blockstrings &amp; High-MMR Counters</h2><span class="sec-sub">Mined from 61 high-MMR replays · End frames from SF6FrameData.json</span></div><div class="card table-wrap"><table><thead><tr><th>Blockstring</th><th>Seen</th><th>Frame Truth</th><th>High-MMR Rashid Defense</th><th>Verified Counter</th></tr></thead><tbody><tr><td><strong class="mono">5LK → L Flash Chop</strong></td><td class="mono">7x</td><td class="mono">Tight string</td><td style="font-size:12px;color:var(--muted);">Block &amp; Reset 86%, Drive Parry 14%</td><td>Block through string patiently, then take your turn or Drive Reversal.</td></tr><tr><td><strong class="mono">Prowler LK → j.MP</strong></td><td class="mono">6x</td><td class="plus">End: +5 oB</td><td style="font-size:12px;color:var(--muted);">Drive Parry 50%, 4f/5f Check 33%</td><td>Opponent stays +5 oB — hold block/Parry or Drive Reversal; don&#x27;t mash.</td></tr><tr><td><strong class="mono">5MP → 4MK → 2HP</strong></td><td class="mono">6x</td><td class="minus">End: -6 oB</td><td style="font-size:12px;color:var(--muted);">Block &amp; Reset 50%, OD Mixer 33%</td><td>Punish on block w/ 6f 5MP/2MP (or 6f OD Mixer — 33% at high MMR) (verify range if spaced).</td></tr><tr><td><strong class="mono">Prowler LP → Prowler HP</strong></td><td class="mono">5x</td><td class="mono">Tight string</td><td style="font-size:12px;color:var(--muted);">Block &amp; Reset 80%, Jump/Backdash 20%</td><td>Block through string patiently, then take your turn or Drive Reversal.</td></tr><tr><td><strong class="mono">5LP → L Flash Chop</strong></td><td class="mono">5x</td><td class="mono">Tight string</td><td style="font-size:12px;color:var(--muted);">Block &amp; Reset 100%</td><td>Block through string patiently, then take your turn or Drive Reversal.</td></tr><tr><td><strong class="mono">2MP → 5LP</strong></td><td class="mono">4x</td><td class="mono">End: -1 oB (safe)</td><td style="font-size:12px;color:var(--muted);">Block &amp; Reset 50%, Drive Parry 25%</td><td>Safe end (-1 oB) — block through string, then take your turn w/ 5MP/2MK or walk-up throw.</td></tr></tbody></table></div>
     
-    <div class="sec-head"><span class="sec-num">DISCORD LAB</span><h2>Verified Rashid Matchup Tech vs. Alex</h2><span class="sec-sub">Cross-checked against SF6FrameData.json + 2026-12-17 Patch</span></div><div class="grid-2"><div class="card c-good"><div class="card-title" style="text-transform:none;font-size:13px;"><span><span class="badge badge-good" style="margin-right:6px;">⚡ NEUTRAL</span>Check Prowler Stance with 5LK &amp; L/M Eagle Spike</span><span class="mono" style="color:var(--muted);">2026-09</span></div><p style="font-size:12.8px;">Alex cannot block, DI, or Super in Prowler Stance (2PP, 18f, Counter-Hit state, 25f exit) and low-profiles from f16—making Rashid&#x27;s 5LP and 6MP whiff. Check close Prowler with 5LK (4f) or 2LP (5f), and punish neutral Prowler with L/M Eagle Spike (15f/21f) or OD WWS.</p><p style="margin:0;font-size:11.5px;color:var(--muted);border-top:1px solid var(--border);padding-top:5px;"><strong style="color:var(--accent-good);">✓ Verified:</strong> Alex 2PP st=18 low-profile f16, cannot block, CH state entire duration, exit=25f. Rashid 5LK st=4, 2LP st=5, 214LK st=15, 214MK st=21.</p></div><div class="card c-good"><div class="card-title" style="text-transform:none;font-size:13px;"><span><span class="badge badge-good" style="margin-right:6px;">⚡ ANTI_AIR</span>Anti-Air Stomp (2PP&gt;5MK) with 2MP xx M Spike or OD Mixer</span><span class="mono" style="color:var(--muted);">2026-03</span></div><p style="font-size:12.8px;">Air Stampede (2PP&gt;5MK, 30f overhead, +2 oB) is airborne f9-30 (Forced Knockdown) with only 17f whiff recovery if feinted short—making blind PP risky. Anti-air it with 2MP (6f) buffered into M Eagle Spike for a meterless juggle, or reaction OD Mixer (6f, air-invuln f1-13).</p><p style="margin:0;font-size:11.5px;color:var(--muted);border-top:1px solid var(--border);padding-top:5px;"><strong style="color:var(--accent-good);">✓ Verified:</strong> Alex 2PP&gt;5MK st=30 rec=17 oB=+2 lvl=M airborne f9-30 (FKD). Rashid 2MP st=6 anti-air f7-9 xx 214MK; 236PP st=6 invuln f1-8 air-invuln f9-13.</p></div><div class="card c-good"><div class="card-title" style="text-transform:none;font-size:13px;"><span><span class="badge badge-good" style="margin-right:6px;">⚡ NEUTRAL</span>Interrupt or PP Charged 5HP (+2) &amp; 5HK (+3 in 12/17 Patch)</span><span class="mono" style="color:var(--muted);">2026-09</span></div><p style="font-size:12.8px;">Charged 5HP (23f, +2 oB, true string into HP Chop for 1.5 Drive) and charged 5HK (25f, now +3 oB with leg hurtbox extending f23 per 2026-12-17) shred Drive gauge. Interrupt early with 236LP (8f)/5MK (8f), or Perfect Parry / Drive Reversal (20f) on reaction.</p><p style="margin:0;font-size:11.5px;color:var(--muted);border-top:1px solid var(--border);padding-top:5px;"><strong style="color:var(--accent-good);">✓ Verified:</strong> Alex 5HP (hold) st=23 oB=+2 xx HP Chop (+2 oB); 5HK (hold) st=25 oB=+3 &amp; leg hurtbox f23 (2026-12-17 patch override). Rashid 236LP st=8, 5MK st=8.</p></div><div class="card c-good"><div class="card-title" style="text-transform:none;font-size:13px;"><span><span class="badge badge-good" style="margin-right:6px;">⚡ OKI</span>Abuse +38 Safe Jumps vs Alex&#x27;s 9f Fastest Reversal</span><span class="mono" style="color:var(--muted);">2026-03</span></div><p style="font-size:12.8px;">Alex has no strike-invincible OD reversal (OD Knee is air-invuln only). His fastest invincible reversal is SA1 Raging Spear (9f, -38 oB), followed by SA3 (12f, -38) and SA2 (13f, -29). Even +38 safe jumps cleanly beat his 9f SA1 on wakeup.</p><p style="margin:0;font-size:11.5px;color:var(--muted);border-top:1px solid var(--border);padding-top:5px;"><strong style="color:var(--accent-good);">✓ Verified:</strong> Alex OD Aerial Knee Smash air-invuln f1-17 only; SA1 st=9 invuln f1-9 oB=-38; SA2 st=13 oB=-29; SA3 st=12 oB=-38. Rashid jump=45f (lands f42, blocks 9f SA1 on +38 KD).</p></div><div class="card c-good"><div class="card-title" style="text-transform:none;font-size:13px;"><span><span class="badge badge-good" style="margin-right:6px;">⚡ GAP</span>Break Prowler Charged Lariat Armor with 2LP xx M Mixer</span><span class="mono" style="color:var(--muted);">2026-11</span></div><p style="font-size:12.8px;">Charged Prowler Heavy Lariat (2PP&gt;5HP, 21f, +5 oB) gets 2 hits of armor from f6-23. OSing 2LP (5f) xx MP Spinning Mixer (8f, 6 hits) checks non-armored Prowler options while shredding through Charged Lariat&#x27;s 2-hit armor.</p><p style="margin:0;font-size:11.5px;color:var(--muted);border-top:1px solid var(--border);padding-top:5px;"><strong style="color:var(--accent-good);">✓ Verified:</strong> Alex 2PP&gt;5HP (hold) st=21 oB=+5, 1-hit armor f6, 2-hit armor held up to f23. Rashid 2LP st=5 xx 236MP st=8 (6 hits, breaks 2-hit armor).</p></div></div>
+    <div class="sec-head"><span class="sec-num">DISCORD LAB</span><h2>Verified Rashid Matchup Tech vs. Alex</h2><span class="sec-sub">Cross-checked against SF6FrameData.json + 2026-12-17 Patch</span></div><div class="grid-2"><div class="card"><div class="card-title" style="text-transform:none;font-size:12.5px;"><span><span class="badge badge-good" style="margin-right:6px;">NEUTRAL</span>Check Prowler Stance with 5LK &amp; L/M Eagle Spike</span><span class="mono" style="color:var(--muted);">2026-09</span></div><p style="font-size:12.8px;">Alex cannot block, DI, or Super in Prowler Stance (2PP, 18f, Counter-Hit state, 25f exit) and low-profiles from f16—making Rashid&#x27;s 5LP and 6MP whiff. Check close Prowler with 5LK (4f) or 2LP (5f), and punish neutral Prowler with L/M Eagle Spike (15f/21f) or OD WWS.</p><p style="margin:0;font-size:11.5px;color:var(--muted);border-top:1px solid var(--border);padding-top:5px;"><strong style="color:var(--accent-good);">Verified:</strong> Alex 2PP st=18 low-profile f16, cannot block, CH state entire duration, exit=25f. Rashid 5LK st=4, 2LP st=5, 214LK st=15, 214MK st=21.</p></div><div class="card"><div class="card-title" style="text-transform:none;font-size:12.5px;"><span><span class="badge badge-good" style="margin-right:6px;">ANTI_AIR</span>Anti-Air Stomp (2PP&gt;5MK) with 2MP xx M Spike or OD Mixer</span><span class="mono" style="color:var(--muted);">2026-03</span></div><p style="font-size:12.8px;">Air Stampede (2PP&gt;5MK, 30f overhead, +2 oB) is airborne f9-30 (Forced Knockdown) with only 17f whiff recovery if feinted short—making blind PP risky. Anti-air it with 2MP (6f) buffered into M Eagle Spike for a meterless juggle, or reaction OD Mixer (6f, air-invuln f1-13).</p><p style="margin:0;font-size:11.5px;color:var(--muted);border-top:1px solid var(--border);padding-top:5px;"><strong style="color:var(--accent-good);">Verified:</strong> Alex 2PP&gt;5MK st=30 rec=17 oB=+2 lvl=M airborne f9-30 (FKD). Rashid 2MP st=6 anti-air f7-9 xx 214MK; 236PP st=6 invuln f1-8 air-invuln f9-13.</p></div><div class="card"><div class="card-title" style="text-transform:none;font-size:12.5px;"><span><span class="badge badge-good" style="margin-right:6px;">NEUTRAL</span>Interrupt or PP Charged 5HP (+2) &amp; 5HK (+3 in 12/17 Patch)</span><span class="mono" style="color:var(--muted);">2026-09</span></div><p style="font-size:12.8px;">Charged 5HP (23f, +2 oB, true string into HP Chop for 1.5 Drive) and charged 5HK (25f, now +3 oB with leg hurtbox extending f23 per 2026-12-17) shred Drive gauge. Interrupt early with 236LP (8f)/5MK (8f), or Perfect Parry / Drive Reversal (20f) on reaction.</p><p style="margin:0;font-size:11.5px;color:var(--muted);border-top:1px solid var(--border);padding-top:5px;"><strong style="color:var(--accent-good);">Verified:</strong> Alex 5HP (hold) st=23 oB=+2 xx HP Chop (+2 oB); 5HK (hold) st=25 oB=+3 &amp; leg hurtbox f23 (2026-12-17 patch override). Rashid 236LP st=8, 5MK st=8.</p></div><div class="card"><div class="card-title" style="text-transform:none;font-size:12.5px;"><span><span class="badge badge-good" style="margin-right:6px;">OKI</span>Abuse +38 Safe Jumps vs Alex&#x27;s 9f Fastest Reversal</span><span class="mono" style="color:var(--muted);">2026-03</span></div><p style="font-size:12.8px;">Alex has no strike-invincible OD reversal (OD Knee is air-invuln only). His fastest invincible reversal is SA1 Raging Spear (9f, -38 oB), followed by SA3 (12f, -38) and SA2 (13f, -29). Even +38 safe jumps cleanly beat his 9f SA1 on wakeup.</p><p style="margin:0;font-size:11.5px;color:var(--muted);border-top:1px solid var(--border);padding-top:5px;"><strong style="color:var(--accent-good);">Verified:</strong> Alex OD Aerial Knee Smash air-invuln f1-17 only; SA1 st=9 invuln f1-9 oB=-38; SA2 st=13 oB=-29; SA3 st=12 oB=-38. Rashid jump=45f (lands f42, blocks 9f SA1 on +38 KD).</p></div><div class="card"><div class="card-title" style="text-transform:none;font-size:12.5px;"><span><span class="badge badge-good" style="margin-right:6px;">GAP</span>Break Prowler Charged Lariat Armor with 2LP xx M Mixer</span><span class="mono" style="color:var(--muted);">2026-11</span></div><p style="font-size:12.8px;">Charged Prowler Heavy Lariat (2PP&gt;5HP, 21f, +5 oB) gets 2 hits of armor from f6-23. OSing 2LP (5f) xx MP Spinning Mixer (8f, 6 hits) checks non-armored Prowler options while shredding through Charged Lariat&#x27;s 2-hit armor.</p><p style="margin:0;font-size:11.5px;color:var(--muted);border-top:1px solid var(--border);padding-top:5px;"><strong style="color:var(--accent-good);">Verified:</strong> Alex 2PP&gt;5HP (hold) st=21 oB=+5, 1-hit armor f6, 2-hit armor held up to f23. Rashid 2LP st=5 xx 236MP st=8 (6 hits, breaks 2-hit armor).</p></div></div>
 
     <div class="sec-head">
       <span class="sec-num">PUNISHES</span>
@@ -547,7 +783,7 @@ tr.bucket-row td { background: var(--surface-2); font-weight: 800; color: var(--
     <div class="card table-wrap">
       <table>
         <thead><tr><th>Opponent Move</th><th>Type</th><th>Startup</th><th>On Block</th><th>Rashid Optimal Punish</th></tr></thead>
-        <tbody><tr class="bucket-row"><td colspan="5">⚡ -13f &amp; Worse — Full Punish Counter Combos (5HK / 5HP PC)</td></tr><tr><td><strong>OD Aerial Knee Smash</strong> <span class="mono" style="color:var(--muted);">623KK</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">10f</td><td class="minus">-46</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>HK Aerial Knee Smash</strong> <span class="mono" style="color:var(--muted);">623HK</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">14f</td><td class="minus">-42</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>Raging Spear</strong> <span class="mono" style="color:var(--muted);">236236K</span></td><td><span class="badge badge-neutral">SUPER</span></td><td class="mono">9f</td><td class="minus">-38</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>The Final Prison</strong> <span class="mono" style="color:var(--muted);">236236P</span></td><td><span class="badge badge-neutral">SUPER</span></td><td class="mono">12f</td><td class="minus">-38</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>Sledgecross Hammer</strong> <span class="mono" style="color:var(--muted);">214214P</span></td><td><span class="badge badge-neutral">SUPER</span></td><td class="mono">13f</td><td class="minus">-29</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>Sweep Combination 2</strong> <span class="mono" style="color:var(--muted);">2PP &gt; 5HK &gt; 5HK</span></td><td><span class="badge badge-neutral">NORMAL</span></td><td class="mono">11f</td><td class="minus">-20</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>Sweep Combination 1</strong> <span class="mono" style="color:var(--muted);">2PP &gt; 5HK</span></td><td><span class="badge badge-neutral">NORMAL</span></td><td class="mono">11f</td><td class="minus">-17</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>Twisted Drop</strong> <span class="mono" style="color:var(--muted);">2LK &gt; 2HK</span></td><td><span class="badge badge-neutral">NORMAL</span></td><td class="mono">15f</td><td class="minus">-15</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>Flying Cross Chop</strong> <span class="mono" style="color:var(--muted);">9 &gt; 2HP</span></td><td><span class="badge badge-neutral">NORMAL</span></td><td class="mono">21f</td><td class="minus">-14~-1</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr class="bucket-row"><td colspan="5">⚡ -7f to -12f — Medium / Heavy Punishes (2MK / 5MK / 5HP / 2HP)</td></tr><tr><td><strong>Crouch HK</strong> <span class="mono" style="color:var(--muted);">2HK</span></td><td><span class="badge badge-neutral">NORMAL</span></td><td class="mono">10f</td><td class="minus">-11</td><td>5HP (9f) · 2HK (9f)</td></tr><tr class="bucket-row"><td colspan="5">⚡ -4f to -6f — Fast Light / Medium Punishes (5LP / 5LK / 5MP / 2MP)</td></tr><tr><td><strong>MP Flash Axe</strong> <span class="mono" style="color:var(--muted);">236MP</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">17f</td><td class="minus">-6</td><td>5MP / 2MP (6f)</td></tr><tr><td><strong>Crouch HP</strong> <span class="mono" style="color:var(--muted);">2HP</span> <span class="badge badge-warn" title="Whiffs at max tip — hold block or walk in if spaced">⚠ SPACED-SAFE</span></td><td><span class="badge badge-neutral">NORMAL</span></td><td class="mono">9f</td><td class="minus">-6</td><td>5MP / 2MP (6f)</td></tr><tr><td><strong>Shoulder Launcher</strong> <span class="mono" style="color:var(--muted);">2PP &gt; 5MP</span></td><td><span class="badge badge-neutral">NORMAL</span></td><td class="mono">7f</td><td class="minus">-6</td><td>5MP / 2MP (6f)</td></tr><tr><td><strong>Stand LK</strong> <span class="mono" style="color:var(--muted);">5LK</span> <span class="badge badge-warn" title="Whiffs at max tip — hold block or walk in if spaced">⚠ SPACED-SAFE</span></td><td><span class="badge badge-neutral">NORMAL</span></td><td class="mono">6f</td><td class="minus">-5</td><td>2LP (5f) · 5LP/5LK (4f)</td></tr><tr><td><strong>LP Flash Axe</strong> <span class="mono" style="color:var(--muted);">236LP</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">13f</td><td class="minus">-4</td><td>5LP / 5LK (4f)</td></tr><tr><td><strong>OD Flash Chop</strong> <span class="mono" style="color:var(--muted);">236PP</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">15f</td><td class="minus">-4</td><td>5LP / 5LK (4f)</td></tr><tr><td><strong>Stand HK</strong> <span class="mono" style="color:var(--muted);">5HK</span> <span class="badge badge-warn" title="Whiffs at max tip — hold block or walk in if spaced">⚠ SPACED-SAFE</span></td><td><span class="badge badge-neutral">NORMAL</span></td><td class="mono">16f</td><td class="minus">-4</td><td>5LP / 5LK (4f)</td></tr><tr><td><strong>Stand MK</strong> <span class="mono" style="color:var(--muted);">5MK</span> <span class="badge badge-warn" title="Whiffs at max tip — hold block or walk in if spaced">⚠ SPACED-SAFE</span></td><td><span class="badge badge-neutral">NORMAL</span></td><td class="mono">9f</td><td class="minus">-4</td><td>5LP / 5LK (4f)</td></tr></tbody>
+        <tbody><tr class="bucket-row"><td colspan="5">-13f &amp; Worse — Full Punish Counter Combos (5HK / 5HP PC)</td></tr><tr><td><strong>OD Aerial Knee Smash</strong> <span class="mono" style="color:var(--muted);">623KK</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">10f</td><td class="minus">-46</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>HK Aerial Knee Smash</strong> <span class="mono" style="color:var(--muted);">623HK</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">14f</td><td class="minus">-42</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>Raging Spear</strong> <span class="mono" style="color:var(--muted);">236236K</span></td><td><span class="badge badge-neutral">SUPER</span></td><td class="mono">9f</td><td class="minus">-38</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>The Final Prison</strong> <span class="mono" style="color:var(--muted);">236236P</span></td><td><span class="badge badge-neutral">SUPER</span></td><td class="mono">12f</td><td class="minus">-38</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>Sledgecross Hammer</strong> <span class="mono" style="color:var(--muted);">214214P</span></td><td><span class="badge badge-neutral">SUPER</span></td><td class="mono">13f</td><td class="minus">-29</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>Sweep Combination 2</strong> <span class="mono" style="color:var(--muted);">2PP &gt; 5HK &gt; 5HK</span></td><td><span class="badge badge-neutral">NORMAL</span></td><td class="mono">11f</td><td class="minus">-20</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>Sweep Combination 1</strong> <span class="mono" style="color:var(--muted);">2PP &gt; 5HK</span></td><td><span class="badge badge-neutral">NORMAL</span></td><td class="mono">11f</td><td class="minus">-17</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>Twisted Drop</strong> <span class="mono" style="color:var(--muted);">2LK &gt; 2HK</span></td><td><span class="badge badge-neutral">NORMAL</span></td><td class="mono">15f</td><td class="minus">-15</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>Flying Cross Chop</strong> <span class="mono" style="color:var(--muted);">9 &gt; 2HP</span></td><td><span class="badge badge-neutral">NORMAL</span></td><td class="mono">21f</td><td class="minus">-14~-1</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr class="bucket-row"><td colspan="5">-7f to -12f — Medium / Heavy Punishes (2MK / 5MK / 5HP / 2HP)</td></tr><tr><td><strong>Crouch HK</strong> <span class="mono" style="color:var(--muted);">2HK</span></td><td><span class="badge badge-neutral">NORMAL</span></td><td class="mono">10f</td><td class="minus">-11</td><td>5HP (9f) · 2HK (9f)</td></tr><tr class="bucket-row"><td colspan="5">-4f to -6f — Fast Light / Medium Punishes (5LP / 5LK / 5MP / 2MP)</td></tr><tr><td><strong>MP Flash Axe</strong> <span class="mono" style="color:var(--muted);">236MP</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">17f</td><td class="minus">-6</td><td>5MP / 2MP (6f)</td></tr><tr><td><strong>Crouch HP</strong> <span class="mono" style="color:var(--muted);">2HP</span> <span class="badge badge-warn badge-hard" title="Whiffs at max tip — hold block or walk in if spaced">SPACED-SAFE</span></td><td><span class="badge badge-neutral">NORMAL</span></td><td class="mono">9f</td><td class="minus">-6</td><td>5MP / 2MP (6f)</td></tr><tr><td><strong>Shoulder Launcher</strong> <span class="mono" style="color:var(--muted);">2PP &gt; 5MP</span></td><td><span class="badge badge-neutral">NORMAL</span></td><td class="mono">7f</td><td class="minus">-6</td><td>5MP / 2MP (6f)</td></tr><tr><td><strong>Stand LK</strong> <span class="mono" style="color:var(--muted);">5LK</span> <span class="badge badge-warn badge-hard" title="Whiffs at max tip — hold block or walk in if spaced">SPACED-SAFE</span></td><td><span class="badge badge-neutral">NORMAL</span></td><td class="mono">6f</td><td class="minus">-5</td><td>2LP (5f) · 5LP/5LK (4f)</td></tr><tr><td><strong>LP Flash Axe</strong> <span class="mono" style="color:var(--muted);">236LP</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">13f</td><td class="minus">-4</td><td>5LP / 5LK (4f)</td></tr><tr><td><strong>OD Flash Chop</strong> <span class="mono" style="color:var(--muted);">236PP</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">15f</td><td class="minus">-4</td><td>5LP / 5LK (4f)</td></tr><tr><td><strong>Stand HK</strong> <span class="mono" style="color:var(--muted);">5HK</span> <span class="badge badge-warn badge-hard" title="Whiffs at max tip — hold block or walk in if spaced">SPACED-SAFE</span></td><td><span class="badge badge-neutral">NORMAL</span></td><td class="mono">16f</td><td class="minus">-4</td><td>5LP / 5LK (4f)</td></tr><tr><td><strong>Stand MK</strong> <span class="mono" style="color:var(--muted);">5MK</span> <span class="badge badge-warn badge-hard" title="Whiffs at max tip — hold block or walk in if spaced">SPACED-SAFE</span></td><td><span class="badge badge-neutral">NORMAL</span></td><td class="mono">9f</td><td class="minus">-4</td><td>5LP / 5LK (4f)</td></tr></tbody>
       </table>
     </div>
 
@@ -557,16 +793,16 @@ tr.bucket-row td { background: var(--surface-2); font-weight: 800; color: var(--
       <span class="sec-sub">Burnout adds +4f blockstun (+8f with Drive Rush)</span>
     </div>
     <div class="grid-2">
-      <div class="card c-good">
-        <div class="card-title">⚡ Rashid Offense (Alex in Burnout)</div>
+      <div class="card">
+        <div class="card-title">Rashid Offense (Alex in Burnout)</div>
         <p style="font-size:12.5px;">These Rashid moves flip from minus/even to <strong>plus on block</strong>; DR normals → Corner DI checkmate unless Alex spends an invincible Super:</p>
-        <div class="chip-list"><span class="chip">⚡ <strong>236LP</strong> (-3 → <span class="minus">+1</span>)</span><span class="chip">⚡ <strong>236K (lvl 2)</strong> (0 → <span class="minus">+4</span>)</span><span class="chip">⚡ <strong>236KK</strong> (-2 → <span class="minus">+2</span>)</span><span class="chip">⚡ <strong>214HP</strong> (-2 → <span class="minus">+2</span>)</span><span class="chip">⚡ <strong>5LP</strong> (-1 → <span class="minus">+3</span>)</span><span class="chip">⚡ <strong>5LK</strong> (-1 → <span class="minus">+3</span>)</span><span class="chip">⚡ <strong>2LP</strong> (-1 → <span class="minus">+3</span>)</span></div>
+        <div class="chip-list"><span class="chip"><strong>236LP</strong> (-3 → <span class="minus">+1</span>)</span><span class="chip"><strong>236K (lvl 2)</strong> (0 → <span class="minus">+4</span>)</span><span class="chip"><strong>236KK</strong> (-2 → <span class="minus">+2</span>)</span><span class="chip"><strong>214HP</strong> (-2 → <span class="minus">+2</span>)</span><span class="chip"><strong>5LP</strong> (-1 → <span class="minus">+3</span>)</span><span class="chip"><strong>5LK</strong> (-1 → <span class="minus">+3</span>)</span><span class="chip"><strong>2LP</strong> (-1 → <span class="minus">+3</span>)</span></div>
         <p style="margin-top:8px;font-size:12.5px;"><strong>Alex Corner DI Escapes:</strong> <strong>SA1 Raging Spear</strong> <span class="mono" style="color:var(--muted);">(236236K)</span> (9f), <strong>SA3 The Final Prison</strong> <span class="mono" style="color:var(--muted);">(236236P)</span> (12f), <strong>SA2 Sledgecross Hammer</strong> <span class="mono" style="color:var(--muted);">(214214P)</span> (13f)</p>
       </div>
-      <div class="card c-danger">
-        <div class="card-title">⛔ Alex Loops (Rashid in Burnout)</div>
+      <div class="card">
+        <div class="card-title">Alex Loops (Rashid in Burnout)</div>
         <p style="font-size:12.5px;">Watch these Alex moves flipping to <strong>plus on block</strong> if Rashid burns out:</p>
-        <div class="chip-list"><span class="chip">⛔ <strong>5MP</strong> (0 → <span class="plus">+4</span>)</span><span class="chip">⛔ <strong>2PP &gt; 6P</strong> (-1 → <span class="plus">+3</span>)</span><span class="chip">⛔ <strong>5LP</strong> (-1 → <span class="plus">+3</span>)</span><span class="chip">⛔ <strong>2MP</strong> (-2 → <span class="plus">+2</span>)</span><span class="chip">⛔ <strong>2MK</strong> (-2 → <span class="plus">+2</span>)</span><span class="chip">⛔ <strong>2LP</strong> (-2 → <span class="plus">+2</span>)</span></div>
+        <div class="chip-list"><span class="chip"><strong>5MP</strong> (0 → <span class="plus">+4</span>)</span><span class="chip"><strong>2PP &gt; 6P</strong> (-1 → <span class="plus">+3</span>)</span><span class="chip"><strong>5LP</strong> (-1 → <span class="plus">+3</span>)</span><span class="chip"><strong>2MP</strong> (-2 → <span class="plus">+2</span>)</span><span class="chip"><strong>2MK</strong> (-2 → <span class="plus">+2</span>)</span><span class="chip"><strong>2LP</strong> (-2 → <span class="plus">+2</span>)</span></div>
       </div>
     </div>
 
@@ -575,9 +811,9 @@ tr.bucket-row td { background: var(--surface-2); font-weight: 800; color: var(--
       <h2>Modern Controls Delta vs. Alex</h2>
       <span class="sec-sub">4–7f faster DP · 6–10f faster Super reactions</span>
     </div>
-    <div class="card c-warn">
-      <p><strong>⛔ 1-Button Reaction Threats:</strong> 1-button SA1 Raging Spear (9f, 6–10f faster reaction) threatens charged 236K / raw Ysaar; 1-button SP specials cut 4–7f off reversal &amp; AA reactions.</p>
-      <p style="margin:0;"><strong>⚠ Kit &amp; Shortcut Differences:</strong> Expect 1-button SP shortcuts (80% damage scaling), instant Super checks on charged projectiles, and Auto-Combo hit-confirms.</p>
+    <div class="card callout-warn">
+      <p><strong>1-Button Reaction Threats:</strong> 1-button SA1 Raging Spear (9f, 6–10f faster reaction) threatens charged 236K / raw Ysaar; 1-button SP specials cut 4–7f off reversal &amp; AA reactions.</p>
+      <p style="margin:0;"><strong>Kit &amp; Shortcut Differences:</strong> Expect 1-button SP shortcuts (80% damage scaling), instant Super checks on charged projectiles, and Auto-Combo hit-confirms.</p>
     </div>
 
     <div class="sec-head">
@@ -586,16 +822,16 @@ tr.bucket-row td { background: var(--surface-2); font-weight: 800; color: var(--
       <span class="sec-sub">Group threats by human reactability</span>
     </div>
     <div class="grid-3">
-      <div class="card c-danger">
-        <div class="card-title">⛔ Default Block / Read (≤15f)</div>
+      <div class="card">
+        <div class="card-title">Default Block / Read (≤15f)</div>
         <ul><li><strong>Throw</strong> <span class="mono" style="color:var(--muted);">(LP+LK)</span> <span class="mono">(5f, oB Tech)</span></li><li><strong>Stand LK</strong> <span class="mono" style="color:var(--muted);">(5LK)</span> <span class="mono">(6f, oB -5)</span></li><li><strong>Crouch MK</strong> <span class="mono" style="color:var(--muted);">(2MK)</span> <span class="mono">(8f, oB -2)</span></li><li><strong>Stand HP</strong> <span class="mono" style="color:var(--muted);">(5HP)</span> <span class="mono">(12f, oB -3)</span></li><li><strong>Crouch MP</strong> <span class="mono" style="color:var(--muted);">(2MP)</span> <span class="mono">(8f, oB -2)</span></li></ul>
       </div>
-      <div class="card c-warn">
-        <div class="card-title">⚠ Mental-Stack Sensitive (19–26f)</div>
+      <div class="card">
+        <div class="card-title">Mental-Stack Sensitive (19–26f)</div>
         <ul><li><strong>Chop [Overhead]</strong> <span class="mono" style="color:var(--muted);">(6MP)</span> <span class="mono">(22f, oB -3)</span></li><li><strong>Dangerous Armbar</strong> <span class="mono" style="color:var(--muted);">(2PP &gt; 2LPLK)</span> <span class="mono">(21f, oB N/A)</span></li><li><strong>HP Flash Chop</strong> <span class="mono" style="color:var(--muted);">(236HP)</span> <span class="mono">(26f, oB +2)</span></li><li><strong>Drive Impact</strong> <span class="mono" style="color:var(--muted);">(HP+HK)</span> <span class="mono">(26f, oB -3 (Wall Splat))</span></li></ul>
       </div>
-      <div class="card c-good">
-        <div class="card-title">⚡ Reliably Reactable (≥30f / Flash)</div>
+      <div class="card">
+        <div class="card-title">Reliably Reactable (≥30f / Flash)</div>
         <ul><li><strong>Air Stampede [Overhead]</strong> <span class="mono" style="color:var(--muted);">(2PP &gt; 5MK)</span> <span class="mono">(30f, oB +2)</span></li><li><strong>Forward Jump</strong> <span class="mono" style="color:var(--muted);">(9)</span> <span class="mono">(~45f, oB AA w/ 236HP / 236MP / j.MP)</span></li></ul>
       </div>
     </div>
@@ -605,8 +841,8 @@ tr.bucket-row td { background: var(--surface-2); font-weight: 800; color: var(--
       <h2>Signature Gimmicks &amp; Exact Rashid Answers</h2>
       <span class="sec-sub">100% interpolated from SF6FrameData.json</span>
     </div>
-    <div class="grid-2"><div class="card c-warn"><div class="card-title" style="text-transform:none;font-size:13.5px;">⚡ Heavy Lariat (12(21)f · 2PP &gt; 5HP, oB 3(5))</div><p style="margin:0;font-size:13px;">Opponent is 3(5) on block — hold block or tap Perfect Parry on slow windup instead of mashing lights. Maintains the low profile from the initial stance on frames 1-6 (up to frame 16 when button is held) and also retains Crouch state on frames 1-14 (up to frame…</p><div class="ranked-only"><strong>Ranked (&lt;1700 MR) Note:</strong> Alex uses Heavy Lariat (2PP &gt; 5HP, 3(5) oB) to keep their turn. Respect the plus frames or Perfect Parry predictable timings.</div></div><div class="card c-warn"><div class="card-title" style="text-transform:none;font-size:13.5px;">⚡ MP Flash Axe (236MP · 17f, oB -6)</div><p style="margin:0;font-size:13px;">Punishable on block (-6): 5MP / 2MP (6f).</p><div class="ranked-only"><strong>Ranked (&lt;1700 MR) Note:</strong> Don&#x27;t let Alex get away with blocked MP Flash Axe (236MP). Lab the exact spacing and punish consistently with 5MP / 2MP (6f).</div></div><div class="card c-warn"><div class="card-title" style="text-transform:none;font-size:13.5px;">⚡ Command Grab: Dangerous Armbar (2PP &gt; 2LPLK · 21f, 2.99 sq, Unblockable)</div><p style="margin:0;font-size:13px;">Unblockable &amp; untechable — pressing throw-tech loses cleanly. Neutral-jump or backdash on close grab reads for a full Punish Counter. (Exits Prowler Stance immediately losing the Low profile but maintains the Crouch state on frames 1-14 (but with Standing size hurtboxes on…)</p><div class="ranked-only"><strong>Ranked (&lt;1700 MR) Note:</strong> Unlike normal 5f throws, you cannot break Dangerous Armbar (2PP &gt; 2LPLK) by pressing throw. When Alex walks into grab range after plus frames, jump or backdash on read for a huge punish.</div></div><div class="card c-warn"><div class="card-title" style="text-transform:none;font-size:13.5px;">⚡ Crouch MK (2MK · 8f, 1.65 sq, oB -2)</div><p style="margin:0;font-size:13px;">Respect Crouch MK spacing; whiff-punish with Rashid 5MK/5HP/5HK or step back out of tip range.</p><div class="ranked-only"><strong>Ranked (&lt;1700 MR) Note:</strong> Crouch-block at mid-range against Alex&#x27;s Crouch MK (2MK) and avoid walking forward mindlessly into its tip.</div></div></div>
-    <div class="sec-head"><span class="sec-num">APEX OS</span><h2>Cognitive Compression &amp; Drive Gauge Governance</h2><span class="sec-sub">Mizen 2-Choice + Other · Nikotaro Drive Zones · Null_8ll Post-DRC EV</span></div><div class="grid-2"><div class="card c-good"><div class="card-title">⚡ 2-Choice vs. Other Oki Compression &amp; Tempo Exposure</div><p style="margin:0 0 6px;"><strong>Primary Binary:</strong> Throw vs. Meaty Strike &nbsp;·&nbsp; <strong>Other:</strong> Wakeup Drive Reversal / Jump</p><p style="margin:0;font-size:12.5px;color:var(--muted);">Alex lacks a classic OD DP / low tech rate — keep oki lean on Throw vs. Meaty Strike until they prove Delay Tech; probe early with meaty Throw and punish Drive Reversal (-6 oB).</p></div><div class="card c-warn"><div class="card-title">⚠ Drive Governance Zones &amp; Post-DRC Non-Linear Mixup</div><ul style="margin:0;font-size:12.5px;"><li><strong>Green (5–6 bars):</strong> Safe window for 3-bar DRC &amp; OD reversal buffer. <strong>Yellow (3–4 bars):</strong> Skip raw 3-bar DRC; use 2-bar OD (2.0s cooldown) or 1-bar Raw DR.</li><li><strong>Parry Cliff (≤1.5 bars):</strong> Never fish read-PP (PC Throw = 1.5 bars → instant Burnout). <strong>Opp ~2 bars:</strong> Burnout Engineering zone (self-BO checkmate viable if opp 1,400–2,000 HP &amp; you hold ~4+ bars).</li><li><strong>Post-DRC EV &amp; Dec 2026 DI:</strong> Attacker 0–1 bar spikes Throw EV; Shimmy spikes again at opp 0–0.5 bars (panic parry → Burnout). Never fish PP vs. corner DI (-3F safe since Dec 17, 2026).</li></ul></div></div>
+    <div class="grid-2"><div class="card"><div class="card-title" style="text-transform:none;font-size:13px;">Heavy Lariat (12(21)f · 2PP &gt; 5HP, oB 3(5))</div><p style="margin:0;font-size:13px;">Opponent is 3(5) on block — hold block or tap Perfect Parry on slow windup instead of mashing lights. Maintains the low profile from the initial stance on frames 1-6 (up to frame 16 when button is held) and also retains Crouch state on frames 1-14 (up to frame…</p><div class="ranked-only"><strong>Ranked (&lt;1700 MR) Note:</strong> Alex uses Heavy Lariat (2PP &gt; 5HP, 3(5) oB) to keep their turn. Respect the plus frames or Perfect Parry predictable timings.</div></div><div class="card"><div class="card-title" style="text-transform:none;font-size:13px;">MP Flash Axe (236MP · 17f, oB -6)</div><p style="margin:0;font-size:13px;">Punishable on block (-6): 5MP / 2MP (6f).</p><div class="ranked-only"><strong>Ranked (&lt;1700 MR) Note:</strong> Don&#x27;t let Alex get away with blocked MP Flash Axe (236MP). Lab the exact spacing and punish consistently with 5MP / 2MP (6f).</div></div><div class="card"><div class="card-title" style="text-transform:none;font-size:13px;">Command Grab: Dangerous Armbar (2PP &gt; 2LPLK · 21f, 2.99 sq, Unblockable)</div><p style="margin:0;font-size:13px;">Unblockable &amp; untechable — pressing throw-tech loses cleanly. Neutral-jump or backdash on close grab reads for a full Punish Counter. (Exits Prowler Stance immediately losing the Low profile but maintains the Crouch state on frames 1-14 (but with Standing size hurtboxes on…)</p><div class="ranked-only"><strong>Ranked (&lt;1700 MR) Note:</strong> Unlike normal 5f throws, you cannot break Dangerous Armbar (2PP &gt; 2LPLK) by pressing throw. When Alex walks into grab range after plus frames, jump or backdash on read for a huge punish.</div></div><div class="card"><div class="card-title" style="text-transform:none;font-size:13px;">Crouch MK (2MK · 8f, 1.65 sq, oB -2)</div><p style="margin:0;font-size:13px;">Respect Crouch MK spacing; whiff-punish with Rashid 5MK/5HP/5HK or step back out of tip range.</p><div class="ranked-only"><strong>Ranked (&lt;1700 MR) Note:</strong> Crouch-block at mid-range against Alex&#x27;s Crouch MK (2MK) and avoid walking forward mindlessly into its tip.</div></div></div>
+    <div class="sec-head"><span class="sec-num">APEX OS</span><h2>Cognitive Compression &amp; Drive Gauge Governance</h2><span class="sec-sub">Mizen 2-Choice + Other · Nikotaro Drive Zones · Null_8ll Post-DRC EV</span></div><div class="grid-2"><div class="card"><div class="card-title">2-Choice vs. Other Oki Compression &amp; Tempo Exposure</div><p style="margin:0 0 6px;"><strong>Primary Binary:</strong> Throw vs. Meaty Strike &nbsp;·&nbsp; <strong>Other:</strong> Wakeup Drive Reversal / Jump</p><p style="margin:0;font-size:12.5px;color:var(--muted);">Alex lacks a classic OD DP / low tech rate — keep oki lean on Throw vs. Meaty Strike until they prove Delay Tech; probe early with meaty Throw and punish Drive Reversal (-6 oB).</p></div><div class="card"><div class="card-title">Drive Governance Zones &amp; Post-DRC Non-Linear Mixup</div><ul style="margin:0;font-size:12.5px;"><li><strong>Green (5–6 bars):</strong> Safe window for 3-bar DRC &amp; OD reversal buffer. <strong>Yellow (3–4 bars):</strong> Skip raw 3-bar DRC; use 2-bar OD (2.0s cooldown) or 1-bar Raw DR.</li><li><strong>Parry Cliff (≤1.5 bars):</strong> Never fish read-PP (PC Throw = 1.5 bars → instant Burnout). <strong>Opp ~2 bars:</strong> Burnout Engineering zone (self-BO checkmate viable if opp 1,400–2,000 HP &amp; you hold ~4+ bars).</li><li><strong>Post-DRC EV &amp; Dec 2026 DI:</strong> Attacker 0–1 bar spikes Throw EV; Shimmy spikes again at opp 0–0.5 bars (panic parry → Burnout). Never fish PP vs. corner DI (-3F safe since Dec 17, 2026).</li></ul></div></div>
   </section>
 
   <!-- TIER 3: LAB & TELEMETRY -->
@@ -624,17 +860,17 @@ tr.bucket-row td { background: var(--surface-2); font-weight: 800; color: var(--
       <span class="sec-sub">Unified engine hitbox/hurtbox math (step_back_f = 0)</span>
     </div>
     <div class="grid-2">
-      <div class="card c-good">
-        <div class="card-title">⚡ Rashid Offense — Walk-Back Whiff-Punish Traps</div>
+      <div class="card">
+        <div class="card-title">Rashid Offense — Walk-Back Whiff-Punish Traps</div>
         <ul><li><strong class="mono">5HK</strong> (oB -5) → <span class="mono">walkb:0f</span> → Alex <strong>2MK</strong> whiffs by <span class="mono">0.12 sq</span> → Rashid <strong style="color:var(--accent-good);">6MP PC</strong></li><li><strong class="mono">2HP</strong> (oB -4) → <span class="mono">walkb:4f</span> → Alex <strong>5MK</strong> whiffs by <span class="mono">0.11 sq</span> → Rashid <strong style="color:var(--accent-good);">6MP PC</strong></li><li><strong class="mono">6HP</strong> (oB -3) → <span class="mono">walkb:0f</span> → Alex <strong>2MK</strong> whiffs by <span class="mono">0.12 sq</span> → Rashid <strong style="color:var(--accent-good);">6MP PC</strong></li><li><strong class="mono">3HK</strong> (oB -3) → <span class="mono">walkb:4f</span> → Alex <strong>5MK</strong> whiffs by <span class="mono">0.12 sq</span> → Rashid <strong style="color:var(--accent-good);">6MP PC</strong></li><li><strong class="mono">5HK</strong> (oB -5) → <span class="mono">walkb:4f</span> → Alex <strong>2MK</strong> whiffs by <span class="mono">0.12 sq</span> → Rashid <strong style="color:var(--accent-good);">5HK PC</strong> <span style="color:var(--accent-danger);">[watch 5HK]</span></li><li><strong class="mono">2HP</strong> (oB -4) → <span class="mono">walkb:4f</span> → Alex <strong>2MK</strong> whiffs by <span class="mono">0.13 sq</span> → Rashid <strong style="color:var(--accent-good);">5HK PC</strong> <span style="color:var(--accent-danger);">[watch 5HK]</span></li></ul>
       </div>
-      <div class="card c-warn">
-        <div class="card-title">⚠ Defense — Post-Block Reach vs. Alex</div>
+      <div class="card">
+        <div class="card-title">Defense — Post-Block Reach vs. Alex</div>
         <ul><li>After blocking Alex <strong class="mono">5MP</strong> (oB 0, d=1.75 sq): Reaches: <strong style="color:var(--accent-good);">5MK, 2MK, 5HP, 5HK</strong> · Whiffs: <strong style="color:var(--accent-danger);">2LP, 5MP, 2MP</strong></li><li>After blocking Alex <strong class="mono">2MP</strong> (oB -2, d=2.07 sq): Reaches: <strong style="color:var(--accent-good);">5HK</strong> · Whiffs: <strong style="color:var(--accent-danger);">2LP, 5MP, 2MP, 5MK, 2MK, 5HP</strong></li><li>After blocking Alex <strong class="mono">5MK</strong> (oB -4, d=2.25 sq): Reaches: <strong style="color:var(--accent-good);">5HK</strong> · Whiffs: <strong style="color:var(--accent-danger);">2LP, 5MP, 2MP, 5MK, 2MK, 5HP</strong></li><li>After blocking Alex <strong class="mono">2MK</strong> (oB -2, d=2.22 sq): Reaches: <strong style="color:var(--accent-good);">5HK</strong> · Whiffs: <strong style="color:var(--accent-danger);">2LP, 5MP, 2MP, 5MK, 2MK, 5HP</strong></li><li>After blocking Alex <strong class="mono">5HP</strong> (oB -3, d=2.42 sq): Reaches: <strong style="color:var(--accent-good);">5HK</strong> · Whiffs: <strong style="color:var(--accent-danger);">2LP, 5MP, 2MP, 5MK, 2MK, 5HP</strong></li><li>After blocking Alex <strong class="mono">2HP</strong> (oB -6, d=1.89 sq): Reaches: <strong style="color:var(--accent-good);">5MK, 5HP, 5HK</strong> · Whiffs: <strong style="color:var(--accent-danger);">2LP, 5MP, 2MP, 2MK</strong></li></ul>
       </div>
     </div>
 
-    <div class="sec-head"><span class="sec-num">NASH LP SOLVER</span><h2>Vitality-Calibrated Corner Okizeme &amp; Burnout Checkmate Equilibrium</h2><span class="sec-sub">10,500 HP (0.95× lethal equity) · NO Frame-1 OD Reversal (meaty/throw value surges)</span></div><div class="grid-3"><div class="card c-good"><div class="card-title">⚡ Mid-Round Corner Oki <span class="badge badge-good">EV +670 HP-eq</span></div><div class="bar-row" title="Meaty Strike: 42.5% (Exact Mid-Round Nash attacker mix)"><div class="bar-label">Meaty Strike</div><div class="bar-track"><div class="bar-fill " style="width:42.5%"></div></div><div class="bar-val">42.5%</div></div><div class="bar-row" title="Throw: 35.9% (Exact Mid-Round Nash attacker mix)"><div class="bar-label">Throw</div><div class="bar-track"><div class="bar-fill " style="width:35.9%"></div></div><div class="bar-val">35.9%</div></div><div class="bar-row" title="Shimmy: 21.6% (Exact Mid-Round Nash attacker mix)"><div class="bar-label">Shimmy</div><div class="bar-track"><div class="bar-fill " style="width:21.6%"></div></div><div class="bar-val">21.6%</div></div><div class="sub-note">Optimal Alex Delay Tech: <strong>24.1%</strong> · Season 4 Throw-Tech (+0.5 Drive / 0 SA).</div></div><div class="card c-danger"><div class="card-title">⛔ Lethal Corner Oki <span class="badge badge-danger">EV +861 HP-eq</span></div><div class="bar-row" title="Meaty Strike: 41.3% (Exact Lethal Nash attacker mix)"><div class="bar-label">Meaty Strike</div><div class="bar-track"><div class="bar-fill danger" style="width:41.3%"></div></div><div class="bar-val">41.3%</div></div><div class="bar-row" title="Throw: 41.6% (Exact Lethal Nash attacker mix)"><div class="bar-label">Throw</div><div class="bar-track"><div class="bar-fill danger" style="width:41.6%"></div></div><div class="bar-val">41.6%</div></div><div class="bar-row" title="Shimmy: 17.1% (Exact Lethal Nash attacker mix)"><div class="bar-label">Shimmy</div><div class="bar-track"><div class="bar-fill danger" style="width:17.1%"></div></div><div class="bar-val">17.1%</div></div><div class="sub-note">At lethal shimmy risk, optimal Alex Delay Tech collapses to <strong>18.7%</strong> &amp; Block rises to <strong>60.1%</strong> — throw more!</div></div><div class="card c-warn"><div class="card-title">⚠ Burnout Checkmate (4×4) <span class="badge badge-warn">EV +833 HP-eq</span></div><div class="bar-row" title="Corner DI Stun: 21.8% (Burnout 4x4 Checkmate Nash mix)"><div class="bar-label">Corner DI Stun</div><div class="bar-track"><div class="bar-fill warn" style="width:21.8%"></div></div><div class="bar-val">21.8%</div></div><div class="bar-row" title="Chip Special / SA Blockstring: 10.9% (Burnout 4x4 Checkmate Nash mix)"><div class="bar-label">Chip Special / SA Blockstring</div><div class="bar-track"><div class="bar-fill warn" style="width:10.9%"></div></div><div class="bar-val">10.9%</div></div><div class="bar-row" title="Frame-Trap / Throw: 0.0% (Burnout 4x4 Checkmate Nash mix)"><div class="bar-label">Frame-Trap / Throw</div><div class="bar-track"><div class="bar-fill warn" style="width:0.0%"></div></div><div class="bar-val">0.0%</div></div><div class="bar-row" title="Bait Super / Hold Space: 67.3% (Burnout 4x4 Checkmate Nash mix)"><div class="bar-label">Bait Super / Hold Space</div><div class="bar-track"><div class="bar-fill warn" style="width:67.3%"></div></div><div class="bar-val">67.3%</div></div><div class="sub-note">Assumes Alex at 2,500 HP with invincible Super.</div></div></div>
+    <div class="sec-head"><span class="sec-num">NASH LP SOLVER</span><h2>Vitality-Calibrated Corner Okizeme &amp; Burnout Checkmate Equilibrium</h2><span class="sec-sub">10,500 HP (0.95× lethal equity) · NO Frame-1 OD Reversal (meaty/throw value surges)</span></div><div class="grid-3"><div class="card"><div class="card-title">Mid-Round Corner Oki <span class="badge badge-good">EV +670 HP-eq</span></div><div class="bar-row" title="Meaty Strike: 42.5% (Exact Mid-Round Nash attacker mix)"><div class="bar-label">Meaty Strike</div><div class="bar-track"><div class="bar-fill " style="width:42.5%"></div></div><div class="bar-val">42.5%</div></div><div class="bar-row" title="Throw: 35.9% (Exact Mid-Round Nash attacker mix)"><div class="bar-label">Throw</div><div class="bar-track"><div class="bar-fill " style="width:35.9%"></div></div><div class="bar-val">35.9%</div></div><div class="bar-row" title="Shimmy: 21.6% (Exact Mid-Round Nash attacker mix)"><div class="bar-label">Shimmy</div><div class="bar-track"><div class="bar-fill " style="width:21.6%"></div></div><div class="bar-val">21.6%</div></div><div class="sub-note">Optimal Alex Delay Tech: <strong>24.1%</strong> · Season 4 Throw-Tech (+0.5 Drive / 0 SA).</div></div><div class="card"><div class="card-title">Lethal Corner Oki <span class="badge badge-danger">EV +861 HP-eq</span></div><div class="bar-row" title="Meaty Strike: 41.3% (Exact Lethal Nash attacker mix)"><div class="bar-label">Meaty Strike</div><div class="bar-track"><div class="bar-fill danger" style="width:41.3%"></div></div><div class="bar-val">41.3%</div></div><div class="bar-row" title="Throw: 41.6% (Exact Lethal Nash attacker mix)"><div class="bar-label">Throw</div><div class="bar-track"><div class="bar-fill danger" style="width:41.6%"></div></div><div class="bar-val">41.6%</div></div><div class="bar-row" title="Shimmy: 17.1% (Exact Lethal Nash attacker mix)"><div class="bar-label">Shimmy</div><div class="bar-track"><div class="bar-fill danger" style="width:17.1%"></div></div><div class="bar-val">17.1%</div></div><div class="sub-note">At lethal shimmy risk, optimal Alex Delay Tech collapses to <strong>18.7%</strong> &amp; Block rises to <strong>60.1%</strong> — throw more!</div></div><div class="card"><div class="card-title">Burnout Checkmate (4×4) <span class="badge badge-warn">EV +833 HP-eq</span></div><div class="bar-row" title="Corner DI Stun: 21.8% (Burnout 4x4 Checkmate Nash mix)"><div class="bar-label">Corner DI Stun</div><div class="bar-track"><div class="bar-fill warn" style="width:21.8%"></div></div><div class="bar-val">21.8%</div></div><div class="bar-row" title="Chip Special / SA Blockstring: 10.9% (Burnout 4x4 Checkmate Nash mix)"><div class="bar-label">Chip Special / SA Blockstring</div><div class="bar-track"><div class="bar-fill warn" style="width:10.9%"></div></div><div class="bar-val">10.9%</div></div><div class="bar-row" title="Frame-Trap / Throw: 0.0% (Burnout 4x4 Checkmate Nash mix)"><div class="bar-label">Frame-Trap / Throw</div><div class="bar-track"><div class="bar-fill warn" style="width:0.0%"></div></div><div class="bar-val">0.0%</div></div><div class="bar-row" title="Bait Super / Hold Space: 67.3% (Burnout 4x4 Checkmate Nash mix)"><div class="bar-label">Bait Super / Hold Space</div><div class="bar-track"><div class="bar-fill warn" style="width:67.3%"></div></div><div class="bar-val">67.3%</div></div><div class="sub-note">Assumes Alex at 2,500 HP with invincible Super.</div></div></div>
 
     <div class="sec-head">
       <span class="sec-num">ANTI-AIR &amp; KIT</span>
@@ -642,24 +878,24 @@ tr.bucket-row td { background: var(--surface-2); font-weight: 800; color: var(--
       <span class="sec-sub">Opp Forward Jumps: 0.92/rnd · Rashid AA Hits: 0.36/rnd</span>
     </div>
     <div class="grid-3">
-      <div class="card c-good">
-        <div class="card-title">⚡ Anti-Air &amp; Cross-Up Map</div>
+      <div class="card">
+        <div class="card-title">Anti-Air &amp; Cross-Up Map</div>
         <p><strong>Cross-Up Threats:</strong> <span class="warn-txt">j.LK</span> — use <strong>j.MP</strong> or <strong>crosscut 236HP</strong>.</p>
         <p><strong>Front Jump-Ins (236HP / 236MP Mixer):</strong> j.HP, j.LP, j.HK, j.MP, j.MK</p>
-        <div style="margin-top:6px;font-size:11.5px;color:var(--muted);font-weight:700;">EMPIRICAL RASHID AA HITS:</div>
-        <div class="chip-list"><span class="chip">⚡ <strong>H Mixer</strong> (15)</span><span class="chip">⚡ <strong>OD Mixer</strong> (10)</span><span class="chip">⚡ <strong>2MP</strong> (7)</span><span class="chip">⚡ <strong>AA Strike</strong> (5)</span><span class="chip">⚡ <strong>j.LP</strong> (4)</span></div>
+        <div style="margin-top:6px;font-size:11px;color:var(--muted);font-weight:700;font-family:var(--font-mono);">EMPIRICAL RASHID AA HITS:</div>
+        <div class="chip-list"><span class="chip"><strong>H Mixer</strong> (15)</span><span class="chip"><strong>OD Mixer</strong> (10)</span><span class="chip"><strong>2MP</strong> (7)</span><span class="chip"><strong>AA Strike</strong> (5)</span><span class="chip"><strong>j.LP</strong> (4)</span></div>
       </div>
-      <div class="card c-warn">
-        <div class="card-title">⚠ DI-able Pokes &amp; Duckable Highs</div>
+      <div class="card">
+        <div class="card-title">DI-able Pokes &amp; Duckable Highs</div>
         <p><strong>Non-Cancelable (DI-Vulnerable):</strong></p>
         <div class="chip-list"><span class="chip" title="Stand MK (9f, oB -4)">5MK (9f)</span><span class="chip" title="Stand HK (16f, oB -4)">5HK (16f)</span><span class="chip" title="Stand HK (hold) (25f, oB +2)">5HK (hold) (25f)</span><span class="chip" title="Crouch HK (10f, oB -11)">2HK (10f)</span><span class="chip" title="Chop (22f, oB -3)">6MP (22f)</span></div>
         
         <p style="margin-top:8px;"><strong>Duckable Highs (Crouch &amp; PC):</strong></p>
-        <div class="chip-list"><span class="chip">⚡ <strong>5LP (4f)</strong></span></div>
+        <div class="chip-list"><span class="chip"><strong>5LP (4f)</strong></span></div>
       </div>
-      <div class="card c-danger">
-        <div class="card-title">⛔ Command Throws &amp; Special Kit</div>
-        <ul><li><span class="badge badge-danger">⛔ CMD THROW</span> <strong>Dangerous Armbar</strong> <span class="mono" style="color:var(--muted);">(2PP &gt; 2LPLK)</span> (21f), <strong>LP Power Bomb</strong> <span class="mono" style="color:var(--muted);">(63214LP)</span> (9f), <strong>MP Power Bomb</strong> <span class="mono" style="color:var(--muted);">(63214MP)</span> (7f), <strong>HP Power Bomb</strong> <span class="mono" style="color:var(--muted);">(63214HP)</span> (5f)<div class="sub-note" style="margin-top:3px;">Exits Prowler Stance immediately losing the Low profile but maintains the Crouch state on frames 1-14 (but with Standing size hurtboxes on…</div></li><li><span class="badge badge-good">PROJECTILES</span> <strong>Prowler Stance</strong> <span class="mono" style="color:var(--muted);">(2PP)</span> (18f, oB N/A), <strong>Dangerous Armbar</strong> <span class="mono" style="color:var(--muted);">(2PP &gt; 2LPLK)</span> (21f, oB N/A), <strong>LP Flash Axe</strong> <span class="mono" style="color:var(--muted);">(236LP)</span> (13f, oB -4), <strong>MP Flash Axe</strong> <span class="mono" style="color:var(--muted);">(236MP)</span> (17f, oB -6)</li></ul>
+      <div class="card">
+        <div class="card-title">Command Throws &amp; Special Kit</div>
+        <ul><li><span class="badge badge-danger badge-hard">⛔ CMD THROW</span> <strong>Dangerous Armbar</strong> <span class="mono" style="color:var(--muted);">(2PP &gt; 2LPLK)</span> (21f), <strong>LP Power Bomb</strong> <span class="mono" style="color:var(--muted);">(63214LP)</span> (9f), <strong>MP Power Bomb</strong> <span class="mono" style="color:var(--muted);">(63214MP)</span> (7f), <strong>HP Power Bomb</strong> <span class="mono" style="color:var(--muted);">(63214HP)</span> (5f)<div class="sub-note" style="margin-top:3px;">Exits Prowler Stance immediately losing the Low profile but maintains the Crouch state on frames 1-14 (but with Standing size hurtboxes on…</div></li><li><span class="badge badge-good">PROJECTILES</span> <strong>Prowler Stance</strong> <span class="mono" style="color:var(--muted);">(2PP)</span> (18f, oB N/A), <strong>Dangerous Armbar</strong> <span class="mono" style="color:var(--muted);">(2PP &gt; 2LPLK)</span> (21f, oB N/A), <strong>LP Flash Axe</strong> <span class="mono" style="color:var(--muted);">(236LP)</span> (13f, oB -4), <strong>MP Flash Axe</strong> <span class="mono" style="color:var(--muted);">(236MP)</span> (17f, oB -6)</li></ul>
       </div>
     </div>
 
@@ -683,19 +919,19 @@ tr.bucket-row td { background: var(--surface-2); font-weight: 800; color: var(--
         <div class="bar-row" title="Prowler Stance: 37.7% (n=1382 neutral uses)"><div class="bar-label">Prowler Stance</div><div class="bar-track"><div class="bar-fill danger" style="width:37.7%"></div></div><div class="bar-val">37.7%</div></div><div class="bar-row" title="Drive Rush: 7.2% (n=264 neutral uses)"><div class="bar-label">Drive Rush</div><div class="bar-track"><div class="bar-fill danger" style="width:7.2%"></div></div><div class="bar-val">7.2%</div></div><div class="bar-row" title="5LP: 4.9% (n=179 neutral uses)"><div class="bar-label">5LP</div><div class="bar-track"><div class="bar-fill danger" style="width:4.9%"></div></div><div class="bar-val">4.9%</div></div><div class="bar-row" title="2LP: 4.4% (n=163 neutral uses)"><div class="bar-label">2LP</div><div class="bar-track"><div class="bar-fill danger" style="width:4.4%"></div></div><div class="bar-val">4.4%</div></div><div class="bar-row" title="5HP: 4.3% (n=158 neutral uses)"><div class="bar-label">5HP</div><div class="bar-track"><div class="bar-fill danger" style="width:4.3%"></div></div><div class="bar-val">4.3%</div></div><div class="bar-row" title="5MP: 3.8% (n=138 neutral uses)"><div class="bar-label">5MP</div><div class="bar-track"><div class="bar-fill danger" style="width:3.8%"></div></div><div class="bar-val">3.8%</div></div>
       </div>
     </div>
-    <div class="card c-good" style="margin-top:12px;">
-      <div class="card-title">⚡ Rashid Neutral Core (Share · 4s Composite Impact Score: HP + Drive + Corner Push)</div>
+    <div class="card" style="margin-top:10px;">
+      <div class="card-title">Rashid Neutral Core (Share · 4s Composite Impact Score: HP + Drive + Corner Push)</div>
       <div class="chip-list"><span class="chip" title="4s Net HP: +352 | Drive: +0.13 bars | Corner Push: -0.18 sq | Context: 55% pressure/frame trap, 16% post-DR, 15% close neutral"><strong>5LP</strong> 7.7% · Score +369 <span style="color:var(--muted);">(55% pressure/frame trap, 16% post-DR, 15% close neutral)</span></span><span class="chip" title="4s Net HP: +566 | Drive: -0.69 bars | Corner Push: +0.89 sq | Context: 47% DRC/pressure, 32% raw neutral, 21% oki approach"><strong>Drive Rush</strong> 6.6% · Score +472 <span style="color:var(--muted);">(47% DRC/pressure, 32% raw neutral, 21% oki approach)</span></span><span class="chip" title="4s Net HP: +694 | Drive: +0.40 bars | Corner Push: -0.04 sq | Context: 46% pressure/frame trap, 19% close neutral, 13% post-DR"><strong>5MP</strong> 4.6% · Score +780 <span style="color:var(--muted);">(46% pressure/frame trap, 19% close neutral, 13% post-DR)</span></span><span class="chip" title="4s Net HP: +599 | Drive: -0.01 bars | Corner Push: +0.31 sq | Context: 52% far zoning, 22% midrange zoning, 17% oki meaty"><strong>Whirlwind Shot</strong> 4.5% · Score +618 <span style="color:var(--muted);">(52% far zoning, 22% midrange zoning, 17% oki meaty)</span></span><span class="chip" title="4s Net HP: +0 | Drive: +0.12 bars | Corner Push: +1.39 sq | Context: 56% close jump-in, 39% mid/far jump-in"><strong>Fwd Jump</strong> 4.3% · Score +117 <span style="color:var(--muted);">(56% close jump-in, 39% mid/far jump-in)</span></span></div>
     </div>
-    <div class="card c-good" style="margin-top:12px;">
-      <div class="card-title">⚡ Round-Start Tendencies &amp; Ysaar (SA2) Conversion</div>
+    <div class="card" style="margin-top:10px;">
+      <div class="card-title">Round-Start Tendencies &amp; Ysaar (SA2) Conversion</div>
       <p><strong>Rashid Opens:</strong> <strong>Raw Drive Rush</strong> (20.3%) · <strong>Whirlwindshot Od</strong> (11.4%) · <strong>Backdash</strong> (10.6%)</p>
       <p><strong>Alex Opens:</strong> <strong>Prowler Stance</strong> (30.7%) · <strong>Raw Drive Rush</strong> (11.0%) · <strong>5LK</strong> (7.1%)</p>
-      <p style="margin:0;font-size:12.5px;color:var(--muted);"><strong>Ysaar (SA2):</strong> Cast <strong>0.16/replay</strong> (6/10 casts) · <strong>60.0%</strong> open-up rate (95% Wilson CI 31.3–83.2%) <span class="badge badge-warn">Low-n (n&lt;30)</span></p>
+      <p style="margin:0;font-size:12px;color:var(--muted);"><strong>Ysaar (SA2):</strong> Cast <strong>0.16/replay</strong> (6/10 casts) · <strong>60.0%</strong> open-up rate (95% Wilson CI 31.3–83.2%) <span class="badge badge-warn">Low-n (n&lt;30)</span></p>
     </div>
 
-    <div class="sec-head"><span class="sec-num">FUZZY &amp; OS</span><h2>Minus-Frame Fuzzy Defense &amp; High-MMR Option Selects (Shikomi)</h2><span class="sec-sub">Norakuman -F Matrix Outside Throw Range · Invisible Input Layering</span></div><div class="grid-2"><div class="card c-warn"><div class="card-title">⚠ Minus-Frame Fuzzy Defense (Outside Throw Range)</div><ul style="margin:0;font-size:12.5px;"><li><strong>Low-Risk Habit-Gathering Defaults:</strong> Crouch Guard (beats all immediate pokes), <strong>Fuzzy Light</strong> (blocks immediate pokes + interrupts walk-up throw; loses to delayed strike), <strong>Fuzzy Back Jump</strong> (escapes walk-up throw).</li><li><strong>Targeted Pivots:</strong> <strong>Back-Walk Guard</strong> whiffs walk-up throws &amp; creates space (safety spikes whenever Alex holds ≤3 Drive bars); <strong>Timed PP</strong> vs. auto counter-pokes ONLY above the 1.5-bar Parry Cliff.</li></ul></div><div class="card c-good"><div class="card-title">⚡ Invisible High-MMR Option Selects (Shikomi)</div><ul style="margin:0;font-size:12.5px;"><li><strong>Just Parry + DR OS:</strong> Hold MP+MK → 6,6+LP vs. Alex&#x27;s projectiles/heavy pokes (absorbs fast fireball into Just Parry; fires Raw DR on feint/whiff).</li><li><strong>Backstep OS (Bakusute Shikomi):</strong> Post-block 4,4 + check normal (intercepts Raw DR; safely backsteps otherwise).</li><li><strong>Anti-DRC Reversal OS &amp; Freeze Double-Tap:</strong> Buffer OD Mixer/SA during Alex's DRC freeze (blocks true 4f strings, punishes gaps); double-tap 2MP check normals to prevent Raw DR freeze input-eating.</li></ul></div></div>
-    <div class="sec-head"><span class="sec-num">TRAINING DRILL</span><h2>3-Slot Native SF6 Training Mode Drill vs. Alex</h2><span class="sec-sub">Cowan ≤ 4 Chunks · Adaptive 7/10 Challenge Point Gate (Zero Reset-to-Zero)</span></div><div class="card c-good"><div class="card-title"><span>⚡ Native 3-Slot Corner Wakeup Drill (Weighted to 100%)</span><button type="button" class="export-btn" id="sf6-tools-download" data-filename="sf6_tools_rashid_vs_alex_slots.json">⬇ Download SF6_Tools Slot JSON</button></div><div class="grid-3"><div class="slot-card"><div class="slot-head"><span>Slot 1: Block</span><span class="badge badge-good">81%</span></div><div style="font-size:12px;color:var(--muted);">Block</div></div><div class="slot-card"><div class="slot-head"><span>Slot 2: Parry</span><span class="badge badge-good">11%</span></div><div style="font-size:12px;color:var(--muted);">Parry</div></div><div class="slot-card"><div class="slot-head"><span>Slot 3: Delay Tech</span><span class="badge badge-good">8%</span></div><div style="font-size:12px;color:var(--muted);">Delay Tech</div></div></div><div class="cue-box"><strong>👁 Midpoint Gaze Anchor &amp; External Focus (sako / Tokido):</strong> Watch Alex&#x27;s wakeup delay-tech and jump-out habits on P1 &amp; P2 sides — loop meaty strike/throw without fearing an OD DP. Rest fovea on the midpoint / Alex's max poke boundary (never stare at Rashid); let periphery catch jump arcs &amp; green DR flash; check HUD meters strictly on downtime saccades.</div><div style="margin-top:9px;font-size:12.5px;"><strong>Native 10-Slot Wake-Up Reversal Menu (No Mod Required):</strong></div><div class="chip-list"><span class="chip" title="Set Guard: Guard After First Hit + Do Nothing"><strong>Slots 1–7</strong>: Block (70%)</span><span class="chip" title="Assign directly in Wake-Up Reversal"><strong>Slot 8</strong>: Parry (10%)</span><span class="chip" title="Record in Dummy Recording Slot first, then assign to Wake-Up Reversal"><strong>Slot 9</strong>: Delay Tech (10%)</span><span class="chip" title="Assign directly in Wake-Up Reversal"><strong>Slot 10</strong>: OD/Super (236236K (SA1 Raging Spear)) (10%)</span></div><ul style="font-size:12.5px;margin-top:8px;"><li><strong>Stage 1 · Core Contrast (Top 2 Wakeup Habits):</strong> Enable ONLY Block + Parry first so your primary exploit read (e.g. shimmy vs. meaty) stabilizes cleanly. <span class="mono" style="color:var(--accent-good);">[Gate: 7 out of 10 clean conversions (~70%) on both corners.]</span></li><li><strong>Stage 2 · 3-Slot Native Mix (Top 3 Habits):</strong> Add the 3rd branch (Block + Parry + Delay Tech) and alternate Left/Right corners. <span class="mono" style="color:var(--accent-good);">[Gate: 7 out of 10 clean conversions (~70%–80%) on both corners.]</span></li><li><strong>Stage 3 · Replay Takeover &amp; Optional PC Mod Export (All Slots):</strong> Run 5 min in SF6 Replay Takeover on the Module 6 Smart Replay Reel, or export all 5 weighted slots (72% Block, 10% Parry, 7% Delay Tech, 6% OD/Super, 5% Jump/Backdash) to SF6_Tools / Mechanical Training. <span class="mono" style="color:var(--accent-good);">[Gate: 75%+ clean reads across 20 knockdowns (no reset-to-zero forfeit).]</span></li></ul><p class="sub-note" style="margin-top:6px;"><strong>Apex Lab Gate &amp; Kamone-shiki Setup:</strong> Do not close Training Mode until ≥80% (8/10) clean anti-airs; speak "Counter DI" or "Rush Overhead" aloud on every cue (including misses). Set Battle BGM 0, Max SA/Drive/Hit/Footstep SE, hide opp name/rank, lock Training Room floor grid.</p><script type="application/json" id="sf6-tools-slot-json">{
+    <div class="sec-head"><span class="sec-num">FUZZY &amp; OS</span><h2>Minus-Frame Fuzzy Defense &amp; High-MMR Option Selects (Shikomi)</h2><span class="sec-sub">Norakuman -F Matrix Outside Throw Range · Invisible Input Layering</span></div><div class="grid-2"><div class="card"><div class="card-title">Minus-Frame Fuzzy Defense (Outside Throw Range)</div><ul style="margin:0;font-size:12.5px;"><li><strong>Low-Risk Habit-Gathering Defaults:</strong> Crouch Guard (beats all immediate pokes), <strong>Fuzzy Light</strong> (blocks immediate pokes + interrupts walk-up throw; loses to delayed strike), <strong>Fuzzy Back Jump</strong> (escapes walk-up throw).</li><li><strong>Targeted Pivots:</strong> <strong>Back-Walk Guard</strong> whiffs walk-up throws &amp; creates space (safety spikes whenever Alex holds ≤3 Drive bars); <strong>Timed PP</strong> vs. auto counter-pokes ONLY above the 1.5-bar Parry Cliff.</li></ul></div><div class="card"><div class="card-title">Invisible High-MMR Option Selects (Shikomi)</div><ul style="margin:0;font-size:12.5px;"><li><strong>Just Parry + DR OS:</strong> Hold MP+MK → 6,6+LP vs. Alex&#x27;s projectiles/heavy pokes (absorbs fast fireball into Just Parry; fires Raw DR on feint/whiff).</li><li><strong>Backstep OS (Bakusute Shikomi):</strong> Post-block 4,4 + check normal (intercepts Raw DR; safely backsteps otherwise).</li><li><strong>Anti-DRC Reversal OS &amp; Freeze Double-Tap:</strong> Buffer OD Mixer/SA during Alex's DRC freeze (blocks true 4f strings, punishes gaps); double-tap 2MP check normals to prevent Raw DR freeze input-eating.</li></ul></div></div>
+    <div class="sec-head"><span class="sec-num">TRAINING DRILL</span><h2>3-Slot Native SF6 Training Mode Drill vs. Alex</h2><span class="sec-sub">Cowan ≤ 4 Chunks · Adaptive 7/10 Challenge Point Gate (Zero Reset-to-Zero)</span></div><div class="card"><div class="card-title"><span>Native 3-Slot Corner Wakeup Drill (Weighted to 100%)</span><button type="button" class="export-btn" id="sf6-tools-download" data-filename="sf6_tools_rashid_vs_alex_slots.json">Export SF6_Tools JSON</button></div><div class="grid-3"><div class="slot-card"><div class="slot-head"><span>Slot 1: Block</span><span class="badge badge-good">81%</span></div><div style="font-size:12px;color:var(--muted);">Block</div></div><div class="slot-card"><div class="slot-head"><span>Slot 2: Parry</span><span class="badge badge-good">11%</span></div><div style="font-size:12px;color:var(--muted);">Parry</div></div><div class="slot-card"><div class="slot-head"><span>Slot 3: Delay Tech</span><span class="badge badge-good">8%</span></div><div style="font-size:12px;color:var(--muted);">Delay Tech</div></div></div><div class="cue-box"><strong>Midpoint Gaze Anchor &amp; External Focus (sako / Tokido):</strong> Watch Alex&#x27;s wakeup delay-tech and jump-out habits on P1 &amp; P2 sides — loop meaty strike/throw without fearing an OD DP. Rest fovea on the midpoint / Alex's max poke boundary (never stare at Rashid); let periphery catch jump arcs &amp; green DR flash; check HUD meters strictly on downtime saccades.</div><div style="margin-top:9px;font-size:12.5px;"><strong>Native 10-Slot Wake-Up Reversal Menu (No Mod Required):</strong></div><div class="chip-list"><span class="chip" title="Set Guard: Guard After First Hit + Do Nothing"><strong>Slots 1–7</strong>: Block (70%)</span><span class="chip" title="Assign directly in Wake-Up Reversal"><strong>Slot 8</strong>: Parry (10%)</span><span class="chip" title="Record in Dummy Recording Slot first, then assign to Wake-Up Reversal"><strong>Slot 9</strong>: Delay Tech (10%)</span><span class="chip" title="Assign directly in Wake-Up Reversal"><strong>Slot 10</strong>: OD/Super (236236K (SA1 Raging Spear)) (10%)</span></div><ul style="font-size:12.5px;margin-top:8px;"><li><strong>Stage 1 · Core Contrast (Top 2 Wakeup Habits):</strong> Enable ONLY Block + Parry first so your primary exploit read (e.g. shimmy vs. meaty) stabilizes cleanly. <span class="mono" style="color:var(--accent-good);">[Gate: 7 out of 10 clean conversions (~70%) on both corners.]</span></li><li><strong>Stage 2 · 3-Slot Native Mix (Top 3 Habits):</strong> Add the 3rd branch (Block + Parry + Delay Tech) and alternate Left/Right corners. <span class="mono" style="color:var(--accent-good);">[Gate: 7 out of 10 clean conversions (~70%–80%) on both corners.]</span></li><li><strong>Stage 3 · Replay Takeover &amp; Optional PC Mod Export (All Slots):</strong> Run 5 min in SF6 Replay Takeover on the Module 6 Smart Replay Reel, or export all 5 weighted slots (72% Block, 10% Parry, 7% Delay Tech, 6% OD/Super, 5% Jump/Backdash) to SF6_Tools / Mechanical Training. <span class="mono" style="color:var(--accent-good);">[Gate: 75%+ clean reads across 20 knockdowns (no reset-to-zero forfeit).]</span></li></ul><p class="sub-note" style="margin-top:6px;"><strong>Apex Lab Gate &amp; Kamone-shiki Setup:</strong> Do not close Training Mode until ≥80% (8/10) clean anti-airs; speak "Counter DI" or "Rush Overhead" aloud on every cue (including misses). Set Battle BGM 0, Max SA/Drive/Hit/Footstep SE, hide opp name/rank, lock Training Room floor grid.</p><script type="application/json" id="sf6-tools-slot-json">{
   "format": "SF6_Tools/RecordingSlotManager/v1.0",
   "compatible_scripts": [
     "SF6_RecordingSlotManager.lua",
@@ -707,7 +943,7 @@ tr.bucket-row td { background: var(--surface-2); font-weight: 800; color: var(--
     "online_blocked": true,
     "require_runtime_safety_lua": true
   },
-  "generated_at": "2026-12-21 18:19:56",
+  "generated_at": "2026-12-21 20:06:47",
   "opponent_profile": {
     "player": "HighMR_Alex",
     "character": "Alex",
@@ -945,7 +1181,7 @@ tr.bucket-row td { background: var(--surface-2); font-weight: 800; color: var(--
   "drill_protocol": "Load into Training Mode via SF6_RecordingSlotManager.lua (72% Block, 10% Parry, 7% Delay Tech, 6% OD/Super, 5% Jump/Backdash) OR build natively in SF6 Reversal Settings -> Wake-Up Reversal using the 10 duplicate slots above (Guard: Guard After First Hit). Progress through Stage 1 (Top 2) -> Stage 2 (Top 3) -> Stage 3 (Full 25-knockdown set) per Guadagnoli & Lee (2004)."
 }</script></div>
     <div class="card c-warn" style="margin-top:12px;"><div class="card-title">Verified Engine-Geometry Matchup Notes</div><ul><li>Rashid vs. Alex Midrange Defense (Engine-Verified): Alex 2MK (-2, d_post=2.22u): reaches: 5HK (+0.21u); whiffs: 5MK (-0.18u -&gt; Alex 5HP/5HK PC), 2MK (-0.35u -&gt; Alex 5MK/5HP PC) | Alex 5MK (-4, d_post=2.25u): reaches: 5HK (+0.17u); whiffs: 5MK (-0.22u -&gt; Alex 5MK/5HP PC), 2MK (-0.39u -&gt; Alex 5MK/5HP PC). (Alex 2MP (-2, d_post=2.07u): reaches: 5HK (+0.36u); whiffs: 5MK (-0.03u -&gt; Alex 5HK PC), 2MK (-0.20u -&gt; Alex 5HP/5HK PC))</li><li>Rashid Offense vs. Alex (Engine-Verified): 5HK (-5) (0f) -&gt; Alex 2MK whiffs 0.12u -&gt; Rashid 6MP PC [0 CH risk] | 2HP (-4) +walkb:4f -&gt; Alex 5MK whiffs 0.11u -&gt; Rashid 6MP PC [0 CH risk]. Use Rashid 5MK (+0.83u disjoint) &amp; 2MP (+1, 0.69u hurtbox) over 5MP (0.94u).</li><li>Rashid Oki vs. Alex (Engine-Verified): 214KK (+43f) -&gt; j.HK (safejump vs SA1; no OD DP) | 236HP (+40f) -&gt; j.HK (safejump vs SA1; no OD DP). Late-active meaties: L Eagle Spike (+25f) -&gt; dash -&gt; 2LP (+7 oH, unlocks 5MP) or M Mixer (+30f) -&gt; 5LK -&gt; 2HP (+7 oH, unlocks 5MP).</li><li>Rashid vs. Alex Ideal Spacing: Don&#x27;t linger at Alex&#x27;s max 5HP tip — play tight inside your 2MP/5MK range or outside Alex 5HP to whiff-punish with 5HK/2HP. Avoid hovering right at Alex&#x27;s max 5HP tip.</li><li>Rashid vs. Alex AA, Reversals &amp; Shimmy (Engine-Verified): NO invincible OD DP (run greedy late-active meaties &amp; throw loops), fastest invuln SA=83f. Shimmy Alex 5f throw with walkb:13f. Watch command throws: SPA_SP1_NGS(9f), SPA_SP1_NGS(7f). Cross-up jump-ins (j.LK): use j.MP / crosscut Mixer over 2HP.</li></ul></div>
-    <div class="sec-head"><span class="sec-num">OPPONENT INTEL</span><h2>What Alex Discord Mains Try vs. Rashid</h2><span class="sec-sub">Cross-checked vs. SF6FrameData.json + 2026-12-17 Patch</span></div><div class="grid-2"><div class="card c-warn"><div class="card-title" style="text-transform:none;font-size:13px;"><span><span class="badge badge-warn" style="margin-right:6px;">⚠ PROJECTILE</span>Prowler Stance &gt; Air Stampede Punishes Charged WWS</span><span class="mono" style="color:var(--muted);">2026-04</span></div><p style="font-size:12.6px;"><strong style="color:var(--accent-danger);">What Alex Mains Try:</strong> Alex mains close space on reaction to Rashid charging 236K (lvl 2 34-53f / lvl 3 53f) using Prowler Stance (2PP, 18f) &gt; Air Stampede (5MK, 30f, airborne f9-30, rng up to 3.054) for a PC bounce.</p><p style="font-size:12.6px;"><strong style="color:var(--accent-good);">Rashid Adaptation:</strong> Do not hold 236K inside 3.054 range; release uncharged 236K (17f) or anti-air Air Stampede with 236HP Mixer (6f, air-invuln f5-12 per 2026-12-17 patch) since Alex is airborne f9-30.</p><p style="margin:0;font-size:11.5px;color:var(--muted);border-top:1px solid var(--border);padding-top:5px;"><strong style="color:var(--accent-good);">✓ Verified:</strong> Alex 2PP st=18 + 5MK Air Stampede st=30 (48f total, airborne f9-30, rng 1.309-3.054, +2 oB, HKD OTG bounce on PC). Rashid 236K lvl3 st=53 (tot=88); 236HP air-invuln f5-12 (2026-12-17).</p></div><div class="card c-warn"><div class="card-title" style="text-transform:none;font-size:13px;"><span><span class="badge badge-warn" style="margin-right:6px;">⚠ YSAAR</span>Alex Gambles OD Power Bomb to Steal Rashid&#x27;s Ysaar Mix</span><span class="mono" style="color:var(--muted);">2026-04</span></div><p style="font-size:12.6px;"><strong style="color:var(--accent-danger);">What Alex Mains Try:</strong> Because Alex has slow walk (0.042/0.027) and no meterless reversal, Alex mains block the first Ysaar then gamble 5f OD Power Bomb (63214PP, rng 1.14) when Rashid steps in front to mix.</p><p style="font-size:12.6px;"><strong style="color:var(--accent-good);">Rashid Adaptation:</strong> Stay behind Ysaar or shimmy/jump/backdash on the second Ysaar activation; whiffed 63214PP has 54f recovery (61f total) for a massive Punish Counter.</p><p style="margin:0;font-size:11.5px;color:var(--muted);border-top:1px solid var(--border);padding-top:5px;"><strong style="color:var(--accent-good);">✓ Verified:</strong> Alex 63214PP st=5, act=3, rec=54, tot=61, rng=1.14; fWalk=0.042, bWalk=0.027, fDash=22f, no meterless invincible reversal (best reversal SA1 st=9).</p></div><div class="card c-warn"><div class="card-title" style="text-transform:none;font-size:13px;"><span><span class="badge badge-warn" style="margin-right:6px;">⚠ YSAAR</span>Alex Admits Ysaar Is a Wall Without SA2/SA3</span><span class="mono" style="color:var(--muted);">2026-04</span></div><p style="font-size:12.6px;"><strong style="color:var(--accent-danger);">What Alex Mains Try:</strong> Alex mains admit Ysaar walls him out harder than most of the cast; outside of gambling 63214PP or spending SA2 Sledgecross Hammer (13f, f1-16 full invuln, rng 2.499), he must hold block/parry.</p><p style="font-size:12.6px;"><strong style="color:var(--accent-good);">Rashid Adaptation:</strong> Respect Alex&#x27;s SA2 (rng 2.499, f1-16 invuln) when popping neutral Ysaar; set up Ysaar on knockdown where Alex lacks any meterless reversal to escape.</p><p style="margin:0;font-size:11.5px;color:var(--muted);border-top:1px solid var(--border);padding-top:5px;"><strong style="color:var(--accent-good);">✓ Verified:</strong> Alex SA2 214214P st=13, full invuln f1-16, rng=2.308-2.499; SA1 236236K st=9, strike/throw invuln f1-9 (not proj-invuln).</p></div></div><details class="card c-danger" style="margin-top:11px;cursor:pointer;"><summary style="font-size:12.5px;font-weight:700;color:var(--accent-danger);">⚠ Outdated / Debunked Discord Claims Caught (2) — click to inspect</summary><ul style="margin:8px 0 0 18px;padding:0;font-size:12px;"><li><strong style="color:var(--accent-danger);">⛔ Myth/Outdated:</strong> Alex&#x27;s charged 5HK is +2 on block. <span style="color:var(--muted);">— <em>Outdated per 2026-12-17 patch: Standing Heavy Kick (Hold) advantage on block was buffed from +2 to +3 frames (and leg hurtbox now extends f23 instead of f17).</em></span></li><li><strong style="color:var(--accent-danger);">⛔ Myth/Outdated:</strong> Alex can wake up with DDT (Dangerous Armbar) against corner throw &gt; backdash Ysaar. <span style="color:var(--muted);">— <em>Dangerous Armbar (2PP&gt;2LPLK) requires entering Prowler Stance first (18f vulnerable CH startup + 21f Armbar = 39f total, and only grabs standing opponents); he cannot wake up directly with it.</em></span></li></ul></details>
+    <div class="sec-head"><span class="sec-num">OPPONENT INTEL</span><h2>What Alex Discord Mains Try vs. Rashid</h2><span class="sec-sub">Cross-checked vs. SF6FrameData.json + 2026-12-17 Patch</span></div><div class="grid-2"><div class="card"><div class="card-title" style="text-transform:none;font-size:12.5px;"><span><span class="badge badge-warn" style="margin-right:6px;">PROJECTILE</span>Prowler Stance &gt; Air Stampede Punishes Charged WWS</span><span class="mono" style="color:var(--muted);">2026-04</span></div><p style="font-size:12.6px;"><strong style="color:var(--accent-danger);">What Alex Mains Try:</strong> Alex mains close space on reaction to Rashid charging 236K (lvl 2 34-53f / lvl 3 53f) using Prowler Stance (2PP, 18f) &gt; Air Stampede (5MK, 30f, airborne f9-30, rng up to 3.054) for a PC bounce.</p><p style="font-size:12.6px;"><strong style="color:var(--accent-good);">Rashid Adaptation:</strong> Do not hold 236K inside 3.054 range; release uncharged 236K (17f) or anti-air Air Stampede with 236HP Mixer (6f, air-invuln f5-12 per 2026-12-17 patch) since Alex is airborne f9-30.</p><p style="margin:0;font-size:11.5px;color:var(--muted);border-top:1px solid var(--border);padding-top:5px;"><strong style="color:var(--accent-good);">Verified:</strong> Alex 2PP st=18 + 5MK Air Stampede st=30 (48f total, airborne f9-30, rng 1.309-3.054, +2 oB, HKD OTG bounce on PC). Rashid 236K lvl3 st=53 (tot=88); 236HP air-invuln f5-12 (2026-12-17).</p></div><div class="card"><div class="card-title" style="text-transform:none;font-size:12.5px;"><span><span class="badge badge-warn" style="margin-right:6px;">YSAAR</span>Alex Gambles OD Power Bomb to Steal Rashid&#x27;s Ysaar Mix</span><span class="mono" style="color:var(--muted);">2026-04</span></div><p style="font-size:12.6px;"><strong style="color:var(--accent-danger);">What Alex Mains Try:</strong> Because Alex has slow walk (0.042/0.027) and no meterless reversal, Alex mains block the first Ysaar then gamble 5f OD Power Bomb (63214PP, rng 1.14) when Rashid steps in front to mix.</p><p style="font-size:12.6px;"><strong style="color:var(--accent-good);">Rashid Adaptation:</strong> Stay behind Ysaar or shimmy/jump/backdash on the second Ysaar activation; whiffed 63214PP has 54f recovery (61f total) for a massive Punish Counter.</p><p style="margin:0;font-size:11.5px;color:var(--muted);border-top:1px solid var(--border);padding-top:5px;"><strong style="color:var(--accent-good);">Verified:</strong> Alex 63214PP st=5, act=3, rec=54, tot=61, rng=1.14; fWalk=0.042, bWalk=0.027, fDash=22f, no meterless invincible reversal (best reversal SA1 st=9).</p></div><div class="card"><div class="card-title" style="text-transform:none;font-size:12.5px;"><span><span class="badge badge-warn" style="margin-right:6px;">YSAAR</span>Alex Admits Ysaar Is a Wall Without SA2/SA3</span><span class="mono" style="color:var(--muted);">2026-04</span></div><p style="font-size:12.6px;"><strong style="color:var(--accent-danger);">What Alex Mains Try:</strong> Alex mains admit Ysaar walls him out harder than most of the cast; outside of gambling 63214PP or spending SA2 Sledgecross Hammer (13f, f1-16 full invuln, rng 2.499), he must hold block/parry.</p><p style="font-size:12.6px;"><strong style="color:var(--accent-good);">Rashid Adaptation:</strong> Respect Alex&#x27;s SA2 (rng 2.499, f1-16 invuln) when popping neutral Ysaar; set up Ysaar on knockdown where Alex lacks any meterless reversal to escape.</p><p style="margin:0;font-size:11.5px;color:var(--muted);border-top:1px solid var(--border);padding-top:5px;"><strong style="color:var(--accent-good);">Verified:</strong> Alex SA2 214214P st=13, full invuln f1-16, rng=2.308-2.499; SA1 236236K st=9, strike/throw invuln f1-9 (not proj-invuln).</p></div></div><details class="card callout-danger" style="margin-top:10px;cursor:pointer;"><summary style="font-size:12px;font-weight:700;color:var(--accent-danger);font-family:var(--font-mono);">Outdated / Debunked Discord Claims Caught (2) — click to inspect</summary><ul style="margin:8px 0 0 18px;padding:0;font-size:12px;"><li><strong style="color:var(--accent-danger);">⛔ Myth/Outdated:</strong> Alex&#x27;s charged 5HK is +2 on block. <span style="color:var(--muted);">— <em>Outdated per 2026-12-17 patch: Standing Heavy Kick (Hold) advantage on block was buffed from +2 to +3 frames (and leg hurtbox now extends f23 instead of f17).</em></span></li><li><strong style="color:var(--accent-danger);">⛔ Myth/Outdated:</strong> Alex can wake up with DDT (Dangerous Armbar) against corner throw &gt; backdash Ysaar. <span style="color:var(--muted);">— <em>Dangerous Armbar (2PP&gt;2LPLK) requires entering Prowler Stance first (18f vulnerable CH startup + 21f Armbar = 39f total, and only grabs standing opponents); he cannot wake up directly with it.</em></span></li></ul></details>
   </section>
 
   <div class="footer">
@@ -1028,6 +1264,12 @@ tr.bucket-row td { background: var(--surface-2); font-weight: 800; color: var(--
       setTimeout(() => { dlBtn.textContent = prev; }, 1800);
     });
   }
+  function syncTopbarHeight() {
+    const tb = document.querySelector('.topbar');
+    if (tb) root.style.setProperty('--topbar-h', tb.offsetHeight + 'px');
+  }
+  syncTopbarHeight();
+  window.addEventListener('resize', syncTopbarHeight);
   updateControls();
 })();
 </script>

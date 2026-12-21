@@ -6,193 +6,324 @@
 <title>Rashid vs. Elena — SF6 3-Tier Matchup Cheatsheet</title>
 <style>
 :root {
-  --bg: #0b0f17;
-  --surface: #121824;
-  --surface-2: #192233;
-  --border: #243045;
-  --border-hi: #334155;
-  --text: #e5ecf6;
-  --text-strong: #f8fafc;
-  --muted: #94a3b8;
-  /* Max 3 colorblind-safe semantic accents */
-  --accent-good: #38bdf8;       /* Cyan/Blue: Punish / Rashid Advantage (⚡) */
-  --accent-good-bg: rgba(56, 189, 248, 0.13);
-  --accent-danger: #f97316;     /* Warm Coral/Orange: Danger / Opp Plus (⛔) */
-  --accent-danger-bg: rgba(249, 115, 22, 0.15);
-  --warn: #eab308;              /* Amber: Warning / Spaced-Safe (⚠) */
-  --warn-bg: rgba(234, 179, 8, 0.14);
+  /* Japanese CRT / Arcade Service-Manual Charcoal (low-glare, zero neon) */
+  --bg: #131416;
+  --surface: #1a1c1f;
+  --surface-2: #222529;
+  --surface-hover: #272b30;
+  --border: #2c3036;
+  --border-hi: #434952;
+  --text: #d8dce2;
+  --text-strong: #f2f4f7;
+  --muted: #8b929c;
+  /* Max 3 colorblind-safe semantic accents (muted printed-manual ink) */
+  --accent-good: #5ca4cf;       /* Blueprint Steel Blue: Punish / Rashid Advantage */
+  --accent-good-bg: rgba(92, 164, 207, 0.11);
+  --accent-danger: #e06b42;     /* Service-Manual Vermilion: Danger / Opp Plus */
+  --accent-danger-bg: rgba(224, 107, 66, 0.12);
+  --warn: #c79a3b;              /* Archival Ochre: Warning / Spaced-Safe */
+  --warn-bg: rgba(199, 154, 59, 0.12);
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  --font-mono: 'Cascadia Mono', 'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+  --topbar-h: 42px;
 }
 [data-theme="light"] {
-  --bg: #f4f6f9;
-  --surface: #ffffff;
-  --surface-2: #eef2f7;
-  --border: #d5dde8;
-  --border-hi: #b6c3d4;
-  --text: #1e293b;
-  --text-strong: #0f172a;
-  --muted: #475569;
-  --accent-good: #0284c7;
-  --accent-good-bg: rgba(2, 132, 199, 0.10);
-  --accent-danger: #c2410c;
-  --accent-danger-bg: rgba(194, 65, 12, 0.10);
-  --warn: #a16207;
-  --warn-bg: rgba(161, 98, 7, 0.12);
+  /* Warm Archival Newsprint / Laminated Arcade Binder */
+  --bg: #f2ede3;
+  --surface: #faf7f0;
+  --surface-2: #ece5d8;
+  --surface-hover: #e5ddc9;
+  --border: #d4cbb8;
+  --border-hi: #a39780;
+  --text: #22201c;
+  --text-strong: #11100d;
+  --muted: #615b50;
+  --accent-good: #185a82;
+  --accent-good-bg: rgba(24, 90, 130, 0.09);
+  --accent-danger: #b83a14;
+  --accent-danger-bg: rgba(184, 58, 20, 0.09);
+  --warn: #8a600e;
+  --warn-bg: rgba(138, 96, 14, 0.10);
 }
 * { box-sizing: border-box; }
 body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', Roboto, sans-serif;
-  font-size: 14px;
-  line-height: 1.5;
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  line-height: 1.44;
   font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
 }
 a { color: var(--accent-good); text-decoration: none; }
 a:hover { text-decoration: underline; }
+code {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  background: var(--surface-2);
+  padding: 1px 4px;
+  border-radius: 2px;
+}
 
-/* Sticky Topbar */
+/* Sticky Service-Manual Topbar */
 .topbar {
   position: sticky;
   top: 0;
   z-index: 100;
+  min-height: var(--topbar-h);
   background: var(--surface);
   border-bottom: 1px solid var(--border-hi);
-  padding: 8px 16px;
+  padding: 6px 16px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
 }
-.topbar-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.topbar-group { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+.brand-mark {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-strong);
+  padding-right: 8px;
+  margin-right: 4px;
+  border-right: 1px solid var(--border-hi);
+}
 .nav-btn, .tab-btn, .seg-btn {
-  background: var(--surface-2);
+  background: transparent;
   color: var(--text);
   border: 1px solid var(--border-hi);
-  border-radius: 6px;
-  padding: 5px 10px;
+  border-radius: 2px;
+  padding: 4px 9px;
+  font-family: var(--font-sans);
   font-size: 12px;
   font-weight: 700;
+  letter-spacing: 0.01em;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   gap: 5px;
 }
-.nav-btn:hover, .tab-btn:hover, .seg-btn:hover { border-color: var(--accent-good); color: var(--accent-good); text-decoration: none; }
-.tab-btn.active, .seg-btn.active {
-  background: var(--accent-good);
-  color: #0b0f17;
+.nav-btn:hover, .tab-btn:hover, .seg-btn:hover {
+  background: var(--surface-2);
   border-color: var(--accent-good);
+  color: var(--text-strong);
+  text-decoration: none;
 }
-[data-theme="light"] .tab-btn.active, [data-theme="light"] .seg-btn.active { color: #ffffff; }
+.tab-btn.active, .seg-btn.active {
+  background: var(--text-strong);
+  color: var(--bg);
+  border-color: var(--text-strong);
+}
 .quick-select {
   background: var(--surface-2);
-  color: var(--text);
+  color: var(--text-strong);
   border: 1px solid var(--border-hi);
-  border-radius: 6px;
-  padding: 5px 9px;
-  font-size: 12.5px;
+  border-radius: 2px;
+  padding: 4px 8px;
+  font-family: var(--font-sans);
+  font-size: 12px;
   font-weight: 600;
 }
 .search-wrap {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
 .search-input {
   flex: 1;
-  max-width: 380px;
+  max-width: 420px;
   background: var(--surface);
   color: var(--text-strong);
   border: 1px solid var(--border-hi);
-  border-radius: 7px;
-  padding: 7px 11px;
-  font-size: 13px;
+  border-radius: 2px;
+  padding: 6px 10px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
   outline: none;
 }
 .search-input:focus {
   border-color: var(--accent-good);
-  box-shadow: 0 0 0 2px var(--accent-good-bg);
 }
-.search-input::placeholder { color: var(--muted); }
+.search-input::placeholder { color: var(--muted); font-family: var(--font-sans); }
 .kbd {
-  font-family: ui-monospace, Consolas, monospace;
+  font-family: var(--font-mono);
   font-size: 10px;
-  opacity: 0.75;
-  padding: 0 4px;
-  border-radius: 3px;
+  opacity: 0.78;
+  padding: 0 3px;
+  border-radius: 2px;
   border: 1px solid currentColor;
 }
 
 .wrap { max-width: 1240px; margin: 0 auto; padding: 14px 16px 40px; }
 
-/* Hero */
+/* Archival Spec Sheet Header (Hero) */
 .hero {
   background: var(--surface);
-  border: 1px solid var(--border-hi);
-  border-left: 4px solid var(--accent-good);
-  border-radius: 10px;
-  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-bottom: 2px solid var(--border-hi);
+  border-radius: 2px;
+  padding: 12px 16px;
   margin-bottom: 14px;
 }
-.hero-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
-.hero h1 { margin: 0; font-size: 22px; font-weight: 800; color: var(--text-strong); letter-spacing: -0.3px; }
+.hero-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 14px; }
+.hero h1 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--text-strong);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
 .hero h1 .r { color: var(--accent-good); }
-.hero h1 .vs { color: var(--muted); font-weight: 500; font-size: 16px; margin: 0 5px; }
+.hero h1 .vs { color: var(--muted); font-weight: 600; font-size: 13px; margin: 0 6px; text-transform: lowercase; }
 .hero h1 .o { color: var(--accent-danger); }
-.hero-badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.hero-badges { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
 
+/* Status Tags: reserve bordered tags strictly for reversal status & hard frame/trap states */
 .badge {
   display: inline-block;
+  font-family: var(--font-mono);
   font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.35px;
-  padding: 2.5px 8px;
-  border-radius: 5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  padding: 1.5px 6px;
+  border-radius: 2px;
   text-transform: uppercase;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
-.badge-danger { background: var(--accent-danger-bg); color: var(--accent-danger); border: 1px solid var(--accent-danger); }
-.badge-good { background: var(--accent-good-bg); color: var(--accent-good); border: 1px solid var(--accent-good); }
-.badge-warn { background: var(--warn-bg); color: var(--warn); border: 1px solid var(--warn); }
-.badge-neutral { background: var(--surface-2); color: var(--muted); border: 1px solid var(--border-hi); }
+.badge-good { background: var(--accent-good-bg); color: var(--accent-good); border: none; }
+.badge-danger { background: var(--accent-danger-bg); color: var(--accent-danger); border: none; }
+.badge-warn { background: var(--warn-bg); color: var(--warn); border: none; }
+.badge-neutral { background: transparent; color: var(--muted); border: none; padding: 1px 0; }
+.badge-rev { border: 1px solid currentColor; padding: 2px 7px; font-weight: 800; }
+.badge-hard { border: 1px solid currentColor; padding: 1.5px 6px; font-weight: 800; }
 
-.stats-strip { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+.stats-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-top: 9px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--muted);
+}
 .stat-pill {
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 4px 9px;
-  font-size: 12px;
-  color: var(--text);
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
-.stat-pill strong { color: var(--text-strong); }
+.stat-pill strong { color: var(--text-strong); font-weight: 700; }
+
+/* Matchup Hub Ledger Table */
+.ledger-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  overflow-x: clip;
+}
+@media (max-width: 720px) { .ledger-wrap { overflow-x: auto; } }
+.mu-ledger {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.mu-ledger thead th {
+  position: sticky;
+  top: var(--topbar-h);
+  z-index: 20;
+  background: var(--surface-2);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--border-hi);
+  white-space: nowrap;
+}
+.mu-ledger tbody tr.mu-row {
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+}
+.mu-ledger tbody tr.mu-row:last-child { border-bottom: none; }
+.mu-ledger tbody tr.mu-row:hover { background: var(--surface-hover); }
+.mu-ledger td {
+  padding: 6px 10px;
+  vertical-align: middle;
+  border-bottom: none;
+}
+.mu-char-link {
+  font-weight: 800;
+  color: var(--text-strong);
+  font-size: 13.5px;
+}
+.mu-ledger tbody tr.mu-row:hover .mu-char-link { color: var(--accent-good); text-decoration: underline; }
+.mu-arch {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 400;
+  line-height: 1.25;
+}
+.num-col { text-align: right; font-family: var(--font-mono); white-space: nowrap; }
+.wr-main { font-weight: 800; color: var(--text-strong); }
+.wr-ci { color: var(--muted); font-size: 11.5px; margin-left: 4px; }
+.elo-pos { color: var(--accent-good); font-weight: 700; }
+.elo-neg { color: var(--accent-danger); font-weight: 700; }
+.elo-flat { color: var(--muted); }
+.exp-mark {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--warn);
+  margin-left: 5px;
+  text-transform: uppercase;
+}
 
 /* Tier Panels */
 .tier-panel { display: none; }
 .tier-panel.active { display: block; }
 
-/* Tier 1 VS-Screen Typography (16px-18px scannable in <=10s) */
-#tier-1 { font-size: 16px; }
+/* Tier 1 VS-Screen — Laminated Arcade Cabinet Sticker (1080p/2nd-monitor distance) */
+#tier-1 { font-size: 15.5px; }
+#tier-1 #vs-general-gameplan {
+  border-left: 3px solid var(--accent-good);
+  padding: 10px 14px;
+  margin-bottom: 10px;
+}
+#tier-1 #vs-round-start {
+  padding: 8px 14px;
+  margin-bottom: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
 #tier-1 .trigger-card {
   background: var(--surface);
-  border: 2px solid var(--accent-good);
-  border-radius: 10px;
-  padding: 14px 16px;
-  margin-bottom: 14px;
+  border: 1.5px solid var(--border-hi);
+  border-radius: 2px;
+  padding: 11px 14px;
+  margin-bottom: 10px;
 }
-#tier-1 .trigger-list { list-style: none; margin: 8px 0 0 0; padding: 0; display: grid; gap: 8px; }
+#tier-1 .trigger-list { list-style: none; margin: 6px 0 0 0; padding: 0; display: grid; gap: 6px; }
 #tier-1 .trigger-list li {
   background: var(--surface-2);
   border-left: 4px solid var(--accent-good);
-  border-radius: 6px;
-  padding: 9px 12px;
+  border-radius: 0;
+  padding: 8px 12px;
   font-size: 17px;
-  line-height: 1.35;
+  line-height: 1.32;
 }
 #tier-1 .trigger-if { font-weight: 800; color: var(--accent-danger); }
 #tier-1 .trigger-then { font-weight: 700; color: var(--text-strong); }
@@ -201,107 +332,212 @@ a:hover { text-decoration: underline; }
 body[data-audience="elite"] .ranked-only { display: none; }
 .ranked-only {
   margin-top: 6px;
-  padding: 6px 9px;
+  padding: 6px 10px;
   border-left: 3px solid var(--warn);
   background: var(--warn-bg);
-  border-radius: 4px;
   font-size: 12.5px;
 }
 
-/* Section Headers */
+/* Editorial / Ledger Section Headers */
 .sec-head {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  margin: 18px 0 10px 0;
-  padding-bottom: 6px;
+  align-items: baseline;
+  gap: 6px 10px;
+  margin: 22px 0 8px 0;
+  padding-bottom: 5px;
   border-bottom: 1.5px solid var(--border-hi);
 }
 .sec-num {
-  background: var(--surface-2);
+  font-family: var(--font-mono);
+  background: transparent;
   color: var(--accent-good);
-  border: 1px solid var(--accent-good);
-  font-weight: 900;
-  font-size: 11px;
-  padding: 2px 7px;
-  border-radius: 4px;
+  border: none;
+  font-weight: 800;
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0;
 }
-.sec-head h2 { margin: 0; font-size: 15.5px; font-weight: 800; color: var(--text-strong); }
-.sec-sub { margin-left: auto; font-size: 12px; color: var(--muted); }
+.sec-head h2 {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--text-strong);
+  letter-spacing: 0.01em;
+}
+.sec-sub {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+}
 
-/* Grids & Cards */
-.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+/* Grids & Ledger Panels (zero border-top: 3px card-soup) */
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 @media (max-width: 860px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
 
 .card {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 12px 14px;
+  border-radius: 2px;
+  padding: 10px 13px;
   min-width: 0;
 }
-.card.c-good { border-top: 3px solid var(--accent-good); }
-.card.c-danger { border-top: 3px solid var(--accent-danger); }
-.card.c-warn { border-top: 3px solid var(--warn); }
+.card.c-good, .card.c-danger, .card.c-warn { border-top: 1px solid var(--border); }
+.card.callout-good { border-left: 3px solid var(--accent-good); }
+.card.callout-danger { border-left: 3px solid var(--accent-danger); }
+.card.callout-warn { border-left: 3px solid var(--warn); }
 
 .card-title {
-  font-size: 12px;
+  font-family: var(--font-mono);
+  font-size: 11px;
   font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
-  color: var(--text-strong);
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  padding-bottom: 5px;
   margin-bottom: 8px;
+  border-bottom: 1px solid var(--border);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 6px;
+  gap: 8px;
 }
-.card ul { margin: 4px 0 0 0; padding-left: 17px; }
-.card li { margin-bottom: 5px; }
+.card-title strong, .card-title > span:first-child { color: var(--text-strong); }
+.card ul { margin: 4px 0 0 0; padding-left: 16px; }
+.card li { margin-bottom: 4px; }
 .card p { margin: 0 0 6px 0; }
-.kv { display: flex; justify-content: space-between; gap: 8px; padding: 4px 0; border-bottom: 1px dashed var(--border); font-size: 13px; }
+.kv {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 12.5px;
+}
 .kv:last-child { border-bottom: none; }
-.mono { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; font-size: 12px; font-variant-numeric: tabular-nums; }
-.plus { color: var(--accent-danger); font-weight: 800; font-family: ui-monospace, Consolas, monospace; }
-.minus { color: var(--accent-good); font-weight: 800; font-family: ui-monospace, Consolas, monospace; }
+.mono { font-family: var(--font-mono); font-size: 12px; font-variant-numeric: tabular-nums; }
+.plus {
+  color: var(--accent-danger);
+  font-weight: 800;
+  font-family: var(--font-mono);
+  background: var(--accent-danger-bg);
+  padding: 0 4px;
+  border-radius: 2px;
+}
+.minus {
+  color: var(--accent-good);
+  font-weight: 800;
+  font-family: var(--font-mono);
+  background: var(--accent-good-bg);
+  padding: 0 4px;
+  border-radius: 2px;
+}
 .warn-txt { color: var(--warn); font-weight: 700; }
 
+/* Combo Ledger Entries (index.html Tab 2) */
+.combo-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.combo-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.combo-title {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--text-strong);
+}
+.combo-route {
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--text-strong);
+  background: var(--surface-2);
+  border-left: 3px solid var(--accent-good);
+  padding: 7px 10px;
+  margin: 0;
+  word-break: break-word;
+}
+.combo-card.c-danger .combo-route { border-left-color: var(--accent-danger); }
+.combo-card.c-warn .combo-route { border-left-color: var(--warn); }
+.combo-when {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+.combo-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px 12px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.combo-meta strong { color: var(--text-strong); }
+.combo-fd {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+}
+
 /* Tables */
-.table-wrap { overflow-x: auto; }
-table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+.table-wrap { overflow-x: auto; padding: 0; }
+table { width: 100%; border-collapse: collapse; font-size: 12.5px; font-variant-numeric: tabular-nums; }
 th {
   text-align: left;
   background: var(--surface-2);
   color: var(--muted);
-  font-size: 11px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
   font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
-  padding: 7px 8px;
+  letter-spacing: 0.06em;
+  padding: 6px 9px;
   border-bottom: 1px solid var(--border-hi);
 }
-td { padding: 6px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
-tr.bucket-row td { background: var(--surface-2); font-weight: 800; color: var(--text-strong); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.4px; }
+td { padding: 5px 9px; border-bottom: 1px solid var(--border); vertical-align: top; }
+tbody tr:last-child td { border-bottom: none; }
+tr.bucket-row td {
+  background: var(--surface-2);
+  font-family: var(--font-mono);
+  font-weight: 800;
+  color: var(--text-strong);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 5px 9px;
+}
 
 /* Common 0-100% Scale Horizontal Bars */
-.bar-row { display: grid; grid-template-columns: minmax(120px, 168px) 1fr 48px; align-items: center; gap: 8px; margin-bottom: 6px; font-size: 12px; }
+.bar-row { display: grid; grid-template-columns: minmax(115px, 164px) 1fr 48px; align-items: center; gap: 8px; margin-bottom: 5px; font-size: 12px; }
 .bar-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.bar-track { background: var(--surface-2); height: 9px; border-radius: 4px; overflow: hidden; border: 1px solid var(--border); }
-.bar-fill { height: 100%; border-radius: 3px; background: var(--accent-good); }
+.bar-track { background: var(--surface-2); height: 8px; border-radius: 1px; overflow: hidden; border: 1px solid var(--border); }
+.bar-fill { height: 100%; border-radius: 0; background: var(--accent-good); }
 .bar-fill.danger { background: var(--accent-danger); }
 .bar-fill.warn { background: var(--warn); }
-.bar-val { text-align: right; font-weight: 700; font-family: ui-monospace, Consolas, monospace; font-variant-numeric: tabular-nums; }
-.bar-sub { font-size: 11px; color: var(--muted); margin-top: 6px; }
+.bar-val { text-align: right; font-weight: 700; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.bar-sub { font-size: 11px; color: var(--muted); margin-top: 6px; font-family: var(--font-mono); }
 
-.chip-list { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
+/* Borderless Inline Ledger Tokens */
+.chip-list { display: flex; flex-wrap: wrap; gap: 4px 6px; margin-top: 4px; }
 .chip {
   background: var(--surface-2);
-  border: 1px solid var(--border-hi);
-  border-radius: 5px;
-  padding: 3px 7px;
-  font-size: 12px;
+  border: none;
+  border-radius: 2px;
+  padding: 2px 7px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
   color: var(--text);
 }
 
@@ -316,13 +552,14 @@ tr.bucket-row td { background: var(--surface-2); font-weight: 800; color: var(--
   gap: 6px;
   cursor: pointer;
   list-style: none;
-  font-size: 12px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
   font-weight: 700;
   color: var(--muted);
   background: var(--surface-2);
-  border: 1px solid var(--border-hi);
-  border-radius: 6px;
-  padding: 4px 9px;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  padding: 3px 8px;
   user-select: none;
 }
 .ruler-help > summary::-webkit-details-marker { display: none; }
@@ -331,85 +568,83 @@ tr.bucket-row td { background: var(--surface-2); font-weight: 800; color: var(--
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
+  width: 15px;
+  height: 15px;
+  border-radius: 2px;
   background: var(--accent-good-bg);
   color: var(--accent-good);
   font-size: 11px;
   font-weight: 800;
 }
 .ruler-help-body {
-  margin-top: 7px;
-  padding: 8px 11px;
+  margin-top: 6px;
+  padding: 7px 10px;
   background: var(--surface-2);
-  border: 1px solid var(--border-hi);
   border-left: 3px solid var(--accent-good);
-  border-radius: 6px;
-  font-size: 12.5px;
+  font-size: 12px;
   color: var(--text);
 }
-.ruler-help-body ul { margin: 0; padding-left: 17px; }
-.ruler-help-body li { margin-bottom: 4px; }
+.ruler-help-body ul { margin: 0; padding-left: 16px; }
+.ruler-help-body li { margin-bottom: 3px; }
 .ruler-help-body li:last-child { margin-bottom: 0; }
 
-/* Coaching Pillar Additions (External Focus Cue, 3-Slot Drill, Export Button) */
+/* Callouts & Training Drill Slots */
 .cue-box {
   margin-top: 8px;
   padding: 7px 10px;
   border-left: 3px solid var(--accent-good);
   background: var(--accent-good-bg);
-  border-radius: 5px;
   font-size: 12.5px;
 }
 .dont-box {
-  margin-top: 9px;
-  padding: 8px 10px;
+  margin-top: 8px;
+  padding: 7px 10px;
   border-left: 3px solid var(--accent-danger);
   background: var(--accent-danger-bg);
-  border-radius: 5px;
   font-size: 12.5px;
 }
-.dont-box ul { margin: 4px 0 0 0; padding-left: 17px; }
+.dont-box ul { margin: 4px 0 0 0; padding-left: 16px; }
 .dont-box li { margin-bottom: 3px; }
 .slot-card {
   background: var(--surface-2);
-  border: 1px solid var(--border-hi);
-  border-radius: 7px;
-  padding: 9px 11px;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  padding: 8px 10px;
 }
 .slot-head {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 6px;
-  font-size: 12.5px;
+  font-family: var(--font-mono);
+  font-size: 12px;
   font-weight: 800;
   color: var(--text-strong);
-  margin-bottom: 4px;
+  margin-bottom: 3px;
 }
 .export-btn {
-  background: var(--accent-good);
-  color: #0b0f17;
-  border: 1px solid var(--accent-good);
-  border-radius: 6px;
-  padding: 6px 11px;
-  font-size: 12px;
+  background: var(--text-strong);
+  color: var(--bg);
+  border: 1px solid var(--text-strong);
+  border-radius: 2px;
+  padding: 4px 10px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
   font-weight: 800;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   gap: 5px;
 }
-[data-theme="light"] .export-btn { color: #ffffff; }
-.export-btn:hover { opacity: 0.9; }
+.export-btn:hover { opacity: 0.88; }
 .sub-note { font-size: 11.5px; color: var(--muted); margin-top: 6px; }
 
 .footer {
-  margin-top: 24px;
-  padding-top: 10px;
-  border-top: 1px solid var(--border);
-  font-size: 11.5px;
+  margin-top: 22px;
+  padding-top: 9px;
+  border-top: 1px solid var(--border-hi);
+  font-family: var(--font-mono);
+  font-size: 11px;
   color: var(--muted);
   display: flex;
   justify-content: space-between;
@@ -420,8 +655,9 @@ tr.bucket-row td { background: var(--surface-2); font-weight: 800; color: var(--
 @media print {
   .topbar { display: none !important; }
   .tier-panel { display: block !important; page-break-inside: avoid; }
-  body { background: #fff !important; color: #0f172a !important; font-size: 11.5px; }
-  .card, .hero { background: #fff !important; border-color: #cbd5e1 !important; break-inside: avoid; }
+  body { background: #fff !important; color: #111 !important; font-size: 11px; }
+  .card, .hero, .ledger-wrap { background: #fff !important; border-color: #bbb !important; break-inside: avoid; }
+  .mu-ledger thead th { position: static !important; }
 }
 </style>
 </head>
@@ -430,7 +666,7 @@ tr.bucket-row td { background: var(--surface-2); font-weight: 800; color: var(--
   <div class="topbar-group">
     <a class="nav-btn" href="index.html">← All 32 Matchups</a>
     <select class="quick-select" aria-label="Switch Matchup" onchange="if(this.value) location.href=this.value;">
-      <option value="index.html">⚡ Roster Hub (All 32)</option><option value="rashid_vs_aki.html">vs. A.K.I.</option><option value="rashid_vs_akuma.html">vs. Akuma</option><option value="rashid_vs_alex.html">vs. Alex</option><option value="rashid_vs_arjun.html">vs. Arjun</option><option value="rashid_vs_blanka.html">vs. Blanka</option><option value="rashid_vs_c_viper.html">vs. C.Viper</option><option value="rashid_vs_cammy.html">vs. Cammy</option><option value="rashid_vs_chun_li.html">vs. Chun-Li</option><option value="rashid_vs_dee_jay.html">vs. Dee Jay</option><option value="rashid_vs_dhalsim.html">vs. Dhalsim</option><option value="rashid_vs_e_honda.html">vs. E.Honda</option><option value="rashid_vs_ed.html">vs. Ed</option><option value="rashid_vs_elena.html" selected>vs. Elena</option><option value="rashid_vs_guile.html">vs. Guile</option><option value="rashid_vs_ingrid.html">vs. Ingrid</option><option value="rashid_vs_jp.html">vs. JP</option><option value="rashid_vs_jamie.html">vs. Jamie</option><option value="rashid_vs_juri.html">vs. Juri</option><option value="rashid_vs_ken.html">vs. Ken</option><option value="rashid_vs_kimberly.html">vs. Kimberly</option><option value="rashid_vs_lily.html">vs. Lily</option><option value="rashid_vs_luke.html">vs. Luke</option><option value="rashid_vs_m_bison.html">vs. M.Bison</option><option value="rashid_vs_mai.html">vs. Mai</option><option value="rashid_vs_manon.html">vs. Manon</option><option value="rashid_vs_marisa.html">vs. Marisa</option><option value="rashid_vs_rashid.html">vs. Rashid</option><option value="rashid_vs_ryu.html">vs. Ryu</option><option value="rashid_vs_sagat.html">vs. Sagat</option><option value="rashid_vs_terry.html">vs. Terry</option><option value="rashid_vs_yasmine.html">vs. Yasmine</option><option value="rashid_vs_zangief.html">vs. Zangief</option>
+      <option value="index.html">Roster Hub (All 32)</option><option value="rashid_vs_aki.html">vs. A.K.I.</option><option value="rashid_vs_akuma.html">vs. Akuma</option><option value="rashid_vs_alex.html">vs. Alex</option><option value="rashid_vs_arjun.html">vs. Arjun</option><option value="rashid_vs_blanka.html">vs. Blanka</option><option value="rashid_vs_c_viper.html">vs. C.Viper</option><option value="rashid_vs_cammy.html">vs. Cammy</option><option value="rashid_vs_chun_li.html">vs. Chun-Li</option><option value="rashid_vs_dee_jay.html">vs. Dee Jay</option><option value="rashid_vs_dhalsim.html">vs. Dhalsim</option><option value="rashid_vs_e_honda.html">vs. E.Honda</option><option value="rashid_vs_ed.html">vs. Ed</option><option value="rashid_vs_elena.html" selected>vs. Elena</option><option value="rashid_vs_guile.html">vs. Guile</option><option value="rashid_vs_ingrid.html">vs. Ingrid</option><option value="rashid_vs_jp.html">vs. JP</option><option value="rashid_vs_jamie.html">vs. Jamie</option><option value="rashid_vs_juri.html">vs. Juri</option><option value="rashid_vs_ken.html">vs. Ken</option><option value="rashid_vs_kimberly.html">vs. Kimberly</option><option value="rashid_vs_lily.html">vs. Lily</option><option value="rashid_vs_luke.html">vs. Luke</option><option value="rashid_vs_m_bison.html">vs. M.Bison</option><option value="rashid_vs_mai.html">vs. Mai</option><option value="rashid_vs_manon.html">vs. Manon</option><option value="rashid_vs_marisa.html">vs. Marisa</option><option value="rashid_vs_rashid.html">vs. Rashid</option><option value="rashid_vs_ryu.html">vs. Ryu</option><option value="rashid_vs_sagat.html">vs. Sagat</option><option value="rashid_vs_terry.html">vs. Terry</option><option value="rashid_vs_yasmine.html">vs. Yasmine</option><option value="rashid_vs_zangief.html">vs. Zangief</option>
     </select>
   </div>
   <div class="topbar-group" role="tablist" aria-label="Cheatsheet Tiers">
@@ -451,11 +687,11 @@ tr.bucket-row td { background: var(--surface-2); font-weight: 800; color: var(--
     <div class="hero-top">
       <h1><span class="r">RASHID</span><span class="vs">vs.</span><span class="o">ELENA</span></h1>
       <div class="hero-badges">
-        <span class="badge badge-danger">⛔ 6F OD DP</span>
+        <span class="badge badge-danger badge-rev">⛔ 6F OD DP</span>
         <span class="badge badge-good">WR: 49.0% (95% CI 41.3–56.8%)</span>
         <span class="badge badge-neutral">Elo-adj: -3.1% (exp 52.1%)</span>
         <span class="badge badge-neutral">63 Replays · 155 Rounds</span>
-        <span class="badge badge-warn" title="Fewer than 300 independent replays — treat WR as exploratory">⚠ Exploratory (n&lt;300)</span>
+        <span class="badge badge-warn" title="Fewer than 300 independent replays — treat WR as exploratory">Exploratory (n&lt;300)</span>
       </div>
     </div>
     <div class="stats-strip">
@@ -468,33 +704,33 @@ tr.bucket-row td { background: var(--surface-2); font-weight: 800; color: var(--
 
   <!-- TIER 1: VS SCREEN (<=40w core triggers, full General Gameplan + round start, NO raw engine units) -->
   <section id="tier-1" class="tier-panel active" aria-label="VS Screen Brief">
-    <div class="card c-good" id="vs-general-gameplan" style="margin-bottom:12px;"><div class="card-title"><span>⚡ Rashid General Gameplan</span><span class="badge badge-warn">Shimmy &amp; Whiff-Punish Footsies</span></div><p style="margin:0;font-size:15px;font-weight:600;color:var(--text-strong);line-height:1.45;">Elena plays high-mobility walk-back/walk-forward whiff-punish footsies backed by heavy raw DR. Default crouch-block (makes Spin Scythe and key target combos whiff for huge punishes), defend Lynx Whirl rolls patiently with block/Drive Reversal, and press grounded meaties whenever she only has SA1.</p></div>
-    <div class="card c-good" id="vs-round-start" style="margin-bottom:12px;">
-      <div class="card-title">⚡ Round-Start Tendencies</div>
+    <div class="card callout-good" id="vs-general-gameplan"><div class="card-title"><span>Rashid General Gameplan</span><span class="badge badge-warn">Shimmy &amp; Whiff-Punish Footsies</span></div><p style="margin:0;font-size:15px;font-weight:600;color:var(--text-strong);line-height:1.42;">Elena plays high-mobility walk-back/walk-forward whiff-punish footsies backed by heavy raw DR. Default crouch-block (makes Spin Scythe and key target combos whiff for huge punishes), defend Lynx Whirl rolls patiently with block/Drive Reversal, and press grounded meaties whenever she only has SA1.</p></div>
+    <div class="card" id="vs-round-start">
+      <div class="card-title">Round-Start Tendencies</div>
       <div class="grid-2" style="gap:6px 14px;font-size:13.5px;">
         <div><strong>Elena Opens:</strong> <strong>5LK</strong> (30.4%) · <strong>5MP</strong> (17.4%) · <strong>Raw Drive Rush</strong> (12.2%)</div>
         <div><strong>Rashid Opens:</strong> <strong>Raw Drive Rush</strong> (16.7%) · <strong>5LP</strong> (10.3%) · <strong>2MK</strong> (7.9%)</div>
       </div>
     </div>
     <div class="trigger-card">
-      <div class="card-title">⚡ Core 3 Matchup Triggers <span class="badge badge-good">39w</span></div>
+      <div class="card-title"><span>Core 3 Matchup Triggers</span> <span class="badge badge-neutral">39w</span></div>
       <ul id="vs-core-triggers" class="trigger-list"><li><span class="trigger-if">⛔ If Spin Scythe (214K) or TCs</span> → <span class="trigger-then">⚡ stay crouched so follow-ups whiff for full punish.</span></li><li><span class="trigger-if">⛔ If Lynx Whirl roll (236P)</span> → <span class="trigger-then">⚡ block &amp; punish follow-ups or DRev; respect 6HK overhead.</span></li><li><span class="trigger-if">⛔ If knockdown oki</span> → <span class="trigger-then">⚡ safejump OD Scratch Wheel (623KK); bully SA1-only wakeups.</span></li></ul>
     </div>
     <div class="grid-2">
-      <div class="card c-warn">
-        <div class="card-title">⛔ Turn Rule (Plus oB)</div>
-        <div id="plus-on-block-chips" class="chip-list"><span class="chip" title="Overhead + Low &amp; Throw Crush tool">⛔ Lynx Whirl &gt; Mallet Smash <span class="mono" style="color:var(--muted);">(Whirl&gt;6HK)</span> <span class="plus">+3</span></span><span class="chip" title="Combo / Pressure tool that lets Elena continue her pressure even on block (+1)">⛔ Lynx Whirl &gt; Leopard Snap <span class="mono" style="color:var(--muted);">(Whirl&gt;6LK)</span> <span class="plus">+1</span></span><span class="chip" title="Core combo and frametrap tool">⛔ Stand MK <span class="mono" style="color:var(--muted);">(5MK)</span> <span class="plus">+1</span></span></div>
+      <div class="card callout-warn">
+        <div class="card-title">Turn Rule (Plus oB)</div>
+        <div id="plus-on-block-chips" class="chip-list"><span class="chip" title="Overhead + Low &amp; Throw Crush tool">Lynx Whirl &gt; Mallet Smash <span class="mono" style="color:var(--muted);">(Whirl&gt;6HK)</span> <span class="plus">+3</span></span><span class="chip" title="Combo / Pressure tool that lets Elena continue her pressure even on block (+1)">Lynx Whirl &gt; Leopard Snap <span class="mono" style="color:var(--muted);">(Whirl&gt;6LK)</span> <span class="plus">+1</span></span><span class="chip" title="Core combo and frametrap tool">Stand MK <span class="mono" style="color:var(--muted);">(5MK)</span> <span class="plus">+1</span></span></div>
       </div>
-      <div class="card c-danger">
-        <div class="card-title">⛔ Reversal &amp; Modern Alert <span class="badge badge-danger">⛔ 6F OD DP</span></div>
-        <p style="margin:0;font-size:15px;">Modern SA3 (8f) checks 236K/Ysaar</p>
+      <div class="card callout-danger">
+        <div class="card-title"><span>Reversal &amp; Modern Alert</span> <span class="badge badge-danger badge-rev">⛔ 6F OD DP</span></div>
+        <p style="margin:0;font-size:15px;font-weight:600;color:var(--text-strong);">Modern SA3 (8f) checks 236K/Ysaar</p>
       </div>
     </div>
   </section>
 
   <!-- TIER 2: BETWEEN GAMES -->
   <section id="tier-2" class="tier-panel" aria-label="Between Games Adjustments">
-    <div class="sec-head"><span class="sec-num">PLAYSTYLE</span><h2>Empirical Playstyle &amp; Winning Telemetry vs. Elena</h2><span class="sec-sub">60-FPS Replay Fingerprint (63 replays · 155 rounds · Ranks 1–32)</span></div><div class="grid-2"><div class="card c-good"><div class="card-title">📈 Winning Rashid Telemetry</div><p style="margin:0;font-size:13.3px;">Top-impact Rashid tools: <strong>5LP</strong> (+226 — <span style="color:var(--muted);">31% pressure/frame trap, 23% post-DR, 21% close neutral</span>); <strong>Drive Rush</strong> (+142 — <span style="color:var(--muted);">50% DRC/pressure, 36% raw neutral, 14% oki approach</span>) · Elena cornered <strong>+19.2%</strong> more in Rashid wins (34.2% vs 14.9%) · Full-round Walk-Fwd: <strong>5.1%</strong> in Wins vs <strong>4.2%</strong> in Losses (+0.9%).</p><div class="sub-note" style="margin-top:6px;"><em>Correlation note:</em> Full-round Walk-Fwd &amp; corner share reflect winning-state pressure as well as neutral style — not a rule to blindly hold forward.</div></div><div class="card c-warn"><div class="card-title"><span>⚠ How Elena Empirically Plays</span><span class="badge badge-warn">Shimmy &amp; Whiff-Punish Footsies</span></div><div class="chip-list"><span class="chip">Walk-Back: <strong>8.2%</strong> <span class="plus">#3</span></span><span class="chip">Walk-Fwd: <strong>7.1%</strong> <span class="plus">#5</span></span><span class="chip">Retreat Ratio: <strong>53.4%</strong></span><span class="chip">Avg Range: <strong>1.61 sq</strong> <span style="color:var(--muted);">#24</span></span><span class="chip">Raw DR: <strong>1.55/rnd</strong> <span style="color:var(--muted);">#8</span></span><span class="chip">Fwd Jumps: <strong>0.74/rnd</strong> <span class="minus">#28</span></span><span class="chip">Whiff-Punishes: <strong>0.92/rnd</strong> (7.4% <span class="plus">#2</span>)</span><span class="chip">Poke Volume: <strong>11.57/rnd</strong> <span class="plus">#5</span></span></div><div class="sub-note">Ranks are #1 (highest) to #32 (lowest) across all SF6 matchups vs. Classic Rashid.</div></div></div>
+    <div class="sec-head"><span class="sec-num">PLAYSTYLE</span><h2>Empirical Playstyle &amp; Winning Telemetry vs. Elena</h2><span class="sec-sub">60-FPS Replay Fingerprint (63 replays · 155 rounds · Ranks 1–32)</span></div><div class="grid-2"><div class="card"><div class="card-title">Winning Rashid Telemetry</div><p style="margin:0;font-size:13px;">Top-impact Rashid tools: <strong>5LP</strong> (+226 — <span style="color:var(--muted);">31% pressure/frame trap, 23% post-DR, 21% close neutral</span>); <strong>Drive Rush</strong> (+142 — <span style="color:var(--muted);">50% DRC/pressure, 36% raw neutral, 14% oki approach</span>) · Elena cornered <strong>+19.2%</strong> more in Rashid wins (34.2% vs 14.9%) · Full-round Walk-Fwd: <strong>5.1%</strong> in Wins vs <strong>4.2%</strong> in Losses (+0.9%).</p><div class="sub-note" style="margin-top:6px;"><em>Correlation note:</em> Full-round Walk-Fwd &amp; corner share reflect winning-state pressure as well as neutral style — not a rule to blindly hold forward.</div></div><div class="card"><div class="card-title"><span>How Elena Empirically Plays</span><span class="badge badge-warn">Shimmy &amp; Whiff-Punish Footsies</span></div><div class="chip-list"><span class="chip">Walk-Back: <strong>8.2%</strong> <span class="plus">#3</span></span><span class="chip">Walk-Fwd: <strong>7.1%</strong> <span class="plus">#5</span></span><span class="chip">Retreat Ratio: <strong>53.4%</strong></span><span class="chip">Avg Range: <strong>1.61 sq</strong> <span style="color:var(--muted);">#24</span></span><span class="chip">Raw DR: <strong>1.55/rnd</strong> <span style="color:var(--muted);">#8</span></span><span class="chip">Fwd Jumps: <strong>0.74/rnd</strong> <span class="minus">#28</span></span><span class="chip">Whiff-Punishes: <strong>0.92/rnd</strong> (7.4% <span class="plus">#2</span>)</span><span class="chip">Poke Volume: <strong>11.57/rnd</strong> <span class="plus">#5</span></span></div><div class="sub-note">Ranks are #1 (highest) to #32 (lowest) across all SF6 matchups vs. Classic Rashid.</div></div></div>
 
     <div class="sec-head">
       <span class="sec-num">KIT &amp; GIMMICKS</span>
@@ -502,13 +738,13 @@ tr.bucket-row td { background: var(--surface-2); font-weight: 800; color: var(--
       <span class="sec-sub">Plain-English kit guide + canonical SF6FrameData.json reversals</span>
     </div>
     <div class="grid-2">
-      <div class="card c-warn">
-        <div class="card-title">⚠ What Elena&#x27;s Kit Does (Plain English)</div>
+      <div class="card">
+        <div class="card-title">What Elena&#x27;s Kit Does (Plain English)</div>
         <ul><li>Spin Scythe (214K) &amp; Crouch-Whiff Target Combos: Multiple rekka kicks and TCs (5MP&gt;MP, 5HP&gt;HP, 2MK&gt;HK) whiff their extensions on crouching opponents for huge punishes!</li><li>Lynx Whirl (236P / 214K&gt;6P roll): Low roll into 6LK high (+1), 6HK overhead (+3), or 6MK (-4) — interrupt the roll with 2MP!</li><li>SA1 Air-Invuln Only: SA1 Meteor Volley (236236K) has ZERO strike/throw invuln — only SA2/SA3 and OD Scratch Wheel (623KK) beat meaties.</li></ul>
-        <div class="dont-box"><strong>⛔ Don&#x27;t Do This (Matchup Traps):</strong><ul><li>NEVER stand-block Spin Scythe (214K) or Elena&#x27;s target combos — staying crouched makes the follow-ups whiff for massive punishes.</li><li>Don&#x27;t freeze up when she cancels Spin Scythe into Lynx Whirl roll — interrupt immediately with 2MP.</li><li>Don&#x27;t fear SA1 on grounded wakeup oki — it has zero strike/throw invuln!</li></ul></div>
+        <div class="dont-box"><strong>Don&#x27;t Do This (Matchup Traps):</strong><ul><li>NEVER stand-block Spin Scythe (214K) or Elena&#x27;s target combos — staying crouched makes the follow-ups whiff for massive punishes.</li><li>Don&#x27;t freeze up when she cancels Spin Scythe into Lynx Whirl roll — interrupt immediately with 2MP.</li><li>Don&#x27;t fear SA1 on grounded wakeup oki — it has zero strike/throw invuln!</li></ul></div>
       </div>
-      <div class="card c-danger">
-        <div class="card-title">⛔ Reversal, Oki &amp; Post-Throw Protocol <span class="badge badge-danger">⛔ 6F OD DP</span></div>
+      <div class="card">
+        <div class="card-title"><span>Reversal, Oki &amp; Post-Throw Protocol</span> <span class="badge badge-danger badge-rev">⛔ 6F OD DP</span></div>
         <p><strong>OD Reversal:</strong> <strong>OD Scratch Wheel</strong> (623KK) <span class="mono">6f · oB -46 · f1–8 full invuln</span></p>
         <p><strong>Invuln Supers:</strong> <span class="badge badge-neutral">SA3</span> <strong>Song of the Grasslands</strong> <span class="mono" style="color:var(--muted);">(214214K)</span> (8f, -54) · <span class="badge badge-neutral">SA2</span> <strong>Revival Dance</strong> <span class="mono" style="color:var(--muted);">(236236P)</span> (12f, -47)</p>
         <p style="margin:6px 0 0 0;"><strong>Oki Rule:</strong> Respect 6f OD reversal: lead oki with safejumps (OD Eagle Spike → j.HK, OD Cyclone setups).</p>
@@ -516,8 +752,8 @@ tr.bucket-row td { background: var(--surface-2); font-weight: 800; color: var(--
       </div>
     </div>
 
-    <div class="sec-head"><span class="sec-num">RASHID PLAYBOOK</span><h2>Rashid-Specific Matchup Rules (WWS/Ysaar · Air · Guard · System)</h2><span class="sec-sub">Situation → Exact Rashid Answer · SF6 2026-12-17 Patch</span></div><div class="grid-2"><div class="card c-good"><div class="card-title">⚡ Whirlwind Shot (236K) &amp; Ysaar (SA2) Rules</div><p style="margin:0;font-size:13px;">Force Elena to approach with varied Whirlwind Shots (236K) — meterless Lynx Song isn&#x27;t projectile-invuln early.</p></div><div class="card c-good"><div class="card-title">⚡ Air, Anti-Air &amp; Wall-Jump Rules</div><p style="margin:0;font-size:13px;">Use standard 236HP / 2MP anti-airs; watch her aerial Moon Glider trajectory and punish missed rolls.</p></div><div class="card c-warn"><div class="card-title">⚠ Default Guard &amp; Neutral Pokes</div><p style="margin:0;font-size:13px;">Default crouch-block! Staying crouched makes Spin Scythe&#x27;s final hits and 5MP&gt;MP / 5HP&gt;HP / 2MK&gt;HK whiff for massive punishes. Whiff-punish her 2MK (expanded hurtbox in 12/17 patch) with 2HK/5HP, and punish 6HP&gt;HP with 5HK.</p></div><div class="card c-danger"><div class="card-title">⛔ SF6 System Counterplay (Parry · DI · DRev · Supers)</div><p style="margin:0;font-size:13px;">Block Lynx Whirl roll follow-ups to punish cleanly (or Drive Reversal roll pressure; 2MP interrupts on a sharp read). Punish unenhanced Lynx Song follow-ups and enhanced 6MK Harvest Circle (-4) with 5LP/5LK; block high vs enhanced 6HK Mallet Smash overhead.</p></div></div>
-    <div class="sec-head"><span class="sec-num">SPECIALS L/M/H/OD</span><h2>Signature Specials — Strength-by-Strength Breakdown</h2><span class="sec-sub">100% live from SF6FrameData.json · Know which strength is plus, safe, or punishable</span></div><div class="card table-wrap"><table><thead><tr><th>Special &amp; Input</th><th>Startup</th><th>On Block</th><th>Rashid Answer &amp; Key Property</th></tr></thead><tbody><tr class="bucket-row"><td colspan="4">⚡ Spin Scythe (L / M / H / OD Breakdown)</td></tr><tr><td><strong>LK Spin Scythe</strong> <span class="mono" style="color:var(--muted);">(214LK)</span></td><td class="mono">15f</td><td class="minus">-12(-35)</td><td style="font-size:12.5px;"><strong>Punish:</strong> 2HP (12f) · 5HP (9f) → Full Combo. <span style="color:var(--muted);">First 2 hits force stand on hit (so the last 2 hits to also combo)</span></td></tr><tr><td><strong>MK Spin Scythe</strong> <span class="mono" style="color:var(--muted);">(214MK)</span></td><td class="mono">20f</td><td class="minus">-14(-37)</td><td style="font-size:12.5px;"><strong>Punish:</strong> 5HK PC (13f) / 5HP PC (9f) → Full Combo. <span style="color:var(--muted);">First 2 hits force stand on hit (so the last 2 hits to also combo)</span></td></tr><tr><td><strong>HK Spin Scythe</strong> <span class="mono" style="color:var(--muted);">(214HK)</span></td><td class="mono">24f</td><td class="minus">-10(-33)</td><td style="font-size:12.5px;"><strong>Punish:</strong> 5HP (9f) · 2HK (9f). <span style="color:var(--muted);">First 2 hits force stand on hit (so the last 2 hits to also combo)</span></td></tr><tr><td><strong>OD Spin Scythe</strong> <span class="mono" style="color:var(--muted);">(214KK)</span></td><td class="mono">18f</td><td class="minus">-10(-33)</td><td style="font-size:12.5px;"><strong>Punish:</strong> 5HP (9f) · 2HK (9f). <span style="color:var(--muted);">First 2 hits force stand on hit (so the last 2 hits to also combo)</span></td></tr><tr class="bucket-row"><td colspan="4">⚡ Scratch Wheel (L / M / H / OD Breakdown)</td></tr><tr><td><strong>LK Scratch Wheel</strong> <span class="mono" style="color:var(--muted);">(623LK)</span></td><td class="mono">5f</td><td class="minus">-24</td><td style="font-size:12.5px;"><strong>Punish:</strong> 5HK PC (13f) / 5HP PC (9f) → Full Combo. <span style="color:var(--muted);">Invincible to airborne strikes on frames 1-9</span></td></tr><tr><td><strong>MK Scratch Wheel</strong> <span class="mono" style="color:var(--muted);">(623MK)</span></td><td class="mono">6f</td><td class="minus">-30</td><td style="font-size:12.5px;"><strong>Punish:</strong> 5HK PC (13f) / 5HP PC (9f) → Full Combo. <span style="color:var(--muted);">Invincible to airborne strikes on frames 1-11</span></td></tr><tr><td><strong>HK Scratch Wheel</strong> <span class="mono" style="color:var(--muted);">(623HK)</span></td><td class="mono">7f</td><td class="minus">-33</td><td style="font-size:12.5px;"><strong>Punish:</strong> 5HK PC (13f) / 5HP PC (9f) → Full Combo. <span style="color:var(--muted);">Invincible to airborne strikes on frames 1-12</span></td></tr><tr><td><strong>OD Scratch Wheel</strong> <span class="mono" style="color:var(--muted);">(623KK)</span></td><td class="mono">6f</td><td class="minus">-46</td><td style="font-size:12.5px;"><strong>Punish:</strong> 5HK PC (13f) / 5HP PC (9f) → Full Combo. <span style="color:var(--muted);">Fully invincible on frames 1-8</span></td></tr><tr class="bucket-row"><td colspan="4">⚡ Rhino Horn (L / M / H / OD Breakdown)</td></tr><tr><td><strong>LK Rhino Horn</strong> <span class="mono" style="color:var(--muted);">(236LK)</span></td><td class="mono">13f</td><td class="minus">-9(-4)</td><td style="font-size:12.5px;"><strong>Punish:</strong> 5HP (9f) · 2HK (9f). <span style="color:var(--muted);">Airborne on frames 13-36 (crushes Low attacks on frames 15-34)</span></td></tr><tr><td><strong>MK Rhino Horn</strong> <span class="mono" style="color:var(--muted);">(236MK)</span></td><td class="mono">17f</td><td class="minus">-9(-4)</td><td style="font-size:12.5px;"><strong>Punish:</strong> 5HP (9f) · 2HK (9f). <span style="color:var(--muted);">Airborne on frames 17-41 (crushes Low attacks on frames 19-39)</span></td></tr><tr><td><strong>HK Rhino Horn</strong> <span class="mono" style="color:var(--muted);">(236HK)</span></td><td class="mono">21f</td><td class="minus">-9(-4)</td><td style="font-size:12.5px;"><strong>Punish:</strong> 5HP (9f) · 2HK (9f). <span style="color:var(--muted);">Airborne on frames 21-45 (crushes Low attacks on frames 23-43)</span></td></tr><tr><td><strong>OD Rhino Horn</strong> <span class="mono" style="color:var(--muted);">(236KK)</span></td><td class="mono">11f</td><td class="minus">-9(-3)</td><td style="font-size:12.5px;"><strong>Punish:</strong> 5HP (9f) · 2HK (9f). <span style="color:var(--muted);">Airborne on frames 11-38 (crushes Low attacks on frames 13-35)</span></td></tr><tr class="bucket-row"><td colspan="4">⚡ Moon Glider (L / M / H / OD Breakdown)</td></tr><tr><td><strong>LP Moon Glider</strong> <span class="mono" style="color:var(--muted);">(214LP)</span></td><td class="mono">20f</td><td class="mono">-3</td><td style="font-size:12.5px;"><strong>Safe / Turn-End:</strong> take your turn or check spacing. <span style="color:var(--muted);">Slightly evasive tool that&#x27;s safe on block and grants follow-up combos on whiff punish (Punish Counter)</span></td></tr><tr><td><strong>MP Moon Glider</strong> <span class="mono" style="color:var(--muted);">(214MP)</span></td><td class="mono">24f</td><td class="mono">-2</td><td style="font-size:12.5px;"><strong>Safe / Turn-End:</strong> take your turn or check spacing. <span style="color:var(--muted);">Evasive tool that&#x27;s safe on block and grants follow-up combos on whiff punish (Punish Counter)</span></td></tr><tr><td><strong>HP Moon Glider</strong> <span class="mono" style="color:var(--muted);">(214HP)</span></td><td class="mono">28f</td><td class="mono">-2</td><td style="font-size:12.5px;"><strong>Safe / Turn-End:</strong> take your turn or check spacing. <span style="color:var(--muted);">Very evasive tool that&#x27;s safe on block and grants follow-up combos on whiff punish (Punish Counter)</span></td></tr><tr><td><strong>OD Moon Glider</strong> <span class="mono" style="color:var(--muted);">(214PP)</span></td><td class="mono">23f</td><td class="mono">-3</td><td style="font-size:12.5px;"><strong>Safe / Turn-End:</strong> take your turn or check spacing. <span style="color:var(--muted);">Evasive tool that&#x27;s safe on block and grants follow-up combos on whiff punish (Punish Counter)</span></td></tr></tbody></table></div>
+    <div class="sec-head"><span class="sec-num">RASHID PLAYBOOK</span><h2>Rashid-Specific Matchup Rules (WWS/Ysaar · Air · Guard · System)</h2><span class="sec-sub">Situation → Exact Rashid Answer · SF6 2026-12-17 Patch</span></div><div class="grid-2"><div class="card"><div class="card-title">Whirlwind Shot (236K) &amp; Ysaar (SA2) Rules</div><p style="margin:0;font-size:13px;">Force Elena to approach with varied Whirlwind Shots (236K) — meterless Lynx Song isn&#x27;t projectile-invuln early.</p></div><div class="card"><div class="card-title">Air, Anti-Air &amp; Wall-Jump Rules</div><p style="margin:0;font-size:13px;">Use standard 236HP / 2MP anti-airs; watch her aerial Moon Glider trajectory and punish missed rolls.</p></div><div class="card"><div class="card-title">Default Guard &amp; Neutral Pokes</div><p style="margin:0;font-size:13px;">Default crouch-block! Staying crouched makes Spin Scythe&#x27;s final hits and 5MP&gt;MP / 5HP&gt;HP / 2MK&gt;HK whiff for massive punishes. Whiff-punish her 2MK (expanded hurtbox in 12/17 patch) with 2HK/5HP, and punish 6HP&gt;HP with 5HK.</p></div><div class="card"><div class="card-title">SF6 System Counterplay (Parry · DI · DRev · Supers)</div><p style="margin:0;font-size:13px;">Block Lynx Whirl roll follow-ups to punish cleanly (or Drive Reversal roll pressure; 2MP interrupts on a sharp read). Punish unenhanced Lynx Song follow-ups and enhanced 6MK Harvest Circle (-4) with 5LP/5LK; block high vs enhanced 6HK Mallet Smash overhead.</p></div></div>
+    <div class="sec-head"><span class="sec-num">SPECIALS L/M/H/OD</span><h2>Signature Specials — Strength-by-Strength Breakdown</h2><span class="sec-sub">100% live from SF6FrameData.json · Know which strength is plus, safe, or punishable</span></div><div class="card table-wrap"><table><thead><tr><th>Special &amp; Input</th><th>Startup</th><th>On Block</th><th>Rashid Answer &amp; Key Property</th></tr></thead><tbody><tr class="bucket-row"><td colspan="4">Spin Scythe (L / M / H / OD Breakdown)</td></tr><tr><td><strong>LK Spin Scythe</strong> <span class="mono" style="color:var(--muted);">(214LK)</span></td><td class="mono">15f</td><td class="minus">-12(-35)</td><td style="font-size:12.5px;"><strong>Punish:</strong> 2HP (12f) · 5HP (9f) → Full Combo. <span style="color:var(--muted);">First 2 hits force stand on hit (so the last 2 hits to also combo)</span></td></tr><tr><td><strong>MK Spin Scythe</strong> <span class="mono" style="color:var(--muted);">(214MK)</span></td><td class="mono">20f</td><td class="minus">-14(-37)</td><td style="font-size:12.5px;"><strong>Punish:</strong> 5HK PC (13f) / 5HP PC (9f) → Full Combo. <span style="color:var(--muted);">First 2 hits force stand on hit (so the last 2 hits to also combo)</span></td></tr><tr><td><strong>HK Spin Scythe</strong> <span class="mono" style="color:var(--muted);">(214HK)</span></td><td class="mono">24f</td><td class="minus">-10(-33)</td><td style="font-size:12.5px;"><strong>Punish:</strong> 5HP (9f) · 2HK (9f). <span style="color:var(--muted);">First 2 hits force stand on hit (so the last 2 hits to also combo)</span></td></tr><tr><td><strong>OD Spin Scythe</strong> <span class="mono" style="color:var(--muted);">(214KK)</span></td><td class="mono">18f</td><td class="minus">-10(-33)</td><td style="font-size:12.5px;"><strong>Punish:</strong> 5HP (9f) · 2HK (9f). <span style="color:var(--muted);">First 2 hits force stand on hit (so the last 2 hits to also combo)</span></td></tr><tr class="bucket-row"><td colspan="4">Scratch Wheel (L / M / H / OD Breakdown)</td></tr><tr><td><strong>LK Scratch Wheel</strong> <span class="mono" style="color:var(--muted);">(623LK)</span></td><td class="mono">5f</td><td class="minus">-24</td><td style="font-size:12.5px;"><strong>Punish:</strong> 5HK PC (13f) / 5HP PC (9f) → Full Combo. <span style="color:var(--muted);">Invincible to airborne strikes on frames 1-9</span></td></tr><tr><td><strong>MK Scratch Wheel</strong> <span class="mono" style="color:var(--muted);">(623MK)</span></td><td class="mono">6f</td><td class="minus">-30</td><td style="font-size:12.5px;"><strong>Punish:</strong> 5HK PC (13f) / 5HP PC (9f) → Full Combo. <span style="color:var(--muted);">Invincible to airborne strikes on frames 1-11</span></td></tr><tr><td><strong>HK Scratch Wheel</strong> <span class="mono" style="color:var(--muted);">(623HK)</span></td><td class="mono">7f</td><td class="minus">-33</td><td style="font-size:12.5px;"><strong>Punish:</strong> 5HK PC (13f) / 5HP PC (9f) → Full Combo. <span style="color:var(--muted);">Invincible to airborne strikes on frames 1-12</span></td></tr><tr><td><strong>OD Scratch Wheel</strong> <span class="mono" style="color:var(--muted);">(623KK)</span></td><td class="mono">6f</td><td class="minus">-46</td><td style="font-size:12.5px;"><strong>Punish:</strong> 5HK PC (13f) / 5HP PC (9f) → Full Combo. <span style="color:var(--muted);">Fully invincible on frames 1-8</span></td></tr><tr class="bucket-row"><td colspan="4">Rhino Horn (L / M / H / OD Breakdown)</td></tr><tr><td><strong>LK Rhino Horn</strong> <span class="mono" style="color:var(--muted);">(236LK)</span></td><td class="mono">13f</td><td class="minus">-9(-4)</td><td style="font-size:12.5px;"><strong>Punish:</strong> 5HP (9f) · 2HK (9f). <span style="color:var(--muted);">Airborne on frames 13-36 (crushes Low attacks on frames 15-34)</span></td></tr><tr><td><strong>MK Rhino Horn</strong> <span class="mono" style="color:var(--muted);">(236MK)</span></td><td class="mono">17f</td><td class="minus">-9(-4)</td><td style="font-size:12.5px;"><strong>Punish:</strong> 5HP (9f) · 2HK (9f). <span style="color:var(--muted);">Airborne on frames 17-41 (crushes Low attacks on frames 19-39)</span></td></tr><tr><td><strong>HK Rhino Horn</strong> <span class="mono" style="color:var(--muted);">(236HK)</span></td><td class="mono">21f</td><td class="minus">-9(-4)</td><td style="font-size:12.5px;"><strong>Punish:</strong> 5HP (9f) · 2HK (9f). <span style="color:var(--muted);">Airborne on frames 21-45 (crushes Low attacks on frames 23-43)</span></td></tr><tr><td><strong>OD Rhino Horn</strong> <span class="mono" style="color:var(--muted);">(236KK)</span></td><td class="mono">11f</td><td class="minus">-9(-3)</td><td style="font-size:12.5px;"><strong>Punish:</strong> 5HP (9f) · 2HK (9f). <span style="color:var(--muted);">Airborne on frames 11-38 (crushes Low attacks on frames 13-35)</span></td></tr><tr class="bucket-row"><td colspan="4">Moon Glider (L / M / H / OD Breakdown)</td></tr><tr><td><strong>LP Moon Glider</strong> <span class="mono" style="color:var(--muted);">(214LP)</span></td><td class="mono">20f</td><td class="mono">-3</td><td style="font-size:12.5px;"><strong>Safe / Turn-End:</strong> take your turn or check spacing. <span style="color:var(--muted);">Slightly evasive tool that&#x27;s safe on block and grants follow-up combos on whiff punish (Punish Counter)</span></td></tr><tr><td><strong>MP Moon Glider</strong> <span class="mono" style="color:var(--muted);">(214MP)</span></td><td class="mono">24f</td><td class="mono">-2</td><td style="font-size:12.5px;"><strong>Safe / Turn-End:</strong> take your turn or check spacing. <span style="color:var(--muted);">Evasive tool that&#x27;s safe on block and grants follow-up combos on whiff punish (Punish Counter)</span></td></tr><tr><td><strong>HP Moon Glider</strong> <span class="mono" style="color:var(--muted);">(214HP)</span></td><td class="mono">28f</td><td class="mono">-2</td><td style="font-size:12.5px;"><strong>Safe / Turn-End:</strong> take your turn or check spacing. <span style="color:var(--muted);">Very evasive tool that&#x27;s safe on block and grants follow-up combos on whiff punish (Punish Counter)</span></td></tr><tr><td><strong>OD Moon Glider</strong> <span class="mono" style="color:var(--muted);">(214PP)</span></td><td class="mono">23f</td><td class="mono">-3</td><td style="font-size:12.5px;"><strong>Safe / Turn-End:</strong> take your turn or check spacing. <span style="color:var(--muted);">Evasive tool that&#x27;s safe on block and grants follow-up combos on whiff punish (Punish Counter)</span></td></tr></tbody></table></div>
 
     <div class="sec-head">
       <span class="sec-num">PLUS FRAMES</span>
@@ -525,19 +761,19 @@ tr.bucket-row td { background: var(--surface-2); font-weight: 800; color: var(--
       <span class="sec-sub">Canonical SF6FrameData.json · Hover any chip for move property</span>
     </div>
     <div class="grid-2">
-      <div class="card c-warn">
-        <div class="card-title">⛔ Do Not Mash — Grounded Plus-on-Block</div>
-        <div class="chip-list plus-on-block-list"><span class="chip" title="Overhead + Low &amp; Throw Crush tool">⛔ Lynx Whirl &gt; Mallet Smash <span class="mono" style="color:var(--muted);">(Whirl &gt; 6HK)</span> <span class="plus">+3</span> <span style="color:var(--muted);">(22f)</span></span><span class="chip" title="Combo / Pressure tool that lets Elena continue her pressure even on block (+1)">⛔ Lynx Whirl &gt; Leopard Snap <span class="mono" style="color:var(--muted);">(Whirl &gt; 6LK)</span> <span class="plus">+1</span> <span style="color:var(--muted);">(10f)</span></span><span class="chip" title="Core combo and frametrap tool">⛔ Stand MK <span class="mono" style="color:var(--muted);">(5MK)</span> <span class="plus">+1</span> <span style="color:var(--muted);">(6f)</span></span></div>
+      <div class="card">
+        <div class="card-title">Do Not Mash — Grounded Plus-on-Block</div>
+        <div class="chip-list plus-on-block-list"><span class="chip" title="Overhead + Low &amp; Throw Crush tool">Lynx Whirl &gt; Mallet Smash <span class="mono" style="color:var(--muted);">(Whirl &gt; 6HK)</span> <span class="plus">+3</span> <span style="color:var(--muted);">(22f)</span></span><span class="chip" title="Combo / Pressure tool that lets Elena continue her pressure even on block (+1)">Lynx Whirl &gt; Leopard Snap <span class="mono" style="color:var(--muted);">(Whirl &gt; 6LK)</span> <span class="plus">+1</span> <span style="color:var(--muted);">(10f)</span></span><span class="chip" title="Core combo and frametrap tool">Stand MK <span class="mono" style="color:var(--muted);">(5MK)</span> <span class="plus">+1</span> <span style="color:var(--muted);">(6f)</span></span></div>
       </div>
       <div class="card">
-        <div class="card-title">⚠ Top Empirical Threats Hitting Rashid</div>
+        <div class="card-title">Top Empirical Threats Hitting Rashid</div>
         <div class="kv"><span><strong>Scratch Wheel</strong></span><span class="mono">0.72/rnd · 760 dmg</span></div><div class="kv"><span><strong>Rhino Horn</strong></span><span class="mono">0.63/rnd · 702 dmg</span></div><div class="kv"><span><strong>2MK</strong></span><span class="mono">0.62/rnd · 1270 dmg</span></div><div class="kv"><span><strong>2LP</strong></span><span class="mono">0.55/rnd · 981 dmg</span></div>
       </div>
     </div>
 
     <div class="sec-head"><span class="sec-num">BLOCKSTRINGS</span><h2>Common Elena Blockstrings &amp; High-MMR Counters</h2><span class="sec-sub">Mined from 63 high-MMR replays · End frames from SF6FrameData.json</span></div><div class="card table-wrap"><table><thead><tr><th>Blockstring</th><th>Seen</th><th>Frame Truth</th><th>High-MMR Rashid Defense</th><th>Verified Counter</th></tr></thead><tbody><tr><td><strong class="mono">2MK → 2MK&gt;HK</strong></td><td class="mono">9x</td><td class="mono">Tight string</td><td style="font-size:12px;color:var(--muted);">Block &amp; Reset 44%, Med/Heavy Punish 33%</td><td>Block through string patiently, then take your turn or Drive Reversal.</td></tr><tr><td><strong class="mono">2LP → 5LK</strong></td><td class="mono">9x <span style="color:var(--accent-danger);">(4 hit)</span></td><td class="minus">End: -4 oB</td><td style="font-size:12px;color:var(--muted);">Jump/Backdash 40%, Block &amp; Reset 40%</td><td>Punish close w/ 4f 5LP/5LK (point-blank; spaced-safe if tip); hold block / take turn if spaced.</td></tr><tr><td><strong class="mono">2LP → 2MP</strong></td><td class="mono">9x <span style="color:var(--accent-danger);">(1 hit)</span></td><td class="minus">End: -4 oB</td><td style="font-size:12px;color:var(--muted);">Block &amp; Reset 62%, Med/Heavy Punish 25%</td><td>Punish close w/ 4f 5LP/5LK (point-blank; spaced-safe if tip); hold block / take turn if spaced.</td></tr><tr><td><strong class="mono">2LP → 2MK</strong></td><td class="mono">9x</td><td class="mono">End: -3 oB (safe)</td><td style="font-size:12px;color:var(--muted);">Block &amp; Reset 89%, Med/Heavy Punish 11%</td><td>Safe end (-3 oB) — block through string, then take your turn w/ 5MP/2MK or walk-up throw.</td></tr><tr><td><strong class="mono">5MK → Throw</strong></td><td class="mono">8x <span style="color:var(--accent-danger);">(8 hit)</span></td><td class="mono">Tick-Throw</td><td style="font-size:12px;color:var(--muted);">Delay Tech / Backdash</td><td>Delay tech, backdash, or jump throw timing (watch shimmy).</td></tr><tr><td><strong class="mono">5MK → 2MK</strong></td><td class="mono">8x <span style="color:var(--accent-danger);">(1 hit)</span></td><td class="mono">End: -3 oB (safe)</td><td style="font-size:12px;color:var(--muted);">Block &amp; Reset 57%, Med/Heavy Punish 14%</td><td>Safe end (-3 oB) — block through string, then take your turn w/ 5MP/2MK or walk-up throw.</td></tr></tbody></table></div>
     
-    <div class="sec-head"><span class="sec-num">DISCORD LAB</span><h2>Verified Rashid Matchup Tech vs. Elena</h2><span class="sec-sub">Cross-checked against SF6FrameData.json + 2026-12-17 Patch</span></div><div class="grid-2"><div class="card c-good"><div class="card-title" style="text-transform:none;font-size:13px;"><span><span class="badge badge-good" style="margin-right:6px;">⚡ PUNISH</span>Crouch-block Spin Scythe; block/DRev Lynx Whirl roll</span><span class="mono" style="color:var(--muted);">2025-06</span></div><p style="font-size:12.8px;">Crouch-block Spin Scythe (214K/KK): the last 2 hits whiff on crouch (-33 to -37 oB). Against Lynx Whirl roll (-10 to -22 oB), high-MMR Rashids block to punish follow-ups cleanly or Drive Reversal pressure (2MP interrupts on a sharp read).</p><p style="margin:0;font-size:11.5px;color:var(--muted);border-top:1px solid var(--border);padding-top:5px;"><strong style="color:var(--accent-good);">✓ Verified:</strong> Elena 214LK/MK/HK/KK: last 2 hits whiff crouch (-35/-37/-33/-33 oB). 214K/KK &gt; 6P Whirl cancel is -12/-20/-22 (-10/-18/-20 OD) oB; Rashid 2MP=6f beats all.</p></div><div class="card c-good"><div class="card-title" style="text-transform:none;font-size:13px;"><span><span class="badge badge-good" style="margin-right:6px;">⚡ PUNISH</span>Crouch-punish Elena TCs and 12/17-nerfed 6HP&gt;HP</span><span class="mono" style="color:var(--muted);">2026-04</span></div><p style="font-size:12.8px;">Crouch-block Elena&#x27;s target combos: 5MP&gt;MP (-30 oB on crouch, 6f gap), 5HP&gt;HP (-23 oB on crouch), and 2MK&gt;HK (-24 oB on crouch) all whiff extensions on crouch. Punish 6HP&gt;HP (-17 oB post-12/17) with 5HK (13f).</p><p style="margin:0;font-size:11.5px;color:var(--muted);border-top:1px solid var(--border);padding-top:5px;"><strong style="color:var(--accent-good);">✓ Verified:</strong> Elena 5MP&gt;MP oB=-30 crouch (6f gap); 5HP&gt;HP oB=-23 crouch; 2MK&gt;HK oB=-24 crouch. 2026-12-17 patch: Trunk Slap (6HP&gt;HP) 2nd hit oB changed -11 to -17.</p></div><div class="card c-good"><div class="card-title" style="text-transform:none;font-size:13px;"><span><span class="badge badge-good" style="margin-right:6px;">⚡ OKI</span>Press relentless grounded oki when Elena only has SA1</span><span class="mono" style="color:var(--muted);">2026-11</span></div><p style="font-size:12.8px;">Elena&#x27;s SA1 (236236K, 7f) is ONLY air-invincible (f1-21) with zero strike/throw invuln. When she is in Burnout or lacks OD Scratch Wheel (6f) / SA2 (12f) / SA3 (8f), run relentless grounded meaty pressure.</p><p style="margin:0;font-size:11.5px;color:var(--muted);border-top:1px solid var(--border);padding-top:5px;"><strong style="color:var(--accent-good);">✓ Verified:</strong> Elena SA1 (236236K): Invincible to airborne strikes f1-21 only; no strike/throw/projectile invincibility (cannot be used as grounded reversal).</p></div><div class="card c-good"><div class="card-title" style="text-transform:none;font-size:13px;"><span><span class="badge badge-good" style="margin-right:6px;">⚡ NEUTRAL</span>Know Lynx Whirl vs Lynx Song follow-up frames</span><span class="mono" style="color:var(--muted);">2026-11</span></div><p style="font-size:12.8px;">Enhanced Lynx Whirl follow-ups: 6LK Leopard Snap is +1 oB (high), 6HK Mallet Smash is +3 oB (22f overhead), and 6MK Harvest Circle is -4 oB (punish with 5LP/5LK 4f). Non-enhanced Lynx Song follow-ups are all minus (-5/-9/-3).</p><p style="margin:0;font-size:11.5px;color:var(--muted);border-top:1px solid var(--border);padding-top:5px;"><strong style="color:var(--accent-good);">✓ Verified:</strong> Elena Whirl &gt; 6LK: +1 oB (H); Whirl &gt; 6HK: 22f, +3 oB (M); Whirl &gt; 6MK: -4 oB (H, Rashid 5LP/5LK=4f). Lynx Song &gt; 6LK/6MK/6HK: -5/-9/-3 oB.</p></div><div class="card c-good"><div class="card-title" style="text-transform:none;font-size:13px;"><span><span class="badge badge-good" style="margin-right:6px;">⚡ NEUTRAL</span>Poke with varied WWS; whiff punish 12/17-nerfed 2MK</span><span class="mono" style="color:var(--muted);">2026-04</span></div><p style="font-size:12.8px;">Force Elena to approach with varied Whirlwind Shots—Lynx Song isn&#x27;t proj-invuln until f11 (OD f8). Post-12/17, her 2MK (-3 oB) has an expanded forward hurtbox from f21, making 2HK/5HP whiff punishes easier.</p><p style="margin:0;font-size:11.5px;color:var(--muted);border-top:1px solid var(--border);padding-top:5px;"><strong style="color:var(--accent-good);">✓ Verified:</strong> Elena 236LP/MP/HP proj-invuln f11-21/22/24 (OD f8-26). 2026-12-17 patch: Elena 2MK expanded body hurtbox forward from f21 until end of move; oB=-3.</p></div></div>
+    <div class="sec-head"><span class="sec-num">DISCORD LAB</span><h2>Verified Rashid Matchup Tech vs. Elena</h2><span class="sec-sub">Cross-checked against SF6FrameData.json + 2026-12-17 Patch</span></div><div class="grid-2"><div class="card"><div class="card-title" style="text-transform:none;font-size:12.5px;"><span><span class="badge badge-good" style="margin-right:6px;">PUNISH</span>Crouch-block Spin Scythe; block/DRev Lynx Whirl roll</span><span class="mono" style="color:var(--muted);">2025-06</span></div><p style="font-size:12.8px;">Crouch-block Spin Scythe (214K/KK): the last 2 hits whiff on crouch (-33 to -37 oB). Against Lynx Whirl roll (-10 to -22 oB), high-MMR Rashids block to punish follow-ups cleanly or Drive Reversal pressure (2MP interrupts on a sharp read).</p><p style="margin:0;font-size:11.5px;color:var(--muted);border-top:1px solid var(--border);padding-top:5px;"><strong style="color:var(--accent-good);">Verified:</strong> Elena 214LK/MK/HK/KK: last 2 hits whiff crouch (-35/-37/-33/-33 oB). 214K/KK &gt; 6P Whirl cancel is -12/-20/-22 (-10/-18/-20 OD) oB; Rashid 2MP=6f beats all.</p></div><div class="card"><div class="card-title" style="text-transform:none;font-size:12.5px;"><span><span class="badge badge-good" style="margin-right:6px;">PUNISH</span>Crouch-punish Elena TCs and 12/17-nerfed 6HP&gt;HP</span><span class="mono" style="color:var(--muted);">2026-04</span></div><p style="font-size:12.8px;">Crouch-block Elena&#x27;s target combos: 5MP&gt;MP (-30 oB on crouch, 6f gap), 5HP&gt;HP (-23 oB on crouch), and 2MK&gt;HK (-24 oB on crouch) all whiff extensions on crouch. Punish 6HP&gt;HP (-17 oB post-12/17) with 5HK (13f).</p><p style="margin:0;font-size:11.5px;color:var(--muted);border-top:1px solid var(--border);padding-top:5px;"><strong style="color:var(--accent-good);">Verified:</strong> Elena 5MP&gt;MP oB=-30 crouch (6f gap); 5HP&gt;HP oB=-23 crouch; 2MK&gt;HK oB=-24 crouch. 2026-12-17 patch: Trunk Slap (6HP&gt;HP) 2nd hit oB changed -11 to -17.</p></div><div class="card"><div class="card-title" style="text-transform:none;font-size:12.5px;"><span><span class="badge badge-good" style="margin-right:6px;">OKI</span>Press relentless grounded oki when Elena only has SA1</span><span class="mono" style="color:var(--muted);">2026-11</span></div><p style="font-size:12.8px;">Elena&#x27;s SA1 (236236K, 7f) is ONLY air-invincible (f1-21) with zero strike/throw invuln. When she is in Burnout or lacks OD Scratch Wheel (6f) / SA2 (12f) / SA3 (8f), run relentless grounded meaty pressure.</p><p style="margin:0;font-size:11.5px;color:var(--muted);border-top:1px solid var(--border);padding-top:5px;"><strong style="color:var(--accent-good);">Verified:</strong> Elena SA1 (236236K): Invincible to airborne strikes f1-21 only; no strike/throw/projectile invincibility (cannot be used as grounded reversal).</p></div><div class="card"><div class="card-title" style="text-transform:none;font-size:12.5px;"><span><span class="badge badge-good" style="margin-right:6px;">NEUTRAL</span>Know Lynx Whirl vs Lynx Song follow-up frames</span><span class="mono" style="color:var(--muted);">2026-11</span></div><p style="font-size:12.8px;">Enhanced Lynx Whirl follow-ups: 6LK Leopard Snap is +1 oB (high), 6HK Mallet Smash is +3 oB (22f overhead), and 6MK Harvest Circle is -4 oB (punish with 5LP/5LK 4f). Non-enhanced Lynx Song follow-ups are all minus (-5/-9/-3).</p><p style="margin:0;font-size:11.5px;color:var(--muted);border-top:1px solid var(--border);padding-top:5px;"><strong style="color:var(--accent-good);">Verified:</strong> Elena Whirl &gt; 6LK: +1 oB (H); Whirl &gt; 6HK: 22f, +3 oB (M); Whirl &gt; 6MK: -4 oB (H, Rashid 5LP/5LK=4f). Lynx Song &gt; 6LK/6MK/6HK: -5/-9/-3 oB.</p></div><div class="card"><div class="card-title" style="text-transform:none;font-size:12.5px;"><span><span class="badge badge-good" style="margin-right:6px;">NEUTRAL</span>Poke with varied WWS; whiff punish 12/17-nerfed 2MK</span><span class="mono" style="color:var(--muted);">2026-04</span></div><p style="font-size:12.8px;">Force Elena to approach with varied Whirlwind Shots—Lynx Song isn&#x27;t proj-invuln until f11 (OD f8). Post-12/17, her 2MK (-3 oB) has an expanded forward hurtbox from f21, making 2HK/5HP whiff punishes easier.</p><p style="margin:0;font-size:11.5px;color:var(--muted);border-top:1px solid var(--border);padding-top:5px;"><strong style="color:var(--accent-good);">Verified:</strong> Elena 236LP/MP/HP proj-invuln f11-21/22/24 (OD f8-26). 2026-12-17 patch: Elena 2MK expanded body hurtbox forward from f21 until end of move; oB=-3.</p></div></div>
 
     <div class="sec-head">
       <span class="sec-num">PUNISHES</span>
@@ -547,7 +783,7 @@ tr.bucket-row td { background: var(--surface-2); font-weight: 800; color: var(--
     <div class="card table-wrap">
       <table>
         <thead><tr><th>Opponent Move</th><th>Type</th><th>Startup</th><th>On Block</th><th>Rashid Optimal Punish</th></tr></thead>
-        <tbody><tr class="bucket-row"><td colspan="5">⚡ -13f &amp; Worse — Full Punish Counter Combos (5HK / 5HP PC)</td></tr><tr><td><strong>Meteor Volley</strong> <span class="mono" style="color:var(--muted);">236236K</span></td><td><span class="badge badge-neutral">SUPER</span></td><td class="mono">7f</td><td class="minus">-68</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>Song of the Grasslands</strong> <span class="mono" style="color:var(--muted);">214214K</span></td><td><span class="badge badge-neutral">SUPER</span></td><td class="mono">8f</td><td class="minus">-54</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>Revival Dance</strong> <span class="mono" style="color:var(--muted);">236236P</span></td><td><span class="badge badge-neutral">SUPER</span></td><td class="mono">12f</td><td class="minus">-47</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>OD Scratch Wheel</strong> <span class="mono" style="color:var(--muted);">623KK</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">6f</td><td class="minus">-46</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>HK Scratch Wheel</strong> <span class="mono" style="color:var(--muted);">623HK</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">7f</td><td class="minus">-33</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>MK Scratch Wheel</strong> <span class="mono" style="color:var(--muted);">623MK</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">6f</td><td class="minus">-30</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>LK Scratch Wheel</strong> <span class="mono" style="color:var(--muted);">623LK</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">5f</td><td class="minus">-24</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>OD Moon Glider Follow-up</strong> <span class="mono" style="color:var(--muted);">214PP &gt; 6P</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">16f</td><td class="minus">-19</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>Trunk Slap Final</strong> <span class="mono" style="color:var(--muted);">6HP &gt; HP &gt; HP</span></td><td><span class="badge badge-neutral">NORMAL</span></td><td class="mono">7f</td><td class="minus">-16</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>MK Spin Scythe</strong> <span class="mono" style="color:var(--muted);">214MK</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">20f</td><td class="minus">-14(-37)</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>Handstand Whip 2</strong> <span class="mono" style="color:var(--muted);">6MK &gt; MK</span></td><td><span class="badge badge-neutral">NORMAL</span></td><td class="mono">14f</td><td class="minus">-14</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>Moon Glider Follow-up</strong> <span class="mono" style="color:var(--muted);">214P &gt; 6P</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">16f</td><td class="minus">-13</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr class="bucket-row"><td colspan="5">⚡ -7f to -12f — Medium / Heavy Punishes (2MK / 5MK / 5HP / 2HP)</td></tr><tr><td><strong>LK Spin Scythe</strong> <span class="mono" style="color:var(--muted);">214LK</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">15f</td><td class="minus">-12(-35)</td><td>2HP (12f) · 5HP (9f) → Full Combo</td></tr><tr><td><strong>Spin Scythe &gt; Lynx Whirl</strong> <span class="mono" style="color:var(--muted);">214K &gt; 6P</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">15/20/24f</td><td class="minus">-12/-20/-22</td><td>2HP (12f) · 5HP (9f) → Full Combo</td></tr><tr><td><strong>Crouch HK</strong> <span class="mono" style="color:var(--muted);">2HK</span></td><td><span class="badge badge-neutral">NORMAL</span></td><td class="mono">11f</td><td class="minus">-12</td><td>2HP (12f) · 5HP (9f) → Full Combo</td></tr><tr><td><strong>Trunk Slap 2</strong> <span class="mono" style="color:var(--muted);">6HP &gt; HP</span></td><td><span class="badge badge-neutral">NORMAL</span></td><td class="mono">13f</td><td class="minus">-11</td><td>5HP (9f) · 2HK (9f)</td></tr><tr><td><strong>HK Spin Scythe</strong> <span class="mono" style="color:var(--muted);">214HK</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">24f</td><td class="minus">-10(-33)</td><td>5HP (9f) · 2HK (9f)</td></tr><tr><td><strong>OD Spin Scythe</strong> <span class="mono" style="color:var(--muted);">214KK</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">18f</td><td class="minus">-10(-33)</td><td>5HP (9f) · 2HK (9f)</td></tr><tr><td><strong>OD Spin Scythe &gt; Lynx Whirl</strong> <span class="mono" style="color:var(--muted);">214KK &gt; 6P</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">18f</td><td class="minus">-10/-18/-20</td><td>5HP (9f) · 2HK (9f)</td></tr><tr><td><strong>Slide</strong> <span class="mono" style="color:var(--muted);">3HK</span></td><td><span class="badge badge-neutral">NORMAL</span></td><td class="mono">14f</td><td class="minus">-10(-2)</td><td>5HP (9f) · 2HK (9f)</td></tr><tr><td><strong>Starling Beak</strong> <span class="mono" style="color:var(--muted);">5MP &gt; MP</span></td><td><span class="badge badge-neutral">NORMAL</span></td><td class="mono">17f</td><td class="minus">-10(-30)</td><td>5HP (9f) · 2HK (9f)</td></tr><tr><td><strong>HK Rhino Horn</strong> <span class="mono" style="color:var(--muted);">236HK</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">21f</td><td class="minus">-9(-4)</td><td>5HP (9f) · 2HK (9f)</td></tr><tr><td><strong>LK Rhino Horn</strong> <span class="mono" style="color:var(--muted);">236LK</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">13f</td><td class="minus">-9(-4)</td><td>5HP (9f) · 2HK (9f)</td></tr><tr><td><strong>Fluttering Lark</strong> <span class="mono" style="color:var(--muted);">2MK &gt; HK</span></td><td><span class="badge badge-neutral">NORMAL</span></td><td class="mono">15f</td><td class="minus">-9(-24)</td><td>5HP (9f) · 2HK (9f)</td></tr><tr><td><strong>Hind Kick</strong> <span class="mono" style="color:var(--muted);">5MK &gt; HK</span></td><td><span class="badge badge-neutral">NORMAL</span></td><td class="mono">12f</td><td class="minus">-8</td><td>5MK (8f) · 5MP/2MP (6f)</td></tr><tr><td><strong>Crouch HP</strong> <span class="mono" style="color:var(--muted);">2HP</span></td><td><span class="badge badge-neutral">NORMAL</span></td><td class="mono">9f</td><td class="minus">-7</td><td>2MK (7f) · 5MP/2MP (6f)</td></tr><tr class="bucket-row"><td colspan="5">⚡ -4f to -6f — Fast Light / Medium Punishes (5LP / 5LK / 5MP / 2MP)</td></tr><tr><td><strong>Crouch MP</strong> <span class="mono" style="color:var(--muted);">2MP</span> <span class="badge badge-warn" title="Whiffs at max tip — hold block or walk in if spaced">⚠ SPACED-SAFE</span></td><td><span class="badge badge-neutral">NORMAL</span></td><td class="mono">8f</td><td class="minus">-4</td><td>5LP / 5LK (4f)</td></tr><tr><td><strong>Stand HK</strong> <span class="mono" style="color:var(--muted);">5HK</span> <span class="badge badge-warn" title="Whiffs at max tip — hold block or walk in if spaced">⚠ SPACED-SAFE</span></td><td><span class="badge badge-neutral">NORMAL</span></td><td class="mono">12f</td><td class="minus">-4</td><td>5LP / 5LK (4f)</td></tr><tr><td><strong>Stand LK</strong> <span class="mono" style="color:var(--muted);">5LK</span> <span class="badge badge-warn" title="Whiffs at max tip — hold block or walk in if spaced">⚠ SPACED-SAFE</span></td><td><span class="badge badge-neutral">NORMAL</span></td><td class="mono">5f</td><td class="minus">-4</td><td>5LP / 5LK (4f)</td></tr></tbody>
+        <tbody><tr class="bucket-row"><td colspan="5">-13f &amp; Worse — Full Punish Counter Combos (5HK / 5HP PC)</td></tr><tr><td><strong>Meteor Volley</strong> <span class="mono" style="color:var(--muted);">236236K</span></td><td><span class="badge badge-neutral">SUPER</span></td><td class="mono">7f</td><td class="minus">-68</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>Song of the Grasslands</strong> <span class="mono" style="color:var(--muted);">214214K</span></td><td><span class="badge badge-neutral">SUPER</span></td><td class="mono">8f</td><td class="minus">-54</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>Revival Dance</strong> <span class="mono" style="color:var(--muted);">236236P</span></td><td><span class="badge badge-neutral">SUPER</span></td><td class="mono">12f</td><td class="minus">-47</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>OD Scratch Wheel</strong> <span class="mono" style="color:var(--muted);">623KK</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">6f</td><td class="minus">-46</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>HK Scratch Wheel</strong> <span class="mono" style="color:var(--muted);">623HK</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">7f</td><td class="minus">-33</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>MK Scratch Wheel</strong> <span class="mono" style="color:var(--muted);">623MK</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">6f</td><td class="minus">-30</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>LK Scratch Wheel</strong> <span class="mono" style="color:var(--muted);">623LK</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">5f</td><td class="minus">-24</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>OD Moon Glider Follow-up</strong> <span class="mono" style="color:var(--muted);">214PP &gt; 6P</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">16f</td><td class="minus">-19</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>Trunk Slap Final</strong> <span class="mono" style="color:var(--muted);">6HP &gt; HP &gt; HP</span></td><td><span class="badge badge-neutral">NORMAL</span></td><td class="mono">7f</td><td class="minus">-16</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>MK Spin Scythe</strong> <span class="mono" style="color:var(--muted);">214MK</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">20f</td><td class="minus">-14(-37)</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>Handstand Whip 2</strong> <span class="mono" style="color:var(--muted);">6MK &gt; MK</span></td><td><span class="badge badge-neutral">NORMAL</span></td><td class="mono">14f</td><td class="minus">-14</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>Moon Glider Follow-up</strong> <span class="mono" style="color:var(--muted);">214P &gt; 6P</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">16f</td><td class="minus">-13</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr class="bucket-row"><td colspan="5">-7f to -12f — Medium / Heavy Punishes (2MK / 5MK / 5HP / 2HP)</td></tr><tr><td><strong>LK Spin Scythe</strong> <span class="mono" style="color:var(--muted);">214LK</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">15f</td><td class="minus">-12(-35)</td><td>2HP (12f) · 5HP (9f) → Full Combo</td></tr><tr><td><strong>Spin Scythe &gt; Lynx Whirl</strong> <span class="mono" style="color:var(--muted);">214K &gt; 6P</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">15/20/24f</td><td class="minus">-12/-20/-22</td><td>2HP (12f) · 5HP (9f) → Full Combo</td></tr><tr><td><strong>Crouch HK</strong> <span class="mono" style="color:var(--muted);">2HK</span></td><td><span class="badge badge-neutral">NORMAL</span></td><td class="mono">11f</td><td class="minus">-12</td><td>2HP (12f) · 5HP (9f) → Full Combo</td></tr><tr><td><strong>Trunk Slap 2</strong> <span class="mono" style="color:var(--muted);">6HP &gt; HP</span></td><td><span class="badge badge-neutral">NORMAL</span></td><td class="mono">13f</td><td class="minus">-11</td><td>5HP (9f) · 2HK (9f)</td></tr><tr><td><strong>HK Spin Scythe</strong> <span class="mono" style="color:var(--muted);">214HK</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">24f</td><td class="minus">-10(-33)</td><td>5HP (9f) · 2HK (9f)</td></tr><tr><td><strong>OD Spin Scythe</strong> <span class="mono" style="color:var(--muted);">214KK</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">18f</td><td class="minus">-10(-33)</td><td>5HP (9f) · 2HK (9f)</td></tr><tr><td><strong>OD Spin Scythe &gt; Lynx Whirl</strong> <span class="mono" style="color:var(--muted);">214KK &gt; 6P</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">18f</td><td class="minus">-10/-18/-20</td><td>5HP (9f) · 2HK (9f)</td></tr><tr><td><strong>Slide</strong> <span class="mono" style="color:var(--muted);">3HK</span></td><td><span class="badge badge-neutral">NORMAL</span></td><td class="mono">14f</td><td class="minus">-10(-2)</td><td>5HP (9f) · 2HK (9f)</td></tr><tr><td><strong>Starling Beak</strong> <span class="mono" style="color:var(--muted);">5MP &gt; MP</span></td><td><span class="badge badge-neutral">NORMAL</span></td><td class="mono">17f</td><td class="minus">-10(-30)</td><td>5HP (9f) · 2HK (9f)</td></tr><tr><td><strong>HK Rhino Horn</strong> <span class="mono" style="color:var(--muted);">236HK</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">21f</td><td class="minus">-9(-4)</td><td>5HP (9f) · 2HK (9f)</td></tr><tr><td><strong>LK Rhino Horn</strong> <span class="mono" style="color:var(--muted);">236LK</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">13f</td><td class="minus">-9(-4)</td><td>5HP (9f) · 2HK (9f)</td></tr><tr><td><strong>Fluttering Lark</strong> <span class="mono" style="color:var(--muted);">2MK &gt; HK</span></td><td><span class="badge badge-neutral">NORMAL</span></td><td class="mono">15f</td><td class="minus">-9(-24)</td><td>5HP (9f) · 2HK (9f)</td></tr><tr><td><strong>Hind Kick</strong> <span class="mono" style="color:var(--muted);">5MK &gt; HK</span></td><td><span class="badge badge-neutral">NORMAL</span></td><td class="mono">12f</td><td class="minus">-8</td><td>5MK (8f) · 5MP/2MP (6f)</td></tr><tr><td><strong>Crouch HP</strong> <span class="mono" style="color:var(--muted);">2HP</span></td><td><span class="badge badge-neutral">NORMAL</span></td><td class="mono">9f</td><td class="minus">-7</td><td>2MK (7f) · 5MP/2MP (6f)</td></tr><tr class="bucket-row"><td colspan="5">-4f to -6f — Fast Light / Medium Punishes (5LP / 5LK / 5MP / 2MP)</td></tr><tr><td><strong>Crouch MP</strong> <span class="mono" style="color:var(--muted);">2MP</span> <span class="badge badge-warn badge-hard" title="Whiffs at max tip — hold block or walk in if spaced">SPACED-SAFE</span></td><td><span class="badge badge-neutral">NORMAL</span></td><td class="mono">8f</td><td class="minus">-4</td><td>5LP / 5LK (4f)</td></tr><tr><td><strong>Stand HK</strong> <span class="mono" style="color:var(--muted);">5HK</span> <span class="badge badge-warn badge-hard" title="Whiffs at max tip — hold block or walk in if spaced">SPACED-SAFE</span></td><td><span class="badge badge-neutral">NORMAL</span></td><td class="mono">12f</td><td class="minus">-4</td><td>5LP / 5LK (4f)</td></tr><tr><td><strong>Stand LK</strong> <span class="mono" style="color:var(--muted);">5LK</span> <span class="badge badge-warn badge-hard" title="Whiffs at max tip — hold block or walk in if spaced">SPACED-SAFE</span></td><td><span class="badge badge-neutral">NORMAL</span></td><td class="mono">5f</td><td class="minus">-4</td><td>5LP / 5LK (4f)</td></tr></tbody>
       </table>
     </div>
 
@@ -557,16 +793,16 @@ tr.bucket-row td { background: var(--surface-2); font-weight: 800; color: var(--
       <span class="sec-sub">Burnout adds +4f blockstun (+8f with Drive Rush)</span>
     </div>
     <div class="grid-2">
-      <div class="card c-good">
-        <div class="card-title">⚡ Rashid Offense (Elena in Burnout)</div>
+      <div class="card">
+        <div class="card-title">Rashid Offense (Elena in Burnout)</div>
         <p style="font-size:12.5px;">These Rashid moves flip from minus/even to <strong>plus on block</strong>; DR normals → Corner DI checkmate unless Elena spends an invincible Super:</p>
-        <div class="chip-list"><span class="chip">⚡ <strong>236LP</strong> (-3 → <span class="minus">+1</span>)</span><span class="chip">⚡ <strong>236K (lvl 2)</strong> (0 → <span class="minus">+4</span>)</span><span class="chip">⚡ <strong>236KK</strong> (-2 → <span class="minus">+2</span>)</span><span class="chip">⚡ <strong>214HP</strong> (-2 → <span class="minus">+2</span>)</span><span class="chip">⚡ <strong>5LP</strong> (-1 → <span class="minus">+3</span>)</span><span class="chip">⚡ <strong>5LK</strong> (-1 → <span class="minus">+3</span>)</span><span class="chip">⚡ <strong>2LP</strong> (-1 → <span class="minus">+3</span>)</span></div>
+        <div class="chip-list"><span class="chip"><strong>236LP</strong> (-3 → <span class="minus">+1</span>)</span><span class="chip"><strong>236K (lvl 2)</strong> (0 → <span class="minus">+4</span>)</span><span class="chip"><strong>236KK</strong> (-2 → <span class="minus">+2</span>)</span><span class="chip"><strong>214HP</strong> (-2 → <span class="minus">+2</span>)</span><span class="chip"><strong>5LP</strong> (-1 → <span class="minus">+3</span>)</span><span class="chip"><strong>5LK</strong> (-1 → <span class="minus">+3</span>)</span><span class="chip"><strong>2LP</strong> (-1 → <span class="minus">+3</span>)</span></div>
         <p style="margin-top:8px;font-size:12.5px;"><strong>Elena Corner DI Escapes:</strong> <strong>SA3 Song of the Grasslands</strong> <span class="mono" style="color:var(--muted);">(214214K)</span> (8f), <strong>SA2 Revival Dance</strong> <span class="mono" style="color:var(--muted);">(236236P)</span> (12f)</p>
       </div>
-      <div class="card c-danger">
-        <div class="card-title">⛔ Elena Loops (Rashid in Burnout)</div>
+      <div class="card">
+        <div class="card-title">Elena Loops (Rashid in Burnout)</div>
         <p style="font-size:12.5px;">Watch these Elena moves flipping to <strong>plus on block</strong> if Rashid burns out:</p>
-        <div class="chip-list"><span class="chip">⛔ <strong>214MP</strong> (-2 → <span class="plus">+2</span>)</span><span class="chip">⛔ <strong>214HP</strong> (-2 → <span class="plus">+2</span>)</span><span class="chip">⛔ <strong>236P &gt; 6HK</strong> (-3 → <span class="plus">+1</span>)</span><span class="chip">⛔ <strong>214PP</strong> (-3 → <span class="plus">+1</span>)</span><span class="chip">⛔ <strong>214LP</strong> (-3 → <span class="plus">+1</span>)</span><span class="chip">⛔ <strong>2LP</strong> (-1 → <span class="plus">+3</span>)</span></div>
+        <div class="chip-list"><span class="chip"><strong>214MP</strong> (-2 → <span class="plus">+2</span>)</span><span class="chip"><strong>214HP</strong> (-2 → <span class="plus">+2</span>)</span><span class="chip"><strong>236P &gt; 6HK</strong> (-3 → <span class="plus">+1</span>)</span><span class="chip"><strong>214PP</strong> (-3 → <span class="plus">+1</span>)</span><span class="chip"><strong>214LP</strong> (-3 → <span class="plus">+1</span>)</span><span class="chip"><strong>2LP</strong> (-1 → <span class="plus">+3</span>)</span></div>
       </div>
     </div>
 
@@ -575,9 +811,9 @@ tr.bucket-row td { background: var(--surface-2); font-weight: 800; color: var(--
       <h2>Modern Controls Delta vs. Elena</h2>
       <span class="sec-sub">4–7f faster DP · 6–10f faster Super reactions</span>
     </div>
-    <div class="card c-warn">
-      <p><strong>⛔ 1-Button Reaction Threats:</strong> 1-button SA3 Song of the Grasslands (8f, 6–10f faster reaction) threatens charged 236K / raw Ysaar; 1-button SP specials cut 4–7f off reversal &amp; AA reactions.</p>
-      <p style="margin:0;"><strong>⚠ Kit &amp; Shortcut Differences:</strong> Expect 1-button SP shortcuts (80% damage scaling), instant Super checks on charged projectiles, and Auto-Combo hit-confirms.</p>
+    <div class="card callout-warn">
+      <p><strong>1-Button Reaction Threats:</strong> 1-button SA3 Song of the Grasslands (8f, 6–10f faster reaction) threatens charged 236K / raw Ysaar; 1-button SP specials cut 4–7f off reversal &amp; AA reactions.</p>
+      <p style="margin:0;"><strong>Kit &amp; Shortcut Differences:</strong> Expect 1-button SP shortcuts (80% damage scaling), instant Super checks on charged projectiles, and Auto-Combo hit-confirms.</p>
     </div>
 
     <div class="sec-head">
@@ -586,16 +822,16 @@ tr.bucket-row td { background: var(--surface-2); font-weight: 800; color: var(--
       <span class="sec-sub">Group threats by human reactability</span>
     </div>
     <div class="grid-3">
-      <div class="card c-danger">
-        <div class="card-title">⛔ Default Block / Read (≤15f)</div>
+      <div class="card">
+        <div class="card-title">Default Block / Read (≤15f)</div>
         <ul><li><strong>Throw</strong> <span class="mono" style="color:var(--muted);">(LP+LK)</span> <span class="mono">(5f, oB Tech)</span></li><li><strong>Stand LK</strong> <span class="mono" style="color:var(--muted);">(5LK)</span> <span class="mono">(5f, oB -4)</span></li><li><strong>Crouch MK</strong> <span class="mono" style="color:var(--muted);">(2MK)</span> <span class="mono">(9f, oB -3)</span></li><li><strong>Stand HP</strong> <span class="mono" style="color:var(--muted);">(5HP)</span> <span class="mono">(12f, oB -2)</span></li><li><strong>Stand HK</strong> <span class="mono" style="color:var(--muted);">(5HK)</span> <span class="mono">(12f, oB -4)</span></li></ul>
       </div>
-      <div class="card c-warn">
-        <div class="card-title">⚠ Mental-Stack Sensitive (19–26f)</div>
+      <div class="card">
+        <div class="card-title">Mental-Stack Sensitive (19–26f)</div>
         <ul><li><strong>Handstand Whip 1 [Overhead]</strong> <span class="mono" style="color:var(--muted);">(6MK)</span> <span class="mono">(20f, oB -3)</span></li><li><strong>Lynx Song &gt; Mallet Smash [Overhead]</strong> <span class="mono" style="color:var(--muted);">(236P &gt; 6HK)</span> <span class="mono">(22f, oB -3)</span></li><li><strong>Lynx Whirl &gt; Mallet Smash [Overhead]</strong> <span class="mono" style="color:var(--muted);">(Whirl &gt; 6HK)</span> <span class="mono">(22f, oB +3)</span></li><li><strong>HK Rhino Horn</strong> <span class="mono" style="color:var(--muted);">(236HK)</span> <span class="mono">(21f, oB -9(-4))</span></li><li><strong>MK Spin Scythe</strong> <span class="mono" style="color:var(--muted);">(214MK)</span> <span class="mono">(20f, oB -14(-37))</span></li></ul>
       </div>
-      <div class="card c-good">
-        <div class="card-title">⚡ Reliably Reactable (≥30f / Flash)</div>
+      <div class="card">
+        <div class="card-title">Reliably Reactable (≥30f / Flash)</div>
         <ul><li><strong>Forward Jump</strong> <span class="mono" style="color:var(--muted);">(9)</span> <span class="mono">(~45f, oB AA w/ 236HP / 236MP / j.MP)</span></li></ul>
       </div>
     </div>
@@ -605,8 +841,8 @@ tr.bucket-row td { background: var(--surface-2); font-weight: 800; color: var(--
       <h2>Signature Gimmicks &amp; Exact Rashid Answers</h2>
       <span class="sec-sub">100% interpolated from SF6FrameData.json</span>
     </div>
-    <div class="grid-2"><div class="card c-warn"><div class="card-title" style="text-transform:none;font-size:13.5px;">⚡ Lynx Whirl &gt; Mallet Smash (22f · Whirl &gt; 6HK, oB +3)</div><p style="margin:0;font-size:13px;">Opponent is +3 on block — hold block or tap Perfect Parry on slow windup instead of mashing lights. Overhead + Low &amp; Throw Crush tool</p><div class="ranked-only"><strong>Ranked (&lt;1700 MR) Note:</strong> Elena uses Lynx Whirl &gt; Mallet Smash (Whirl &gt; 6HK, +3 oB) to keep their turn. Respect the plus frames or Perfect Parry predictable timings.</div></div><div class="card c-warn"><div class="card-title" style="text-transform:none;font-size:13.5px;">⚡ OD Moon Glider Follow-up (214PP &gt; 6P · 16f, oB -19)</div><p style="margin:0;font-size:13px;">Punishable on block (-19): 5HK PC (13f) / 5HP PC (9f) → Full Combo.</p><div class="ranked-only"><strong>Ranked (&lt;1700 MR) Note:</strong> Don&#x27;t let Elena get away with blocked OD Moon Glider Follow-up (214PP &gt; 6P). Lab the exact spacing and punish consistently with 5HK PC (13f) / 5HP PC (9f) → Full Combo.</div></div><div class="card c-warn"><div class="card-title" style="text-transform:none;font-size:13.5px;">⚡ Crouch MK (2MK · 9f, 1.73 sq, oB -3)</div><p style="margin:0;font-size:13px;">Respect Crouch MK spacing; whiff-punish with Rashid 5MK/5HP/5HK or step back out of tip range.</p><div class="ranked-only"><strong>Ranked (&lt;1700 MR) Note:</strong> Crouch-block at mid-range against Elena&#x27;s Crouch MK (2MK) and avoid walking forward mindlessly into its tip.</div></div><div class="card c-warn"><div class="card-title" style="text-transform:none;font-size:13.5px;">⚡ Stand HK (5HK · 12f, 1.92 sq, oB -4)</div><p style="margin:0;font-size:13px;">Respect Stand HK spacing; whiff-punish with Rashid 5MK/5HP/5HK or step back out of tip range.</p><div class="ranked-only"><strong>Ranked (&lt;1700 MR) Note:</strong> Crouch-block at mid-range against Elena&#x27;s Stand HK (5HK) and avoid walking forward mindlessly into its tip.</div></div></div>
-    <div class="sec-head"><span class="sec-num">APEX OS</span><h2>Cognitive Compression &amp; Drive Gauge Governance</h2><span class="sec-sub">Mizen 2-Choice + Other · Nikotaro Drive Zones · Null_8ll Post-DRC EV</span></div><div class="grid-2"><div class="card c-good"><div class="card-title">⚡ 2-Choice vs. Other Oki Compression &amp; Tempo Exposure</div><p style="margin:0 0 6px;"><strong>Primary Binary:</strong> Throw vs. Shimmy &nbsp;·&nbsp; <strong>Other:</strong> Wakeup Jump / 4f Check</p><p style="margin:0;font-size:12.5px;color:var(--muted);">Probe R1 wakeup with meaty Throw or Shimmy (isolates Elena&#x27;s Delay Tech immediately; meaty strike hides it). Compress tempo with 2-beat Raw DR (vs. 3-beat 2MK DRC) to expose automatic teguse.</p></div><div class="card c-warn"><div class="card-title">⚠ Drive Governance Zones &amp; Post-DRC Non-Linear Mixup</div><ul style="margin:0;font-size:12.5px;"><li><strong>Green (5–6 bars):</strong> Safe window for 3-bar DRC &amp; OD reversal buffer. <strong>Yellow (3–4 bars):</strong> Skip raw 3-bar DRC; use 2-bar OD (2.0s cooldown) or 1-bar Raw DR.</li><li><strong>Parry Cliff (≤1.5 bars):</strong> Never fish read-PP (PC Throw = 1.5 bars → instant Burnout). <strong>Opp ~2 bars:</strong> Burnout Engineering zone (self-BO checkmate viable if opp 1,400–2,000 HP &amp; you hold ~4+ bars).</li><li><strong>Post-DRC EV &amp; Dec 2026 DI:</strong> Attacker 0–1 bar spikes Throw EV; Shimmy spikes again at opp 0–0.5 bars (panic parry → Burnout). Never fish PP vs. corner DI (-3F safe since Dec 17, 2026).</li></ul></div></div>
+    <div class="grid-2"><div class="card"><div class="card-title" style="text-transform:none;font-size:13px;">Lynx Whirl &gt; Mallet Smash (22f · Whirl &gt; 6HK, oB +3)</div><p style="margin:0;font-size:13px;">Opponent is +3 on block — hold block or tap Perfect Parry on slow windup instead of mashing lights. Overhead + Low &amp; Throw Crush tool</p><div class="ranked-only"><strong>Ranked (&lt;1700 MR) Note:</strong> Elena uses Lynx Whirl &gt; Mallet Smash (Whirl &gt; 6HK, +3 oB) to keep their turn. Respect the plus frames or Perfect Parry predictable timings.</div></div><div class="card"><div class="card-title" style="text-transform:none;font-size:13px;">OD Moon Glider Follow-up (214PP &gt; 6P · 16f, oB -19)</div><p style="margin:0;font-size:13px;">Punishable on block (-19): 5HK PC (13f) / 5HP PC (9f) → Full Combo.</p><div class="ranked-only"><strong>Ranked (&lt;1700 MR) Note:</strong> Don&#x27;t let Elena get away with blocked OD Moon Glider Follow-up (214PP &gt; 6P). Lab the exact spacing and punish consistently with 5HK PC (13f) / 5HP PC (9f) → Full Combo.</div></div><div class="card"><div class="card-title" style="text-transform:none;font-size:13px;">Crouch MK (2MK · 9f, 1.73 sq, oB -3)</div><p style="margin:0;font-size:13px;">Respect Crouch MK spacing; whiff-punish with Rashid 5MK/5HP/5HK or step back out of tip range.</p><div class="ranked-only"><strong>Ranked (&lt;1700 MR) Note:</strong> Crouch-block at mid-range against Elena&#x27;s Crouch MK (2MK) and avoid walking forward mindlessly into its tip.</div></div><div class="card"><div class="card-title" style="text-transform:none;font-size:13px;">Stand HK (5HK · 12f, 1.92 sq, oB -4)</div><p style="margin:0;font-size:13px;">Respect Stand HK spacing; whiff-punish with Rashid 5MK/5HP/5HK or step back out of tip range.</p><div class="ranked-only"><strong>Ranked (&lt;1700 MR) Note:</strong> Crouch-block at mid-range against Elena&#x27;s Stand HK (5HK) and avoid walking forward mindlessly into its tip.</div></div></div>
+    <div class="sec-head"><span class="sec-num">APEX OS</span><h2>Cognitive Compression &amp; Drive Gauge Governance</h2><span class="sec-sub">Mizen 2-Choice + Other · Nikotaro Drive Zones · Null_8ll Post-DRC EV</span></div><div class="grid-2"><div class="card"><div class="card-title">2-Choice vs. Other Oki Compression &amp; Tempo Exposure</div><p style="margin:0 0 6px;"><strong>Primary Binary:</strong> Throw vs. Shimmy &nbsp;·&nbsp; <strong>Other:</strong> Wakeup Jump / 4f Check</p><p style="margin:0;font-size:12.5px;color:var(--muted);">Probe R1 wakeup with meaty Throw or Shimmy (isolates Elena&#x27;s Delay Tech immediately; meaty strike hides it). Compress tempo with 2-beat Raw DR (vs. 3-beat 2MK DRC) to expose automatic teguse.</p></div><div class="card"><div class="card-title">Drive Governance Zones &amp; Post-DRC Non-Linear Mixup</div><ul style="margin:0;font-size:12.5px;"><li><strong>Green (5–6 bars):</strong> Safe window for 3-bar DRC &amp; OD reversal buffer. <strong>Yellow (3–4 bars):</strong> Skip raw 3-bar DRC; use 2-bar OD (2.0s cooldown) or 1-bar Raw DR.</li><li><strong>Parry Cliff (≤1.5 bars):</strong> Never fish read-PP (PC Throw = 1.5 bars → instant Burnout). <strong>Opp ~2 bars:</strong> Burnout Engineering zone (self-BO checkmate viable if opp 1,400–2,000 HP &amp; you hold ~4+ bars).</li><li><strong>Post-DRC EV &amp; Dec 2026 DI:</strong> Attacker 0–1 bar spikes Throw EV; Shimmy spikes again at opp 0–0.5 bars (panic parry → Burnout). Never fish PP vs. corner DI (-3F safe since Dec 17, 2026).</li></ul></div></div>
   </section>
 
   <!-- TIER 3: LAB & TELEMETRY -->
@@ -624,17 +860,17 @@ tr.bucket-row td { background: var(--surface-2); font-weight: 800; color: var(--
       <span class="sec-sub">Unified engine hitbox/hurtbox math (step_back_f = 0)</span>
     </div>
     <div class="grid-2">
-      <div class="card c-good">
-        <div class="card-title">⚡ Rashid Offense — Walk-Back Whiff-Punish Traps</div>
+      <div class="card">
+        <div class="card-title">Rashid Offense — Walk-Back Whiff-Punish Traps</div>
         <ul><li><strong class="mono">5HK</strong> (oB -5) → <span class="mono">walkb:4f</span> → Elena <strong>2MK</strong> whiffs by <span class="mono">0.11 sq</span> → Rashid <strong style="color:var(--accent-good);">5HK PC</strong> <span style="color:var(--accent-danger);">[watch 5HK]</span></li><li><strong class="mono">6HP</strong> (oB -3) → <span class="mono">walkb:4f</span> → Elena <strong>2MK</strong> whiffs by <span class="mono">0.12 sq</span> → Rashid <strong style="color:var(--accent-good);">5HK PC</strong> <span style="color:var(--accent-danger);">[watch 5HK]</span></li><li><strong class="mono">3HK</strong> (oB -3) → <span class="mono">walkb:4f</span> → Elena <strong>2MK</strong> whiffs by <span class="mono">0.12 sq</span> → Rashid <strong style="color:var(--accent-good);">5HK PC</strong> <span style="color:var(--accent-danger);">[watch 5HK]</span></li><li><strong class="mono">6HP</strong> (oB -3) → <span class="mono">walkb:4f</span> → Elena <strong>2MK</strong> whiffs by <span class="mono">0.11 sq</span> → Rashid <strong style="color:var(--accent-good);">2HP PC</strong> <span style="color:var(--accent-danger);">[watch 5HK]</span></li><li><strong class="mono">3HK</strong> (oB -3) → <span class="mono">walkb:4f</span> → Elena <strong>2MK</strong> whiffs by <span class="mono">0.11 sq</span> → Rashid <strong style="color:var(--accent-good);">2HP PC</strong> <span style="color:var(--accent-danger);">[watch 5HK]</span></li><li><strong class="mono">2HP</strong> (oB -4) → <span class="mono">walkb:4f</span> → Elena <strong>2MK</strong> whiffs by <span class="mono">0.12 sq</span> → Rashid <strong style="color:var(--accent-good);">5HK PC</strong> <span style="color:var(--accent-danger);">[watch 5HK]</span></li></ul>
       </div>
-      <div class="card c-warn">
-        <div class="card-title">⚠ Defense — Post-Block Reach vs. Elena</div>
+      <div class="card">
+        <div class="card-title">Defense — Post-Block Reach vs. Elena</div>
         <ul><li>After blocking Elena <strong class="mono">5MP</strong> (oB -3, d=2.19 sq): Reaches: <strong style="color:var(--accent-good);">5HK</strong> · Whiffs: <strong style="color:var(--accent-danger);">2LP, 5MP, 2MP, 5MK, 2MK, 5HP</strong></li><li>After blocking Elena <strong class="mono">2MP</strong> (oB -4, d=1.99 sq): Reaches: <strong style="color:var(--accent-good);">5HK</strong> · Whiffs: <strong style="color:var(--accent-danger);">2LP, 5MP, 2MP, 5MK, 2MK, 5HP</strong></li><li>After blocking Elena <strong class="mono">5MK</strong> (oB 1, d=1.65 sq): Reaches: <strong style="color:var(--accent-good);">5MK, 2MK, 5HP, 5HK</strong> · Whiffs: <strong style="color:var(--accent-danger);">2LP, 5MP, 2MP</strong></li><li>After blocking Elena <strong class="mono">2MK</strong> (oB -3, d=2.01 sq): Reaches: <strong style="color:var(--accent-good);">5HK</strong> · Whiffs: <strong style="color:var(--accent-danger);">2LP, 5MP, 2MP, 5MK, 2MK, 5HP</strong></li><li>After blocking Elena <strong class="mono">5HP</strong> (oB -2, d=2.37 sq): Reaches: <strong style="color:var(--accent-good);">None</strong> · Whiffs: <strong style="color:var(--accent-danger);">2LP, 5MP, 2MP, 5MK, 2MK, 5HP, 5HK</strong></li><li>After blocking Elena <strong class="mono">2HP</strong> (oB -14, d=1.56 sq): Reaches: <strong style="color:var(--accent-good);">2MP, 5MK, 2MK, 5HP, 5HK</strong> · Whiffs: <strong style="color:var(--accent-danger);">2LP, 5MP</strong></li></ul>
       </div>
     </div>
 
-    <div class="sec-head"><span class="sec-num">NASH LP SOLVER</span><h2>Vitality-Calibrated Corner Okizeme &amp; Burnout Checkmate Equilibrium</h2><span class="sec-sub">10,000 HP (standard) · Invincible OD DP (-40f on block)</span></div><div class="grid-3"><div class="card c-good"><div class="card-title">⚡ Mid-Round Corner Oki <span class="badge badge-good">EV +487 HP-eq</span></div><div class="bar-row" title="Meaty Strike: 28.9% (Exact Mid-Round Nash attacker mix)"><div class="bar-label">Meaty Strike</div><div class="bar-track"><div class="bar-fill " style="width:28.9%"></div></div><div class="bar-val">28.9%</div></div><div class="bar-row" title="Throw: 27.9% (Exact Mid-Round Nash attacker mix)"><div class="bar-label">Throw</div><div class="bar-track"><div class="bar-fill " style="width:27.9%"></div></div><div class="bar-val">27.9%</div></div><div class="bar-row" title="Shimmy: 43.2% (Exact Mid-Round Nash attacker mix)"><div class="bar-label">Shimmy</div><div class="bar-track"><div class="bar-fill " style="width:43.2%"></div></div><div class="bar-val">43.2%</div></div><div class="sub-note">Optimal Elena Delay Tech: <strong>0.0%</strong> · Season 4 Throw-Tech (+0.5 Drive / 0 SA).</div></div><div class="card c-danger"><div class="card-title">⛔ Lethal Corner Oki <span class="badge badge-danger">EV +681 HP-eq</span></div><div class="bar-row" title="Meaty Strike: 30.4% (Exact Lethal Nash attacker mix)"><div class="bar-label">Meaty Strike</div><div class="bar-track"><div class="bar-fill danger" style="width:30.4%"></div></div><div class="bar-val">30.4%</div></div><div class="bar-row" title="Throw: 33.8% (Exact Lethal Nash attacker mix)"><div class="bar-label">Throw</div><div class="bar-track"><div class="bar-fill danger" style="width:33.8%"></div></div><div class="bar-val">33.8%</div></div><div class="bar-row" title="Shimmy: 35.8% (Exact Lethal Nash attacker mix)"><div class="bar-label">Shimmy</div><div class="bar-track"><div class="bar-fill danger" style="width:35.8%"></div></div><div class="bar-val">35.8%</div></div><div class="sub-note">At lethal shimmy risk, optimal Elena Delay Tech collapses to <strong>0.0%</strong> &amp; Block rises to <strong>61.6%</strong> — throw more!</div></div><div class="card c-warn"><div class="card-title">⚠ Burnout Checkmate (4×4) <span class="badge badge-warn">EV +833 HP-eq</span></div><div class="bar-row" title="Corner DI Stun: 21.8% (Burnout 4x4 Checkmate Nash mix)"><div class="bar-label">Corner DI Stun</div><div class="bar-track"><div class="bar-fill warn" style="width:21.8%"></div></div><div class="bar-val">21.8%</div></div><div class="bar-row" title="Chip Special / SA Blockstring: 10.9% (Burnout 4x4 Checkmate Nash mix)"><div class="bar-label">Chip Special / SA Blockstring</div><div class="bar-track"><div class="bar-fill warn" style="width:10.9%"></div></div><div class="bar-val">10.9%</div></div><div class="bar-row" title="Frame-Trap / Throw: 0.0% (Burnout 4x4 Checkmate Nash mix)"><div class="bar-label">Frame-Trap / Throw</div><div class="bar-track"><div class="bar-fill warn" style="width:0.0%"></div></div><div class="bar-val">0.0%</div></div><div class="bar-row" title="Bait Super / Hold Space: 67.3% (Burnout 4x4 Checkmate Nash mix)"><div class="bar-label">Bait Super / Hold Space</div><div class="bar-track"><div class="bar-fill warn" style="width:67.3%"></div></div><div class="bar-val">67.3%</div></div><div class="sub-note">Assumes Elena at 2,500 HP with invincible Super.</div></div></div>
+    <div class="sec-head"><span class="sec-num">NASH LP SOLVER</span><h2>Vitality-Calibrated Corner Okizeme &amp; Burnout Checkmate Equilibrium</h2><span class="sec-sub">10,000 HP (standard) · Invincible OD DP (-40f on block)</span></div><div class="grid-3"><div class="card"><div class="card-title">Mid-Round Corner Oki <span class="badge badge-good">EV +487 HP-eq</span></div><div class="bar-row" title="Meaty Strike: 28.9% (Exact Mid-Round Nash attacker mix)"><div class="bar-label">Meaty Strike</div><div class="bar-track"><div class="bar-fill " style="width:28.9%"></div></div><div class="bar-val">28.9%</div></div><div class="bar-row" title="Throw: 27.9% (Exact Mid-Round Nash attacker mix)"><div class="bar-label">Throw</div><div class="bar-track"><div class="bar-fill " style="width:27.9%"></div></div><div class="bar-val">27.9%</div></div><div class="bar-row" title="Shimmy: 43.2% (Exact Mid-Round Nash attacker mix)"><div class="bar-label">Shimmy</div><div class="bar-track"><div class="bar-fill " style="width:43.2%"></div></div><div class="bar-val">43.2%</div></div><div class="sub-note">Optimal Elena Delay Tech: <strong>0.0%</strong> · Season 4 Throw-Tech (+0.5 Drive / 0 SA).</div></div><div class="card"><div class="card-title">Lethal Corner Oki <span class="badge badge-danger">EV +681 HP-eq</span></div><div class="bar-row" title="Meaty Strike: 30.4% (Exact Lethal Nash attacker mix)"><div class="bar-label">Meaty Strike</div><div class="bar-track"><div class="bar-fill danger" style="width:30.4%"></div></div><div class="bar-val">30.4%</div></div><div class="bar-row" title="Throw: 33.8% (Exact Lethal Nash attacker mix)"><div class="bar-label">Throw</div><div class="bar-track"><div class="bar-fill danger" style="width:33.8%"></div></div><div class="bar-val">33.8%</div></div><div class="bar-row" title="Shimmy: 35.8% (Exact Lethal Nash attacker mix)"><div class="bar-label">Shimmy</div><div class="bar-track"><div class="bar-fill danger" style="width:35.8%"></div></div><div class="bar-val">35.8%</div></div><div class="sub-note">At lethal shimmy risk, optimal Elena Delay Tech collapses to <strong>0.0%</strong> &amp; Block rises to <strong>61.6%</strong> — throw more!</div></div><div class="card"><div class="card-title">Burnout Checkmate (4×4) <span class="badge badge-warn">EV +833 HP-eq</span></div><div class="bar-row" title="Corner DI Stun: 21.8% (Burnout 4x4 Checkmate Nash mix)"><div class="bar-label">Corner DI Stun</div><div class="bar-track"><div class="bar-fill warn" style="width:21.8%"></div></div><div class="bar-val">21.8%</div></div><div class="bar-row" title="Chip Special / SA Blockstring: 10.9% (Burnout 4x4 Checkmate Nash mix)"><div class="bar-label">Chip Special / SA Blockstring</div><div class="bar-track"><div class="bar-fill warn" style="width:10.9%"></div></div><div class="bar-val">10.9%</div></div><div class="bar-row" title="Frame-Trap / Throw: 0.0% (Burnout 4x4 Checkmate Nash mix)"><div class="bar-label">Frame-Trap / Throw</div><div class="bar-track"><div class="bar-fill warn" style="width:0.0%"></div></div><div class="bar-val">0.0%</div></div><div class="bar-row" title="Bait Super / Hold Space: 67.3% (Burnout 4x4 Checkmate Nash mix)"><div class="bar-label">Bait Super / Hold Space</div><div class="bar-track"><div class="bar-fill warn" style="width:67.3%"></div></div><div class="bar-val">67.3%</div></div><div class="sub-note">Assumes Elena at 2,500 HP with invincible Super.</div></div></div>
 
     <div class="sec-head">
       <span class="sec-num">ANTI-AIR &amp; KIT</span>
@@ -642,23 +878,23 @@ tr.bucket-row td { background: var(--surface-2); font-weight: 800; color: var(--
       <span class="sec-sub">Opp Forward Jumps: 0.74/rnd · Rashid AA Hits: 0.24/rnd</span>
     </div>
     <div class="grid-3">
-      <div class="card c-good">
-        <div class="card-title">⚡ Anti-Air &amp; Cross-Up Map</div>
+      <div class="card">
+        <div class="card-title">Anti-Air &amp; Cross-Up Map</div>
         <p><strong>Cross-Up Threats:</strong> <span class="warn-txt">j.LP, j.MK</span> — use <strong>j.MP</strong> or <strong>crosscut 236HP</strong>.</p>
         <p><strong>Front Jump-Ins (236HP / 236MP Mixer):</strong> j.LK, j.HP, j.MP, j.HK</p>
-        <div style="margin-top:6px;font-size:11.5px;color:var(--muted);font-weight:700;">EMPIRICAL RASHID AA HITS:</div>
-        <div class="chip-list"><span class="chip">⚡ <strong>H Mixer</strong> (9)</span><span class="chip">⚡ <strong>Whirlwind Shot</strong> (7)</span><span class="chip">⚡ <strong>AA Strike</strong> (5)</span><span class="chip">⚡ <strong>OD Mixer</strong> (4)</span><span class="chip">⚡ <strong>M Mixer</strong> (3)</span></div>
+        <div style="margin-top:6px;font-size:11px;color:var(--muted);font-weight:700;font-family:var(--font-mono);">EMPIRICAL RASHID AA HITS:</div>
+        <div class="chip-list"><span class="chip"><strong>H Mixer</strong> (9)</span><span class="chip"><strong>Whirlwind Shot</strong> (7)</span><span class="chip"><strong>AA Strike</strong> (5)</span><span class="chip"><strong>OD Mixer</strong> (4)</span><span class="chip"><strong>M Mixer</strong> (3)</span></div>
       </div>
-      <div class="card c-warn">
-        <div class="card-title">⚠ DI-able Pokes &amp; Duckable Highs</div>
+      <div class="card">
+        <div class="card-title">DI-able Pokes &amp; Duckable Highs</div>
         <p><strong>Non-Cancelable (DI-Vulnerable):</strong></p>
         <div class="chip-list"><span class="chip" title="Stand HP (12f, oB -2)">5HP (12f)</span><span class="chip" title="Stand HK (12f, oB -4)">5HK (12f)</span><span class="chip" title="Crouch HK (11f, oB -12)">2HK (11f)</span><span class="chip" title="Trunk Slap 1 (16f, oB -4)">6HP (16f)</span><span class="chip" title="Handstand Whip 1 (20f, oB -3)">6MK (20f)</span><span class="chip" title="Round Arch (14f, oB -3)">4HK (14f)</span></div>
         
         <p style="margin-top:8px;"><strong>Duckable Highs (Crouch &amp; PC):</strong></p>
-        <div class="chip-list"><span class="chip">⚡ <strong>LK Spin Scythe (15f, oB -12(-35))</strong></span><span class="chip">⚡ <strong>MK Spin Scythe (20f, oB -14(-37))</strong></span><span class="chip">⚡ <strong>HK Spin Scythe (24f, oB -10(-33))</strong></span><span class="chip">⚡ <strong>OD Spin Scythe (18f, oB -10(-33))</strong></span></div>
+        <div class="chip-list"><span class="chip"><strong>LK Spin Scythe (15f, oB -12(-35))</strong></span><span class="chip"><strong>MK Spin Scythe (20f, oB -14(-37))</strong></span><span class="chip"><strong>HK Spin Scythe (24f, oB -10(-33))</strong></span><span class="chip"><strong>OD Spin Scythe (18f, oB -10(-33))</strong></span></div>
       </div>
-      <div class="card c-danger">
-        <div class="card-title">⛔ Command Throws &amp; Special Kit</div>
+      <div class="card">
+        <div class="card-title">Command Throws &amp; Special Kit</div>
         <ul><li><span class="badge badge-neutral">THROWS</span> Standard 5f techable forward/back throws only (no unblockable command grab).</li><li><span class="badge badge-good">PROJECTILES</span> <strong>LP Lynx Song</strong> <span class="mono" style="color:var(--muted);">(236LP)</span> (13(16)f, oB N/A), <strong>MP Lynx Song</strong> <span class="mono" style="color:var(--muted);">(236MP)</span> (13(18)f, oB N/A), <strong>HP Lynx Song</strong> <span class="mono" style="color:var(--muted);">(236HP)</span> (16(19)f, oB N/A), <strong>OD Lynx Song (Lynx Whirl)</strong> <span class="mono" style="color:var(--muted);">(236PP)</span> (15(18)f, oB N/A)</li></ul>
       </div>
     </div>
@@ -683,19 +919,19 @@ tr.bucket-row td { background: var(--surface-2); font-weight: 800; color: var(--
         <div class="bar-row" title="2LP: 9.8% (n=330 neutral uses)"><div class="bar-label">2LP</div><div class="bar-track"><div class="bar-fill danger" style="width:9.8%"></div></div><div class="bar-val">9.8%</div></div><div class="bar-row" title="Drive Rush: 8.9% (n=298 neutral uses)"><div class="bar-label">Drive Rush</div><div class="bar-track"><div class="bar-fill danger" style="width:8.9%"></div></div><div class="bar-val">8.9%</div></div><div class="bar-row" title="2MK: 8.9% (n=298 neutral uses)"><div class="bar-label">2MK</div><div class="bar-track"><div class="bar-fill danger" style="width:8.9%"></div></div><div class="bar-val">8.9%</div></div><div class="bar-row" title="2MP: 6.8% (n=229 neutral uses)"><div class="bar-label">2MP</div><div class="bar-track"><div class="bar-fill danger" style="width:6.8%"></div></div><div class="bar-val">6.8%</div></div><div class="bar-row" title="5LK: 6.5% (n=219 neutral uses)"><div class="bar-label">5LK</div><div class="bar-track"><div class="bar-fill danger" style="width:6.5%"></div></div><div class="bar-val">6.5%</div></div><div class="bar-row" title="5MP: 5.6% (n=187 neutral uses)"><div class="bar-label">5MP</div><div class="bar-track"><div class="bar-fill danger" style="width:5.6%"></div></div><div class="bar-val">5.6%</div></div>
       </div>
     </div>
-    <div class="card c-good" style="margin-top:12px;">
-      <div class="card-title">⚡ Rashid Neutral Core (Share · 4s Composite Impact Score: HP + Drive + Corner Push)</div>
+    <div class="card" style="margin-top:10px;">
+      <div class="card-title">Rashid Neutral Core (Share · 4s Composite Impact Score: HP + Drive + Corner Push)</div>
       <div class="chip-list"><span class="chip" title="4s Net HP: +139 | Drive: +0.25 bars | Corner Push: +0.49 sq | Context: 31% pressure/frame trap, 23% post-DR, 21% close neutral"><strong>5LP</strong> 7.7% · Score +226 <span style="color:var(--muted);">(31% pressure/frame trap, 23% post-DR, 21% close neutral)</span></span><span class="chip" title="4s Net HP: +53 | Drive: -0.32 bars | Corner Push: +0.39 sq | Context: 53% midrange poke, 31% pressure/frame trap"><strong>2MK</strong> 7.5% · Score +7 <span style="color:var(--muted);">(53% midrange poke, 31% pressure/frame trap)</span></span><span class="chip" title="4s Net HP: +248 | Drive: -0.80 bars | Corner Push: +1.08 sq | Context: 50% DRC/pressure, 36% raw neutral, 14% oki approach"><strong>Drive Rush</strong> 7.5% · Score +142 <span style="color:var(--muted);">(50% DRC/pressure, 36% raw neutral, 14% oki approach)</span></span><span class="chip" title="4s Net HP: -1 | Drive: -0.29 bars | Corner Push: +2.38 sq | Context: 71% close jump-in, 26% mid/far jump-in"><strong>Fwd Jump</strong> 5.2% · Score +89 <span style="color:var(--muted);">(71% close jump-in, 26% mid/far jump-in)</span></span><span class="chip" title="4s Net HP: -40 | Drive: -0.08 bars | Corner Push: -0.59 sq | Context: 43% far zoning, 37% midrange zoning, 13% oki meaty"><strong>Whirlwind Shot</strong> 5.1% · Score -96 <span style="color:var(--muted);">(43% far zoning, 37% midrange zoning, 13% oki meaty)</span></span></div>
     </div>
-    <div class="card c-good" style="margin-top:12px;">
-      <div class="card-title">⚡ Round-Start Tendencies &amp; Ysaar (SA2) Conversion</div>
+    <div class="card" style="margin-top:10px;">
+      <div class="card-title">Round-Start Tendencies &amp; Ysaar (SA2) Conversion</div>
       <p><strong>Rashid Opens:</strong> <strong>Raw Drive Rush</strong> (16.7%) · <strong>5LP</strong> (10.3%) · <strong>2MK</strong> (7.9%)</p>
       <p><strong>Elena Opens:</strong> <strong>5LK</strong> (30.4%) · <strong>5MP</strong> (17.4%) · <strong>Raw Drive Rush</strong> (12.2%)</p>
-      <p style="margin:0;font-size:12.5px;color:var(--muted);"><strong>Ysaar (SA2):</strong> Cast <strong>0.13/replay</strong> (8/8 casts) · <strong>100.0%</strong> open-up rate (95% Wilson CI 67.6–100.0%) <span class="badge badge-warn">Low-n (n&lt;30)</span></p>
+      <p style="margin:0;font-size:12px;color:var(--muted);"><strong>Ysaar (SA2):</strong> Cast <strong>0.13/replay</strong> (8/8 casts) · <strong>100.0%</strong> open-up rate (95% Wilson CI 67.6–100.0%) <span class="badge badge-warn">Low-n (n&lt;30)</span></p>
     </div>
 
-    <div class="sec-head"><span class="sec-num">FUZZY &amp; OS</span><h2>Minus-Frame Fuzzy Defense &amp; High-MMR Option Selects (Shikomi)</h2><span class="sec-sub">Norakuman -F Matrix Outside Throw Range · Invisible Input Layering</span></div><div class="grid-2"><div class="card c-warn"><div class="card-title">⚠ Minus-Frame Fuzzy Defense (Outside Throw Range)</div><ul style="margin:0;font-size:12.5px;"><li><strong>Low-Risk Habit-Gathering Defaults:</strong> Crouch Guard (beats all immediate pokes), <strong>Fuzzy Light</strong> (blocks immediate pokes + interrupts walk-up throw; loses to delayed strike), <strong>Fuzzy Back Jump</strong> (escapes walk-up throw).</li><li><strong>Targeted Pivots:</strong> <strong>Back-Walk Guard</strong> whiffs walk-up throws &amp; creates space (safety spikes whenever Elena holds ≤3 Drive bars); <strong>Timed PP</strong> vs. auto counter-pokes ONLY above the 1.5-bar Parry Cliff.</li></ul></div><div class="card c-good"><div class="card-title">⚡ Invisible High-MMR Option Selects (Shikomi)</div><ul style="margin:0;font-size:12.5px;"><li><strong>Just Parry + DR OS:</strong> Hold MP+MK → 6,6+LP vs. Elena&#x27;s projectiles/heavy pokes (absorbs fast fireball into Just Parry; fires Raw DR on feint/whiff).</li><li><strong>Backstep OS (Bakusute Shikomi):</strong> Post-block 4,4 + check normal (intercepts Raw DR; safely backsteps otherwise).</li><li><strong>Anti-DRC Reversal OS &amp; Freeze Double-Tap:</strong> Buffer OD Mixer/SA during Elena's DRC freeze (blocks true 4f strings, punishes gaps); double-tap 2MP check normals to prevent Raw DR freeze input-eating.</li></ul></div></div>
-    <div class="sec-head"><span class="sec-num">TRAINING DRILL</span><h2>3-Slot Native SF6 Training Mode Drill vs. Elena</h2><span class="sec-sub">Cowan ≤ 4 Chunks · Adaptive 7/10 Challenge Point Gate (Zero Reset-to-Zero)</span></div><div class="card c-good"><div class="card-title"><span>⚡ Native 3-Slot Corner Wakeup Drill (Weighted to 100%)</span><button type="button" class="export-btn" id="sf6-tools-download" data-filename="sf6_tools_rashid_vs_elena_slots.json">⬇ Download SF6_Tools Slot JSON</button></div><div class="grid-3"><div class="slot-card"><div class="slot-head"><span>Slot 1: Block</span><span class="badge badge-good">79%</span></div><div style="font-size:12px;color:var(--muted);">Block</div></div><div class="slot-card"><div class="slot-head"><span>Slot 2: Delay Tech</span><span class="badge badge-good">11%</span></div><div style="font-size:12px;color:var(--muted);">Delay Tech</div></div><div class="slot-card"><div class="slot-head"><span>Slot 3: Parry</span><span class="badge badge-good">10%</span></div><div style="font-size:12px;color:var(--muted);">Parry</div></div></div><div class="cue-box"><strong>👁 Midpoint Gaze Anchor &amp; External Focus (sako / Tokido):</strong> Watch Elena&#x27;s corner wakeup startup silhouette on P1 &amp; P2 sides — execute safejump/shimmy cleanly without autopiloting. Rest fovea on the midpoint / Elena's max poke boundary (never stare at Rashid); let periphery catch jump arcs &amp; green DR flash; check HUD meters strictly on downtime saccades.</div><div style="margin-top:9px;font-size:12.5px;"><strong>Native 10-Slot Wake-Up Reversal Menu (No Mod Required):</strong></div><div class="chip-list"><span class="chip" title="Set Guard: Guard After First Hit + Do Nothing"><strong>Slots 1–6</strong>: Block (60%)</span><span class="chip" title="Record in Dummy Recording Slot first, then assign to Wake-Up Reversal"><strong>Slot 7</strong>: Delay Tech (10%)</span><span class="chip" title="Assign directly in Wake-Up Reversal"><strong>Slot 8</strong>: Parry (10%)</span><span class="chip" title="Assign directly in Wake-Up Reversal"><strong>Slot 9</strong>: Mash (4f) (10%)</span><span class="chip" title="Assign directly in Wake-Up Reversal"><strong>Slot 10</strong>: OD/Super (623KK (OD Scratch Wheel)) (10%)</span></div><ul style="font-size:12.5px;margin-top:8px;"><li><strong>Stage 1 · Core Contrast (Top 2 Wakeup Habits):</strong> Enable ONLY Block + Delay Tech first so your primary exploit read (e.g. shimmy vs. meaty) stabilizes cleanly. <span class="mono" style="color:var(--accent-good);">[Gate: 7 out of 10 clean conversions (~70%) on both corners.]</span></li><li><strong>Stage 2 · 3-Slot Native Mix (Top 3 Habits):</strong> Add the 3rd branch (Block + Delay Tech + Parry) and alternate Left/Right corners. <span class="mono" style="color:var(--accent-good);">[Gate: 7 out of 10 clean conversions (~70%–80%) on both corners.]</span></li><li><strong>Stage 3 · Replay Takeover &amp; Optional PC Mod Export (All Slots):</strong> Run 5 min in SF6 Replay Takeover on the Module 6 Smart Replay Reel, or export all 5 weighted slots (66% Block, 9% Delay Tech, 9% Parry, 9% Mash (4f), 7% OD/Super) to SF6_Tools / Mechanical Training. <span class="mono" style="color:var(--accent-good);">[Gate: 75%+ clean reads across 20 knockdowns (no reset-to-zero forfeit).]</span></li></ul><p class="sub-note" style="margin-top:6px;"><strong>Apex Lab Gate &amp; Kamone-shiki Setup:</strong> Do not close Training Mode until ≥80% (8/10) clean anti-airs; speak "Counter DI" or "Rush Overhead" aloud on every cue (including misses). Set Battle BGM 0, Max SA/Drive/Hit/Footstep SE, hide opp name/rank, lock Training Room floor grid.</p><script type="application/json" id="sf6-tools-slot-json">{
+    <div class="sec-head"><span class="sec-num">FUZZY &amp; OS</span><h2>Minus-Frame Fuzzy Defense &amp; High-MMR Option Selects (Shikomi)</h2><span class="sec-sub">Norakuman -F Matrix Outside Throw Range · Invisible Input Layering</span></div><div class="grid-2"><div class="card"><div class="card-title">Minus-Frame Fuzzy Defense (Outside Throw Range)</div><ul style="margin:0;font-size:12.5px;"><li><strong>Low-Risk Habit-Gathering Defaults:</strong> Crouch Guard (beats all immediate pokes), <strong>Fuzzy Light</strong> (blocks immediate pokes + interrupts walk-up throw; loses to delayed strike), <strong>Fuzzy Back Jump</strong> (escapes walk-up throw).</li><li><strong>Targeted Pivots:</strong> <strong>Back-Walk Guard</strong> whiffs walk-up throws &amp; creates space (safety spikes whenever Elena holds ≤3 Drive bars); <strong>Timed PP</strong> vs. auto counter-pokes ONLY above the 1.5-bar Parry Cliff.</li></ul></div><div class="card"><div class="card-title">Invisible High-MMR Option Selects (Shikomi)</div><ul style="margin:0;font-size:12.5px;"><li><strong>Just Parry + DR OS:</strong> Hold MP+MK → 6,6+LP vs. Elena&#x27;s projectiles/heavy pokes (absorbs fast fireball into Just Parry; fires Raw DR on feint/whiff).</li><li><strong>Backstep OS (Bakusute Shikomi):</strong> Post-block 4,4 + check normal (intercepts Raw DR; safely backsteps otherwise).</li><li><strong>Anti-DRC Reversal OS &amp; Freeze Double-Tap:</strong> Buffer OD Mixer/SA during Elena's DRC freeze (blocks true 4f strings, punishes gaps); double-tap 2MP check normals to prevent Raw DR freeze input-eating.</li></ul></div></div>
+    <div class="sec-head"><span class="sec-num">TRAINING DRILL</span><h2>3-Slot Native SF6 Training Mode Drill vs. Elena</h2><span class="sec-sub">Cowan ≤ 4 Chunks · Adaptive 7/10 Challenge Point Gate (Zero Reset-to-Zero)</span></div><div class="card"><div class="card-title"><span>Native 3-Slot Corner Wakeup Drill (Weighted to 100%)</span><button type="button" class="export-btn" id="sf6-tools-download" data-filename="sf6_tools_rashid_vs_elena_slots.json">Export SF6_Tools JSON</button></div><div class="grid-3"><div class="slot-card"><div class="slot-head"><span>Slot 1: Block</span><span class="badge badge-good">79%</span></div><div style="font-size:12px;color:var(--muted);">Block</div></div><div class="slot-card"><div class="slot-head"><span>Slot 2: Delay Tech</span><span class="badge badge-good">11%</span></div><div style="font-size:12px;color:var(--muted);">Delay Tech</div></div><div class="slot-card"><div class="slot-head"><span>Slot 3: Parry</span><span class="badge badge-good">10%</span></div><div style="font-size:12px;color:var(--muted);">Parry</div></div></div><div class="cue-box"><strong>Midpoint Gaze Anchor &amp; External Focus (sako / Tokido):</strong> Watch Elena&#x27;s corner wakeup startup silhouette on P1 &amp; P2 sides — execute safejump/shimmy cleanly without autopiloting. Rest fovea on the midpoint / Elena's max poke boundary (never stare at Rashid); let periphery catch jump arcs &amp; green DR flash; check HUD meters strictly on downtime saccades.</div><div style="margin-top:9px;font-size:12.5px;"><strong>Native 10-Slot Wake-Up Reversal Menu (No Mod Required):</strong></div><div class="chip-list"><span class="chip" title="Set Guard: Guard After First Hit + Do Nothing"><strong>Slots 1–6</strong>: Block (60%)</span><span class="chip" title="Record in Dummy Recording Slot first, then assign to Wake-Up Reversal"><strong>Slot 7</strong>: Delay Tech (10%)</span><span class="chip" title="Assign directly in Wake-Up Reversal"><strong>Slot 8</strong>: Parry (10%)</span><span class="chip" title="Assign directly in Wake-Up Reversal"><strong>Slot 9</strong>: Mash (4f) (10%)</span><span class="chip" title="Assign directly in Wake-Up Reversal"><strong>Slot 10</strong>: OD/Super (623KK (OD Scratch Wheel)) (10%)</span></div><ul style="font-size:12.5px;margin-top:8px;"><li><strong>Stage 1 · Core Contrast (Top 2 Wakeup Habits):</strong> Enable ONLY Block + Delay Tech first so your primary exploit read (e.g. shimmy vs. meaty) stabilizes cleanly. <span class="mono" style="color:var(--accent-good);">[Gate: 7 out of 10 clean conversions (~70%) on both corners.]</span></li><li><strong>Stage 2 · 3-Slot Native Mix (Top 3 Habits):</strong> Add the 3rd branch (Block + Delay Tech + Parry) and alternate Left/Right corners. <span class="mono" style="color:var(--accent-good);">[Gate: 7 out of 10 clean conversions (~70%–80%) on both corners.]</span></li><li><strong>Stage 3 · Replay Takeover &amp; Optional PC Mod Export (All Slots):</strong> Run 5 min in SF6 Replay Takeover on the Module 6 Smart Replay Reel, or export all 5 weighted slots (66% Block, 9% Delay Tech, 9% Parry, 9% Mash (4f), 7% OD/Super) to SF6_Tools / Mechanical Training. <span class="mono" style="color:var(--accent-good);">[Gate: 75%+ clean reads across 20 knockdowns (no reset-to-zero forfeit).]</span></li></ul><p class="sub-note" style="margin-top:6px;"><strong>Apex Lab Gate &amp; Kamone-shiki Setup:</strong> Do not close Training Mode until ≥80% (8/10) clean anti-airs; speak "Counter DI" or "Rush Overhead" aloud on every cue (including misses). Set Battle BGM 0, Max SA/Drive/Hit/Footstep SE, hide opp name/rank, lock Training Room floor grid.</p><script type="application/json" id="sf6-tools-slot-json">{
   "format": "SF6_Tools/RecordingSlotManager/v1.0",
   "compatible_scripts": [
     "SF6_RecordingSlotManager.lua",
@@ -707,7 +943,7 @@ tr.bucket-row td { background: var(--surface-2); font-weight: 800; color: var(--
     "online_blocked": true,
     "require_runtime_safety_lua": true
   },
-  "generated_at": "2026-12-21 18:19:56",
+  "generated_at": "2026-12-21 20:06:47",
   "opponent_profile": {
     "player": "HighMR_Elena",
     "character": "Elena",
@@ -941,7 +1177,7 @@ tr.bucket-row td { background: var(--surface-2); font-weight: 800; color: var(--
   "drill_protocol": "Load into Training Mode via SF6_RecordingSlotManager.lua (66% Block, 9% Delay Tech, 9% Parry, 9% Mash (4f), 7% OD/Super) OR build natively in SF6 Reversal Settings -> Wake-Up Reversal using the 10 duplicate slots above (Guard: Guard After First Hit). Progress through Stage 1 (Top 2) -> Stage 2 (Top 3) -> Stage 3 (Full 25-knockdown set) per Guadagnoli & Lee (2004)."
 }</script></div>
     <div class="card c-warn" style="margin-top:12px;"><div class="card-title">Verified Engine-Geometry Matchup Notes</div><ul><li>Rashid vs. Elena Midrange Defense (Engine-Verified): Elena 2MK (-3, d_post=2.01u): reaches: 5HK (+0.35u); whiffs: 5MK (-0.03u), 2MK (-0.21u -&gt; Elena 5HP PC) | Elena 5MK (+1, d_post=1.65u): reaches: 5MK (+0.33u), 2MK (+0.15u). (Elena 2MP (-4, d_post=1.99u): reaches: 5HK (+0.37u); whiffs: 5MK (-0.01u), 2MK (-0.19u -&gt; Elena 5HP PC))</li><li>Rashid Offense vs. Elena (Engine-Verified): 5HK (-5) +walkb:4f -&gt; Elena 2MK whiffs 0.11u -&gt; Rashid 5HK PC [watch 5HK] | 6HP (-3) +walkb:4f -&gt; Elena 2MK whiffs 0.12u -&gt; Rashid 5HK PC [watch 5HK]. Use Rashid 5MK (+0.83u disjoint) &amp; 2MP (+1, 0.69u hurtbox) over 5MP (0.94u).</li><li>Rashid Oki vs. Elena (Engine-Verified): 214KK (+43f) -&gt; j.HK (3f margin vs 6f OD Scratch Wheel) | 236HP (+40f) -&gt; j.HK (0f margin vs 6f OD Scratch Wheel). Late-active meaties: L Eagle Spike (+25f) -&gt; dash -&gt; 2LP (+7 oH, unlocks 5MP) or M Mixer (+30f) -&gt; 5LK -&gt; 2HP (+7 oH, unlocks 5MP).</li><li>Rashid vs. Elena Ideal Spacing: Don&#x27;t linger at Elena&#x27;s max 5HP tip — play tight inside your 2MP/5MK range or outside Elena 5HP to whiff-punish with 5HK/2HP. Avoid hovering right at Elena&#x27;s max 5HP tip.</li></ul></div>
-    <details class="card c-danger" style="margin-top:11px;cursor:pointer;"><summary style="font-size:12.5px;font-weight:700;color:var(--accent-danger);">⚠ Outdated / Debunked Discord Claims Caught (2) — click to inspect</summary><ul style="margin:8px 0 0 18px;padding:0;font-size:12px;"><li><strong style="color:var(--accent-danger);">⛔ Myth/Outdated:</strong> Elena&#x27;s 2MK is -4 on block. <span style="color:var(--muted);">— <em>Ground truth: Elena&#x27;s 2MK is -3 on block (safe), though her 2MP is -4 on block.</em></span></li><li><strong style="color:var(--accent-danger);">⛔ Myth/Outdated:</strong> Both LK and MK Spinning Scythe can be punished on standing block by Rashid 5HK (13f). <span style="color:var(--muted);">— <em>Ground truth: On standing block, 214LK is -12 oB (too safe for 13f 5HK); only 214MK (-14 oB) or crouch-blocked Spin Scythe (-33 to -37) is 5HK-punishable.</em></span></li></ul></details>
+    <details class="card callout-danger" style="margin-top:10px;cursor:pointer;"><summary style="font-size:12px;font-weight:700;color:var(--accent-danger);font-family:var(--font-mono);">Outdated / Debunked Discord Claims Caught (2) — click to inspect</summary><ul style="margin:8px 0 0 18px;padding:0;font-size:12px;"><li><strong style="color:var(--accent-danger);">⛔ Myth/Outdated:</strong> Elena&#x27;s 2MK is -4 on block. <span style="color:var(--muted);">— <em>Ground truth: Elena&#x27;s 2MK is -3 on block (safe), though her 2MP is -4 on block.</em></span></li><li><strong style="color:var(--accent-danger);">⛔ Myth/Outdated:</strong> Both LK and MK Spinning Scythe can be punished on standing block by Rashid 5HK (13f). <span style="color:var(--muted);">— <em>Ground truth: On standing block, 214LK is -12 oB (too safe for 13f 5HK); only 214MK (-14 oB) or crouch-blocked Spin Scythe (-33 to -37) is 5HK-punishable.</em></span></li></ul></details>
   </section>
 
   <div class="footer">
@@ -1024,6 +1260,12 @@ tr.bucket-row td { background: var(--surface-2); font-weight: 800; color: var(--
       setTimeout(() => { dlBtn.textContent = prev; }, 1800);
     });
   }
+  function syncTopbarHeight() {
+    const tb = document.querySelector('.topbar');
+    if (tb) root.style.setProperty('--topbar-h', tb.offsetHeight + 'px');
+  }
+  syncTopbarHeight();
+  window.addEventListener('resize', syncTopbarHeight);
   updateControls();
 })();
 </script>

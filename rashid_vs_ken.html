@@ -6,193 +6,324 @@
 <title>Rashid vs. Ken — SF6 3-Tier Matchup Cheatsheet</title>
 <style>
 :root {
-  --bg: #0b0f17;
-  --surface: #121824;
-  --surface-2: #192233;
-  --border: #243045;
-  --border-hi: #334155;
-  --text: #e5ecf6;
-  --text-strong: #f8fafc;
-  --muted: #94a3b8;
-  /* Max 3 colorblind-safe semantic accents */
-  --accent-good: #38bdf8;       /* Cyan/Blue: Punish / Rashid Advantage (⚡) */
-  --accent-good-bg: rgba(56, 189, 248, 0.13);
-  --accent-danger: #f97316;     /* Warm Coral/Orange: Danger / Opp Plus (⛔) */
-  --accent-danger-bg: rgba(249, 115, 22, 0.15);
-  --warn: #eab308;              /* Amber: Warning / Spaced-Safe (⚠) */
-  --warn-bg: rgba(234, 179, 8, 0.14);
+  /* Japanese CRT / Arcade Service-Manual Charcoal (low-glare, zero neon) */
+  --bg: #131416;
+  --surface: #1a1c1f;
+  --surface-2: #222529;
+  --surface-hover: #272b30;
+  --border: #2c3036;
+  --border-hi: #434952;
+  --text: #d8dce2;
+  --text-strong: #f2f4f7;
+  --muted: #8b929c;
+  /* Max 3 colorblind-safe semantic accents (muted printed-manual ink) */
+  --accent-good: #5ca4cf;       /* Blueprint Steel Blue: Punish / Rashid Advantage */
+  --accent-good-bg: rgba(92, 164, 207, 0.11);
+  --accent-danger: #e06b42;     /* Service-Manual Vermilion: Danger / Opp Plus */
+  --accent-danger-bg: rgba(224, 107, 66, 0.12);
+  --warn: #c79a3b;              /* Archival Ochre: Warning / Spaced-Safe */
+  --warn-bg: rgba(199, 154, 59, 0.12);
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  --font-mono: 'Cascadia Mono', 'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+  --topbar-h: 42px;
 }
 [data-theme="light"] {
-  --bg: #f4f6f9;
-  --surface: #ffffff;
-  --surface-2: #eef2f7;
-  --border: #d5dde8;
-  --border-hi: #b6c3d4;
-  --text: #1e293b;
-  --text-strong: #0f172a;
-  --muted: #475569;
-  --accent-good: #0284c7;
-  --accent-good-bg: rgba(2, 132, 199, 0.10);
-  --accent-danger: #c2410c;
-  --accent-danger-bg: rgba(194, 65, 12, 0.10);
-  --warn: #a16207;
-  --warn-bg: rgba(161, 98, 7, 0.12);
+  /* Warm Archival Newsprint / Laminated Arcade Binder */
+  --bg: #f2ede3;
+  --surface: #faf7f0;
+  --surface-2: #ece5d8;
+  --surface-hover: #e5ddc9;
+  --border: #d4cbb8;
+  --border-hi: #a39780;
+  --text: #22201c;
+  --text-strong: #11100d;
+  --muted: #615b50;
+  --accent-good: #185a82;
+  --accent-good-bg: rgba(24, 90, 130, 0.09);
+  --accent-danger: #b83a14;
+  --accent-danger-bg: rgba(184, 58, 20, 0.09);
+  --warn: #8a600e;
+  --warn-bg: rgba(138, 96, 14, 0.10);
 }
 * { box-sizing: border-box; }
 body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', Roboto, sans-serif;
-  font-size: 14px;
-  line-height: 1.5;
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  line-height: 1.44;
   font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
 }
 a { color: var(--accent-good); text-decoration: none; }
 a:hover { text-decoration: underline; }
+code {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  background: var(--surface-2);
+  padding: 1px 4px;
+  border-radius: 2px;
+}
 
-/* Sticky Topbar */
+/* Sticky Service-Manual Topbar */
 .topbar {
   position: sticky;
   top: 0;
   z-index: 100;
+  min-height: var(--topbar-h);
   background: var(--surface);
   border-bottom: 1px solid var(--border-hi);
-  padding: 8px 16px;
+  padding: 6px 16px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
 }
-.topbar-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.topbar-group { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+.brand-mark {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-strong);
+  padding-right: 8px;
+  margin-right: 4px;
+  border-right: 1px solid var(--border-hi);
+}
 .nav-btn, .tab-btn, .seg-btn {
-  background: var(--surface-2);
+  background: transparent;
   color: var(--text);
   border: 1px solid var(--border-hi);
-  border-radius: 6px;
-  padding: 5px 10px;
+  border-radius: 2px;
+  padding: 4px 9px;
+  font-family: var(--font-sans);
   font-size: 12px;
   font-weight: 700;
+  letter-spacing: 0.01em;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   gap: 5px;
 }
-.nav-btn:hover, .tab-btn:hover, .seg-btn:hover { border-color: var(--accent-good); color: var(--accent-good); text-decoration: none; }
-.tab-btn.active, .seg-btn.active {
-  background: var(--accent-good);
-  color: #0b0f17;
+.nav-btn:hover, .tab-btn:hover, .seg-btn:hover {
+  background: var(--surface-2);
   border-color: var(--accent-good);
+  color: var(--text-strong);
+  text-decoration: none;
 }
-[data-theme="light"] .tab-btn.active, [data-theme="light"] .seg-btn.active { color: #ffffff; }
+.tab-btn.active, .seg-btn.active {
+  background: var(--text-strong);
+  color: var(--bg);
+  border-color: var(--text-strong);
+}
 .quick-select {
   background: var(--surface-2);
-  color: var(--text);
+  color: var(--text-strong);
   border: 1px solid var(--border-hi);
-  border-radius: 6px;
-  padding: 5px 9px;
-  font-size: 12.5px;
+  border-radius: 2px;
+  padding: 4px 8px;
+  font-family: var(--font-sans);
+  font-size: 12px;
   font-weight: 600;
 }
 .search-wrap {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
 .search-input {
   flex: 1;
-  max-width: 380px;
+  max-width: 420px;
   background: var(--surface);
   color: var(--text-strong);
   border: 1px solid var(--border-hi);
-  border-radius: 7px;
-  padding: 7px 11px;
-  font-size: 13px;
+  border-radius: 2px;
+  padding: 6px 10px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
   outline: none;
 }
 .search-input:focus {
   border-color: var(--accent-good);
-  box-shadow: 0 0 0 2px var(--accent-good-bg);
 }
-.search-input::placeholder { color: var(--muted); }
+.search-input::placeholder { color: var(--muted); font-family: var(--font-sans); }
 .kbd {
-  font-family: ui-monospace, Consolas, monospace;
+  font-family: var(--font-mono);
   font-size: 10px;
-  opacity: 0.75;
-  padding: 0 4px;
-  border-radius: 3px;
+  opacity: 0.78;
+  padding: 0 3px;
+  border-radius: 2px;
   border: 1px solid currentColor;
 }
 
 .wrap { max-width: 1240px; margin: 0 auto; padding: 14px 16px 40px; }
 
-/* Hero */
+/* Archival Spec Sheet Header (Hero) */
 .hero {
   background: var(--surface);
-  border: 1px solid var(--border-hi);
-  border-left: 4px solid var(--accent-good);
-  border-radius: 10px;
-  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-bottom: 2px solid var(--border-hi);
+  border-radius: 2px;
+  padding: 12px 16px;
   margin-bottom: 14px;
 }
-.hero-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
-.hero h1 { margin: 0; font-size: 22px; font-weight: 800; color: var(--text-strong); letter-spacing: -0.3px; }
+.hero-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 14px; }
+.hero h1 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--text-strong);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
 .hero h1 .r { color: var(--accent-good); }
-.hero h1 .vs { color: var(--muted); font-weight: 500; font-size: 16px; margin: 0 5px; }
+.hero h1 .vs { color: var(--muted); font-weight: 600; font-size: 13px; margin: 0 6px; text-transform: lowercase; }
 .hero h1 .o { color: var(--accent-danger); }
-.hero-badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.hero-badges { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
 
+/* Status Tags: reserve bordered tags strictly for reversal status & hard frame/trap states */
 .badge {
   display: inline-block;
+  font-family: var(--font-mono);
   font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.35px;
-  padding: 2.5px 8px;
-  border-radius: 5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  padding: 1.5px 6px;
+  border-radius: 2px;
   text-transform: uppercase;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
-.badge-danger { background: var(--accent-danger-bg); color: var(--accent-danger); border: 1px solid var(--accent-danger); }
-.badge-good { background: var(--accent-good-bg); color: var(--accent-good); border: 1px solid var(--accent-good); }
-.badge-warn { background: var(--warn-bg); color: var(--warn); border: 1px solid var(--warn); }
-.badge-neutral { background: var(--surface-2); color: var(--muted); border: 1px solid var(--border-hi); }
+.badge-good { background: var(--accent-good-bg); color: var(--accent-good); border: none; }
+.badge-danger { background: var(--accent-danger-bg); color: var(--accent-danger); border: none; }
+.badge-warn { background: var(--warn-bg); color: var(--warn); border: none; }
+.badge-neutral { background: transparent; color: var(--muted); border: none; padding: 1px 0; }
+.badge-rev { border: 1px solid currentColor; padding: 2px 7px; font-weight: 800; }
+.badge-hard { border: 1px solid currentColor; padding: 1.5px 6px; font-weight: 800; }
 
-.stats-strip { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+.stats-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-top: 9px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--muted);
+}
 .stat-pill {
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 4px 9px;
-  font-size: 12px;
-  color: var(--text);
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
-.stat-pill strong { color: var(--text-strong); }
+.stat-pill strong { color: var(--text-strong); font-weight: 700; }
+
+/* Matchup Hub Ledger Table */
+.ledger-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  overflow-x: clip;
+}
+@media (max-width: 720px) { .ledger-wrap { overflow-x: auto; } }
+.mu-ledger {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.mu-ledger thead th {
+  position: sticky;
+  top: var(--topbar-h);
+  z-index: 20;
+  background: var(--surface-2);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--border-hi);
+  white-space: nowrap;
+}
+.mu-ledger tbody tr.mu-row {
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+}
+.mu-ledger tbody tr.mu-row:last-child { border-bottom: none; }
+.mu-ledger tbody tr.mu-row:hover { background: var(--surface-hover); }
+.mu-ledger td {
+  padding: 6px 10px;
+  vertical-align: middle;
+  border-bottom: none;
+}
+.mu-char-link {
+  font-weight: 800;
+  color: var(--text-strong);
+  font-size: 13.5px;
+}
+.mu-ledger tbody tr.mu-row:hover .mu-char-link { color: var(--accent-good); text-decoration: underline; }
+.mu-arch {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 400;
+  line-height: 1.25;
+}
+.num-col { text-align: right; font-family: var(--font-mono); white-space: nowrap; }
+.wr-main { font-weight: 800; color: var(--text-strong); }
+.wr-ci { color: var(--muted); font-size: 11.5px; margin-left: 4px; }
+.elo-pos { color: var(--accent-good); font-weight: 700; }
+.elo-neg { color: var(--accent-danger); font-weight: 700; }
+.elo-flat { color: var(--muted); }
+.exp-mark {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--warn);
+  margin-left: 5px;
+  text-transform: uppercase;
+}
 
 /* Tier Panels */
 .tier-panel { display: none; }
 .tier-panel.active { display: block; }
 
-/* Tier 1 VS-Screen Typography (16px-18px scannable in <=10s) */
-#tier-1 { font-size: 16px; }
+/* Tier 1 VS-Screen — Laminated Arcade Cabinet Sticker (1080p/2nd-monitor distance) */
+#tier-1 { font-size: 15.5px; }
+#tier-1 #vs-general-gameplan {
+  border-left: 3px solid var(--accent-good);
+  padding: 10px 14px;
+  margin-bottom: 10px;
+}
+#tier-1 #vs-round-start {
+  padding: 8px 14px;
+  margin-bottom: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
 #tier-1 .trigger-card {
   background: var(--surface);
-  border: 2px solid var(--accent-good);
-  border-radius: 10px;
-  padding: 14px 16px;
-  margin-bottom: 14px;
+  border: 1.5px solid var(--border-hi);
+  border-radius: 2px;
+  padding: 11px 14px;
+  margin-bottom: 10px;
 }
-#tier-1 .trigger-list { list-style: none; margin: 8px 0 0 0; padding: 0; display: grid; gap: 8px; }
+#tier-1 .trigger-list { list-style: none; margin: 6px 0 0 0; padding: 0; display: grid; gap: 6px; }
 #tier-1 .trigger-list li {
   background: var(--surface-2);
   border-left: 4px solid var(--accent-good);
-  border-radius: 6px;
-  padding: 9px 12px;
+  border-radius: 0;
+  padding: 8px 12px;
   font-size: 17px;
-  line-height: 1.35;
+  line-height: 1.32;
 }
 #tier-1 .trigger-if { font-weight: 800; color: var(--accent-danger); }
 #tier-1 .trigger-then { font-weight: 700; color: var(--text-strong); }
@@ -201,107 +332,212 @@ a:hover { text-decoration: underline; }
 body[data-audience="elite"] .ranked-only { display: none; }
 .ranked-only {
   margin-top: 6px;
-  padding: 6px 9px;
+  padding: 6px 10px;
   border-left: 3px solid var(--warn);
   background: var(--warn-bg);
-  border-radius: 4px;
   font-size: 12.5px;
 }
 
-/* Section Headers */
+/* Editorial / Ledger Section Headers */
 .sec-head {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  margin: 18px 0 10px 0;
-  padding-bottom: 6px;
+  align-items: baseline;
+  gap: 6px 10px;
+  margin: 22px 0 8px 0;
+  padding-bottom: 5px;
   border-bottom: 1.5px solid var(--border-hi);
 }
 .sec-num {
-  background: var(--surface-2);
+  font-family: var(--font-mono);
+  background: transparent;
   color: var(--accent-good);
-  border: 1px solid var(--accent-good);
-  font-weight: 900;
-  font-size: 11px;
-  padding: 2px 7px;
-  border-radius: 4px;
+  border: none;
+  font-weight: 800;
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0;
 }
-.sec-head h2 { margin: 0; font-size: 15.5px; font-weight: 800; color: var(--text-strong); }
-.sec-sub { margin-left: auto; font-size: 12px; color: var(--muted); }
+.sec-head h2 {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--text-strong);
+  letter-spacing: 0.01em;
+}
+.sec-sub {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+}
 
-/* Grids & Cards */
-.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+/* Grids & Ledger Panels (zero border-top: 3px card-soup) */
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 @media (max-width: 860px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
 
 .card {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 12px 14px;
+  border-radius: 2px;
+  padding: 10px 13px;
   min-width: 0;
 }
-.card.c-good { border-top: 3px solid var(--accent-good); }
-.card.c-danger { border-top: 3px solid var(--accent-danger); }
-.card.c-warn { border-top: 3px solid var(--warn); }
+.card.c-good, .card.c-danger, .card.c-warn { border-top: 1px solid var(--border); }
+.card.callout-good { border-left: 3px solid var(--accent-good); }
+.card.callout-danger { border-left: 3px solid var(--accent-danger); }
+.card.callout-warn { border-left: 3px solid var(--warn); }
 
 .card-title {
-  font-size: 12px;
+  font-family: var(--font-mono);
+  font-size: 11px;
   font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
-  color: var(--text-strong);
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  padding-bottom: 5px;
   margin-bottom: 8px;
+  border-bottom: 1px solid var(--border);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 6px;
+  gap: 8px;
 }
-.card ul { margin: 4px 0 0 0; padding-left: 17px; }
-.card li { margin-bottom: 5px; }
+.card-title strong, .card-title > span:first-child { color: var(--text-strong); }
+.card ul { margin: 4px 0 0 0; padding-left: 16px; }
+.card li { margin-bottom: 4px; }
 .card p { margin: 0 0 6px 0; }
-.kv { display: flex; justify-content: space-between; gap: 8px; padding: 4px 0; border-bottom: 1px dashed var(--border); font-size: 13px; }
+.kv {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 12.5px;
+}
 .kv:last-child { border-bottom: none; }
-.mono { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; font-size: 12px; font-variant-numeric: tabular-nums; }
-.plus { color: var(--accent-danger); font-weight: 800; font-family: ui-monospace, Consolas, monospace; }
-.minus { color: var(--accent-good); font-weight: 800; font-family: ui-monospace, Consolas, monospace; }
+.mono { font-family: var(--font-mono); font-size: 12px; font-variant-numeric: tabular-nums; }
+.plus {
+  color: var(--accent-danger);
+  font-weight: 800;
+  font-family: var(--font-mono);
+  background: var(--accent-danger-bg);
+  padding: 0 4px;
+  border-radius: 2px;
+}
+.minus {
+  color: var(--accent-good);
+  font-weight: 800;
+  font-family: var(--font-mono);
+  background: var(--accent-good-bg);
+  padding: 0 4px;
+  border-radius: 2px;
+}
 .warn-txt { color: var(--warn); font-weight: 700; }
 
+/* Combo Ledger Entries (index.html Tab 2) */
+.combo-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.combo-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.combo-title {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--text-strong);
+}
+.combo-route {
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--text-strong);
+  background: var(--surface-2);
+  border-left: 3px solid var(--accent-good);
+  padding: 7px 10px;
+  margin: 0;
+  word-break: break-word;
+}
+.combo-card.c-danger .combo-route { border-left-color: var(--accent-danger); }
+.combo-card.c-warn .combo-route { border-left-color: var(--warn); }
+.combo-when {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+.combo-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px 12px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.combo-meta strong { color: var(--text-strong); }
+.combo-fd {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+}
+
 /* Tables */
-.table-wrap { overflow-x: auto; }
-table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+.table-wrap { overflow-x: auto; padding: 0; }
+table { width: 100%; border-collapse: collapse; font-size: 12.5px; font-variant-numeric: tabular-nums; }
 th {
   text-align: left;
   background: var(--surface-2);
   color: var(--muted);
-  font-size: 11px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
   font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
-  padding: 7px 8px;
+  letter-spacing: 0.06em;
+  padding: 6px 9px;
   border-bottom: 1px solid var(--border-hi);
 }
-td { padding: 6px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
-tr.bucket-row td { background: var(--surface-2); font-weight: 800; color: var(--text-strong); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.4px; }
+td { padding: 5px 9px; border-bottom: 1px solid var(--border); vertical-align: top; }
+tbody tr:last-child td { border-bottom: none; }
+tr.bucket-row td {
+  background: var(--surface-2);
+  font-family: var(--font-mono);
+  font-weight: 800;
+  color: var(--text-strong);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 5px 9px;
+}
 
 /* Common 0-100% Scale Horizontal Bars */
-.bar-row { display: grid; grid-template-columns: minmax(120px, 168px) 1fr 48px; align-items: center; gap: 8px; margin-bottom: 6px; font-size: 12px; }
+.bar-row { display: grid; grid-template-columns: minmax(115px, 164px) 1fr 48px; align-items: center; gap: 8px; margin-bottom: 5px; font-size: 12px; }
 .bar-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.bar-track { background: var(--surface-2); height: 9px; border-radius: 4px; overflow: hidden; border: 1px solid var(--border); }
-.bar-fill { height: 100%; border-radius: 3px; background: var(--accent-good); }
+.bar-track { background: var(--surface-2); height: 8px; border-radius: 1px; overflow: hidden; border: 1px solid var(--border); }
+.bar-fill { height: 100%; border-radius: 0; background: var(--accent-good); }
 .bar-fill.danger { background: var(--accent-danger); }
 .bar-fill.warn { background: var(--warn); }
-.bar-val { text-align: right; font-weight: 700; font-family: ui-monospace, Consolas, monospace; font-variant-numeric: tabular-nums; }
-.bar-sub { font-size: 11px; color: var(--muted); margin-top: 6px; }
+.bar-val { text-align: right; font-weight: 700; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.bar-sub { font-size: 11px; color: var(--muted); margin-top: 6px; font-family: var(--font-mono); }
 
-.chip-list { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
+/* Borderless Inline Ledger Tokens */
+.chip-list { display: flex; flex-wrap: wrap; gap: 4px 6px; margin-top: 4px; }
 .chip {
   background: var(--surface-2);
-  border: 1px solid var(--border-hi);
-  border-radius: 5px;
-  padding: 3px 7px;
-  font-size: 12px;
+  border: none;
+  border-radius: 2px;
+  padding: 2px 7px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
   color: var(--text);
 }
 
@@ -316,13 +552,14 @@ tr.bucket-row td { background: var(--surface-2); font-weight: 800; color: var(--
   gap: 6px;
   cursor: pointer;
   list-style: none;
-  font-size: 12px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
   font-weight: 700;
   color: var(--muted);
   background: var(--surface-2);
-  border: 1px solid var(--border-hi);
-  border-radius: 6px;
-  padding: 4px 9px;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  padding: 3px 8px;
   user-select: none;
 }
 .ruler-help > summary::-webkit-details-marker { display: none; }
@@ -331,85 +568,83 @@ tr.bucket-row td { background: var(--surface-2); font-weight: 800; color: var(--
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
+  width: 15px;
+  height: 15px;
+  border-radius: 2px;
   background: var(--accent-good-bg);
   color: var(--accent-good);
   font-size: 11px;
   font-weight: 800;
 }
 .ruler-help-body {
-  margin-top: 7px;
-  padding: 8px 11px;
+  margin-top: 6px;
+  padding: 7px 10px;
   background: var(--surface-2);
-  border: 1px solid var(--border-hi);
   border-left: 3px solid var(--accent-good);
-  border-radius: 6px;
-  font-size: 12.5px;
+  font-size: 12px;
   color: var(--text);
 }
-.ruler-help-body ul { margin: 0; padding-left: 17px; }
-.ruler-help-body li { margin-bottom: 4px; }
+.ruler-help-body ul { margin: 0; padding-left: 16px; }
+.ruler-help-body li { margin-bottom: 3px; }
 .ruler-help-body li:last-child { margin-bottom: 0; }
 
-/* Coaching Pillar Additions (External Focus Cue, 3-Slot Drill, Export Button) */
+/* Callouts & Training Drill Slots */
 .cue-box {
   margin-top: 8px;
   padding: 7px 10px;
   border-left: 3px solid var(--accent-good);
   background: var(--accent-good-bg);
-  border-radius: 5px;
   font-size: 12.5px;
 }
 .dont-box {
-  margin-top: 9px;
-  padding: 8px 10px;
+  margin-top: 8px;
+  padding: 7px 10px;
   border-left: 3px solid var(--accent-danger);
   background: var(--accent-danger-bg);
-  border-radius: 5px;
   font-size: 12.5px;
 }
-.dont-box ul { margin: 4px 0 0 0; padding-left: 17px; }
+.dont-box ul { margin: 4px 0 0 0; padding-left: 16px; }
 .dont-box li { margin-bottom: 3px; }
 .slot-card {
   background: var(--surface-2);
-  border: 1px solid var(--border-hi);
-  border-radius: 7px;
-  padding: 9px 11px;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  padding: 8px 10px;
 }
 .slot-head {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 6px;
-  font-size: 12.5px;
+  font-family: var(--font-mono);
+  font-size: 12px;
   font-weight: 800;
   color: var(--text-strong);
-  margin-bottom: 4px;
+  margin-bottom: 3px;
 }
 .export-btn {
-  background: var(--accent-good);
-  color: #0b0f17;
-  border: 1px solid var(--accent-good);
-  border-radius: 6px;
-  padding: 6px 11px;
-  font-size: 12px;
+  background: var(--text-strong);
+  color: var(--bg);
+  border: 1px solid var(--text-strong);
+  border-radius: 2px;
+  padding: 4px 10px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
   font-weight: 800;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   gap: 5px;
 }
-[data-theme="light"] .export-btn { color: #ffffff; }
-.export-btn:hover { opacity: 0.9; }
+.export-btn:hover { opacity: 0.88; }
 .sub-note { font-size: 11.5px; color: var(--muted); margin-top: 6px; }
 
 .footer {
-  margin-top: 24px;
-  padding-top: 10px;
-  border-top: 1px solid var(--border);
-  font-size: 11.5px;
+  margin-top: 22px;
+  padding-top: 9px;
+  border-top: 1px solid var(--border-hi);
+  font-family: var(--font-mono);
+  font-size: 11px;
   color: var(--muted);
   display: flex;
   justify-content: space-between;
@@ -420,8 +655,9 @@ tr.bucket-row td { background: var(--surface-2); font-weight: 800; color: var(--
 @media print {
   .topbar { display: none !important; }
   .tier-panel { display: block !important; page-break-inside: avoid; }
-  body { background: #fff !important; color: #0f172a !important; font-size: 11.5px; }
-  .card, .hero { background: #fff !important; border-color: #cbd5e1 !important; break-inside: avoid; }
+  body { background: #fff !important; color: #111 !important; font-size: 11px; }
+  .card, .hero, .ledger-wrap { background: #fff !important; border-color: #bbb !important; break-inside: avoid; }
+  .mu-ledger thead th { position: static !important; }
 }
 </style>
 </head>
@@ -430,7 +666,7 @@ tr.bucket-row td { background: var(--surface-2); font-weight: 800; color: var(--
   <div class="topbar-group">
     <a class="nav-btn" href="index.html">← All 32 Matchups</a>
     <select class="quick-select" aria-label="Switch Matchup" onchange="if(this.value) location.href=this.value;">
-      <option value="index.html">⚡ Roster Hub (All 32)</option><option value="rashid_vs_aki.html">vs. A.K.I.</option><option value="rashid_vs_akuma.html">vs. Akuma</option><option value="rashid_vs_alex.html">vs. Alex</option><option value="rashid_vs_arjun.html">vs. Arjun</option><option value="rashid_vs_blanka.html">vs. Blanka</option><option value="rashid_vs_c_viper.html">vs. C.Viper</option><option value="rashid_vs_cammy.html">vs. Cammy</option><option value="rashid_vs_chun_li.html">vs. Chun-Li</option><option value="rashid_vs_dee_jay.html">vs. Dee Jay</option><option value="rashid_vs_dhalsim.html">vs. Dhalsim</option><option value="rashid_vs_e_honda.html">vs. E.Honda</option><option value="rashid_vs_ed.html">vs. Ed</option><option value="rashid_vs_elena.html">vs. Elena</option><option value="rashid_vs_guile.html">vs. Guile</option><option value="rashid_vs_ingrid.html">vs. Ingrid</option><option value="rashid_vs_jp.html">vs. JP</option><option value="rashid_vs_jamie.html">vs. Jamie</option><option value="rashid_vs_juri.html">vs. Juri</option><option value="rashid_vs_ken.html" selected>vs. Ken</option><option value="rashid_vs_kimberly.html">vs. Kimberly</option><option value="rashid_vs_lily.html">vs. Lily</option><option value="rashid_vs_luke.html">vs. Luke</option><option value="rashid_vs_m_bison.html">vs. M.Bison</option><option value="rashid_vs_mai.html">vs. Mai</option><option value="rashid_vs_manon.html">vs. Manon</option><option value="rashid_vs_marisa.html">vs. Marisa</option><option value="rashid_vs_rashid.html">vs. Rashid</option><option value="rashid_vs_ryu.html">vs. Ryu</option><option value="rashid_vs_sagat.html">vs. Sagat</option><option value="rashid_vs_terry.html">vs. Terry</option><option value="rashid_vs_yasmine.html">vs. Yasmine</option><option value="rashid_vs_zangief.html">vs. Zangief</option>
+      <option value="index.html">Roster Hub (All 32)</option><option value="rashid_vs_aki.html">vs. A.K.I.</option><option value="rashid_vs_akuma.html">vs. Akuma</option><option value="rashid_vs_alex.html">vs. Alex</option><option value="rashid_vs_arjun.html">vs. Arjun</option><option value="rashid_vs_blanka.html">vs. Blanka</option><option value="rashid_vs_c_viper.html">vs. C.Viper</option><option value="rashid_vs_cammy.html">vs. Cammy</option><option value="rashid_vs_chun_li.html">vs. Chun-Li</option><option value="rashid_vs_dee_jay.html">vs. Dee Jay</option><option value="rashid_vs_dhalsim.html">vs. Dhalsim</option><option value="rashid_vs_e_honda.html">vs. E.Honda</option><option value="rashid_vs_ed.html">vs. Ed</option><option value="rashid_vs_elena.html">vs. Elena</option><option value="rashid_vs_guile.html">vs. Guile</option><option value="rashid_vs_ingrid.html">vs. Ingrid</option><option value="rashid_vs_jp.html">vs. JP</option><option value="rashid_vs_jamie.html">vs. Jamie</option><option value="rashid_vs_juri.html">vs. Juri</option><option value="rashid_vs_ken.html" selected>vs. Ken</option><option value="rashid_vs_kimberly.html">vs. Kimberly</option><option value="rashid_vs_lily.html">vs. Lily</option><option value="rashid_vs_luke.html">vs. Luke</option><option value="rashid_vs_m_bison.html">vs. M.Bison</option><option value="rashid_vs_mai.html">vs. Mai</option><option value="rashid_vs_manon.html">vs. Manon</option><option value="rashid_vs_marisa.html">vs. Marisa</option><option value="rashid_vs_rashid.html">vs. Rashid</option><option value="rashid_vs_ryu.html">vs. Ryu</option><option value="rashid_vs_sagat.html">vs. Sagat</option><option value="rashid_vs_terry.html">vs. Terry</option><option value="rashid_vs_yasmine.html">vs. Yasmine</option><option value="rashid_vs_zangief.html">vs. Zangief</option>
     </select>
   </div>
   <div class="topbar-group" role="tablist" aria-label="Cheatsheet Tiers">
@@ -451,11 +687,11 @@ tr.bucket-row td { background: var(--surface-2); font-weight: 800; color: var(--
     <div class="hero-top">
       <h1><span class="r">RASHID</span><span class="vs">vs.</span><span class="o">KEN</span></h1>
       <div class="hero-badges">
-        <span class="badge badge-danger">⛔ 6F OD DP</span>
+        <span class="badge badge-danger badge-rev">⛔ 6F OD DP</span>
         <span class="badge badge-good">WR: 60.8% (95% CI 54.4–66.8%)</span>
         <span class="badge badge-neutral">Elo-adj: +2.4% (exp 58.4%)</span>
         <span class="badge badge-neutral">96 Replays · 237 Rounds</span>
-        <span class="badge badge-warn" title="Fewer than 300 independent replays — treat WR as exploratory">⚠ Exploratory (n&lt;300)</span>
+        <span class="badge badge-warn" title="Fewer than 300 independent replays — treat WR as exploratory">Exploratory (n&lt;300)</span>
       </div>
     </div>
     <div class="stats-strip">
@@ -468,33 +704,33 @@ tr.bucket-row td { background: var(--surface-2); font-weight: 800; color: var(--
 
   <!-- TIER 1: VS SCREEN (<=40w core triggers, full General Gameplan + round start, NO raw engine units) -->
   <section id="tier-1" class="tier-panel active" aria-label="VS Screen Brief">
-    <div class="card c-good" id="vs-general-gameplan" style="margin-bottom:12px;"><div class="card-title"><span>⚡ Rashid General Gameplan</span><span class="badge badge-warn">Drive-Rush &amp; Forward Pressure</span></div><p style="margin:0;font-size:15px;font-weight:600;color:var(--text-strong);line-height:1.45;">Ken walks forward aggressively to push you into his corner carry engine with Jinrai and Dragonlash. Hold your ground instead of backing into the corner, low-crush his 2MK with spaced 6HK, Parry/PP HK Dragonlash, use OD Mixer to shut down LK/MK Jinrai, and avoid charging WWS at midrange.</p></div>
-    <div class="card c-good" id="vs-round-start" style="margin-bottom:12px;">
-      <div class="card-title">⚡ Round-Start Tendencies</div>
+    <div class="card callout-good" id="vs-general-gameplan"><div class="card-title"><span>Rashid General Gameplan</span><span class="badge badge-warn">Drive-Rush &amp; Forward Pressure</span></div><p style="margin:0;font-size:15px;font-weight:600;color:var(--text-strong);line-height:1.42;">Ken walks forward aggressively to push you into his corner carry engine with Jinrai and Dragonlash. Hold your ground instead of backing into the corner, low-crush his 2MK with spaced 6HK, Parry/PP HK Dragonlash, use OD Mixer to shut down LK/MK Jinrai, and avoid charging WWS at midrange.</p></div>
+    <div class="card" id="vs-round-start">
+      <div class="card-title">Round-Start Tendencies</div>
       <div class="grid-2" style="gap:6px 14px;font-size:13.5px;">
         <div><strong>Ken Opens:</strong> <strong>Hado L</strong> (19.4%) · <strong>2MK</strong> (12.9%) · <strong>Drive Parry</strong> (10.0%)</div>
         <div><strong>Rashid Opens:</strong> <strong>Raw Drive Rush</strong> (18.5%) · <strong>Whirlwindshot Od</strong> (9.2%) · <strong>Backdash</strong> (9.2%)</div>
       </div>
     </div>
     <div class="trigger-card">
-      <div class="card-title">⚡ Core 3 Matchup Triggers <span class="badge badge-good">36w</span></div>
+      <div class="card-title"><span>Core 3 Matchup Triggers</span> <span class="badge badge-neutral">36w</span></div>
       <ul id="vs-core-triggers" class="trigger-list"><li><span class="trigger-if">⛔ If Jinrai Kick (236K)</span> → <span class="trigger-then">⚡ OD Mixer (236PP) beats L/M follow-ups; watch SA3.</span></li><li><span class="trigger-if">⛔ If HK Dragonlash (623HK)</span> → <span class="trigger-then">⚡ tap Drive Parry/PP (DI on read); 6HK low-crushes 2MK.</span></li><li><span class="trigger-if">⛔ If knockdown oki</span> → <span class="trigger-then">⚡ safejump OD Shoryuken (623PP); avoid raw charged WWS.</span></li></ul>
     </div>
     <div class="grid-2">
-      <div class="card c-warn">
-        <div class="card-title">⛔ Turn Rule (Plus oB)</div>
-        <div id="plus-on-block-chips" class="chip-list"><span class="chip" title="Airborne on frames 19-37 (Forced Knockdown state)">⛔ HK Dragonlash Kick <span class="mono" style="color:var(--muted);">(623HK)</span> <span class="plus">1(2)</span></span></div>
+      <div class="card callout-warn">
+        <div class="card-title">Turn Rule (Plus oB)</div>
+        <div id="plus-on-block-chips" class="chip-list"><span class="chip" title="Airborne on frames 19-37 (Forced Knockdown state)">HK Dragonlash Kick <span class="mono" style="color:var(--muted);">(623HK)</span> <span class="plus">1(2)</span></span></div>
       </div>
-      <div class="card c-danger">
-        <div class="card-title">⛔ Reversal &amp; Modern Alert <span class="badge badge-danger">⛔ 6F OD DP</span></div>
-        <p style="margin:0;font-size:15px;">Modern SA1 (7f) checks 236K/Ysaar</p>
+      <div class="card callout-danger">
+        <div class="card-title"><span>Reversal &amp; Modern Alert</span> <span class="badge badge-danger badge-rev">⛔ 6F OD DP</span></div>
+        <p style="margin:0;font-size:15px;font-weight:600;color:var(--text-strong);">Modern SA1 (7f) checks 236K/Ysaar</p>
       </div>
     </div>
   </section>
 
   <!-- TIER 2: BETWEEN GAMES -->
   <section id="tier-2" class="tier-panel" aria-label="Between Games Adjustments">
-    <div class="sec-head"><span class="sec-num">PLAYSTYLE</span><h2>Empirical Playstyle &amp; Winning Telemetry vs. Ken</h2><span class="sec-sub">60-FPS Replay Fingerprint (96 replays · 237 rounds · Ranks 1–32)</span></div><div class="grid-2"><div class="card c-good"><div class="card-title">📈 Winning Rashid Telemetry</div><p style="margin:0;font-size:13.3px;">Top-impact Rashid tools: <strong>5MP</strong> (+620 — <span style="color:var(--muted);">54% pressure/frame trap, 22% close neutral</span>); <strong>2MK</strong> (+355 — <span style="color:var(--muted);">42% pressure/frame trap, 42% midrange poke, 13% close neutral</span>) · Ken cornered <strong>+19.8%</strong> more in Rashid wins (36.5% vs 16.7%) · Full-round Walk-Fwd: <strong>5.6%</strong> in Wins vs <strong>4.5%</strong> in Losses (+1.1%).</p><div class="sub-note" style="margin-top:6px;"><em>Correlation note:</em> Full-round Walk-Fwd &amp; corner share reflect winning-state pressure as well as neutral style — not a rule to blindly hold forward.</div></div><div class="card c-warn"><div class="card-title"><span>⚠ How Ken Empirically Plays</span><span class="badge badge-warn">Drive-Rush &amp; Forward Pressure</span></div><div class="chip-list"><span class="chip">Walk-Back: <strong>6.2%</strong> <span style="color:var(--muted);">#26</span></span><span class="chip">Walk-Fwd: <strong>6.7%</strong> <span style="color:var(--muted);">#9</span></span><span class="chip">Retreat Ratio: <strong>48.0%</strong></span><span class="chip">Avg Range: <strong>1.60 sq</strong> <span style="color:var(--muted);">#26</span></span><span class="chip">Projectiles: <strong>1.45/rnd</strong> <span style="color:var(--muted);">#16</span></span><span class="chip">Raw DR: <strong>1.19/rnd</strong> <span style="color:var(--muted);">#20</span></span><span class="chip">Fwd Jumps: <strong>0.81/rnd</strong> <span style="color:var(--muted);">#26</span></span><span class="chip">Whiff-Punishes: <strong>0.65/rnd</strong> (5.4% <span style="color:var(--muted);">#18</span>)</span><span class="chip">Poke Volume: <strong>8.87/rnd</strong> <span style="color:var(--muted);">#23</span></span></div><div class="sub-note">Ranks are #1 (highest) to #32 (lowest) across all SF6 matchups vs. Classic Rashid.</div></div></div>
+    <div class="sec-head"><span class="sec-num">PLAYSTYLE</span><h2>Empirical Playstyle &amp; Winning Telemetry vs. Ken</h2><span class="sec-sub">60-FPS Replay Fingerprint (96 replays · 237 rounds · Ranks 1–32)</span></div><div class="grid-2"><div class="card"><div class="card-title">Winning Rashid Telemetry</div><p style="margin:0;font-size:13px;">Top-impact Rashid tools: <strong>5MP</strong> (+620 — <span style="color:var(--muted);">54% pressure/frame trap, 22% close neutral</span>); <strong>2MK</strong> (+355 — <span style="color:var(--muted);">42% pressure/frame trap, 42% midrange poke, 13% close neutral</span>) · Ken cornered <strong>+19.8%</strong> more in Rashid wins (36.5% vs 16.7%) · Full-round Walk-Fwd: <strong>5.6%</strong> in Wins vs <strong>4.5%</strong> in Losses (+1.1%).</p><div class="sub-note" style="margin-top:6px;"><em>Correlation note:</em> Full-round Walk-Fwd &amp; corner share reflect winning-state pressure as well as neutral style — not a rule to blindly hold forward.</div></div><div class="card"><div class="card-title"><span>How Ken Empirically Plays</span><span class="badge badge-warn">Drive-Rush &amp; Forward Pressure</span></div><div class="chip-list"><span class="chip">Walk-Back: <strong>6.2%</strong> <span style="color:var(--muted);">#26</span></span><span class="chip">Walk-Fwd: <strong>6.7%</strong> <span style="color:var(--muted);">#9</span></span><span class="chip">Retreat Ratio: <strong>48.0%</strong></span><span class="chip">Avg Range: <strong>1.60 sq</strong> <span style="color:var(--muted);">#26</span></span><span class="chip">Projectiles: <strong>1.45/rnd</strong> <span style="color:var(--muted);">#16</span></span><span class="chip">Raw DR: <strong>1.19/rnd</strong> <span style="color:var(--muted);">#20</span></span><span class="chip">Fwd Jumps: <strong>0.81/rnd</strong> <span style="color:var(--muted);">#26</span></span><span class="chip">Whiff-Punishes: <strong>0.65/rnd</strong> (5.4% <span style="color:var(--muted);">#18</span>)</span><span class="chip">Poke Volume: <strong>8.87/rnd</strong> <span style="color:var(--muted);">#23</span></span></div><div class="sub-note">Ranks are #1 (highest) to #32 (lowest) across all SF6 matchups vs. Classic Rashid.</div></div></div>
 
     <div class="sec-head">
       <span class="sec-num">KIT &amp; GIMMICKS</span>
@@ -502,13 +738,13 @@ tr.bucket-row td { background: var(--surface-2); font-weight: 800; color: var(--
       <span class="sec-sub">Plain-English kit guide + canonical SF6FrameData.json reversals</span>
     </div>
     <div class="grid-2">
-      <div class="card c-warn">
-        <div class="card-title">⚠ What Ken&#x27;s Kit Does (Plain English)</div>
+      <div class="card">
+        <div class="card-title">What Ken&#x27;s Kit Does (Plain English)</div>
         <ul><li>Jinrai Kick (236K): Advancing kick into low (6LK, -5), overhead (6MK), or fast high follow-up — OD Mixer (236PP) beats ALL LK/MK Jinrai options!</li><li>Dragonlash Kick (623K): Advancing flip kick — LK (-4) and MK (-8/-7) are punishable; slow HK (28–30f) is PLUS on block (+1/+2) and loses cleanly to Drive Impact!</li><li>Quick Dash / Run (5KK): Lets Ken extend range into Run Shoryuken (projectile-invuln) or Run Tatsu.</li></ul>
-        <div class="dont-box"><strong>⛔ Don&#x27;t Do This (Matchup Traps):</strong><ul><li>Don&#x27;t charge Whirlwind Shot at mid-range — Run Shoryuken (5KK&gt;623P) and HP DP are projectile-invuln and punish on reaction.</li><li>Don&#x27;t OD Mixer after HK Jinrai (-2 oB) — only use OD Mixer vs LK/MK Jinrai (and watch SA3 cancel).</li><li>Don&#x27;t mash 4f after Ken blocks Rashid&#x27;s 5MK (-3) — it trades with Ken&#x27;s 7f 2MK; space 5MK outside his 2MK range.</li></ul></div>
+        <div class="dont-box"><strong>Don&#x27;t Do This (Matchup Traps):</strong><ul><li>Don&#x27;t charge Whirlwind Shot at mid-range — Run Shoryuken (5KK&gt;623P) and HP DP are projectile-invuln and punish on reaction.</li><li>Don&#x27;t OD Mixer after HK Jinrai (-2 oB) — only use OD Mixer vs LK/MK Jinrai (and watch SA3 cancel).</li><li>Don&#x27;t mash 4f after Ken blocks Rashid&#x27;s 5MK (-3) — it trades with Ken&#x27;s 7f 2MK; space 5MK outside his 2MK range.</li></ul></div>
       </div>
-      <div class="card c-danger">
-        <div class="card-title">⛔ Reversal, Oki &amp; Post-Throw Protocol <span class="badge badge-danger">⛔ 6F OD DP</span></div>
+      <div class="card">
+        <div class="card-title"><span>Reversal, Oki &amp; Post-Throw Protocol</span> <span class="badge badge-danger badge-rev">⛔ 6F OD DP</span></div>
         <p><strong>OD Reversal:</strong> <strong>OD Shoryuken</strong> (623PP) <span class="mono">6f · oB -40 · f1–10 full invuln</span></p>
         <p><strong>Invuln Supers:</strong> <span class="badge badge-neutral">SA1</span> <strong>Dragonlash Flame</strong> <span class="mono" style="color:var(--muted);">(214214K)</span> (7f, -24) · <span class="badge badge-neutral">SA3</span> <strong>Shinryu Reppa</strong> <span class="mono" style="color:var(--muted);">(236236P)</span> (7f, -40(-43))</p>
         <p style="margin:6px 0 0 0;"><strong>Oki Rule:</strong> Respect 6f OD reversal: lead oki with safejumps (OD Eagle Spike → j.HK, OD Cyclone setups).</p>
@@ -516,8 +752,8 @@ tr.bucket-row td { background: var(--surface-2); font-weight: 800; color: var(--
       </div>
     </div>
 
-    <div class="sec-head"><span class="sec-num">RASHID PLAYBOOK</span><h2>Rashid-Specific Matchup Rules (WWS/Ysaar · Air · Guard · System)</h2><span class="sec-sub">Situation → Exact Rashid Answer · SF6 2026-12-17 Patch</span></div><div class="grid-2"><div class="card c-good"><div class="card-title">⚡ Whirlwind Shot (236K) &amp; Ysaar (SA2) Rules</div><p style="margin:0;font-size:13px;">Never charge WWS at midrange vs Run DP. Deploy Ysaar off clean knockdowns to flip corner carry in Rashid&#x27;s favor.</p></div><div class="card c-good"><div class="card-title">⚡ Air, Anti-Air &amp; Wall-Jump Rules</div><p style="margin:0;font-size:13px;">Use standard 236HP / 2MP anti-airs; don&#x27;t jump carelessly into Ken&#x27;s strong Shoryuken AAs.</p></div><div class="card c-warn"><div class="card-title">⚠ Default Guard &amp; Neutral Pokes</div><p style="margin:0;font-size:13px;">Use spaced Rashid 6HK to low-crush Ken&#x27;s 2MK for a Punish Counter into 2MK/5MP! Note Ken&#x27;s 5HK is -4 oB (12/17 patch), so only close 4f punishes reach.</p></div><div class="card c-danger"><div class="card-title">⛔ SF6 System Counterplay (Parry · DI · DRev · Supers)</div><p style="margin:0;font-size:13px;">Tap Drive Parry / Perfect Parry slow HK Dragonlash (623HK) (or Drive Impact on a hard read). Against LK/MK Jinrai, block patiently or use 6f OD Spinning Mixer (236PP) to punish no-followup and beat follow-ups (watch SA3); punish blocked 6LK low (-5) with 5LP/5LK.</p></div></div>
-    <div class="sec-head"><span class="sec-num">SPECIALS L/M/H/OD</span><h2>Signature Specials — Strength-by-Strength Breakdown</h2><span class="sec-sub">100% live from SF6FrameData.json · Know which strength is plus, safe, or punishable</span></div><div class="card table-wrap"><table><thead><tr><th>Special &amp; Input</th><th>Startup</th><th>On Block</th><th>Rashid Answer &amp; Key Property</th></tr></thead><tbody><tr class="bucket-row"><td colspan="4">⚡ Dragonlash Kick (L / M / H / OD Breakdown)</td></tr><tr><td><strong>LK Dragonlash Kick</strong> <span class="mono" style="color:var(--muted);">(623LK)</span></td><td class="mono">18(21)f</td><td class="minus">-4</td><td style="font-size:12.5px;"><strong>Punish:</strong> 5LP / 5LK (4f). <span style="color:var(--muted);">Airborne on frames 9-27 (Forced Knockdown state)</span></td></tr><tr><td><strong>MK Dragonlash Kick</strong> <span class="mono" style="color:var(--muted);">(623MK)</span></td><td class="mono">23(25)f</td><td class="minus">-8(-7)</td><td style="font-size:12.5px;"><strong>Punish:</strong> 5MK (8f) · 5MP/2MP (6f). <span style="color:var(--muted);">Airborne on frames 14-32 (Forced Knockdown state)</span></td></tr><tr><td><strong>HK Dragonlash Kick</strong> <span class="mono" style="color:var(--muted);">(623HK)</span></td><td class="mono">28(30)f</td><td class="plus">1(2)</td><td style="font-size:12.5px;"><strong>Plus oB:</strong> hold block or Perfect Parry slow windup. <span style="color:var(--muted);">Airborne on frames 19-37 (Forced Knockdown state)</span></td></tr><tr><td><strong>OD Dragonlash Kick</strong> <span class="mono" style="color:var(--muted);">(623KK)</span></td><td class="mono">9(19)f</td><td class="minus">-9(-6)</td><td style="font-size:12.5px;"><strong>Punish:</strong> 5HP (9f) · 2HK (9f). <span style="color:var(--muted);">Airborne on frames 10-26 (Forced Knockdown state)</span></td></tr><tr class="bucket-row"><td colspan="4">⚡ Jinrai Kick (L / M / H / OD Breakdown)</td></tr><tr><td><strong>LK Jinrai Kick</strong> <span class="mono" style="color:var(--muted);">(236LK)</span></td><td class="mono">12f</td><td class="minus">-11</td><td style="font-size:12.5px;"><strong>Punish:</strong> 5HP (9f) · 2HK (9f). <span style="color:var(--muted);">Follow-ups can also be performed on whiff (can also delay the follow-ups by a few frames to enable more frametrap…</span></td></tr><tr><td><strong>MK Jinrai Kick</strong> <span class="mono" style="color:var(--muted);">(236MK)</span></td><td class="mono">16f</td><td class="minus">-7</td><td style="font-size:12.5px;"><strong>Punish:</strong> 2MK (7f) · 5MP/2MP (6f). <span style="color:var(--muted);">Follow-ups can also be performed on whiff (can also delay the follow-ups by a few frames to enable more frametrap…</span></td></tr><tr><td><strong>HK Jinrai Kick</strong> <span class="mono" style="color:var(--muted);">(236HK)</span></td><td class="mono">25f</td><td class="mono">-2</td><td style="font-size:12.5px;"><strong>Safe / Turn-End:</strong> take your turn or check spacing. <span style="color:var(--muted);">Follow-ups can also be performed on whiff (can also delay the follow-ups by a few frames to enable more frametrap…</span></td></tr><tr><td><strong>OD Jinrai Kick</strong> <span class="mono" style="color:var(--muted);">(236KK)</span></td><td class="mono">13f</td><td class="minus">-7</td><td style="font-size:12.5px;"><strong>Punish:</strong> 2MK (7f) · 5MP/2MP (6f). <span style="color:var(--muted);">Follow-ups can also be performed on whiff (can also delay the follow-ups by a few frames to enable more frametrap…</span></td></tr><tr class="bucket-row"><td colspan="4">⚡ Tatsumaki Senpukyaku (L / M / H / OD Breakdown)</td></tr><tr><td><strong>LK Tatsumaki Senpukyaku</strong> <span class="mono" style="color:var(--muted);">(214LK)</span></td><td class="mono">4f</td><td class="minus">-14</td><td style="font-size:12.5px;"><strong>Punish:</strong> 5HK PC (13f) / 5HP PC (9f) → Full Combo. <span style="color:var(--muted);">Hits crouching on both hits</span></td></tr><tr><td><strong>MK Tatsumaki Senpukyaku</strong> <span class="mono" style="color:var(--muted);">(214MK)</span></td><td class="mono">14f</td><td class="minus">-12</td><td style="font-size:12.5px;"><strong>Punish:</strong> 2HP (12f) · 5HP (9f) → Full Combo. <span style="color:var(--muted);">Hits crouching on both hits</span></td></tr><tr><td><strong>HK Tatsumaki Senpukyaku</strong> <span class="mono" style="color:var(--muted);">(214HK)</span></td><td class="mono">16f</td><td class="minus">-12(-42)</td><td style="font-size:12.5px;"><strong>Punish:</strong> 2HP (12f) · 5HP (9f) → Full Combo. <span style="color:var(--muted);">Only first hit can hit crouching (much more punishable on crouch hit (-38) and block (-42) when second and third…</span></td></tr><tr><td><strong>OD Tatsumaki Senpukyaku</strong> <span class="mono" style="color:var(--muted);">(214KK)</span></td><td class="mono">9f</td><td class="minus">-61</td><td style="font-size:12.5px;"><strong>Punish:</strong> 5HK PC (13f) / 5HP PC (9f) → Full Combo. <span style="color:var(--muted);">Airborne on frames 10-77 (Forced Knockdown state)</span></td></tr><tr class="bucket-row"><td colspan="4">⚡ Shoryuken (L / M / H / OD Breakdown)</td></tr><tr><td><strong>LP Shoryuken</strong> <span class="mono" style="color:var(--muted);">(623LP)</span></td><td class="mono">5f</td><td class="minus">-23</td><td style="font-size:12.5px;"><strong>Punish:</strong> 5HK PC (13f) / 5HP PC (9f) → Full Combo. <span style="color:var(--muted);">Invincible to airborne strikes on frames 1-14</span></td></tr><tr><td><strong>MP Shoryuken</strong> <span class="mono" style="color:var(--muted);">(623MP)</span></td><td class="mono">6f</td><td class="minus">-28</td><td style="font-size:12.5px;"><strong>Punish:</strong> 5HK PC (13f) / 5HP PC (9f) → Full Combo. <span style="color:var(--muted);">Invincible to airborne strikes on frames 1-8</span></td></tr><tr><td><strong>HP Shoryuken</strong> <span class="mono" style="color:var(--muted);">(623HP)</span></td><td class="mono">7f</td><td class="minus">-36(-38)</td><td style="font-size:12.5px;"><strong>Punish:</strong> 5HK PC (13f) / 5HP PC (9f) → Full Combo. <span style="color:var(--muted);">Projectile invincible on frames 5-11</span></td></tr><tr><td><strong>OD Shoryuken</strong> <span class="mono" style="color:var(--muted);">(623PP)</span></td><td class="mono">6f</td><td class="minus">-40</td><td style="font-size:12.5px;"><strong>Punish:</strong> 5HK PC (13f) / 5HP PC (9f) → Full Combo. <span style="color:var(--muted);">Fully invincible on frames 1-10</span></td></tr></tbody></table></div>
+    <div class="sec-head"><span class="sec-num">RASHID PLAYBOOK</span><h2>Rashid-Specific Matchup Rules (WWS/Ysaar · Air · Guard · System)</h2><span class="sec-sub">Situation → Exact Rashid Answer · SF6 2026-12-17 Patch</span></div><div class="grid-2"><div class="card"><div class="card-title">Whirlwind Shot (236K) &amp; Ysaar (SA2) Rules</div><p style="margin:0;font-size:13px;">Never charge WWS at midrange vs Run DP. Deploy Ysaar off clean knockdowns to flip corner carry in Rashid&#x27;s favor.</p></div><div class="card"><div class="card-title">Air, Anti-Air &amp; Wall-Jump Rules</div><p style="margin:0;font-size:13px;">Use standard 236HP / 2MP anti-airs; don&#x27;t jump carelessly into Ken&#x27;s strong Shoryuken AAs.</p></div><div class="card"><div class="card-title">Default Guard &amp; Neutral Pokes</div><p style="margin:0;font-size:13px;">Use spaced Rashid 6HK to low-crush Ken&#x27;s 2MK for a Punish Counter into 2MK/5MP! Note Ken&#x27;s 5HK is -4 oB (12/17 patch), so only close 4f punishes reach.</p></div><div class="card"><div class="card-title">SF6 System Counterplay (Parry · DI · DRev · Supers)</div><p style="margin:0;font-size:13px;">Tap Drive Parry / Perfect Parry slow HK Dragonlash (623HK) (or Drive Impact on a hard read). Against LK/MK Jinrai, block patiently or use 6f OD Spinning Mixer (236PP) to punish no-followup and beat follow-ups (watch SA3); punish blocked 6LK low (-5) with 5LP/5LK.</p></div></div>
+    <div class="sec-head"><span class="sec-num">SPECIALS L/M/H/OD</span><h2>Signature Specials — Strength-by-Strength Breakdown</h2><span class="sec-sub">100% live from SF6FrameData.json · Know which strength is plus, safe, or punishable</span></div><div class="card table-wrap"><table><thead><tr><th>Special &amp; Input</th><th>Startup</th><th>On Block</th><th>Rashid Answer &amp; Key Property</th></tr></thead><tbody><tr class="bucket-row"><td colspan="4">Dragonlash Kick (L / M / H / OD Breakdown)</td></tr><tr><td><strong>LK Dragonlash Kick</strong> <span class="mono" style="color:var(--muted);">(623LK)</span></td><td class="mono">18(21)f</td><td class="minus">-4</td><td style="font-size:12.5px;"><strong>Punish:</strong> 5LP / 5LK (4f). <span style="color:var(--muted);">Airborne on frames 9-27 (Forced Knockdown state)</span></td></tr><tr><td><strong>MK Dragonlash Kick</strong> <span class="mono" style="color:var(--muted);">(623MK)</span></td><td class="mono">23(25)f</td><td class="minus">-8(-7)</td><td style="font-size:12.5px;"><strong>Punish:</strong> 5MK (8f) · 5MP/2MP (6f). <span style="color:var(--muted);">Airborne on frames 14-32 (Forced Knockdown state)</span></td></tr><tr><td><strong>HK Dragonlash Kick</strong> <span class="mono" style="color:var(--muted);">(623HK)</span></td><td class="mono">28(30)f</td><td class="plus">1(2)</td><td style="font-size:12.5px;"><strong>Plus oB:</strong> hold block or Perfect Parry slow windup. <span style="color:var(--muted);">Airborne on frames 19-37 (Forced Knockdown state)</span></td></tr><tr><td><strong>OD Dragonlash Kick</strong> <span class="mono" style="color:var(--muted);">(623KK)</span></td><td class="mono">9(19)f</td><td class="minus">-9(-6)</td><td style="font-size:12.5px;"><strong>Punish:</strong> 5HP (9f) · 2HK (9f). <span style="color:var(--muted);">Airborne on frames 10-26 (Forced Knockdown state)</span></td></tr><tr class="bucket-row"><td colspan="4">Jinrai Kick (L / M / H / OD Breakdown)</td></tr><tr><td><strong>LK Jinrai Kick</strong> <span class="mono" style="color:var(--muted);">(236LK)</span></td><td class="mono">12f</td><td class="minus">-11</td><td style="font-size:12.5px;"><strong>Punish:</strong> 5HP (9f) · 2HK (9f). <span style="color:var(--muted);">Follow-ups can also be performed on whiff (can also delay the follow-ups by a few frames to enable more frametrap…</span></td></tr><tr><td><strong>MK Jinrai Kick</strong> <span class="mono" style="color:var(--muted);">(236MK)</span></td><td class="mono">16f</td><td class="minus">-7</td><td style="font-size:12.5px;"><strong>Punish:</strong> 2MK (7f) · 5MP/2MP (6f). <span style="color:var(--muted);">Follow-ups can also be performed on whiff (can also delay the follow-ups by a few frames to enable more frametrap…</span></td></tr><tr><td><strong>HK Jinrai Kick</strong> <span class="mono" style="color:var(--muted);">(236HK)</span></td><td class="mono">25f</td><td class="mono">-2</td><td style="font-size:12.5px;"><strong>Safe / Turn-End:</strong> take your turn or check spacing. <span style="color:var(--muted);">Follow-ups can also be performed on whiff (can also delay the follow-ups by a few frames to enable more frametrap…</span></td></tr><tr><td><strong>OD Jinrai Kick</strong> <span class="mono" style="color:var(--muted);">(236KK)</span></td><td class="mono">13f</td><td class="minus">-7</td><td style="font-size:12.5px;"><strong>Punish:</strong> 2MK (7f) · 5MP/2MP (6f). <span style="color:var(--muted);">Follow-ups can also be performed on whiff (can also delay the follow-ups by a few frames to enable more frametrap…</span></td></tr><tr class="bucket-row"><td colspan="4">Tatsumaki Senpukyaku (L / M / H / OD Breakdown)</td></tr><tr><td><strong>LK Tatsumaki Senpukyaku</strong> <span class="mono" style="color:var(--muted);">(214LK)</span></td><td class="mono">4f</td><td class="minus">-14</td><td style="font-size:12.5px;"><strong>Punish:</strong> 5HK PC (13f) / 5HP PC (9f) → Full Combo. <span style="color:var(--muted);">Hits crouching on both hits</span></td></tr><tr><td><strong>MK Tatsumaki Senpukyaku</strong> <span class="mono" style="color:var(--muted);">(214MK)</span></td><td class="mono">14f</td><td class="minus">-12</td><td style="font-size:12.5px;"><strong>Punish:</strong> 2HP (12f) · 5HP (9f) → Full Combo. <span style="color:var(--muted);">Hits crouching on both hits</span></td></tr><tr><td><strong>HK Tatsumaki Senpukyaku</strong> <span class="mono" style="color:var(--muted);">(214HK)</span></td><td class="mono">16f</td><td class="minus">-12(-42)</td><td style="font-size:12.5px;"><strong>Punish:</strong> 2HP (12f) · 5HP (9f) → Full Combo. <span style="color:var(--muted);">Only first hit can hit crouching (much more punishable on crouch hit (-38) and block (-42) when second and third…</span></td></tr><tr><td><strong>OD Tatsumaki Senpukyaku</strong> <span class="mono" style="color:var(--muted);">(214KK)</span></td><td class="mono">9f</td><td class="minus">-61</td><td style="font-size:12.5px;"><strong>Punish:</strong> 5HK PC (13f) / 5HP PC (9f) → Full Combo. <span style="color:var(--muted);">Airborne on frames 10-77 (Forced Knockdown state)</span></td></tr><tr class="bucket-row"><td colspan="4">Shoryuken (L / M / H / OD Breakdown)</td></tr><tr><td><strong>LP Shoryuken</strong> <span class="mono" style="color:var(--muted);">(623LP)</span></td><td class="mono">5f</td><td class="minus">-23</td><td style="font-size:12.5px;"><strong>Punish:</strong> 5HK PC (13f) / 5HP PC (9f) → Full Combo. <span style="color:var(--muted);">Invincible to airborne strikes on frames 1-14</span></td></tr><tr><td><strong>MP Shoryuken</strong> <span class="mono" style="color:var(--muted);">(623MP)</span></td><td class="mono">6f</td><td class="minus">-28</td><td style="font-size:12.5px;"><strong>Punish:</strong> 5HK PC (13f) / 5HP PC (9f) → Full Combo. <span style="color:var(--muted);">Invincible to airborne strikes on frames 1-8</span></td></tr><tr><td><strong>HP Shoryuken</strong> <span class="mono" style="color:var(--muted);">(623HP)</span></td><td class="mono">7f</td><td class="minus">-36(-38)</td><td style="font-size:12.5px;"><strong>Punish:</strong> 5HK PC (13f) / 5HP PC (9f) → Full Combo. <span style="color:var(--muted);">Projectile invincible on frames 5-11</span></td></tr><tr><td><strong>OD Shoryuken</strong> <span class="mono" style="color:var(--muted);">(623PP)</span></td><td class="mono">6f</td><td class="minus">-40</td><td style="font-size:12.5px;"><strong>Punish:</strong> 5HK PC (13f) / 5HP PC (9f) → Full Combo. <span style="color:var(--muted);">Fully invincible on frames 1-10</span></td></tr></tbody></table></div>
 
     <div class="sec-head">
       <span class="sec-num">PLUS FRAMES</span>
@@ -525,19 +761,19 @@ tr.bucket-row td { background: var(--surface-2); font-weight: 800; color: var(--
       <span class="sec-sub">Canonical SF6FrameData.json · Hover any chip for move property</span>
     </div>
     <div class="grid-2">
-      <div class="card c-warn">
-        <div class="card-title">⛔ Do Not Mash — Grounded Plus-on-Block</div>
-        <div class="chip-list plus-on-block-list"><span class="chip" title="Airborne on frames 19-37 (Forced Knockdown state)">⛔ HK Dragonlash Kick <span class="mono" style="color:var(--muted);">(623HK)</span> <span class="plus">1(2)</span> <span style="color:var(--muted);">(28(30)f)</span></span></div>
+      <div class="card">
+        <div class="card-title">Do Not Mash — Grounded Plus-on-Block</div>
+        <div class="chip-list plus-on-block-list"><span class="chip" title="Airborne on frames 19-37 (Forced Knockdown state)">HK Dragonlash Kick <span class="mono" style="color:var(--muted);">(623HK)</span> <span class="plus">1(2)</span> <span style="color:var(--muted);">(28(30)f)</span></span></div>
       </div>
       <div class="card">
-        <div class="card-title">⚠ Top Empirical Threats Hitting Rashid</div>
+        <div class="card-title">Top Empirical Threats Hitting Rashid</div>
         <div class="kv"><span><strong>Fwd Throw</strong></span><span class="mono">1.00/rnd · 1101 dmg</span></div><div class="kv"><span><strong>Shoryuken</strong></span><span class="mono">0.50/rnd · 815 dmg</span></div><div class="kv"><span><strong>2MK</strong></span><span class="mono">0.45/rnd · 1503 dmg</span></div><div class="kv"><span><strong>Run Shoryuken</strong></span><span class="mono">0.45/rnd · 868 dmg</span></div>
       </div>
     </div>
 
     <div class="sec-head"><span class="sec-num">BLOCKSTRINGS</span><h2>Common Ken Blockstrings &amp; High-MMR Counters</h2><span class="sec-sub">Mined from 96 high-MMR replays · End frames from SF6FrameData.json</span></div><div class="card table-wrap"><table><thead><tr><th>Blockstring</th><th>Seen</th><th>Frame Truth</th><th>High-MMR Rashid Defense</th><th>Verified Counter</th></tr></thead><tbody><tr><td><strong class="mono">2MK → Jinrai 1 M → Jinrai Low</strong></td><td class="mono">19x <span style="color:var(--accent-danger);">(1 hit)</span></td><td class="minus">End: -5 oB</td><td style="font-size:12px;color:var(--muted);">OD Mixer 44%, Block &amp; Reset 44%</td><td>Punish close w/ 4f 5LP/5LK (point-blank; spaced-safe if tip) (or 6f OD Mixer — 44% at high MMR); hold block / take turn if spaced.</td></tr><tr><td><strong class="mono">2MK → DRC → 2LP</strong></td><td class="mono">18x <span style="color:var(--accent-danger);">(5 hit)</span></td><td class="plus">DRC End: +3 oB</td><td style="font-size:12px;color:var(--muted);">Block &amp; Reset 54%, Drive Parry 15%</td><td>Respect +3 DRC pressure — hold block, tap Drive Reversal, or OD reversal on fake gaps.</td></tr><tr><td><strong class="mono">5HP → Jinrai 1 M → Jinrai Low</strong></td><td class="mono">16x <span style="color:var(--accent-danger);">(1 hit)</span></td><td class="minus">End: -5 oB</td><td style="font-size:12px;color:var(--muted);">Block &amp; Reset 60%, Med/Heavy Punish 13%</td><td>Punish close w/ 4f 5LP/5LK (point-blank; spaced-safe if tip); hold block / take turn if spaced.</td></tr><tr><td><strong class="mono">5LP → 2MP</strong></td><td class="mono">14x</td><td class="mono">End: 0 oB (safe)</td><td style="font-size:12px;color:var(--muted);">Block &amp; Reset 57%, Drive Parry 21%</td><td>Safe end (0 oB) — block through string, then take your turn w/ 5MP/2MK or walk-up throw.</td></tr><tr><td><strong class="mono">5LP → Throw</strong></td><td class="mono">13x <span style="color:var(--accent-danger);">(13 hit)</span></td><td class="mono">Tick-Throw</td><td style="font-size:12px;color:var(--muted);">Delay Tech / Backdash</td><td>Delay tech, backdash, or jump throw timing (watch shimmy).</td></tr><tr><td><strong class="mono">5HP → Jinrai 1 M</strong></td><td class="mono">8x</td><td class="mono">Tight string</td><td style="font-size:12px;color:var(--muted);">Block &amp; Reset 88%, Drive Parry 12%</td><td>Block through string patiently, then take your turn or Drive Reversal.</td></tr></tbody></table></div>
     
-    <div class="sec-head"><span class="sec-num">DISCORD LAB</span><h2>Verified Rashid Matchup Tech vs. Ken</h2><span class="sec-sub">Cross-checked against SF6FrameData.json + 2026-12-17 Patch</span></div><div class="grid-2"><div class="card c-good"><div class="card-title" style="text-transform:none;font-size:13px;"><span><span class="badge badge-good" style="margin-right:6px;">⚡ GAP</span>OD Mixer beats LK/MK Jinrai options (watch SA3)</span><span class="mono" style="color:var(--muted);">2025-05</span></div><p style="font-size:12.8px;">After blocking LK Jinrai (-11 oB) or MK Jinrai (-7 oB), 6f OD Spinning Mixer (invuln 1-8f) punishes no-followup AND beats all Jinrai follow-ups (only loses if Ken cancels into SA3). Don&#x27;t OD Mixer HK Jinrai (-2 oB); punish 6LK low (-5 oB) with 4f 5LP/5LK.</p><p style="margin:0;font-size:11.5px;color:var(--muted);border-top:1px solid var(--border);padding-top:5px;"><strong style="color:var(--accent-good);">✓ Verified:</strong> Ken 236LK=-11, 236MK=-7, 236HK=-2, 6LK=-5; Rashid 236PP st=6, fully invuln 1-8f (beats -7/-11 no-followup and all followups; Ken SA3 [236236P] is 7+2=9f invuln 1-18f).</p></div><div class="card c-good"><div class="card-title" style="text-transform:none;font-size:13px;"><span><span class="badge badge-good" style="margin-right:6px;">⚡ GIMMICK</span>Parry/PP HK Dragonlash (DI on read); punish LK/MK</span><span class="mono" style="color:var(--muted);">2025-05</span></div><p style="font-size:12.8px;">Against HK Dragonlash (623HK, 28-30f startup, +1/+2 oB), high-MMR Rashids default to Drive Parry/Perfect Parry (or react-DI on a hard read). Punish blocked LK Dragonlash (-4 oB) with 4f 5LP/5LK and MK Dragonlash (-8/-7 oB) with 2MK (7f).</p><p style="margin:0;font-size:11.5px;color:var(--muted);border-top:1px solid var(--border);padding-top:5px;"><strong style="color:var(--accent-good);">✓ Verified:</strong> HK Dragonlash [623HK] st=28(30), 1-hit, oB=+1(+2); Rashid DI st=26, 2-hit armor 1-27f. LK Dragonlash oB=-4; MK Dragonlash oB=-8(-7).</p></div><div class="card c-good"><div class="card-title" style="text-transform:none;font-size:13px;"><span><span class="badge badge-good" style="margin-right:6px;">⚡ NEUTRAL</span>Spaced 6HK low-crushes 2MK; note 5HK is now -4</span><span class="mono" style="color:var(--muted);">2023-08</span></div><p style="font-size:12.8px;">Use spaced 6HK (16f, low-crushes frames 7-19, -3~0 oB) to blow up Ken&#x27;s 2MK (7f, -6 oB) for a Punish Counter into 2MK/5MP. Note: Ken&#x27;s 5HK is now -4 oB (2026-12-17 patch, was -5), so only close 4f punishes work.</p><p style="margin:0;font-size:11.5px;color:var(--muted);border-top:1px solid var(--border);padding-top:5px;"><strong style="color:var(--accent-good);">✓ Verified:</strong> Rashid 6HK st=16, low-crushes 7-19f, links 2MK/5MP on PC; Ken 2MK st=7, oB=-6, lvl=L; Ken 5HK changed from -5 to -4 oB on 2026-12-17.</p></div><div class="card c-good"><div class="card-title" style="text-transform:none;font-size:13px;"><span><span class="badge badge-good" style="margin-right:6px;">⚡ PROJECTILE</span>Don&#x27;t charge Whirlwind Shot at mid-range vs Run DP</span><span class="mono" style="color:var(--muted);">2023-08</span></div><p style="font-size:12.8px;">Avoid charging Whirlwind Shot (236K lvl2/3, 34-53f startup) at mid-range—Ken&#x27;s Run &gt; Shoryuken (5KK&gt;623P, 19f, projectile-invuln 3-12f of DP) and HP Shoryuken (projectile-invuln 5-11f) punish it on reaction.</p><p style="margin:0;font-size:11.5px;color:var(--muted);border-top:1px solid var(--border);padding-top:5px;"><strong style="color:var(--accent-good);">✓ Verified:</strong> Ken Run &gt; Shoryuken [5KK&gt;623P] st=11+8, projectile invuln frames 3-12 of DP, rng=Run+1.75; HP Shoryuken [623HP] st=7, projectile invuln 5-11f; Rashid 236K lvl2/3 st=34-53f.</p></div><div class="card c-good"><div class="card-title" style="text-transform:none;font-size:13px;"><span><span class="badge badge-good" style="margin-right:6px;">⚡ NEUTRAL</span>Don&#x27;t mash 4f after blocked 5MK vs Ken&#x27;s 7f 2MK</span><span class="mono" style="color:var(--muted);">2025-12</span></div><p style="font-size:12.8px;">After Ken blocks Rashid&#x27;s 5MK (-3 oB), mashing 4f 5LP/5LK trades with Ken&#x27;s 7f 2MK (3+4=7). Space 5MK outside his 2MK (1.46 range) or mix in 5HP (9f, cancelable) to avoid getting counter-poked into 2MK xx M Jinrai.</p><p style="margin:0;font-size:11.5px;color:var(--muted);border-top:1px solid var(--border);padding-top:5px;"><strong style="color:var(--accent-good);">✓ Verified:</strong> Rashid 5MK st=8, oB=-3, rng=1.578; Rashid 5LP/5LK st=4 (3+4=7f); Ken 2MK st=7, rng=1.46; Rashid 5HP st=9, rng=1.449.</p></div></div>
+    <div class="sec-head"><span class="sec-num">DISCORD LAB</span><h2>Verified Rashid Matchup Tech vs. Ken</h2><span class="sec-sub">Cross-checked against SF6FrameData.json + 2026-12-17 Patch</span></div><div class="grid-2"><div class="card"><div class="card-title" style="text-transform:none;font-size:12.5px;"><span><span class="badge badge-good" style="margin-right:6px;">GAP</span>OD Mixer beats LK/MK Jinrai options (watch SA3)</span><span class="mono" style="color:var(--muted);">2025-05</span></div><p style="font-size:12.8px;">After blocking LK Jinrai (-11 oB) or MK Jinrai (-7 oB), 6f OD Spinning Mixer (invuln 1-8f) punishes no-followup AND beats all Jinrai follow-ups (only loses if Ken cancels into SA3). Don&#x27;t OD Mixer HK Jinrai (-2 oB); punish 6LK low (-5 oB) with 4f 5LP/5LK.</p><p style="margin:0;font-size:11.5px;color:var(--muted);border-top:1px solid var(--border);padding-top:5px;"><strong style="color:var(--accent-good);">Verified:</strong> Ken 236LK=-11, 236MK=-7, 236HK=-2, 6LK=-5; Rashid 236PP st=6, fully invuln 1-8f (beats -7/-11 no-followup and all followups; Ken SA3 [236236P] is 7+2=9f invuln 1-18f).</p></div><div class="card"><div class="card-title" style="text-transform:none;font-size:12.5px;"><span><span class="badge badge-good" style="margin-right:6px;">GIMMICK</span>Parry/PP HK Dragonlash (DI on read); punish LK/MK</span><span class="mono" style="color:var(--muted);">2025-05</span></div><p style="font-size:12.8px;">Against HK Dragonlash (623HK, 28-30f startup, +1/+2 oB), high-MMR Rashids default to Drive Parry/Perfect Parry (or react-DI on a hard read). Punish blocked LK Dragonlash (-4 oB) with 4f 5LP/5LK and MK Dragonlash (-8/-7 oB) with 2MK (7f).</p><p style="margin:0;font-size:11.5px;color:var(--muted);border-top:1px solid var(--border);padding-top:5px;"><strong style="color:var(--accent-good);">Verified:</strong> HK Dragonlash [623HK] st=28(30), 1-hit, oB=+1(+2); Rashid DI st=26, 2-hit armor 1-27f. LK Dragonlash oB=-4; MK Dragonlash oB=-8(-7).</p></div><div class="card"><div class="card-title" style="text-transform:none;font-size:12.5px;"><span><span class="badge badge-good" style="margin-right:6px;">NEUTRAL</span>Spaced 6HK low-crushes 2MK; note 5HK is now -4</span><span class="mono" style="color:var(--muted);">2023-08</span></div><p style="font-size:12.8px;">Use spaced 6HK (16f, low-crushes frames 7-19, -3~0 oB) to blow up Ken&#x27;s 2MK (7f, -6 oB) for a Punish Counter into 2MK/5MP. Note: Ken&#x27;s 5HK is now -4 oB (2026-12-17 patch, was -5), so only close 4f punishes work.</p><p style="margin:0;font-size:11.5px;color:var(--muted);border-top:1px solid var(--border);padding-top:5px;"><strong style="color:var(--accent-good);">Verified:</strong> Rashid 6HK st=16, low-crushes 7-19f, links 2MK/5MP on PC; Ken 2MK st=7, oB=-6, lvl=L; Ken 5HK changed from -5 to -4 oB on 2026-12-17.</p></div><div class="card"><div class="card-title" style="text-transform:none;font-size:12.5px;"><span><span class="badge badge-good" style="margin-right:6px;">PROJECTILE</span>Don&#x27;t charge Whirlwind Shot at mid-range vs Run DP</span><span class="mono" style="color:var(--muted);">2023-08</span></div><p style="font-size:12.8px;">Avoid charging Whirlwind Shot (236K lvl2/3, 34-53f startup) at mid-range—Ken&#x27;s Run &gt; Shoryuken (5KK&gt;623P, 19f, projectile-invuln 3-12f of DP) and HP Shoryuken (projectile-invuln 5-11f) punish it on reaction.</p><p style="margin:0;font-size:11.5px;color:var(--muted);border-top:1px solid var(--border);padding-top:5px;"><strong style="color:var(--accent-good);">Verified:</strong> Ken Run &gt; Shoryuken [5KK&gt;623P] st=11+8, projectile invuln frames 3-12 of DP, rng=Run+1.75; HP Shoryuken [623HP] st=7, projectile invuln 5-11f; Rashid 236K lvl2/3 st=34-53f.</p></div><div class="card"><div class="card-title" style="text-transform:none;font-size:12.5px;"><span><span class="badge badge-good" style="margin-right:6px;">NEUTRAL</span>Don&#x27;t mash 4f after blocked 5MK vs Ken&#x27;s 7f 2MK</span><span class="mono" style="color:var(--muted);">2025-12</span></div><p style="font-size:12.8px;">After Ken blocks Rashid&#x27;s 5MK (-3 oB), mashing 4f 5LP/5LK trades with Ken&#x27;s 7f 2MK (3+4=7). Space 5MK outside his 2MK (1.46 range) or mix in 5HP (9f, cancelable) to avoid getting counter-poked into 2MK xx M Jinrai.</p><p style="margin:0;font-size:11.5px;color:var(--muted);border-top:1px solid var(--border);padding-top:5px;"><strong style="color:var(--accent-good);">Verified:</strong> Rashid 5MK st=8, oB=-3, rng=1.578; Rashid 5LP/5LK st=4 (3+4=7f); Ken 2MK st=7, rng=1.46; Rashid 5HP st=9, rng=1.449.</p></div></div>
 
     <div class="sec-head">
       <span class="sec-num">PUNISHES</span>
@@ -547,7 +783,7 @@ tr.bucket-row td { background: var(--surface-2); font-weight: 800; color: var(--
     <div class="card table-wrap">
       <table>
         <thead><tr><th>Opponent Move</th><th>Type</th><th>Startup</th><th>On Block</th><th>Rashid Optimal Punish</th></tr></thead>
-        <tbody><tr class="bucket-row"><td colspan="5">⚡ -13f &amp; Worse — Full Punish Counter Combos (5HK / 5HP PC)</td></tr><tr><td><strong>OD Tatsumaki Senpukyaku</strong> <span class="mono" style="color:var(--muted);">214KK</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">9f</td><td class="minus">-61</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>OD Shoryuken</strong> <span class="mono" style="color:var(--muted);">623PP</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">6f</td><td class="minus">-40</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>Shinryu Reppa</strong> <span class="mono" style="color:var(--muted);">236236P</span></td><td><span class="badge badge-neutral">SUPER</span></td><td class="mono">7f</td><td class="minus">-40(-43)</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>HP Shoryuken</strong> <span class="mono" style="color:var(--muted);">623HP</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">7f</td><td class="minus">-36(-38)</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>Run &gt; Shoryuken</strong> <span class="mono" style="color:var(--muted);">5KK &gt; 623P</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">11+8f</td><td class="minus">-35</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>MP Shoryuken</strong> <span class="mono" style="color:var(--muted);">623MP</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">6f</td><td class="minus">-28</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>Dragonlash Flame</strong> <span class="mono" style="color:var(--muted);">214214K</span></td><td><span class="badge badge-neutral">SUPER</span></td><td class="mono">7f</td><td class="minus">-24</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>LP Shoryuken</strong> <span class="mono" style="color:var(--muted);">623LP</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">5f</td><td class="minus">-23</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>OD Kasai Thrust Kick (HK)</strong> <span class="mono" style="color:var(--muted);">236KK &gt; 6HK &gt; 6K</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">15f</td><td class="minus">-20</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>LK Tatsumaki Senpukyaku</strong> <span class="mono" style="color:var(--muted);">214LK</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">4f</td><td class="minus">-14</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>Chin Buster 2nd</strong> <span class="mono" style="color:var(--muted);">5MP &gt; HP</span></td><td><span class="badge badge-neutral">NORMAL</span></td><td class="mono">11f</td><td class="minus">-14</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr class="bucket-row"><td colspan="5">⚡ -7f to -12f — Medium / Heavy Punishes (2MK / 5MK / 5HP / 2HP)</td></tr><tr><td><strong>HK Tatsumaki Senpukyaku</strong> <span class="mono" style="color:var(--muted);">214HK</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">16f</td><td class="minus">-12(-42)</td><td>2HP (12f) · 5HP (9f) → Full Combo</td></tr><tr><td><strong>MK Tatsumaki Senpukyaku</strong> <span class="mono" style="color:var(--muted);">214MK</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">14f</td><td class="minus">-12</td><td>2HP (12f) · 5HP (9f) → Full Combo</td></tr><tr><td><strong>OD Kasai Thrust Kick (LK)</strong> <span class="mono" style="color:var(--muted);">236KK &gt; 6LK &gt; 6K</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">15f</td><td class="minus">-12</td><td>2HP (12f) · 5HP (9f) → Full Combo</td></tr><tr><td><strong>OD Kasai Thrust Kick (MK)</strong> <span class="mono" style="color:var(--muted);">236KK &gt; 6MK &gt; 6K</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">11f</td><td class="minus">-12</td><td>2HP (12f) · 5HP (9f) → Full Combo</td></tr><tr><td><strong>Triple Flash Kicks 1</strong> <span class="mono" style="color:var(--muted);">5MK &gt; MK</span></td><td><span class="badge badge-neutral">NORMAL</span></td><td class="mono">11f</td><td class="minus">-12</td><td>2HP (12f) · 5HP (9f) → Full Combo</td></tr><tr><td><strong>HP Hadoken</strong> <span class="mono" style="color:var(--muted);">236HP</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">12f</td><td class="minus">-11</td><td>5HP (9f) · 2HK (9f)</td></tr><tr><td><strong>LK Jinrai Kick</strong> <span class="mono" style="color:var(--muted);">236LK</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">12f</td><td class="minus">-11</td><td>5HP (9f) · 2HK (9f)</td></tr><tr><td><strong>Triple Flash Kicks 2</strong> <span class="mono" style="color:var(--muted);">5MK &gt; MK &gt; HK</span></td><td><span class="badge badge-neutral">NORMAL</span></td><td class="mono">13f</td><td class="minus">-11(-32)</td><td>5HP (9f) · 2HK (9f)</td></tr><tr><td><strong>Crouch HK</strong> <span class="mono" style="color:var(--muted);">2HK</span></td><td><span class="badge badge-neutral">NORMAL</span></td><td class="mono">8f</td><td class="minus">-10</td><td>5HP (9f) · 2HK (9f)</td></tr><tr><td><strong>Crouch HP</strong> <span class="mono" style="color:var(--muted);">2HP</span></td><td><span class="badge badge-neutral">NORMAL</span></td><td class="mono">8f</td><td class="minus">-7</td><td>2MK (7f) · 5MP/2MP (6f)</td></tr><tr class="bucket-row"><td colspan="5">⚡ -4f to -6f — Fast Light / Medium Punishes (5LP / 5LK / 5MP / 2MP)</td></tr><tr><td><strong>Crouch MK</strong> <span class="mono" style="color:var(--muted);">2MK</span> <span class="badge badge-warn" title="Whiffs at max tip — hold block or walk in if spaced">⚠ SPACED-SAFE</span></td><td><span class="badge badge-neutral">NORMAL</span></td><td class="mono">7f</td><td class="minus">-6</td><td>5MP / 2MP (6f)</td></tr><tr><td><strong>Stand HK</strong> <span class="mono" style="color:var(--muted);">5HK</span> <span class="badge badge-warn" title="Whiffs at max tip — hold block or walk in if spaced">⚠ SPACED-SAFE</span></td><td><span class="badge badge-neutral">NORMAL</span></td><td class="mono">12f</td><td class="minus">-5</td><td>2LP (5f) · 5LP/5LK (4f)</td></tr><tr><td><strong>Stand MK</strong> <span class="mono" style="color:var(--muted);">5MK</span> <span class="badge badge-warn" title="Whiffs at max tip — hold block or walk in if spaced">⚠ SPACED-SAFE</span></td><td><span class="badge badge-neutral">NORMAL</span></td><td class="mono">8f</td><td class="minus">-5</td><td>2LP (5f) · 5LP/5LK (4f)</td></tr><tr><td><strong>Shippu Jinrai-kyaku</strong> <span class="mono" style="color:var(--muted);">236236K</span></td><td><span class="badge badge-neutral">SUPER</span></td><td class="mono">6f</td><td class="minus">-5</td><td>2LP (5f) · 5LP/5LK (4f)</td></tr><tr><td><strong>Forward Step Kick</strong> <span class="mono" style="color:var(--muted);">5KK &gt; HK</span></td><td><span class="badge badge-neutral">NORMAL</span></td><td class="mono">9+8f</td><td class="minus">-4</td><td>5LP / 5LK (4f)</td></tr></tbody>
+        <tbody><tr class="bucket-row"><td colspan="5">-13f &amp; Worse — Full Punish Counter Combos (5HK / 5HP PC)</td></tr><tr><td><strong>OD Tatsumaki Senpukyaku</strong> <span class="mono" style="color:var(--muted);">214KK</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">9f</td><td class="minus">-61</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>OD Shoryuken</strong> <span class="mono" style="color:var(--muted);">623PP</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">6f</td><td class="minus">-40</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>Shinryu Reppa</strong> <span class="mono" style="color:var(--muted);">236236P</span></td><td><span class="badge badge-neutral">SUPER</span></td><td class="mono">7f</td><td class="minus">-40(-43)</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>HP Shoryuken</strong> <span class="mono" style="color:var(--muted);">623HP</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">7f</td><td class="minus">-36(-38)</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>Run &gt; Shoryuken</strong> <span class="mono" style="color:var(--muted);">5KK &gt; 623P</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">11+8f</td><td class="minus">-35</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>MP Shoryuken</strong> <span class="mono" style="color:var(--muted);">623MP</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">6f</td><td class="minus">-28</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>Dragonlash Flame</strong> <span class="mono" style="color:var(--muted);">214214K</span></td><td><span class="badge badge-neutral">SUPER</span></td><td class="mono">7f</td><td class="minus">-24</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>LP Shoryuken</strong> <span class="mono" style="color:var(--muted);">623LP</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">5f</td><td class="minus">-23</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>OD Kasai Thrust Kick (HK)</strong> <span class="mono" style="color:var(--muted);">236KK &gt; 6HK &gt; 6K</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">15f</td><td class="minus">-20</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>LK Tatsumaki Senpukyaku</strong> <span class="mono" style="color:var(--muted);">214LK</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">4f</td><td class="minus">-14</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>Chin Buster 2nd</strong> <span class="mono" style="color:var(--muted);">5MP &gt; HP</span></td><td><span class="badge badge-neutral">NORMAL</span></td><td class="mono">11f</td><td class="minus">-14</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr class="bucket-row"><td colspan="5">-7f to -12f — Medium / Heavy Punishes (2MK / 5MK / 5HP / 2HP)</td></tr><tr><td><strong>HK Tatsumaki Senpukyaku</strong> <span class="mono" style="color:var(--muted);">214HK</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">16f</td><td class="minus">-12(-42)</td><td>2HP (12f) · 5HP (9f) → Full Combo</td></tr><tr><td><strong>MK Tatsumaki Senpukyaku</strong> <span class="mono" style="color:var(--muted);">214MK</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">14f</td><td class="minus">-12</td><td>2HP (12f) · 5HP (9f) → Full Combo</td></tr><tr><td><strong>OD Kasai Thrust Kick (LK)</strong> <span class="mono" style="color:var(--muted);">236KK &gt; 6LK &gt; 6K</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">15f</td><td class="minus">-12</td><td>2HP (12f) · 5HP (9f) → Full Combo</td></tr><tr><td><strong>OD Kasai Thrust Kick (MK)</strong> <span class="mono" style="color:var(--muted);">236KK &gt; 6MK &gt; 6K</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">11f</td><td class="minus">-12</td><td>2HP (12f) · 5HP (9f) → Full Combo</td></tr><tr><td><strong>Triple Flash Kicks 1</strong> <span class="mono" style="color:var(--muted);">5MK &gt; MK</span></td><td><span class="badge badge-neutral">NORMAL</span></td><td class="mono">11f</td><td class="minus">-12</td><td>2HP (12f) · 5HP (9f) → Full Combo</td></tr><tr><td><strong>HP Hadoken</strong> <span class="mono" style="color:var(--muted);">236HP</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">12f</td><td class="minus">-11</td><td>5HP (9f) · 2HK (9f)</td></tr><tr><td><strong>LK Jinrai Kick</strong> <span class="mono" style="color:var(--muted);">236LK</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">12f</td><td class="minus">-11</td><td>5HP (9f) · 2HK (9f)</td></tr><tr><td><strong>Triple Flash Kicks 2</strong> <span class="mono" style="color:var(--muted);">5MK &gt; MK &gt; HK</span></td><td><span class="badge badge-neutral">NORMAL</span></td><td class="mono">13f</td><td class="minus">-11(-32)</td><td>5HP (9f) · 2HK (9f)</td></tr><tr><td><strong>Crouch HK</strong> <span class="mono" style="color:var(--muted);">2HK</span></td><td><span class="badge badge-neutral">NORMAL</span></td><td class="mono">8f</td><td class="minus">-10</td><td>5HP (9f) · 2HK (9f)</td></tr><tr><td><strong>Crouch HP</strong> <span class="mono" style="color:var(--muted);">2HP</span></td><td><span class="badge badge-neutral">NORMAL</span></td><td class="mono">8f</td><td class="minus">-7</td><td>2MK (7f) · 5MP/2MP (6f)</td></tr><tr class="bucket-row"><td colspan="5">-4f to -6f — Fast Light / Medium Punishes (5LP / 5LK / 5MP / 2MP)</td></tr><tr><td><strong>Crouch MK</strong> <span class="mono" style="color:var(--muted);">2MK</span> <span class="badge badge-warn badge-hard" title="Whiffs at max tip — hold block or walk in if spaced">SPACED-SAFE</span></td><td><span class="badge badge-neutral">NORMAL</span></td><td class="mono">7f</td><td class="minus">-6</td><td>5MP / 2MP (6f)</td></tr><tr><td><strong>Stand HK</strong> <span class="mono" style="color:var(--muted);">5HK</span> <span class="badge badge-warn badge-hard" title="Whiffs at max tip — hold block or walk in if spaced">SPACED-SAFE</span></td><td><span class="badge badge-neutral">NORMAL</span></td><td class="mono">12f</td><td class="minus">-5</td><td>2LP (5f) · 5LP/5LK (4f)</td></tr><tr><td><strong>Stand MK</strong> <span class="mono" style="color:var(--muted);">5MK</span> <span class="badge badge-warn badge-hard" title="Whiffs at max tip — hold block or walk in if spaced">SPACED-SAFE</span></td><td><span class="badge badge-neutral">NORMAL</span></td><td class="mono">8f</td><td class="minus">-5</td><td>2LP (5f) · 5LP/5LK (4f)</td></tr><tr><td><strong>Shippu Jinrai-kyaku</strong> <span class="mono" style="color:var(--muted);">236236K</span></td><td><span class="badge badge-neutral">SUPER</span></td><td class="mono">6f</td><td class="minus">-5</td><td>2LP (5f) · 5LP/5LK (4f)</td></tr><tr><td><strong>Forward Step Kick</strong> <span class="mono" style="color:var(--muted);">5KK &gt; HK</span></td><td><span class="badge badge-neutral">NORMAL</span></td><td class="mono">9+8f</td><td class="minus">-4</td><td>5LP / 5LK (4f)</td></tr></tbody>
       </table>
     </div>
 
@@ -557,16 +793,16 @@ tr.bucket-row td { background: var(--surface-2); font-weight: 800; color: var(--
       <span class="sec-sub">Burnout adds +4f blockstun (+8f with Drive Rush)</span>
     </div>
     <div class="grid-2">
-      <div class="card c-good">
-        <div class="card-title">⚡ Rashid Offense (Ken in Burnout)</div>
+      <div class="card">
+        <div class="card-title">Rashid Offense (Ken in Burnout)</div>
         <p style="font-size:12.5px;">These Rashid moves flip from minus/even to <strong>plus on block</strong>; DR normals → Corner DI checkmate unless Ken spends an invincible Super:</p>
-        <div class="chip-list"><span class="chip">⚡ <strong>236LP</strong> (-3 → <span class="minus">+1</span>)</span><span class="chip">⚡ <strong>236K (lvl 2)</strong> (0 → <span class="minus">+4</span>)</span><span class="chip">⚡ <strong>236KK</strong> (-2 → <span class="minus">+2</span>)</span><span class="chip">⚡ <strong>214HP</strong> (-2 → <span class="minus">+2</span>)</span><span class="chip">⚡ <strong>5LP</strong> (-1 → <span class="minus">+3</span>)</span><span class="chip">⚡ <strong>5LK</strong> (-1 → <span class="minus">+3</span>)</span><span class="chip">⚡ <strong>2LP</strong> (-1 → <span class="minus">+3</span>)</span></div>
+        <div class="chip-list"><span class="chip"><strong>236LP</strong> (-3 → <span class="minus">+1</span>)</span><span class="chip"><strong>236K (lvl 2)</strong> (0 → <span class="minus">+4</span>)</span><span class="chip"><strong>236KK</strong> (-2 → <span class="minus">+2</span>)</span><span class="chip"><strong>214HP</strong> (-2 → <span class="minus">+2</span>)</span><span class="chip"><strong>5LP</strong> (-1 → <span class="minus">+3</span>)</span><span class="chip"><strong>5LK</strong> (-1 → <span class="minus">+3</span>)</span><span class="chip"><strong>2LP</strong> (-1 → <span class="minus">+3</span>)</span></div>
         <p style="margin-top:8px;font-size:12.5px;"><strong>Ken Corner DI Escapes:</strong> <strong>SA1 Dragonlash Flame</strong> <span class="mono" style="color:var(--muted);">(214214K)</span> (7f), <strong>SA3 Shinryu Reppa</strong> <span class="mono" style="color:var(--muted);">(236236P)</span> (7f)</p>
       </div>
-      <div class="card c-danger">
-        <div class="card-title">⛔ Ken Loops (Rashid in Burnout)</div>
+      <div class="card">
+        <div class="card-title">Ken Loops (Rashid in Burnout)</div>
         <p style="font-size:12.5px;">Watch these Ken moves flipping to <strong>plus on block</strong> if Rashid burns out:</p>
-        <div class="chip-list"><span class="chip">⛔ <strong>236PP</strong> (-2 → <span class="plus">+2</span>)</span><span class="chip">⛔ <strong>236HK</strong> (-2 → <span class="plus">+2</span>)</span><span class="chip">⛔ <strong>236K &gt; 6MK</strong> (-3 → <span class="plus">+1</span>)</span><span class="chip">⛔ <strong>236K &gt; 6HK</strong> (-3 → <span class="plus">+1</span>)</span><span class="chip">⛔ <strong>2MP</strong> (0 → <span class="plus">+4</span>)</span><span class="chip">⛔ <strong>5LP</strong> (-1 → <span class="plus">+3</span>)</span></div>
+        <div class="chip-list"><span class="chip"><strong>236PP</strong> (-2 → <span class="plus">+2</span>)</span><span class="chip"><strong>236HK</strong> (-2 → <span class="plus">+2</span>)</span><span class="chip"><strong>236K &gt; 6MK</strong> (-3 → <span class="plus">+1</span>)</span><span class="chip"><strong>236K &gt; 6HK</strong> (-3 → <span class="plus">+1</span>)</span><span class="chip"><strong>2MP</strong> (0 → <span class="plus">+4</span>)</span><span class="chip"><strong>5LP</strong> (-1 → <span class="plus">+3</span>)</span></div>
       </div>
     </div>
 
@@ -575,9 +811,9 @@ tr.bucket-row td { background: var(--surface-2); font-weight: 800; color: var(--
       <h2>Modern Controls Delta vs. Ken</h2>
       <span class="sec-sub">4–7f faster DP · 6–10f faster Super reactions</span>
     </div>
-    <div class="card c-warn">
-      <p><strong>⛔ 1-Button Reaction Threats:</strong> 1-button SA1 Dragonlash Flame (7f, 6–10f faster reaction) threatens charged 236K / raw Ysaar; 1-button SP specials cut 4–7f off reversal &amp; AA reactions.</p>
-      <p style="margin:0;"><strong>⚠ Kit &amp; Shortcut Differences:</strong> Lacks Classic 5MK and 2LK (Auto-L); instant 1-button OD Shoryuken &amp; SA3 punish loose blockstrings and jump-ins.</p>
+    <div class="card callout-warn">
+      <p><strong>1-Button Reaction Threats:</strong> 1-button SA1 Dragonlash Flame (7f, 6–10f faster reaction) threatens charged 236K / raw Ysaar; 1-button SP specials cut 4–7f off reversal &amp; AA reactions.</p>
+      <p style="margin:0;"><strong>Kit &amp; Shortcut Differences:</strong> Lacks Classic 5MK and 2LK (Auto-L); instant 1-button OD Shoryuken &amp; SA3 punish loose blockstrings and jump-ins.</p>
     </div>
 
     <div class="sec-head">
@@ -586,16 +822,16 @@ tr.bucket-row td { background: var(--surface-2); font-weight: 800; color: var(--
       <span class="sec-sub">Group threats by human reactability</span>
     </div>
     <div class="grid-3">
-      <div class="card c-danger">
-        <div class="card-title">⛔ Default Block / Read (≤15f)</div>
+      <div class="card">
+        <div class="card-title">Default Block / Read (≤15f)</div>
         <ul><li><strong>Throw</strong> <span class="mono" style="color:var(--muted);">(LP+LK)</span> <span class="mono">(5f, oB Tech)</span></li><li><strong>Stand LK</strong> <span class="mono" style="color:var(--muted);">(5LK)</span> <span class="mono">(5f, oB -2)</span></li><li><strong>Crouch MK</strong> <span class="mono" style="color:var(--muted);">(2MK)</span> <span class="mono">(7f, oB -6)</span></li><li><strong>Stand HP</strong> <span class="mono" style="color:var(--muted);">(5HP)</span> <span class="mono">(10f, oB -2)</span></li><li><strong>Stand HK</strong> <span class="mono" style="color:var(--muted);">(5HK)</span> <span class="mono">(12f, oB -5)</span></li></ul>
       </div>
-      <div class="card c-warn">
-        <div class="card-title">⚠ Mental-Stack Sensitive (19–26f)</div>
+      <div class="card">
+        <div class="card-title">Mental-Stack Sensitive (19–26f)</div>
         <ul><li><strong>MK Dragonlash Kick</strong> <span class="mono" style="color:var(--muted);">(623MK)</span> <span class="mono">(23(25)f, oB -8(-7))</span></li><li><strong>HK Jinrai Kick</strong> <span class="mono" style="color:var(--muted);">(236HK)</span> <span class="mono">(25f, oB -2)</span></li><li><strong>Run &gt; Shoryuken</strong> <span class="mono" style="color:var(--muted);">(5KK &gt; 623P)</span> <span class="mono">(11+8f, oB -35)</span></li><li><strong>Run &gt; Tatsumaki Senpukyaku</strong> <span class="mono" style="color:var(--muted);">(5KK &gt; 214K)</span> <span class="mono">(11+13f, oB -9)</span></li><li><strong>Run &gt; Dragonlash</strong> <span class="mono" style="color:var(--muted);">(5KK &gt; 623K)</span> <span class="mono">(11+9f, oB -8(-6))</span></li></ul>
       </div>
-      <div class="card c-good">
-        <div class="card-title">⚡ Reliably Reactable (≥30f / Flash)</div>
+      <div class="card">
+        <div class="card-title">Reliably Reactable (≥30f / Flash)</div>
         <ul><li><strong>Shippu Jinrai-kyaku</strong> <span class="mono" style="color:var(--muted);">(236236K)</span> <span class="mono">(6f, oB -5)</span></li><li><strong>Forward Jump</strong> <span class="mono" style="color:var(--muted);">(9)</span> <span class="mono">(~45f, oB AA w/ 236HP / 236MP / j.MP)</span></li></ul>
       </div>
     </div>
@@ -605,8 +841,8 @@ tr.bucket-row td { background: var(--surface-2); font-weight: 800; color: var(--
       <h2>Signature Gimmicks &amp; Exact Rashid Answers</h2>
       <span class="sec-sub">100% interpolated from SF6FrameData.json</span>
     </div>
-    <div class="grid-2"><div class="card c-warn"><div class="card-title" style="text-transform:none;font-size:13.5px;">⚡ HK Dragonlash Kick (28(30)f · 623HK, oB 1(2))</div><p style="margin:0;font-size:13px;">Opponent is 1(2) on block — hold block or tap Perfect Parry on slow windup instead of mashing lights. Airborne on frames 19-37 (Forced Knockdown state)</p><div class="ranked-only"><strong>Ranked (&lt;1700 MR) Note:</strong> Ken uses HK Dragonlash Kick (623HK, 1(2) oB) to keep their turn. Respect the plus frames or Perfect Parry predictable timings.</div></div><div class="card c-warn"><div class="card-title" style="text-transform:none;font-size:13.5px;">⚡ OD Kasai Thrust Kick (HK) (236KK &gt; 6HK &gt; 6K · 15f, oB -20)</div><p style="margin:0;font-size:13px;">Punishable on block (-20): 5HK PC (13f) / 5HP PC (9f) → Full Combo.</p><div class="ranked-only"><strong>Ranked (&lt;1700 MR) Note:</strong> Don&#x27;t let Ken get away with blocked OD Kasai Thrust Kick (HK) (236KK &gt; 6HK &gt; 6K). Lab the exact spacing and punish consistently with 5HK PC (13f) / 5HP PC (9f) → Full Combo.</div></div><div class="card c-warn"><div class="card-title" style="text-transform:none;font-size:13.5px;">⚡ Crouch MK (2MK · 7f, 1.46 sq, oB -6)</div><p style="margin:0;font-size:13px;">Respect Crouch MK spacing; whiff-punish with Rashid 5MK/5HP/5HK or step back out of tip range.</p><div class="ranked-only"><strong>Ranked (&lt;1700 MR) Note:</strong> Crouch-block at mid-range against Ken&#x27;s Crouch MK (2MK) and avoid walking forward mindlessly into its tip.</div></div><div class="card c-warn"><div class="card-title" style="text-transform:none;font-size:13.5px;">⚡ Stand HK (5HK · 12f, 1.92 sq, oB -5)</div><p style="margin:0;font-size:13px;">Respect Stand HK spacing; whiff-punish with Rashid 5MK/5HP/5HK or step back out of tip range.</p><div class="ranked-only"><strong>Ranked (&lt;1700 MR) Note:</strong> Crouch-block at mid-range against Ken&#x27;s Stand HK (5HK) and avoid walking forward mindlessly into its tip.</div></div></div>
-    <div class="sec-head"><span class="sec-num">APEX OS</span><h2>Cognitive Compression &amp; Drive Gauge Governance</h2><span class="sec-sub">Mizen 2-Choice + Other · Nikotaro Drive Zones · Null_8ll Post-DRC EV</span></div><div class="grid-2"><div class="card c-good"><div class="card-title">⚡ 2-Choice vs. Other Oki Compression &amp; Tempo Exposure</div><p style="margin:0 0 6px;"><strong>Primary Binary:</strong> Throw vs. Shimmy &nbsp;·&nbsp; <strong>Other:</strong> Wakeup Jump / 4f Check</p><p style="margin:0;font-size:12.5px;color:var(--muted);">Probe R1 wakeup with meaty Throw or Shimmy (isolates Ken&#x27;s Delay Tech immediately; meaty strike hides it). Compress tempo with 2-beat Raw DR (vs. 3-beat 2MK DRC) to expose automatic teguse.</p></div><div class="card c-warn"><div class="card-title">⚠ Drive Governance Zones &amp; Post-DRC Non-Linear Mixup</div><ul style="margin:0;font-size:12.5px;"><li><strong>Green (5–6 bars):</strong> Safe window for 3-bar DRC &amp; OD reversal buffer. <strong>Yellow (3–4 bars):</strong> Skip raw 3-bar DRC; use 2-bar OD (2.0s cooldown) or 1-bar Raw DR.</li><li><strong>Parry Cliff (≤1.5 bars):</strong> Never fish read-PP (PC Throw = 1.5 bars → instant Burnout). <strong>Opp ~2 bars:</strong> Burnout Engineering zone (self-BO checkmate viable if opp 1,400–2,000 HP &amp; you hold ~4+ bars).</li><li><strong>Post-DRC EV &amp; Dec 2026 DI:</strong> Attacker 0–1 bar spikes Throw EV; Shimmy spikes again at opp 0–0.5 bars (panic parry → Burnout). Never fish PP vs. corner DI (-3F safe since Dec 17, 2026).</li></ul></div></div>
+    <div class="grid-2"><div class="card"><div class="card-title" style="text-transform:none;font-size:13px;">HK Dragonlash Kick (28(30)f · 623HK, oB 1(2))</div><p style="margin:0;font-size:13px;">Opponent is 1(2) on block — hold block or tap Perfect Parry on slow windup instead of mashing lights. Airborne on frames 19-37 (Forced Knockdown state)</p><div class="ranked-only"><strong>Ranked (&lt;1700 MR) Note:</strong> Ken uses HK Dragonlash Kick (623HK, 1(2) oB) to keep their turn. Respect the plus frames or Perfect Parry predictable timings.</div></div><div class="card"><div class="card-title" style="text-transform:none;font-size:13px;">OD Kasai Thrust Kick (HK) (236KK &gt; 6HK &gt; 6K · 15f, oB -20)</div><p style="margin:0;font-size:13px;">Punishable on block (-20): 5HK PC (13f) / 5HP PC (9f) → Full Combo.</p><div class="ranked-only"><strong>Ranked (&lt;1700 MR) Note:</strong> Don&#x27;t let Ken get away with blocked OD Kasai Thrust Kick (HK) (236KK &gt; 6HK &gt; 6K). Lab the exact spacing and punish consistently with 5HK PC (13f) / 5HP PC (9f) → Full Combo.</div></div><div class="card"><div class="card-title" style="text-transform:none;font-size:13px;">Crouch MK (2MK · 7f, 1.46 sq, oB -6)</div><p style="margin:0;font-size:13px;">Respect Crouch MK spacing; whiff-punish with Rashid 5MK/5HP/5HK or step back out of tip range.</p><div class="ranked-only"><strong>Ranked (&lt;1700 MR) Note:</strong> Crouch-block at mid-range against Ken&#x27;s Crouch MK (2MK) and avoid walking forward mindlessly into its tip.</div></div><div class="card"><div class="card-title" style="text-transform:none;font-size:13px;">Stand HK (5HK · 12f, 1.92 sq, oB -5)</div><p style="margin:0;font-size:13px;">Respect Stand HK spacing; whiff-punish with Rashid 5MK/5HP/5HK or step back out of tip range.</p><div class="ranked-only"><strong>Ranked (&lt;1700 MR) Note:</strong> Crouch-block at mid-range against Ken&#x27;s Stand HK (5HK) and avoid walking forward mindlessly into its tip.</div></div></div>
+    <div class="sec-head"><span class="sec-num">APEX OS</span><h2>Cognitive Compression &amp; Drive Gauge Governance</h2><span class="sec-sub">Mizen 2-Choice + Other · Nikotaro Drive Zones · Null_8ll Post-DRC EV</span></div><div class="grid-2"><div class="card"><div class="card-title">2-Choice vs. Other Oki Compression &amp; Tempo Exposure</div><p style="margin:0 0 6px;"><strong>Primary Binary:</strong> Throw vs. Shimmy &nbsp;·&nbsp; <strong>Other:</strong> Wakeup Jump / 4f Check</p><p style="margin:0;font-size:12.5px;color:var(--muted);">Probe R1 wakeup with meaty Throw or Shimmy (isolates Ken&#x27;s Delay Tech immediately; meaty strike hides it). Compress tempo with 2-beat Raw DR (vs. 3-beat 2MK DRC) to expose automatic teguse.</p></div><div class="card"><div class="card-title">Drive Governance Zones &amp; Post-DRC Non-Linear Mixup</div><ul style="margin:0;font-size:12.5px;"><li><strong>Green (5–6 bars):</strong> Safe window for 3-bar DRC &amp; OD reversal buffer. <strong>Yellow (3–4 bars):</strong> Skip raw 3-bar DRC; use 2-bar OD (2.0s cooldown) or 1-bar Raw DR.</li><li><strong>Parry Cliff (≤1.5 bars):</strong> Never fish read-PP (PC Throw = 1.5 bars → instant Burnout). <strong>Opp ~2 bars:</strong> Burnout Engineering zone (self-BO checkmate viable if opp 1,400–2,000 HP &amp; you hold ~4+ bars).</li><li><strong>Post-DRC EV &amp; Dec 2026 DI:</strong> Attacker 0–1 bar spikes Throw EV; Shimmy spikes again at opp 0–0.5 bars (panic parry → Burnout). Never fish PP vs. corner DI (-3F safe since Dec 17, 2026).</li></ul></div></div>
   </section>
 
   <!-- TIER 3: LAB & TELEMETRY -->
@@ -624,17 +860,17 @@ tr.bucket-row td { background: var(--surface-2); font-weight: 800; color: var(--
       <span class="sec-sub">Unified engine hitbox/hurtbox math (step_back_f = 0)</span>
     </div>
     <div class="grid-2">
-      <div class="card c-good">
-        <div class="card-title">⚡ Rashid Offense — Walk-Back Whiff-Punish Traps</div>
+      <div class="card">
+        <div class="card-title">Rashid Offense — Walk-Back Whiff-Punish Traps</div>
         <ul><li><strong class="mono">5HK</strong> (oB -5) → <span class="mono">walkb:4f</span> → Ken <strong>5MK</strong> whiffs by <span class="mono">0.13 sq</span> → Rashid <strong style="color:var(--accent-good);">5HK PC</strong> <span style="color:var(--accent-danger);">[watch 5HK]</span></li><li><strong class="mono">6HP</strong> (oB -3) → <span class="mono">walkb:4f</span> → Ken <strong>5MK</strong> whiffs by <span class="mono">0.12 sq</span> → Rashid <strong style="color:var(--accent-good);">2HP PC</strong> <span style="color:var(--accent-danger);">[watch 5HK]</span></li><li><strong class="mono">3HK</strong> (oB -3) → <span class="mono">walkb:4f</span> → Ken <strong>5MK</strong> whiffs by <span class="mono">0.12 sq</span> → Rashid <strong style="color:var(--accent-good);">2HP PC</strong> <span style="color:var(--accent-danger);">[watch 5HK]</span></li><li><strong class="mono">6HP</strong> (oB -3) → <span class="mono">walkb:4f</span> → Ken <strong>5MK</strong> whiffs by <span class="mono">0.11 sq</span> → Rashid <strong style="color:var(--accent-good);">5HK PC</strong> <span style="color:var(--accent-danger);">[watch 5HP, 5HK]</span></li><li><strong class="mono">3HK</strong> (oB -3) → <span class="mono">walkb:4f</span> → Ken <strong>5MK</strong> whiffs by <span class="mono">0.11 sq</span> → Rashid <strong style="color:var(--accent-good);">5HK PC</strong> <span style="color:var(--accent-danger);">[watch 5HP, 5HK]</span></li><li><strong class="mono">2HP</strong> (oB -4) → <span class="mono">walkb:4f</span> → Ken <strong>5MK</strong> whiffs by <span class="mono">0.12 sq</span> → Rashid <strong style="color:var(--accent-good);">2HP PC</strong> <span style="color:var(--accent-danger);">[watch 5HK]</span></li></ul>
       </div>
-      <div class="card c-warn">
-        <div class="card-title">⚠ Defense — Post-Block Reach vs. Ken</div>
+      <div class="card">
+        <div class="card-title">Defense — Post-Block Reach vs. Ken</div>
         <ul><li>After blocking Ken <strong class="mono">5MP</strong> (oB -2, d=1.55 sq): Reaches: <strong style="color:var(--accent-good);">2MP, 5MK, 2MK, 5HP, 5HK</strong> · Whiffs: <strong style="color:var(--accent-danger);">2LP, 5MP</strong></li><li>After blocking Ken <strong class="mono">2MP</strong> (oB 0, d=1.81 sq): Reaches: <strong style="color:var(--accent-good);">5MK, 5HP, 5HK</strong> · Whiffs: <strong style="color:var(--accent-danger);">2LP, 5MP, 2MP, 2MK</strong></li><li>After blocking Ken <strong class="mono">5MK</strong> (oB -5, d=2.27 sq): Reaches: <strong style="color:var(--accent-good);">5HK</strong> · Whiffs: <strong style="color:var(--accent-danger);">2LP, 5MP, 2MP, 5MK, 2MK, 5HP</strong></li><li>After blocking Ken <strong class="mono">2MK</strong> (oB -6, d=2.06 sq): Reaches: <strong style="color:var(--accent-good);">5HK</strong> · Whiffs: <strong style="color:var(--accent-danger);">2LP, 5MP, 2MP, 5MK, 2MK, 5HP</strong></li><li>After blocking Ken <strong class="mono">5HP</strong> (oB -2, d=2.19 sq): Reaches: <strong style="color:var(--accent-good);">5HK</strong> · Whiffs: <strong style="color:var(--accent-danger);">2LP, 5MP, 2MP, 5MK, 2MK, 5HP</strong></li><li>After blocking Ken <strong class="mono">2HP</strong> (oB -7, d=1.93 sq): Reaches: <strong style="color:var(--accent-good);">5MK, 5HK</strong> · Whiffs: <strong style="color:var(--accent-danger);">2LP, 5MP, 2MP, 2MK, 5HP</strong></li></ul>
       </div>
     </div>
 
-    <div class="sec-head"><span class="sec-num">NASH LP SOLVER</span><h2>Vitality-Calibrated Corner Okizeme &amp; Burnout Checkmate Equilibrium</h2><span class="sec-sub">10,000 HP (standard) · Invincible OD DP (-40f on block)</span></div><div class="grid-3"><div class="card c-good"><div class="card-title">⚡ Mid-Round Corner Oki <span class="badge badge-good">EV +487 HP-eq</span></div><div class="bar-row" title="Meaty Strike: 28.9% (Exact Mid-Round Nash attacker mix)"><div class="bar-label">Meaty Strike</div><div class="bar-track"><div class="bar-fill " style="width:28.9%"></div></div><div class="bar-val">28.9%</div></div><div class="bar-row" title="Throw: 27.9% (Exact Mid-Round Nash attacker mix)"><div class="bar-label">Throw</div><div class="bar-track"><div class="bar-fill " style="width:27.9%"></div></div><div class="bar-val">27.9%</div></div><div class="bar-row" title="Shimmy: 43.2% (Exact Mid-Round Nash attacker mix)"><div class="bar-label">Shimmy</div><div class="bar-track"><div class="bar-fill " style="width:43.2%"></div></div><div class="bar-val">43.2%</div></div><div class="sub-note">Optimal Ken Delay Tech: <strong>0.0%</strong> · Season 4 Throw-Tech (+0.5 Drive / 0 SA).</div></div><div class="card c-danger"><div class="card-title">⛔ Lethal Corner Oki <span class="badge badge-danger">EV +681 HP-eq</span></div><div class="bar-row" title="Meaty Strike: 30.4% (Exact Lethal Nash attacker mix)"><div class="bar-label">Meaty Strike</div><div class="bar-track"><div class="bar-fill danger" style="width:30.4%"></div></div><div class="bar-val">30.4%</div></div><div class="bar-row" title="Throw: 33.8% (Exact Lethal Nash attacker mix)"><div class="bar-label">Throw</div><div class="bar-track"><div class="bar-fill danger" style="width:33.8%"></div></div><div class="bar-val">33.8%</div></div><div class="bar-row" title="Shimmy: 35.8% (Exact Lethal Nash attacker mix)"><div class="bar-label">Shimmy</div><div class="bar-track"><div class="bar-fill danger" style="width:35.8%"></div></div><div class="bar-val">35.8%</div></div><div class="sub-note">At lethal shimmy risk, optimal Ken Delay Tech collapses to <strong>0.0%</strong> &amp; Block rises to <strong>61.6%</strong> — throw more!</div></div><div class="card c-warn"><div class="card-title">⚠ Burnout Checkmate (4×4) <span class="badge badge-warn">EV +833 HP-eq</span></div><div class="bar-row" title="Corner DI Stun: 21.8% (Burnout 4x4 Checkmate Nash mix)"><div class="bar-label">Corner DI Stun</div><div class="bar-track"><div class="bar-fill warn" style="width:21.8%"></div></div><div class="bar-val">21.8%</div></div><div class="bar-row" title="Chip Special / SA Blockstring: 10.9% (Burnout 4x4 Checkmate Nash mix)"><div class="bar-label">Chip Special / SA Blockstring</div><div class="bar-track"><div class="bar-fill warn" style="width:10.9%"></div></div><div class="bar-val">10.9%</div></div><div class="bar-row" title="Frame-Trap / Throw: 0.0% (Burnout 4x4 Checkmate Nash mix)"><div class="bar-label">Frame-Trap / Throw</div><div class="bar-track"><div class="bar-fill warn" style="width:0.0%"></div></div><div class="bar-val">0.0%</div></div><div class="bar-row" title="Bait Super / Hold Space: 67.3% (Burnout 4x4 Checkmate Nash mix)"><div class="bar-label">Bait Super / Hold Space</div><div class="bar-track"><div class="bar-fill warn" style="width:67.3%"></div></div><div class="bar-val">67.3%</div></div><div class="sub-note">Assumes Ken at 2,500 HP with invincible Super.</div></div></div>
+    <div class="sec-head"><span class="sec-num">NASH LP SOLVER</span><h2>Vitality-Calibrated Corner Okizeme &amp; Burnout Checkmate Equilibrium</h2><span class="sec-sub">10,000 HP (standard) · Invincible OD DP (-40f on block)</span></div><div class="grid-3"><div class="card"><div class="card-title">Mid-Round Corner Oki <span class="badge badge-good">EV +487 HP-eq</span></div><div class="bar-row" title="Meaty Strike: 28.9% (Exact Mid-Round Nash attacker mix)"><div class="bar-label">Meaty Strike</div><div class="bar-track"><div class="bar-fill " style="width:28.9%"></div></div><div class="bar-val">28.9%</div></div><div class="bar-row" title="Throw: 27.9% (Exact Mid-Round Nash attacker mix)"><div class="bar-label">Throw</div><div class="bar-track"><div class="bar-fill " style="width:27.9%"></div></div><div class="bar-val">27.9%</div></div><div class="bar-row" title="Shimmy: 43.2% (Exact Mid-Round Nash attacker mix)"><div class="bar-label">Shimmy</div><div class="bar-track"><div class="bar-fill " style="width:43.2%"></div></div><div class="bar-val">43.2%</div></div><div class="sub-note">Optimal Ken Delay Tech: <strong>0.0%</strong> · Season 4 Throw-Tech (+0.5 Drive / 0 SA).</div></div><div class="card"><div class="card-title">Lethal Corner Oki <span class="badge badge-danger">EV +681 HP-eq</span></div><div class="bar-row" title="Meaty Strike: 30.4% (Exact Lethal Nash attacker mix)"><div class="bar-label">Meaty Strike</div><div class="bar-track"><div class="bar-fill danger" style="width:30.4%"></div></div><div class="bar-val">30.4%</div></div><div class="bar-row" title="Throw: 33.8% (Exact Lethal Nash attacker mix)"><div class="bar-label">Throw</div><div class="bar-track"><div class="bar-fill danger" style="width:33.8%"></div></div><div class="bar-val">33.8%</div></div><div class="bar-row" title="Shimmy: 35.8% (Exact Lethal Nash attacker mix)"><div class="bar-label">Shimmy</div><div class="bar-track"><div class="bar-fill danger" style="width:35.8%"></div></div><div class="bar-val">35.8%</div></div><div class="sub-note">At lethal shimmy risk, optimal Ken Delay Tech collapses to <strong>0.0%</strong> &amp; Block rises to <strong>61.6%</strong> — throw more!</div></div><div class="card"><div class="card-title">Burnout Checkmate (4×4) <span class="badge badge-warn">EV +833 HP-eq</span></div><div class="bar-row" title="Corner DI Stun: 21.8% (Burnout 4x4 Checkmate Nash mix)"><div class="bar-label">Corner DI Stun</div><div class="bar-track"><div class="bar-fill warn" style="width:21.8%"></div></div><div class="bar-val">21.8%</div></div><div class="bar-row" title="Chip Special / SA Blockstring: 10.9% (Burnout 4x4 Checkmate Nash mix)"><div class="bar-label">Chip Special / SA Blockstring</div><div class="bar-track"><div class="bar-fill warn" style="width:10.9%"></div></div><div class="bar-val">10.9%</div></div><div class="bar-row" title="Frame-Trap / Throw: 0.0% (Burnout 4x4 Checkmate Nash mix)"><div class="bar-label">Frame-Trap / Throw</div><div class="bar-track"><div class="bar-fill warn" style="width:0.0%"></div></div><div class="bar-val">0.0%</div></div><div class="bar-row" title="Bait Super / Hold Space: 67.3% (Burnout 4x4 Checkmate Nash mix)"><div class="bar-label">Bait Super / Hold Space</div><div class="bar-track"><div class="bar-fill warn" style="width:67.3%"></div></div><div class="bar-val">67.3%</div></div><div class="sub-note">Assumes Ken at 2,500 HP with invincible Super.</div></div></div>
 
     <div class="sec-head">
       <span class="sec-num">ANTI-AIR &amp; KIT</span>
@@ -642,23 +878,23 @@ tr.bucket-row td { background: var(--surface-2); font-weight: 800; color: var(--
       <span class="sec-sub">Opp Forward Jumps: 0.81/rnd · Rashid AA Hits: 0.38/rnd</span>
     </div>
     <div class="grid-3">
-      <div class="card c-good">
-        <div class="card-title">⚡ Anti-Air &amp; Cross-Up Map</div>
+      <div class="card">
+        <div class="card-title">Anti-Air &amp; Cross-Up Map</div>
         <p><strong>Cross-Up Threats:</strong> <span class="warn-txt">j.LK, j.MK</span> — use <strong>j.MP</strong> or <strong>crosscut 236HP</strong>.</p>
         <p><strong>Front Jump-Ins (236HP / 236MP Mixer):</strong> j.HP, j.HK, j.MP, j.LP</p>
-        <div style="margin-top:6px;font-size:11.5px;color:var(--muted);font-weight:700;">EMPIRICAL RASHID AA HITS:</div>
-        <div class="chip-list"><span class="chip">⚡ <strong>H Mixer</strong> (20)</span><span class="chip">⚡ <strong>OD Mixer</strong> (17)</span><span class="chip">⚡ <strong>Whirlwind Shot</strong> (10)</span><span class="chip">⚡ <strong>j.MK</strong> (7)</span><span class="chip">⚡ <strong>AA Strike</strong> (6)</span></div>
+        <div style="margin-top:6px;font-size:11px;color:var(--muted);font-weight:700;font-family:var(--font-mono);">EMPIRICAL RASHID AA HITS:</div>
+        <div class="chip-list"><span class="chip"><strong>H Mixer</strong> (20)</span><span class="chip"><strong>OD Mixer</strong> (17)</span><span class="chip"><strong>Whirlwind Shot</strong> (10)</span><span class="chip"><strong>j.MK</strong> (7)</span><span class="chip"><strong>AA Strike</strong> (6)</span></div>
       </div>
-      <div class="card c-warn">
-        <div class="card-title">⚠ DI-able Pokes &amp; Duckable Highs</div>
+      <div class="card">
+        <div class="card-title">DI-able Pokes &amp; Duckable Highs</div>
         <p><strong>Non-Cancelable (DI-Vulnerable):</strong></p>
         <div class="chip-list"><span class="chip" title="Stand HK (12f, oB -5)">5HK (12f)</span></div>
         
         <p style="margin-top:8px;"><strong>Duckable Highs (Crouch &amp; PC):</strong></p>
-        <div class="chip-list"><span class="chip">⚡ <strong>Stand MK (8f, oB -5)</strong></span><span class="chip">⚡ <strong>Triple Flash Kicks 2 (13f, oB -11(-32))</strong></span><span class="chip">⚡ <strong>HP Shoryuken (7f, oB -36(-38))</strong></span><span class="chip">⚡ <strong>HK Tatsumaki Senpukyaku (16f, oB -12(-42))</strong></span><span class="chip">⚡ <strong>Senka Snap Kick (10f, oB -3)</strong></span></div>
+        <div class="chip-list"><span class="chip"><strong>Stand MK (8f, oB -5)</strong></span><span class="chip"><strong>Triple Flash Kicks 2 (13f, oB -11(-32))</strong></span><span class="chip"><strong>HP Shoryuken (7f, oB -36(-38))</strong></span><span class="chip"><strong>HK Tatsumaki Senpukyaku (16f, oB -12(-42))</strong></span><span class="chip"><strong>Senka Snap Kick (10f, oB -3)</strong></span></div>
       </div>
-      <div class="card c-danger">
-        <div class="card-title">⛔ Command Throws &amp; Special Kit</div>
+      <div class="card">
+        <div class="card-title">Command Throws &amp; Special Kit</div>
         <ul><li><span class="badge badge-neutral">THROWS</span> Standard 5f techable forward/back throws only (no unblockable command grab).</li><li><span class="badge badge-good">PROJECTILES</span> <strong>LP Hadoken</strong> <span class="mono" style="color:var(--muted);">(236LP)</span> (16f, oB -7), <strong>MP Hadoken</strong> <span class="mono" style="color:var(--muted);">(236MP)</span> (14f, oB -9), <strong>HP Hadoken</strong> <span class="mono" style="color:var(--muted);">(236HP)</span> (12f, oB -11), <strong>OD Hadoken</strong> <span class="mono" style="color:var(--muted);">(236PP)</span> (12f, oB -2)</li></ul>
       </div>
     </div>
@@ -683,19 +919,19 @@ tr.bucket-row td { background: var(--surface-2); font-weight: 800; color: var(--
         <div class="bar-row" title="Drive Rush: 9.1% (n=397 neutral uses)"><div class="bar-label">Drive Rush</div><div class="bar-track"><div class="bar-fill danger" style="width:9.1%"></div></div><div class="bar-val">9.1%</div></div><div class="bar-row" title="5HP: 8.0% (n=347 neutral uses)"><div class="bar-label">5HP</div><div class="bar-track"><div class="bar-fill danger" style="width:8.0%"></div></div><div class="bar-val">8.0%</div></div><div class="bar-row" title="5LP: 7.6% (n=333 neutral uses)"><div class="bar-label">5LP</div><div class="bar-track"><div class="bar-fill danger" style="width:7.6%"></div></div><div class="bar-val">7.6%</div></div><div class="bar-row" title="2MK: 7.0% (n=304 neutral uses)"><div class="bar-label">2MK</div><div class="bar-track"><div class="bar-fill danger" style="width:7.0%"></div></div><div class="bar-val">7.0%</div></div><div class="bar-row" title="5LK: 6.5% (n=283 neutral uses)"><div class="bar-label">5LK</div><div class="bar-track"><div class="bar-fill danger" style="width:6.5%"></div></div><div class="bar-val">6.5%</div></div><div class="bar-row" title="2MP: 6.1% (n=265 neutral uses)"><div class="bar-label">2MP</div><div class="bar-track"><div class="bar-fill danger" style="width:6.1%"></div></div><div class="bar-val">6.1%</div></div>
       </div>
     </div>
-    <div class="card c-good" style="margin-top:12px;">
-      <div class="card-title">⚡ Rashid Neutral Core (Share · 4s Composite Impact Score: HP + Drive + Corner Push)</div>
+    <div class="card" style="margin-top:10px;">
+      <div class="card-title">Rashid Neutral Core (Share · 4s Composite Impact Score: HP + Drive + Corner Push)</div>
       <div class="chip-list"><span class="chip" title="4s Net HP: +237 | Drive: +0.10 bars | Corner Push: +0.32 sq | Context: 38% pressure/frame trap, 27% close neutral, 20% post-DR"><strong>5LP</strong> 9.3% · Score +278 <span style="color:var(--muted);">(38% pressure/frame trap, 27% close neutral, 20% post-DR)</span></span><span class="chip" title="4s Net HP: +362 | Drive: -0.87 bars | Corner Push: +1.21 sq | Context: 57% DRC/pressure, 30% raw neutral, 13% oki approach"><strong>Drive Rush</strong> 7.0% · Score +248 <span style="color:var(--muted);">(57% DRC/pressure, 30% raw neutral, 13% oki approach)</span></span><span class="chip" title="4s Net HP: +155 | Drive: +0.04 bars | Corner Push: -0.44 sq | Context: 45% far zoning, 29% midrange zoning, 17% oki meaty"><strong>Whirlwind Shot</strong> 5.6% · Score +135 <span style="color:var(--muted);">(45% far zoning, 29% midrange zoning, 17% oki meaty)</span></span><span class="chip" title="4s Net HP: +405 | Drive: -0.48 bars | Corner Push: +0.84 sq | Context: 42% pressure/frame trap, 42% midrange poke, 13% close neutral"><strong>2MK</strong> 5.6% · Score +355 <span style="color:var(--muted);">(42% pressure/frame trap, 42% midrange poke, 13% close neutral)</span></span><span class="chip" title="4s Net HP: +529 | Drive: +0.27 bars | Corner Push: +0.49 sq | Context: 54% pressure/frame trap, 22% close neutral"><strong>5MP</strong> 4.8% · Score +620 <span style="color:var(--muted);">(54% pressure/frame trap, 22% close neutral)</span></span></div>
     </div>
-    <div class="card c-good" style="margin-top:12px;">
-      <div class="card-title">⚡ Round-Start Tendencies &amp; Ysaar (SA2) Conversion</div>
+    <div class="card" style="margin-top:10px;">
+      <div class="card-title">Round-Start Tendencies &amp; Ysaar (SA2) Conversion</div>
       <p><strong>Rashid Opens:</strong> <strong>Raw Drive Rush</strong> (18.5%) · <strong>Whirlwindshot Od</strong> (9.2%) · <strong>Backdash</strong> (9.2%)</p>
       <p><strong>Ken Opens:</strong> <strong>Hado L</strong> (19.4%) · <strong>2MK</strong> (12.9%) · <strong>Drive Parry</strong> (10.0%)</p>
-      <p style="margin:0;font-size:12.5px;color:var(--muted);"><strong>Ysaar (SA2):</strong> Cast <strong>0.11/replay</strong> (6/11 casts) · <strong>54.5%</strong> open-up rate (95% Wilson CI 28.0–78.7%) <span class="badge badge-warn">Low-n (n&lt;30)</span></p>
+      <p style="margin:0;font-size:12px;color:var(--muted);"><strong>Ysaar (SA2):</strong> Cast <strong>0.11/replay</strong> (6/11 casts) · <strong>54.5%</strong> open-up rate (95% Wilson CI 28.0–78.7%) <span class="badge badge-warn">Low-n (n&lt;30)</span></p>
     </div>
 
-    <div class="sec-head"><span class="sec-num">FUZZY &amp; OS</span><h2>Minus-Frame Fuzzy Defense &amp; High-MMR Option Selects (Shikomi)</h2><span class="sec-sub">Norakuman -F Matrix Outside Throw Range · Invisible Input Layering</span></div><div class="grid-2"><div class="card c-warn"><div class="card-title">⚠ Minus-Frame Fuzzy Defense (Outside Throw Range)</div><ul style="margin:0;font-size:12.5px;"><li><strong>Low-Risk Habit-Gathering Defaults:</strong> Crouch Guard (beats all immediate pokes), <strong>Fuzzy Light</strong> (blocks immediate pokes + interrupts walk-up throw; loses to delayed strike), <strong>Fuzzy Back Jump</strong> (escapes walk-up throw).</li><li><strong>Targeted Pivots:</strong> <strong>Back-Walk Guard</strong> whiffs walk-up throws &amp; creates space (safety spikes whenever Ken holds ≤3 Drive bars); <strong>Timed PP</strong> vs. auto counter-pokes ONLY above the 1.5-bar Parry Cliff.</li></ul></div><div class="card c-good"><div class="card-title">⚡ Invisible High-MMR Option Selects (Shikomi)</div><ul style="margin:0;font-size:12.5px;"><li><strong>Just Parry + DR OS:</strong> Hold MP+MK → 6,6+LP vs. Ken&#x27;s projectiles/heavy pokes (absorbs fast fireball into Just Parry; fires Raw DR on feint/whiff).</li><li><strong>Backstep OS (Bakusute Shikomi):</strong> Post-block 4,4 + check normal (intercepts Raw DR; safely backsteps otherwise).</li><li><strong>Anti-DRC Reversal OS &amp; Freeze Double-Tap:</strong> Buffer OD Mixer/SA during Ken's DRC freeze (blocks true 4f strings, punishes gaps); double-tap 2MP check normals to prevent Raw DR freeze input-eating.</li></ul></div></div>
-    <div class="sec-head"><span class="sec-num">TRAINING DRILL</span><h2>3-Slot Native SF6 Training Mode Drill vs. Ken</h2><span class="sec-sub">Cowan ≤ 4 Chunks · Adaptive 7/10 Challenge Point Gate (Zero Reset-to-Zero)</span></div><div class="card c-good"><div class="card-title"><span>⚡ Native 3-Slot Corner Wakeup Drill (Weighted to 100%)</span><button type="button" class="export-btn" id="sf6-tools-download" data-filename="sf6_tools_rashid_vs_ken_slots.json">⬇ Download SF6_Tools Slot JSON</button></div><div class="grid-3"><div class="slot-card"><div class="slot-head"><span>Slot 1: Block</span><span class="badge badge-good">83%</span></div><div style="font-size:12px;color:var(--muted);">Block</div></div><div class="slot-card"><div class="slot-head"><span>Slot 2: OD/Super</span><span class="badge badge-good">9%</span></div><div style="font-size:12px;color:var(--muted);">OD/Super (623PP (OD Shoryuken))</div></div><div class="slot-card"><div class="slot-head"><span>Slot 3: Delay Tech</span><span class="badge badge-good">8%</span></div><div style="font-size:12px;color:var(--muted);">Delay Tech</div></div></div><div class="cue-box"><strong>👁 Midpoint Gaze Anchor &amp; External Focus (sako / Tokido):</strong> Watch Ken&#x27;s corner wakeup startup silhouette on P1 &amp; P2 sides — execute safejump/shimmy cleanly without autopiloting. Rest fovea on the midpoint / Ken's max poke boundary (never stare at Rashid); let periphery catch jump arcs &amp; green DR flash; check HUD meters strictly on downtime saccades.</div><div style="margin-top:9px;font-size:12.5px;"><strong>Native 10-Slot Wake-Up Reversal Menu (No Mod Required):</strong></div><div class="chip-list"><span class="chip" title="Set Guard: Guard After First Hit + Do Nothing"><strong>Slots 1–7</strong>: Block (70%)</span><span class="chip" title="Assign directly in Wake-Up Reversal"><strong>Slot 8</strong>: OD/Super (623PP (OD Shoryuken)) (10%)</span><span class="chip" title="Record in Dummy Recording Slot first, then assign to Wake-Up Reversal"><strong>Slot 9</strong>: Delay Tech (10%)</span><span class="chip" title="Assign directly in Wake-Up Reversal"><strong>Slot 10</strong>: Parry (10%)</span></div><ul style="font-size:12.5px;margin-top:8px;"><li><strong>Stage 1 · Core Contrast (Top 2 Wakeup Habits):</strong> Enable ONLY Block + OD/Super first so your primary exploit read (e.g. shimmy vs. meaty) stabilizes cleanly. <span class="mono" style="color:var(--accent-good);">[Gate: 7 out of 10 clean conversions (~70%) on both corners.]</span></li><li><strong>Stage 2 · 3-Slot Native Mix (Top 3 Habits):</strong> Add the 3rd branch (Block + OD/Super + Delay Tech) and alternate Left/Right corners. <span class="mono" style="color:var(--accent-good);">[Gate: 7 out of 10 clean conversions (~70%–80%) on both corners.]</span></li><li><strong>Stage 3 · Replay Takeover &amp; Optional PC Mod Export (All Slots):</strong> Run 5 min in SF6 Replay Takeover on the Module 6 Smart Replay Reel, or export all 5 weighted slots (73% Block, 8% OD/Super, 7% Delay Tech, 6% Parry, 6% Jump/Backdash) to SF6_Tools / Mechanical Training. <span class="mono" style="color:var(--accent-good);">[Gate: 75%+ clean reads across 20 knockdowns (no reset-to-zero forfeit).]</span></li></ul><p class="sub-note" style="margin-top:6px;"><strong>Apex Lab Gate &amp; Kamone-shiki Setup:</strong> Do not close Training Mode until ≥80% (8/10) clean anti-airs; speak "Counter DI" or "Rush Overhead" aloud on every cue (including misses). Set Battle BGM 0, Max SA/Drive/Hit/Footstep SE, hide opp name/rank, lock Training Room floor grid.</p><script type="application/json" id="sf6-tools-slot-json">{
+    <div class="sec-head"><span class="sec-num">FUZZY &amp; OS</span><h2>Minus-Frame Fuzzy Defense &amp; High-MMR Option Selects (Shikomi)</h2><span class="sec-sub">Norakuman -F Matrix Outside Throw Range · Invisible Input Layering</span></div><div class="grid-2"><div class="card"><div class="card-title">Minus-Frame Fuzzy Defense (Outside Throw Range)</div><ul style="margin:0;font-size:12.5px;"><li><strong>Low-Risk Habit-Gathering Defaults:</strong> Crouch Guard (beats all immediate pokes), <strong>Fuzzy Light</strong> (blocks immediate pokes + interrupts walk-up throw; loses to delayed strike), <strong>Fuzzy Back Jump</strong> (escapes walk-up throw).</li><li><strong>Targeted Pivots:</strong> <strong>Back-Walk Guard</strong> whiffs walk-up throws &amp; creates space (safety spikes whenever Ken holds ≤3 Drive bars); <strong>Timed PP</strong> vs. auto counter-pokes ONLY above the 1.5-bar Parry Cliff.</li></ul></div><div class="card"><div class="card-title">Invisible High-MMR Option Selects (Shikomi)</div><ul style="margin:0;font-size:12.5px;"><li><strong>Just Parry + DR OS:</strong> Hold MP+MK → 6,6+LP vs. Ken&#x27;s projectiles/heavy pokes (absorbs fast fireball into Just Parry; fires Raw DR on feint/whiff).</li><li><strong>Backstep OS (Bakusute Shikomi):</strong> Post-block 4,4 + check normal (intercepts Raw DR; safely backsteps otherwise).</li><li><strong>Anti-DRC Reversal OS &amp; Freeze Double-Tap:</strong> Buffer OD Mixer/SA during Ken's DRC freeze (blocks true 4f strings, punishes gaps); double-tap 2MP check normals to prevent Raw DR freeze input-eating.</li></ul></div></div>
+    <div class="sec-head"><span class="sec-num">TRAINING DRILL</span><h2>3-Slot Native SF6 Training Mode Drill vs. Ken</h2><span class="sec-sub">Cowan ≤ 4 Chunks · Adaptive 7/10 Challenge Point Gate (Zero Reset-to-Zero)</span></div><div class="card"><div class="card-title"><span>Native 3-Slot Corner Wakeup Drill (Weighted to 100%)</span><button type="button" class="export-btn" id="sf6-tools-download" data-filename="sf6_tools_rashid_vs_ken_slots.json">Export SF6_Tools JSON</button></div><div class="grid-3"><div class="slot-card"><div class="slot-head"><span>Slot 1: Block</span><span class="badge badge-good">83%</span></div><div style="font-size:12px;color:var(--muted);">Block</div></div><div class="slot-card"><div class="slot-head"><span>Slot 2: OD/Super</span><span class="badge badge-good">9%</span></div><div style="font-size:12px;color:var(--muted);">OD/Super (623PP (OD Shoryuken))</div></div><div class="slot-card"><div class="slot-head"><span>Slot 3: Delay Tech</span><span class="badge badge-good">8%</span></div><div style="font-size:12px;color:var(--muted);">Delay Tech</div></div></div><div class="cue-box"><strong>Midpoint Gaze Anchor &amp; External Focus (sako / Tokido):</strong> Watch Ken&#x27;s corner wakeup startup silhouette on P1 &amp; P2 sides — execute safejump/shimmy cleanly without autopiloting. Rest fovea on the midpoint / Ken's max poke boundary (never stare at Rashid); let periphery catch jump arcs &amp; green DR flash; check HUD meters strictly on downtime saccades.</div><div style="margin-top:9px;font-size:12.5px;"><strong>Native 10-Slot Wake-Up Reversal Menu (No Mod Required):</strong></div><div class="chip-list"><span class="chip" title="Set Guard: Guard After First Hit + Do Nothing"><strong>Slots 1–7</strong>: Block (70%)</span><span class="chip" title="Assign directly in Wake-Up Reversal"><strong>Slot 8</strong>: OD/Super (623PP (OD Shoryuken)) (10%)</span><span class="chip" title="Record in Dummy Recording Slot first, then assign to Wake-Up Reversal"><strong>Slot 9</strong>: Delay Tech (10%)</span><span class="chip" title="Assign directly in Wake-Up Reversal"><strong>Slot 10</strong>: Parry (10%)</span></div><ul style="font-size:12.5px;margin-top:8px;"><li><strong>Stage 1 · Core Contrast (Top 2 Wakeup Habits):</strong> Enable ONLY Block + OD/Super first so your primary exploit read (e.g. shimmy vs. meaty) stabilizes cleanly. <span class="mono" style="color:var(--accent-good);">[Gate: 7 out of 10 clean conversions (~70%) on both corners.]</span></li><li><strong>Stage 2 · 3-Slot Native Mix (Top 3 Habits):</strong> Add the 3rd branch (Block + OD/Super + Delay Tech) and alternate Left/Right corners. <span class="mono" style="color:var(--accent-good);">[Gate: 7 out of 10 clean conversions (~70%–80%) on both corners.]</span></li><li><strong>Stage 3 · Replay Takeover &amp; Optional PC Mod Export (All Slots):</strong> Run 5 min in SF6 Replay Takeover on the Module 6 Smart Replay Reel, or export all 5 weighted slots (73% Block, 8% OD/Super, 7% Delay Tech, 6% Parry, 6% Jump/Backdash) to SF6_Tools / Mechanical Training. <span class="mono" style="color:var(--accent-good);">[Gate: 75%+ clean reads across 20 knockdowns (no reset-to-zero forfeit).]</span></li></ul><p class="sub-note" style="margin-top:6px;"><strong>Apex Lab Gate &amp; Kamone-shiki Setup:</strong> Do not close Training Mode until ≥80% (8/10) clean anti-airs; speak "Counter DI" or "Rush Overhead" aloud on every cue (including misses). Set Battle BGM 0, Max SA/Drive/Hit/Footstep SE, hide opp name/rank, lock Training Room floor grid.</p><script type="application/json" id="sf6-tools-slot-json">{
   "format": "SF6_Tools/RecordingSlotManager/v1.0",
   "compatible_scripts": [
     "SF6_RecordingSlotManager.lua",
@@ -707,7 +943,7 @@ tr.bucket-row td { background: var(--surface-2); font-weight: 800; color: var(--
     "online_blocked": true,
     "require_runtime_safety_lua": true
   },
-  "generated_at": "2026-12-21 18:19:56",
+  "generated_at": "2026-12-21 20:06:47",
   "opponent_profile": {
     "player": "HighMR_Ken",
     "character": "Ken",
@@ -931,7 +1167,7 @@ tr.bucket-row td { background: var(--surface-2); font-weight: 800; color: var(--
   "drill_protocol": "Load into Training Mode via SF6_RecordingSlotManager.lua (73% Block, 8% OD/Super, 7% Delay Tech, 6% Parry, 6% Jump/Backdash) OR build natively in SF6 Reversal Settings -> Wake-Up Reversal using the 10 duplicate slots above (Guard: Guard After First Hit). Progress through Stage 1 (Top 2) -> Stage 2 (Top 3) -> Stage 3 (Full 25-knockdown set) per Guadagnoli & Lee (2004)."
 }</script></div>
     <div class="card c-warn" style="margin-top:12px;"><div class="card-title">Verified Engine-Geometry Matchup Notes</div><ul><li>Rashid vs. Ken Midrange Defense (Engine-Verified): Ken 2MK (-6, d_post=2.06u): reaches: 5HK (+0.30u); whiffs: 5MK (-0.08u), 2MK (-0.26u -&gt; Ken 2MK/5MK PC) | Ken 5MK (-5, d_post=2.27u): reaches: 5HK (+0.10u); whiffs: 5MK (-0.29u -&gt; Ken 5HK PC), 2MK (-0.46u -&gt; Ken 5MK/5HK PC). (Ken 2MP (+0, d_post=1.81u): reaches: 5MK (+0.17u), 5HP (+0.04u); whiffs: 2MK (-0.00u))</li><li>Rashid Offense vs. Ken (Engine-Verified): 5HK (-5) +walkb:4f -&gt; Ken 5MK whiffs 0.13u -&gt; Rashid 5HK PC [watch 5HK] | 6HP (-3) +walkb:4f -&gt; Ken 5MK whiffs 0.12u -&gt; Rashid 2HP PC [watch 5HK]. Use Rashid 5MK (+0.83u disjoint) &amp; 2MP (+1, 0.69u hurtbox) over 5MP (0.94u).</li><li>Rashid Oki vs. Ken (Engine-Verified): 214KK (+43f) -&gt; j.HK (3f margin vs 6f OD Shoryuken) | 236HP (+40f) -&gt; j.HK (0f margin vs 6f OD Shoryuken). Late-active meaties: L Eagle Spike (+25f) -&gt; dash -&gt; 2LP (+7 oH, unlocks 5MP) or M Mixer (+30f) -&gt; 5LK -&gt; 2HP (+7 oH, unlocks 5MP).</li><li>Rashid vs. Ken Ideal Spacing: Play at max 5MK range (just outside Ken 2MK) — your 5MK (+0.83u disjoint) reaches while Ken 2MK whiffs. Avoid hovering right at Ken&#x27;s max 5MK tip.</li></ul></div>
-    <details class="card c-danger" style="margin-top:11px;cursor:pointer;"><summary style="font-size:12.5px;font-weight:700;color:var(--accent-danger);">⚠ Outdated / Debunked Discord Claims Caught (1) — click to inspect</summary><ul style="margin:8px 0 0 18px;padding:0;font-size:12px;"><li><strong style="color:var(--accent-danger);">⛔ Myth/Outdated:</strong> OD DP after blocking LK or MK Jinrai is always 100% guaranteed. <span style="color:var(--muted);">— <em>While OD Mixer (6f, invuln 1-8f) beats no-followup (-11/-7) and all normal Jinrai follow-ups, Ken can cancel LK/MK Jinrai on block into invincible SA3 Shinryu Reppa (7+2=9f, invuln 1-18f) to beat OD Mixer.</em></span></li></ul></details>
+    <details class="card callout-danger" style="margin-top:10px;cursor:pointer;"><summary style="font-size:12px;font-weight:700;color:var(--accent-danger);font-family:var(--font-mono);">Outdated / Debunked Discord Claims Caught (1) — click to inspect</summary><ul style="margin:8px 0 0 18px;padding:0;font-size:12px;"><li><strong style="color:var(--accent-danger);">⛔ Myth/Outdated:</strong> OD DP after blocking LK or MK Jinrai is always 100% guaranteed. <span style="color:var(--muted);">— <em>While OD Mixer (6f, invuln 1-8f) beats no-followup (-11/-7) and all normal Jinrai follow-ups, Ken can cancel LK/MK Jinrai on block into invincible SA3 Shinryu Reppa (7+2=9f, invuln 1-18f) to beat OD Mixer.</em></span></li></ul></details>
   </section>
 
   <div class="footer">
@@ -1014,6 +1250,12 @@ tr.bucket-row td { background: var(--surface-2); font-weight: 800; color: var(--
       setTimeout(() => { dlBtn.textContent = prev; }, 1800);
     });
   }
+  function syncTopbarHeight() {
+    const tb = document.querySelector('.topbar');
+    if (tb) root.style.setProperty('--topbar-h', tb.offsetHeight + 'px');
+  }
+  syncTopbarHeight();
+  window.addEventListener('resize', syncTopbarHeight);
   updateControls();
 })();
 </script>

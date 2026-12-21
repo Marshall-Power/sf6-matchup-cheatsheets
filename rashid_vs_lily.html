@@ -6,193 +6,324 @@
 <title>Rashid vs. Lily — SF6 3-Tier Matchup Cheatsheet</title>
 <style>
 :root {
-  --bg: #0b0f17;
-  --surface: #121824;
-  --surface-2: #192233;
-  --border: #243045;
-  --border-hi: #334155;
-  --text: #e5ecf6;
-  --text-strong: #f8fafc;
-  --muted: #94a3b8;
-  /* Max 3 colorblind-safe semantic accents */
-  --accent-good: #38bdf8;       /* Cyan/Blue: Punish / Rashid Advantage (⚡) */
-  --accent-good-bg: rgba(56, 189, 248, 0.13);
-  --accent-danger: #f97316;     /* Warm Coral/Orange: Danger / Opp Plus (⛔) */
-  --accent-danger-bg: rgba(249, 115, 22, 0.15);
-  --warn: #eab308;              /* Amber: Warning / Spaced-Safe (⚠) */
-  --warn-bg: rgba(234, 179, 8, 0.14);
+  /* Japanese CRT / Arcade Service-Manual Charcoal (low-glare, zero neon) */
+  --bg: #131416;
+  --surface: #1a1c1f;
+  --surface-2: #222529;
+  --surface-hover: #272b30;
+  --border: #2c3036;
+  --border-hi: #434952;
+  --text: #d8dce2;
+  --text-strong: #f2f4f7;
+  --muted: #8b929c;
+  /* Max 3 colorblind-safe semantic accents (muted printed-manual ink) */
+  --accent-good: #5ca4cf;       /* Blueprint Steel Blue: Punish / Rashid Advantage */
+  --accent-good-bg: rgba(92, 164, 207, 0.11);
+  --accent-danger: #e06b42;     /* Service-Manual Vermilion: Danger / Opp Plus */
+  --accent-danger-bg: rgba(224, 107, 66, 0.12);
+  --warn: #c79a3b;              /* Archival Ochre: Warning / Spaced-Safe */
+  --warn-bg: rgba(199, 154, 59, 0.12);
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  --font-mono: 'Cascadia Mono', 'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+  --topbar-h: 42px;
 }
 [data-theme="light"] {
-  --bg: #f4f6f9;
-  --surface: #ffffff;
-  --surface-2: #eef2f7;
-  --border: #d5dde8;
-  --border-hi: #b6c3d4;
-  --text: #1e293b;
-  --text-strong: #0f172a;
-  --muted: #475569;
-  --accent-good: #0284c7;
-  --accent-good-bg: rgba(2, 132, 199, 0.10);
-  --accent-danger: #c2410c;
-  --accent-danger-bg: rgba(194, 65, 12, 0.10);
-  --warn: #a16207;
-  --warn-bg: rgba(161, 98, 7, 0.12);
+  /* Warm Archival Newsprint / Laminated Arcade Binder */
+  --bg: #f2ede3;
+  --surface: #faf7f0;
+  --surface-2: #ece5d8;
+  --surface-hover: #e5ddc9;
+  --border: #d4cbb8;
+  --border-hi: #a39780;
+  --text: #22201c;
+  --text-strong: #11100d;
+  --muted: #615b50;
+  --accent-good: #185a82;
+  --accent-good-bg: rgba(24, 90, 130, 0.09);
+  --accent-danger: #b83a14;
+  --accent-danger-bg: rgba(184, 58, 20, 0.09);
+  --warn: #8a600e;
+  --warn-bg: rgba(138, 96, 14, 0.10);
 }
 * { box-sizing: border-box; }
 body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', Roboto, sans-serif;
-  font-size: 14px;
-  line-height: 1.5;
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  line-height: 1.44;
   font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
 }
 a { color: var(--accent-good); text-decoration: none; }
 a:hover { text-decoration: underline; }
+code {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  background: var(--surface-2);
+  padding: 1px 4px;
+  border-radius: 2px;
+}
 
-/* Sticky Topbar */
+/* Sticky Service-Manual Topbar */
 .topbar {
   position: sticky;
   top: 0;
   z-index: 100;
+  min-height: var(--topbar-h);
   background: var(--surface);
   border-bottom: 1px solid var(--border-hi);
-  padding: 8px 16px;
+  padding: 6px 16px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
 }
-.topbar-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.topbar-group { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+.brand-mark {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-strong);
+  padding-right: 8px;
+  margin-right: 4px;
+  border-right: 1px solid var(--border-hi);
+}
 .nav-btn, .tab-btn, .seg-btn {
-  background: var(--surface-2);
+  background: transparent;
   color: var(--text);
   border: 1px solid var(--border-hi);
-  border-radius: 6px;
-  padding: 5px 10px;
+  border-radius: 2px;
+  padding: 4px 9px;
+  font-family: var(--font-sans);
   font-size: 12px;
   font-weight: 700;
+  letter-spacing: 0.01em;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   gap: 5px;
 }
-.nav-btn:hover, .tab-btn:hover, .seg-btn:hover { border-color: var(--accent-good); color: var(--accent-good); text-decoration: none; }
-.tab-btn.active, .seg-btn.active {
-  background: var(--accent-good);
-  color: #0b0f17;
+.nav-btn:hover, .tab-btn:hover, .seg-btn:hover {
+  background: var(--surface-2);
   border-color: var(--accent-good);
+  color: var(--text-strong);
+  text-decoration: none;
 }
-[data-theme="light"] .tab-btn.active, [data-theme="light"] .seg-btn.active { color: #ffffff; }
+.tab-btn.active, .seg-btn.active {
+  background: var(--text-strong);
+  color: var(--bg);
+  border-color: var(--text-strong);
+}
 .quick-select {
   background: var(--surface-2);
-  color: var(--text);
+  color: var(--text-strong);
   border: 1px solid var(--border-hi);
-  border-radius: 6px;
-  padding: 5px 9px;
-  font-size: 12.5px;
+  border-radius: 2px;
+  padding: 4px 8px;
+  font-family: var(--font-sans);
+  font-size: 12px;
   font-weight: 600;
 }
 .search-wrap {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
 .search-input {
   flex: 1;
-  max-width: 380px;
+  max-width: 420px;
   background: var(--surface);
   color: var(--text-strong);
   border: 1px solid var(--border-hi);
-  border-radius: 7px;
-  padding: 7px 11px;
-  font-size: 13px;
+  border-radius: 2px;
+  padding: 6px 10px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
   outline: none;
 }
 .search-input:focus {
   border-color: var(--accent-good);
-  box-shadow: 0 0 0 2px var(--accent-good-bg);
 }
-.search-input::placeholder { color: var(--muted); }
+.search-input::placeholder { color: var(--muted); font-family: var(--font-sans); }
 .kbd {
-  font-family: ui-monospace, Consolas, monospace;
+  font-family: var(--font-mono);
   font-size: 10px;
-  opacity: 0.75;
-  padding: 0 4px;
-  border-radius: 3px;
+  opacity: 0.78;
+  padding: 0 3px;
+  border-radius: 2px;
   border: 1px solid currentColor;
 }
 
 .wrap { max-width: 1240px; margin: 0 auto; padding: 14px 16px 40px; }
 
-/* Hero */
+/* Archival Spec Sheet Header (Hero) */
 .hero {
   background: var(--surface);
-  border: 1px solid var(--border-hi);
-  border-left: 4px solid var(--accent-good);
-  border-radius: 10px;
-  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-bottom: 2px solid var(--border-hi);
+  border-radius: 2px;
+  padding: 12px 16px;
   margin-bottom: 14px;
 }
-.hero-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
-.hero h1 { margin: 0; font-size: 22px; font-weight: 800; color: var(--text-strong); letter-spacing: -0.3px; }
+.hero-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 14px; }
+.hero h1 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--text-strong);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
 .hero h1 .r { color: var(--accent-good); }
-.hero h1 .vs { color: var(--muted); font-weight: 500; font-size: 16px; margin: 0 5px; }
+.hero h1 .vs { color: var(--muted); font-weight: 600; font-size: 13px; margin: 0 6px; text-transform: lowercase; }
 .hero h1 .o { color: var(--accent-danger); }
-.hero-badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.hero-badges { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
 
+/* Status Tags: reserve bordered tags strictly for reversal status & hard frame/trap states */
 .badge {
   display: inline-block;
+  font-family: var(--font-mono);
   font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.35px;
-  padding: 2.5px 8px;
-  border-radius: 5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  padding: 1.5px 6px;
+  border-radius: 2px;
   text-transform: uppercase;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
-.badge-danger { background: var(--accent-danger-bg); color: var(--accent-danger); border: 1px solid var(--accent-danger); }
-.badge-good { background: var(--accent-good-bg); color: var(--accent-good); border: 1px solid var(--accent-good); }
-.badge-warn { background: var(--warn-bg); color: var(--warn); border: 1px solid var(--warn); }
-.badge-neutral { background: var(--surface-2); color: var(--muted); border: 1px solid var(--border-hi); }
+.badge-good { background: var(--accent-good-bg); color: var(--accent-good); border: none; }
+.badge-danger { background: var(--accent-danger-bg); color: var(--accent-danger); border: none; }
+.badge-warn { background: var(--warn-bg); color: var(--warn); border: none; }
+.badge-neutral { background: transparent; color: var(--muted); border: none; padding: 1px 0; }
+.badge-rev { border: 1px solid currentColor; padding: 2px 7px; font-weight: 800; }
+.badge-hard { border: 1px solid currentColor; padding: 1.5px 6px; font-weight: 800; }
 
-.stats-strip { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+.stats-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-top: 9px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--muted);
+}
 .stat-pill {
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 4px 9px;
-  font-size: 12px;
-  color: var(--text);
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
-.stat-pill strong { color: var(--text-strong); }
+.stat-pill strong { color: var(--text-strong); font-weight: 700; }
+
+/* Matchup Hub Ledger Table */
+.ledger-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  overflow-x: clip;
+}
+@media (max-width: 720px) { .ledger-wrap { overflow-x: auto; } }
+.mu-ledger {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.mu-ledger thead th {
+  position: sticky;
+  top: var(--topbar-h);
+  z-index: 20;
+  background: var(--surface-2);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--border-hi);
+  white-space: nowrap;
+}
+.mu-ledger tbody tr.mu-row {
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+}
+.mu-ledger tbody tr.mu-row:last-child { border-bottom: none; }
+.mu-ledger tbody tr.mu-row:hover { background: var(--surface-hover); }
+.mu-ledger td {
+  padding: 6px 10px;
+  vertical-align: middle;
+  border-bottom: none;
+}
+.mu-char-link {
+  font-weight: 800;
+  color: var(--text-strong);
+  font-size: 13.5px;
+}
+.mu-ledger tbody tr.mu-row:hover .mu-char-link { color: var(--accent-good); text-decoration: underline; }
+.mu-arch {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 400;
+  line-height: 1.25;
+}
+.num-col { text-align: right; font-family: var(--font-mono); white-space: nowrap; }
+.wr-main { font-weight: 800; color: var(--text-strong); }
+.wr-ci { color: var(--muted); font-size: 11.5px; margin-left: 4px; }
+.elo-pos { color: var(--accent-good); font-weight: 700; }
+.elo-neg { color: var(--accent-danger); font-weight: 700; }
+.elo-flat { color: var(--muted); }
+.exp-mark {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--warn);
+  margin-left: 5px;
+  text-transform: uppercase;
+}
 
 /* Tier Panels */
 .tier-panel { display: none; }
 .tier-panel.active { display: block; }
 
-/* Tier 1 VS-Screen Typography (16px-18px scannable in <=10s) */
-#tier-1 { font-size: 16px; }
+/* Tier 1 VS-Screen — Laminated Arcade Cabinet Sticker (1080p/2nd-monitor distance) */
+#tier-1 { font-size: 15.5px; }
+#tier-1 #vs-general-gameplan {
+  border-left: 3px solid var(--accent-good);
+  padding: 10px 14px;
+  margin-bottom: 10px;
+}
+#tier-1 #vs-round-start {
+  padding: 8px 14px;
+  margin-bottom: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
 #tier-1 .trigger-card {
   background: var(--surface);
-  border: 2px solid var(--accent-good);
-  border-radius: 10px;
-  padding: 14px 16px;
-  margin-bottom: 14px;
+  border: 1.5px solid var(--border-hi);
+  border-radius: 2px;
+  padding: 11px 14px;
+  margin-bottom: 10px;
 }
-#tier-1 .trigger-list { list-style: none; margin: 8px 0 0 0; padding: 0; display: grid; gap: 8px; }
+#tier-1 .trigger-list { list-style: none; margin: 6px 0 0 0; padding: 0; display: grid; gap: 6px; }
 #tier-1 .trigger-list li {
   background: var(--surface-2);
   border-left: 4px solid var(--accent-good);
-  border-radius: 6px;
-  padding: 9px 12px;
+  border-radius: 0;
+  padding: 8px 12px;
   font-size: 17px;
-  line-height: 1.35;
+  line-height: 1.32;
 }
 #tier-1 .trigger-if { font-weight: 800; color: var(--accent-danger); }
 #tier-1 .trigger-then { font-weight: 700; color: var(--text-strong); }
@@ -201,107 +332,212 @@ a:hover { text-decoration: underline; }
 body[data-audience="elite"] .ranked-only { display: none; }
 .ranked-only {
   margin-top: 6px;
-  padding: 6px 9px;
+  padding: 6px 10px;
   border-left: 3px solid var(--warn);
   background: var(--warn-bg);
-  border-radius: 4px;
   font-size: 12.5px;
 }
 
-/* Section Headers */
+/* Editorial / Ledger Section Headers */
 .sec-head {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  margin: 18px 0 10px 0;
-  padding-bottom: 6px;
+  align-items: baseline;
+  gap: 6px 10px;
+  margin: 22px 0 8px 0;
+  padding-bottom: 5px;
   border-bottom: 1.5px solid var(--border-hi);
 }
 .sec-num {
-  background: var(--surface-2);
+  font-family: var(--font-mono);
+  background: transparent;
   color: var(--accent-good);
-  border: 1px solid var(--accent-good);
-  font-weight: 900;
-  font-size: 11px;
-  padding: 2px 7px;
-  border-radius: 4px;
+  border: none;
+  font-weight: 800;
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0;
 }
-.sec-head h2 { margin: 0; font-size: 15.5px; font-weight: 800; color: var(--text-strong); }
-.sec-sub { margin-left: auto; font-size: 12px; color: var(--muted); }
+.sec-head h2 {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--text-strong);
+  letter-spacing: 0.01em;
+}
+.sec-sub {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+}
 
-/* Grids & Cards */
-.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+/* Grids & Ledger Panels (zero border-top: 3px card-soup) */
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 @media (max-width: 860px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
 
 .card {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 12px 14px;
+  border-radius: 2px;
+  padding: 10px 13px;
   min-width: 0;
 }
-.card.c-good { border-top: 3px solid var(--accent-good); }
-.card.c-danger { border-top: 3px solid var(--accent-danger); }
-.card.c-warn { border-top: 3px solid var(--warn); }
+.card.c-good, .card.c-danger, .card.c-warn { border-top: 1px solid var(--border); }
+.card.callout-good { border-left: 3px solid var(--accent-good); }
+.card.callout-danger { border-left: 3px solid var(--accent-danger); }
+.card.callout-warn { border-left: 3px solid var(--warn); }
 
 .card-title {
-  font-size: 12px;
+  font-family: var(--font-mono);
+  font-size: 11px;
   font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
-  color: var(--text-strong);
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  padding-bottom: 5px;
   margin-bottom: 8px;
+  border-bottom: 1px solid var(--border);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 6px;
+  gap: 8px;
 }
-.card ul { margin: 4px 0 0 0; padding-left: 17px; }
-.card li { margin-bottom: 5px; }
+.card-title strong, .card-title > span:first-child { color: var(--text-strong); }
+.card ul { margin: 4px 0 0 0; padding-left: 16px; }
+.card li { margin-bottom: 4px; }
 .card p { margin: 0 0 6px 0; }
-.kv { display: flex; justify-content: space-between; gap: 8px; padding: 4px 0; border-bottom: 1px dashed var(--border); font-size: 13px; }
+.kv {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 12.5px;
+}
 .kv:last-child { border-bottom: none; }
-.mono { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; font-size: 12px; font-variant-numeric: tabular-nums; }
-.plus { color: var(--accent-danger); font-weight: 800; font-family: ui-monospace, Consolas, monospace; }
-.minus { color: var(--accent-good); font-weight: 800; font-family: ui-monospace, Consolas, monospace; }
+.mono { font-family: var(--font-mono); font-size: 12px; font-variant-numeric: tabular-nums; }
+.plus {
+  color: var(--accent-danger);
+  font-weight: 800;
+  font-family: var(--font-mono);
+  background: var(--accent-danger-bg);
+  padding: 0 4px;
+  border-radius: 2px;
+}
+.minus {
+  color: var(--accent-good);
+  font-weight: 800;
+  font-family: var(--font-mono);
+  background: var(--accent-good-bg);
+  padding: 0 4px;
+  border-radius: 2px;
+}
 .warn-txt { color: var(--warn); font-weight: 700; }
 
+/* Combo Ledger Entries (index.html Tab 2) */
+.combo-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.combo-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.combo-title {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--text-strong);
+}
+.combo-route {
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--text-strong);
+  background: var(--surface-2);
+  border-left: 3px solid var(--accent-good);
+  padding: 7px 10px;
+  margin: 0;
+  word-break: break-word;
+}
+.combo-card.c-danger .combo-route { border-left-color: var(--accent-danger); }
+.combo-card.c-warn .combo-route { border-left-color: var(--warn); }
+.combo-when {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+.combo-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px 12px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.combo-meta strong { color: var(--text-strong); }
+.combo-fd {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+}
+
 /* Tables */
-.table-wrap { overflow-x: auto; }
-table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+.table-wrap { overflow-x: auto; padding: 0; }
+table { width: 100%; border-collapse: collapse; font-size: 12.5px; font-variant-numeric: tabular-nums; }
 th {
   text-align: left;
   background: var(--surface-2);
   color: var(--muted);
-  font-size: 11px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
   font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
-  padding: 7px 8px;
+  letter-spacing: 0.06em;
+  padding: 6px 9px;
   border-bottom: 1px solid var(--border-hi);
 }
-td { padding: 6px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
-tr.bucket-row td { background: var(--surface-2); font-weight: 800; color: var(--text-strong); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.4px; }
+td { padding: 5px 9px; border-bottom: 1px solid var(--border); vertical-align: top; }
+tbody tr:last-child td { border-bottom: none; }
+tr.bucket-row td {
+  background: var(--surface-2);
+  font-family: var(--font-mono);
+  font-weight: 800;
+  color: var(--text-strong);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 5px 9px;
+}
 
 /* Common 0-100% Scale Horizontal Bars */
-.bar-row { display: grid; grid-template-columns: minmax(120px, 168px) 1fr 48px; align-items: center; gap: 8px; margin-bottom: 6px; font-size: 12px; }
+.bar-row { display: grid; grid-template-columns: minmax(115px, 164px) 1fr 48px; align-items: center; gap: 8px; margin-bottom: 5px; font-size: 12px; }
 .bar-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.bar-track { background: var(--surface-2); height: 9px; border-radius: 4px; overflow: hidden; border: 1px solid var(--border); }
-.bar-fill { height: 100%; border-radius: 3px; background: var(--accent-good); }
+.bar-track { background: var(--surface-2); height: 8px; border-radius: 1px; overflow: hidden; border: 1px solid var(--border); }
+.bar-fill { height: 100%; border-radius: 0; background: var(--accent-good); }
 .bar-fill.danger { background: var(--accent-danger); }
 .bar-fill.warn { background: var(--warn); }
-.bar-val { text-align: right; font-weight: 700; font-family: ui-monospace, Consolas, monospace; font-variant-numeric: tabular-nums; }
-.bar-sub { font-size: 11px; color: var(--muted); margin-top: 6px; }
+.bar-val { text-align: right; font-weight: 700; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.bar-sub { font-size: 11px; color: var(--muted); margin-top: 6px; font-family: var(--font-mono); }
 
-.chip-list { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
+/* Borderless Inline Ledger Tokens */
+.chip-list { display: flex; flex-wrap: wrap; gap: 4px 6px; margin-top: 4px; }
 .chip {
   background: var(--surface-2);
-  border: 1px solid var(--border-hi);
-  border-radius: 5px;
-  padding: 3px 7px;
-  font-size: 12px;
+  border: none;
+  border-radius: 2px;
+  padding: 2px 7px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
   color: var(--text);
 }
 
@@ -316,13 +552,14 @@ tr.bucket-row td { background: var(--surface-2); font-weight: 800; color: var(--
   gap: 6px;
   cursor: pointer;
   list-style: none;
-  font-size: 12px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
   font-weight: 700;
   color: var(--muted);
   background: var(--surface-2);
-  border: 1px solid var(--border-hi);
-  border-radius: 6px;
-  padding: 4px 9px;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  padding: 3px 8px;
   user-select: none;
 }
 .ruler-help > summary::-webkit-details-marker { display: none; }
@@ -331,85 +568,83 @@ tr.bucket-row td { background: var(--surface-2); font-weight: 800; color: var(--
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
+  width: 15px;
+  height: 15px;
+  border-radius: 2px;
   background: var(--accent-good-bg);
   color: var(--accent-good);
   font-size: 11px;
   font-weight: 800;
 }
 .ruler-help-body {
-  margin-top: 7px;
-  padding: 8px 11px;
+  margin-top: 6px;
+  padding: 7px 10px;
   background: var(--surface-2);
-  border: 1px solid var(--border-hi);
   border-left: 3px solid var(--accent-good);
-  border-radius: 6px;
-  font-size: 12.5px;
+  font-size: 12px;
   color: var(--text);
 }
-.ruler-help-body ul { margin: 0; padding-left: 17px; }
-.ruler-help-body li { margin-bottom: 4px; }
+.ruler-help-body ul { margin: 0; padding-left: 16px; }
+.ruler-help-body li { margin-bottom: 3px; }
 .ruler-help-body li:last-child { margin-bottom: 0; }
 
-/* Coaching Pillar Additions (External Focus Cue, 3-Slot Drill, Export Button) */
+/* Callouts & Training Drill Slots */
 .cue-box {
   margin-top: 8px;
   padding: 7px 10px;
   border-left: 3px solid var(--accent-good);
   background: var(--accent-good-bg);
-  border-radius: 5px;
   font-size: 12.5px;
 }
 .dont-box {
-  margin-top: 9px;
-  padding: 8px 10px;
+  margin-top: 8px;
+  padding: 7px 10px;
   border-left: 3px solid var(--accent-danger);
   background: var(--accent-danger-bg);
-  border-radius: 5px;
   font-size: 12.5px;
 }
-.dont-box ul { margin: 4px 0 0 0; padding-left: 17px; }
+.dont-box ul { margin: 4px 0 0 0; padding-left: 16px; }
 .dont-box li { margin-bottom: 3px; }
 .slot-card {
   background: var(--surface-2);
-  border: 1px solid var(--border-hi);
-  border-radius: 7px;
-  padding: 9px 11px;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  padding: 8px 10px;
 }
 .slot-head {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 6px;
-  font-size: 12.5px;
+  font-family: var(--font-mono);
+  font-size: 12px;
   font-weight: 800;
   color: var(--text-strong);
-  margin-bottom: 4px;
+  margin-bottom: 3px;
 }
 .export-btn {
-  background: var(--accent-good);
-  color: #0b0f17;
-  border: 1px solid var(--accent-good);
-  border-radius: 6px;
-  padding: 6px 11px;
-  font-size: 12px;
+  background: var(--text-strong);
+  color: var(--bg);
+  border: 1px solid var(--text-strong);
+  border-radius: 2px;
+  padding: 4px 10px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
   font-weight: 800;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   gap: 5px;
 }
-[data-theme="light"] .export-btn { color: #ffffff; }
-.export-btn:hover { opacity: 0.9; }
+.export-btn:hover { opacity: 0.88; }
 .sub-note { font-size: 11.5px; color: var(--muted); margin-top: 6px; }
 
 .footer {
-  margin-top: 24px;
-  padding-top: 10px;
-  border-top: 1px solid var(--border);
-  font-size: 11.5px;
+  margin-top: 22px;
+  padding-top: 9px;
+  border-top: 1px solid var(--border-hi);
+  font-family: var(--font-mono);
+  font-size: 11px;
   color: var(--muted);
   display: flex;
   justify-content: space-between;
@@ -420,8 +655,9 @@ tr.bucket-row td { background: var(--surface-2); font-weight: 800; color: var(--
 @media print {
   .topbar { display: none !important; }
   .tier-panel { display: block !important; page-break-inside: avoid; }
-  body { background: #fff !important; color: #0f172a !important; font-size: 11.5px; }
-  .card, .hero { background: #fff !important; border-color: #cbd5e1 !important; break-inside: avoid; }
+  body { background: #fff !important; color: #111 !important; font-size: 11px; }
+  .card, .hero, .ledger-wrap { background: #fff !important; border-color: #bbb !important; break-inside: avoid; }
+  .mu-ledger thead th { position: static !important; }
 }
 </style>
 </head>
@@ -430,7 +666,7 @@ tr.bucket-row td { background: var(--surface-2); font-weight: 800; color: var(--
   <div class="topbar-group">
     <a class="nav-btn" href="index.html">← All 32 Matchups</a>
     <select class="quick-select" aria-label="Switch Matchup" onchange="if(this.value) location.href=this.value;">
-      <option value="index.html">⚡ Roster Hub (All 32)</option><option value="rashid_vs_aki.html">vs. A.K.I.</option><option value="rashid_vs_akuma.html">vs. Akuma</option><option value="rashid_vs_alex.html">vs. Alex</option><option value="rashid_vs_arjun.html">vs. Arjun</option><option value="rashid_vs_blanka.html">vs. Blanka</option><option value="rashid_vs_c_viper.html">vs. C.Viper</option><option value="rashid_vs_cammy.html">vs. Cammy</option><option value="rashid_vs_chun_li.html">vs. Chun-Li</option><option value="rashid_vs_dee_jay.html">vs. Dee Jay</option><option value="rashid_vs_dhalsim.html">vs. Dhalsim</option><option value="rashid_vs_e_honda.html">vs. E.Honda</option><option value="rashid_vs_ed.html">vs. Ed</option><option value="rashid_vs_elena.html">vs. Elena</option><option value="rashid_vs_guile.html">vs. Guile</option><option value="rashid_vs_ingrid.html">vs. Ingrid</option><option value="rashid_vs_jp.html">vs. JP</option><option value="rashid_vs_jamie.html">vs. Jamie</option><option value="rashid_vs_juri.html">vs. Juri</option><option value="rashid_vs_ken.html">vs. Ken</option><option value="rashid_vs_kimberly.html">vs. Kimberly</option><option value="rashid_vs_lily.html" selected>vs. Lily</option><option value="rashid_vs_luke.html">vs. Luke</option><option value="rashid_vs_m_bison.html">vs. M.Bison</option><option value="rashid_vs_mai.html">vs. Mai</option><option value="rashid_vs_manon.html">vs. Manon</option><option value="rashid_vs_marisa.html">vs. Marisa</option><option value="rashid_vs_rashid.html">vs. Rashid</option><option value="rashid_vs_ryu.html">vs. Ryu</option><option value="rashid_vs_sagat.html">vs. Sagat</option><option value="rashid_vs_terry.html">vs. Terry</option><option value="rashid_vs_yasmine.html">vs. Yasmine</option><option value="rashid_vs_zangief.html">vs. Zangief</option>
+      <option value="index.html">Roster Hub (All 32)</option><option value="rashid_vs_aki.html">vs. A.K.I.</option><option value="rashid_vs_akuma.html">vs. Akuma</option><option value="rashid_vs_alex.html">vs. Alex</option><option value="rashid_vs_arjun.html">vs. Arjun</option><option value="rashid_vs_blanka.html">vs. Blanka</option><option value="rashid_vs_c_viper.html">vs. C.Viper</option><option value="rashid_vs_cammy.html">vs. Cammy</option><option value="rashid_vs_chun_li.html">vs. Chun-Li</option><option value="rashid_vs_dee_jay.html">vs. Dee Jay</option><option value="rashid_vs_dhalsim.html">vs. Dhalsim</option><option value="rashid_vs_e_honda.html">vs. E.Honda</option><option value="rashid_vs_ed.html">vs. Ed</option><option value="rashid_vs_elena.html">vs. Elena</option><option value="rashid_vs_guile.html">vs. Guile</option><option value="rashid_vs_ingrid.html">vs. Ingrid</option><option value="rashid_vs_jp.html">vs. JP</option><option value="rashid_vs_jamie.html">vs. Jamie</option><option value="rashid_vs_juri.html">vs. Juri</option><option value="rashid_vs_ken.html">vs. Ken</option><option value="rashid_vs_kimberly.html">vs. Kimberly</option><option value="rashid_vs_lily.html" selected>vs. Lily</option><option value="rashid_vs_luke.html">vs. Luke</option><option value="rashid_vs_m_bison.html">vs. M.Bison</option><option value="rashid_vs_mai.html">vs. Mai</option><option value="rashid_vs_manon.html">vs. Manon</option><option value="rashid_vs_marisa.html">vs. Marisa</option><option value="rashid_vs_rashid.html">vs. Rashid</option><option value="rashid_vs_ryu.html">vs. Ryu</option><option value="rashid_vs_sagat.html">vs. Sagat</option><option value="rashid_vs_terry.html">vs. Terry</option><option value="rashid_vs_yasmine.html">vs. Yasmine</option><option value="rashid_vs_zangief.html">vs. Zangief</option>
     </select>
   </div>
   <div class="topbar-group" role="tablist" aria-label="Cheatsheet Tiers">
@@ -451,11 +687,11 @@ tr.bucket-row td { background: var(--surface-2); font-weight: 800; color: var(--
     <div class="hero-top">
       <h1><span class="r">RASHID</span><span class="vs">vs.</span><span class="o">LILY</span></h1>
       <div class="hero-badges">
-        <span class="badge badge-good">⚡ NO OD DP</span>
+        <span class="badge badge-good badge-rev">⚡ NO OD DP</span>
         <span class="badge badge-good">WR: 50.3% (95% CI 42.9–57.7%)</span>
         <span class="badge badge-neutral">Elo-adj: -2.1% (exp 52.4%)</span>
         <span class="badge badge-neutral">69 Replays · 171 Rounds</span>
-        <span class="badge badge-warn" title="Fewer than 300 independent replays — treat WR as exploratory">⚠ Exploratory (n&lt;300)</span>
+        <span class="badge badge-warn" title="Fewer than 300 independent replays — treat WR as exploratory">Exploratory (n&lt;300)</span>
       </div>
     </div>
     <div class="stats-strip">
@@ -468,33 +704,33 @@ tr.bucket-row td { background: var(--surface-2); font-weight: 800; color: var(--
 
   <!-- TIER 1: VS SCREEN (<=40w core triggers, full General Gameplan + round start, NO raw engine units) -->
   <section id="tier-1" class="tier-panel active" aria-label="VS Screen Brief">
-    <div class="card c-good" id="vs-general-gameplan" style="margin-bottom:12px;"><div class="card-title"><span>⚡ Rashid General Gameplan</span><span class="badge badge-warn">Midrange Footsies &amp; Burst Pressure</span></div><p style="margin:0;font-size:15px;font-weight:600;color:var(--text-strong);line-height:1.45;">Lily walks forward to earn Windclad stocks and force stocked Condor Spire into 360P command-grab 50/50s. Deny free stocks by punishing blocked Condor Wind (-8) and DI-ing slow cancels, respect stocked OD Spire when throwing projectiles, and press relentless meaty pressure on her zero-OD-DP wakeup.</p></div>
-    <div class="card c-good" id="vs-round-start" style="margin-bottom:12px;">
-      <div class="card-title">⚡ Round-Start Tendencies</div>
+    <div class="card callout-good" id="vs-general-gameplan"><div class="card-title"><span>Rashid General Gameplan</span><span class="badge badge-warn">Midrange Footsies &amp; Burst Pressure</span></div><p style="margin:0;font-size:15px;font-weight:600;color:var(--text-strong);line-height:1.42;">Lily walks forward to earn Windclad stocks and force stocked Condor Spire into 360P command-grab 50/50s. Deny free stocks by punishing blocked Condor Wind (-8) and DI-ing slow cancels, respect stocked OD Spire when throwing projectiles, and press relentless meaty pressure on her zero-OD-DP wakeup.</p></div>
+    <div class="card" id="vs-round-start">
+      <div class="card-title">Round-Start Tendencies</div>
       <div class="grid-2" style="gap:6px 14px;font-size:13.5px;">
         <div><strong>Lily Opens:</strong> <strong>Fwd Jump</strong> (14.8%) · <strong>6MP</strong> (10.4%) · <strong>2HP</strong> (10.4%)</div>
         <div><strong>Rashid Opens:</strong> <strong>Raw Drive Rush</strong> (14.7%) · <strong>Whirlwindshot L</strong> (13.3%) · <strong>Backdash</strong> (11.3%)</div>
       </div>
     </div>
     <div class="trigger-card">
-      <div class="card-title">⚡ Core 3 Matchup Triggers <span class="badge badge-good">39w</span></div>
+      <div class="card-title"><span>Core 3 Matchup Triggers</span> <span class="badge badge-neutral">39w</span></div>
       <ul id="vs-core-triggers" class="trigger-list"><li><span class="trigger-if">⛔ If Windclad OD Spire (236KK)</span> → <span class="trigger-then">⚡ never throw raw WWS/Ysaar; PP or Drive Reversal close.</span></li><li><span class="trigger-if">⛔ If Condor Wind (214P)</span> → <span class="trigger-then">⚡ punish blocked attacks; DI slow unenhanced Spire.</span></li><li><span class="trigger-if">⛔ If knockdown oki</span> → <span class="trigger-then">⚡ no OD DP — press meaties; jump close 360P grab reads.</span></li></ul>
     </div>
     <div class="grid-2">
-      <div class="card c-warn">
-        <div class="card-title">⛔ Turn Rule (Plus oB)</div>
-        <div id="plus-on-block-chips" class="chip-list"><span class="chip" title="Cross-up">⛔ Great Spin <span class="mono" style="color:var(--muted);">(2HP (air))</span> <span class="plus">7~11</span></span><span class="chip" title="Has a short version input with LK+MK / LK+HK and a far version input with MK+HK">⛔ OD Condor Spire (enhanced) <span class="mono" style="color:var(--muted);">(236KK (enhanced))</span> <span class="plus">2(8)</span></span><span class="chip" title="Enhanced: Faster start-up / 3 hits / better frame advantage and KDA">⛔ HK Condor Spire (enhanced) <span class="mono" style="color:var(--muted);">(236HK (enhanced))</span> <span class="plus">1(7)</span></span></div>
+      <div class="card callout-warn">
+        <div class="card-title">Turn Rule (Plus oB)</div>
+        <div id="plus-on-block-chips" class="chip-list"><span class="chip" title="Cross-up">Great Spin <span class="mono" style="color:var(--muted);">(2HP (air))</span> <span class="plus">7~11</span></span><span class="chip" title="Has a short version input with LK+MK / LK+HK and a far version input with MK+HK">OD Condor Spire (enhanced) <span class="mono" style="color:var(--muted);">(236KK (enhanced))</span> <span class="plus">2(8)</span></span><span class="chip" title="Enhanced: Faster start-up / 3 hits / better frame advantage and KDA">HK Condor Spire (enhanced) <span class="mono" style="color:var(--muted);">(236HK (enhanced))</span> <span class="plus">1(7)</span></span></div>
       </div>
-      <div class="card c-danger">
-        <div class="card-title">⛔ Reversal &amp; Modern Alert <span class="badge badge-good">⚡ NO OD DP</span></div>
-        <p style="margin:0;font-size:15px;">Modern SA3 (5+2f) checks 236K/Ysaar</p>
+      <div class="card callout-danger">
+        <div class="card-title"><span>Reversal &amp; Modern Alert</span> <span class="badge badge-good badge-rev">⚡ NO OD DP</span></div>
+        <p style="margin:0;font-size:15px;font-weight:600;color:var(--text-strong);">Modern SA3 (5+2f) checks 236K/Ysaar</p>
       </div>
     </div>
   </section>
 
   <!-- TIER 2: BETWEEN GAMES -->
   <section id="tier-2" class="tier-panel" aria-label="Between Games Adjustments">
-    <div class="sec-head"><span class="sec-num">PLAYSTYLE</span><h2>Empirical Playstyle &amp; Winning Telemetry vs. Lily</h2><span class="sec-sub">60-FPS Replay Fingerprint (69 replays · 171 rounds · Ranks 1–32)</span></div><div class="grid-2"><div class="card c-good"><div class="card-title">📈 Winning Rashid Telemetry</div><p style="margin:0;font-size:13.3px;">Top-impact Rashid tools: <strong>Fwd Jump</strong> (+301 — <span style="color:var(--muted);">60% close jump-in, 36% mid/far jump-in</span>); <strong>Drive Rush</strong> (+249 — <span style="color:var(--muted);">50% DRC/pressure, 38% raw neutral, 13% oki approach</span>) · Lily cornered <strong>+20.6%</strong> more in Rashid wins (39.2% vs 18.6%) · Full-round Walk-Fwd: <strong>4.5%</strong> in Wins vs <strong>3.6%</strong> in Losses (+0.9%).</p><div class="sub-note" style="margin-top:6px;"><em>Correlation note:</em> Full-round Walk-Fwd &amp; corner share reflect winning-state pressure as well as neutral style — not a rule to blindly hold forward.</div></div><div class="card c-warn"><div class="card-title"><span>⚠ How Lily Empirically Plays</span><span class="badge badge-warn">Midrange Footsies &amp; Burst Pressure</span></div><div class="chip-list"><span class="chip">Walk-Back: <strong>7.3%</strong> <span style="color:var(--muted);">#18</span></span><span class="chip">Walk-Fwd: <strong>7.2%</strong> <span class="plus">#3</span></span><span class="chip">Retreat Ratio: <strong>50.3%</strong></span><span class="chip">Avg Range: <strong>1.75 sq</strong> <span style="color:var(--muted);">#10</span></span><span class="chip">Raw DR: <strong>1.05/rnd</strong> <span style="color:var(--muted);">#24</span></span><span class="chip">Fwd Jumps: <strong>1.18/rnd</strong> <span style="color:var(--muted);">#14</span></span><span class="chip">Whiff-Punishes: <strong>0.61/rnd</strong> (5.6% <span style="color:var(--muted);">#21</span>)</span><span class="chip">Poke Volume: <strong>8.57/rnd</strong> <span class="minus">#28</span></span></div><div class="sub-note">Ranks are #1 (highest) to #32 (lowest) across all SF6 matchups vs. Classic Rashid.</div></div></div>
+    <div class="sec-head"><span class="sec-num">PLAYSTYLE</span><h2>Empirical Playstyle &amp; Winning Telemetry vs. Lily</h2><span class="sec-sub">60-FPS Replay Fingerprint (69 replays · 171 rounds · Ranks 1–32)</span></div><div class="grid-2"><div class="card"><div class="card-title">Winning Rashid Telemetry</div><p style="margin:0;font-size:13px;">Top-impact Rashid tools: <strong>Fwd Jump</strong> (+301 — <span style="color:var(--muted);">60% close jump-in, 36% mid/far jump-in</span>); <strong>Drive Rush</strong> (+249 — <span style="color:var(--muted);">50% DRC/pressure, 38% raw neutral, 13% oki approach</span>) · Lily cornered <strong>+20.6%</strong> more in Rashid wins (39.2% vs 18.6%) · Full-round Walk-Fwd: <strong>4.5%</strong> in Wins vs <strong>3.6%</strong> in Losses (+0.9%).</p><div class="sub-note" style="margin-top:6px;"><em>Correlation note:</em> Full-round Walk-Fwd &amp; corner share reflect winning-state pressure as well as neutral style — not a rule to blindly hold forward.</div></div><div class="card"><div class="card-title"><span>How Lily Empirically Plays</span><span class="badge badge-warn">Midrange Footsies &amp; Burst Pressure</span></div><div class="chip-list"><span class="chip">Walk-Back: <strong>7.3%</strong> <span style="color:var(--muted);">#18</span></span><span class="chip">Walk-Fwd: <strong>7.2%</strong> <span class="plus">#3</span></span><span class="chip">Retreat Ratio: <strong>50.3%</strong></span><span class="chip">Avg Range: <strong>1.75 sq</strong> <span style="color:var(--muted);">#10</span></span><span class="chip">Raw DR: <strong>1.05/rnd</strong> <span style="color:var(--muted);">#24</span></span><span class="chip">Fwd Jumps: <strong>1.18/rnd</strong> <span style="color:var(--muted);">#14</span></span><span class="chip">Whiff-Punishes: <strong>0.61/rnd</strong> (5.6% <span style="color:var(--muted);">#21</span>)</span><span class="chip">Poke Volume: <strong>8.57/rnd</strong> <span class="minus">#28</span></span></div><div class="sub-note">Ranks are #1 (highest) to #32 (lowest) across all SF6 matchups vs. Classic Rashid.</div></div></div>
 
     <div class="sec-head">
       <span class="sec-num">KIT &amp; GIMMICKS</span>
@@ -502,13 +738,13 @@ tr.bucket-row td { background: var(--surface-2); font-weight: 800; color: var(--
       <span class="sec-sub">Plain-English kit guide + canonical SF6FrameData.json reversals</span>
     </div>
     <div class="grid-2">
-      <div class="card c-warn">
-        <div class="card-title">⚠ What Lily&#x27;s Kit Does (Plain English)</div>
+      <div class="card">
+        <div class="card-title">What Lily&#x27;s Kit Does (Plain English)</div>
         <ul><li>Windclad Stocks (214P Condor Wind) &amp; Condor Spire (236K): Stocked Condor Spire is PLUS on block (+1 to +8) to force a strike / Mexican Typhoon (360P cmd grab) 50/50. Stocked OD Spire is projectile-invincible!</li><li>Mexican Typhoon (360P): High-damage close unblockable command grab — normal throw-tech loses; jump or backdash after stocked Spire reads.</li><li>No Strike-Invincible OD DP: OD Tomahawk Buster (623PP) is air/throw-invuln only.</li></ul>
-        <div class="dont-box"><strong>⛔ Don&#x27;t Do This (Matchup Traps):</strong><ul><li>NEVER throw raw 236K WWS or neutral Ysaar when Lily has Windclad stock + 2 Drive bars — stocked OD Condor Spire blows through projectiles on reaction.</li><li>NEVER Drive Impact point-blank enhanced Condor Spire — it&#x27;s 3 hits and breaks DI armor!</li><li>Don&#x27;t stand-block Condor Dive expecting an overhead — it&#x27;s NOT an overhead and is heavily punishable (-19 to -24).</li></ul></div>
+        <div class="dont-box"><strong>Don&#x27;t Do This (Matchup Traps):</strong><ul><li>NEVER throw raw 236K WWS or neutral Ysaar when Lily has Windclad stock + 2 Drive bars — stocked OD Condor Spire blows through projectiles on reaction.</li><li>NEVER Drive Impact point-blank enhanced Condor Spire — it&#x27;s 3 hits and breaks DI armor!</li><li>Don&#x27;t stand-block Condor Dive expecting an overhead — it&#x27;s NOT an overhead and is heavily punishable (-19 to -24).</li></ul></div>
       </div>
-      <div class="card c-danger">
-        <div class="card-title">⛔ Reversal, Oki &amp; Post-Throw Protocol <span class="badge badge-good">⚡ NO OD DP</span></div>
+      <div class="card">
+        <div class="card-title"><span>Reversal, Oki &amp; Post-Throw Protocol</span> <span class="badge badge-good badge-rev">⚡ NO OD DP</span></div>
         <p><strong>OD Reversal:</strong> None (no frame-1 invincible OD DP)</p>
         <p><strong>Invuln Supers:</strong> <span class="badge badge-neutral">SA3</span> <strong>Raging Typhoon</strong> <span class="mono" style="color:var(--muted);">(214214P)</span> (5+2f, Throw / Unblockable) · <span class="badge badge-neutral">SA2</span> <strong>Thunderbird</strong> <span class="mono" style="color:var(--muted);">(236236K)</span> (9f, -60(-66)) · <span class="badge badge-neutral">SA2</span> <strong>Thunderbird (enhanced)</strong> <span class="mono" style="color:var(--muted);">(236236K (enhanced))</span> (9f, -59(-65)) · <span class="badge badge-neutral">SA2</span> <strong>Soaring Thunderbird</strong> <span class="mono" style="color:var(--muted);">(236236K (air))</span> (9f, -54(-66))</p>
         <p style="margin:6px 0 0 0;"><strong>Oki Rule:</strong> No OD DP — pressure wakeups aggressively with meaty strike/throw; watch invincible Supers.</p>
@@ -516,8 +752,8 @@ tr.bucket-row td { background: var(--surface-2); font-weight: 800; color: var(--
       </div>
     </div>
 
-    <div class="sec-head"><span class="sec-num">RASHID PLAYBOOK</span><h2>Rashid-Specific Matchup Rules (WWS/Ysaar · Air · Guard · System)</h2><span class="sec-sub">Situation → Exact Rashid Answer · SF6 2026-12-17 Patch</span></div><div class="grid-2"><div class="card c-good"><div class="card-title">⚡ Whirlwind Shot (236K) &amp; Ysaar (SA2) Rules</div><p style="margin:0;font-size:13px;">Respect stocked OD Spire (unenhanced/non-OD Spires are NOT projectile-invincible!). Use charged 236K on wakeup when she doesn&#x27;t have SA2.</p></div><div class="card c-good"><div class="card-title">⚡ Air, Anti-Air &amp; Wall-Jump Rules</div><p style="margin:0;font-size:13px;">Crouch-block Condor Dive (NOT an overhead) and max-punish with 5HK or 5HP. Anti-air normal jumps cleanly with 236HP.</p></div><div class="card c-warn"><div class="card-title">⚠ Default Guard &amp; Neutral Pokes</div><p style="margin:0;font-size:13px;">Punish close blocked meterless Condor Wind attacks (-8) with 5MK/6MP/2MK (OD is -5). Whiff-punish 2HP and 4HP (extra whiff rec + expanded hurtbox in 12/17 patch) with 5HK.</p></div><div class="card c-danger"><div class="card-title">⛔ SF6 System Counterplay (Parry · DI · DRev · Supers)</div><p style="margin:0;font-size:13px;">Against Condor Spire: Drive Impact unenhanced (1-hit) or mid/far enhanced (2-hit) Spire, NEVER point-blank enhanced (3-hit); use Drive Reversal or Perfect Parry close to deny her +frames &amp; 360P grab 50/50. Also DI predictable slow 214MP/HP cancels (watch SA3).</p></div></div>
-    <div class="sec-head"><span class="sec-num">SPECIALS L/M/H/OD</span><h2>Signature Specials — Strength-by-Strength Breakdown</h2><span class="sec-sub">100% live from SF6FrameData.json · Know which strength is plus, safe, or punishable</span></div><div class="card table-wrap"><table><thead><tr><th>Special &amp; Input</th><th>Startup</th><th>On Block</th><th>Rashid Answer &amp; Key Property</th></tr></thead><tbody><tr class="bucket-row"><td colspan="4">⚡ Condor Spire (L / M / H / OD Breakdown)</td></tr><tr><td><strong>LK Condor Spire</strong> <span class="mono" style="color:var(--muted);">(236LK)</span></td><td class="mono">17f</td><td class="minus">-8(4)</td><td style="font-size:12.5px;"><strong>Punish:</strong> 5MK (8f) · 5MP/2MP (6f). <span style="color:var(--muted);">Airborne on frames 8-31 (Forced Knockdown state)</span></td></tr><tr><td><strong>MK Condor Spire</strong> <span class="mono" style="color:var(--muted);">(236MK)</span></td><td class="mono">21f</td><td class="minus">-8(4)</td><td style="font-size:12.5px;"><strong>Punish:</strong> 5MK (8f) · 5MP/2MP (6f). <span style="color:var(--muted);">Airborne on frames 9-35 (Forced Knockdown state)</span></td></tr><tr><td><strong>HK Condor Spire</strong> <span class="mono" style="color:var(--muted);">(236HK)</span></td><td class="mono">25f</td><td class="minus">-8(4)</td><td style="font-size:12.5px;"><strong>Punish:</strong> 5MK (8f) · 5MP/2MP (6f). <span style="color:var(--muted);">Airborne on frames 11-39 (Forced Knockdown state)</span></td></tr><tr><td><strong>OD Condor Spire</strong> <span class="mono" style="color:var(--muted);">(236KK)</span></td><td class="mono">15f</td><td class="minus">-8(4)</td><td style="font-size:12.5px;"><strong>Punish:</strong> 5MK (8f) · 5MP/2MP (6f). <span style="color:var(--muted);">Has a short version input with LK+MK / LK+HK and a far version input with MK+HK</span></td></tr><tr class="bucket-row"><td colspan="4">⚡ Condor Spire (enhanced) (L / M / H / OD Breakdown)</td></tr><tr><td><strong>LK Condor Spire (enhanced)</strong> <span class="mono" style="color:var(--muted);">(236LK (enhanced))</span></td><td class="mono">9*20f</td><td class="plus">1(7)</td><td style="font-size:12.5px;"><strong>Plus oB:</strong> hold block or Perfect Parry slow windup. <span style="color:var(--muted);">Enhanced: Faster start-up / 3 hits / better frame advantage and KDA</span></td></tr><tr><td><strong>MK Condor Spire (enhanced)</strong> <span class="mono" style="color:var(--muted);">(236MK (enhanced))</span></td><td class="mono">13*24f</td><td class="plus">1(7)</td><td style="font-size:12.5px;"><strong>Plus oB:</strong> hold block or Perfect Parry slow windup. <span style="color:var(--muted);">Enhanced: Faster start-up / 3 hits / better frame advantage and KDA</span></td></tr><tr><td><strong>HK Condor Spire (enhanced)</strong> <span class="mono" style="color:var(--muted);">(236HK (enhanced))</span></td><td class="mono">17*28f</td><td class="plus">1(7)</td><td style="font-size:12.5px;"><strong>Plus oB:</strong> hold block or Perfect Parry slow windup. <span style="color:var(--muted);">Enhanced: Faster start-up / 3 hits / better frame advantage and KDA</span></td></tr><tr><td><strong>OD Condor Spire (enhanced)</strong> <span class="mono" style="color:var(--muted);">(236KK (enhanced))</span></td><td class="mono">9f</td><td class="plus">2(8)</td><td style="font-size:12.5px;"><strong>Plus oB:</strong> hold block or Perfect Parry slow windup. <span style="color:var(--muted);">Has a short version input with LK+MK / LK+HK and a far version input with MK+HK</span></td></tr><tr class="bucket-row"><td colspan="4">⚡ Condor Wind (attack) (L / M / H / OD Breakdown)</td></tr><tr><td><strong>LP Condor Wind (attack)</strong> <span class="mono" style="color:var(--muted);">(214LP)</span></td><td class="mono">19f</td><td class="minus">-8</td><td style="font-size:12.5px;"><strong>Punish:</strong> 5MK (8f) · 5MP/2MP (6f). <span style="color:var(--muted);">Does not grant a Windclad stock</span></td></tr><tr><td><strong>OD Condor Wind (attack)</strong> <span class="mono" style="color:var(--muted);">(214PP)</span></td><td class="mono">19(4)f</td><td class="minus">-5</td><td style="font-size:12.5px;"><strong>Punish:</strong> 2LP (5f) · 5LP/5LK (4f). <span style="color:var(--muted);">Grants 1 Windclad stock on the first active frame</span></td></tr><tr class="bucket-row"><td colspan="4">⚡ Mexican Typhoon (L / M / H / OD Breakdown)</td></tr><tr><td><strong>LP Mexican Typhoon</strong> <span class="mono" style="color:var(--muted);">(4268LP)</span></td><td class="mono">5f</td><td class="plus">Unblockable</td><td style="font-size:12.5px;"><strong>Cmd Grab:</strong> neutral-jump or backdash on read (throw-tech loses). <span style="color:var(--muted);">Range: 1.38</span></td></tr><tr><td><strong>MP Mexican Typhoon</strong> <span class="mono" style="color:var(--muted);">(4268MP)</span></td><td class="mono">5f</td><td class="plus">Unblockable</td><td style="font-size:12.5px;"><strong>Cmd Grab:</strong> neutral-jump or backdash on read (throw-tech loses). <span style="color:var(--muted);">Range: 1.23</span></td></tr><tr><td><strong>HP Mexican Typhoon</strong> <span class="mono" style="color:var(--muted);">(4268HP)</span></td><td class="mono">5f</td><td class="plus">Unblockable</td><td style="font-size:12.5px;"><strong>Cmd Grab:</strong> neutral-jump or backdash on read (throw-tech loses). <span style="color:var(--muted);">Range: 0.98</span></td></tr><tr><td><strong>OD Mexican Typhoon</strong> <span class="mono" style="color:var(--muted);">(4268PP)</span></td><td class="mono">5f</td><td class="plus">Unblockable</td><td style="font-size:12.5px;"><strong>Cmd Grab:</strong> neutral-jump or backdash on read (throw-tech loses). <span style="color:var(--muted);">Range: 1.38</span></td></tr></tbody></table></div>
+    <div class="sec-head"><span class="sec-num">RASHID PLAYBOOK</span><h2>Rashid-Specific Matchup Rules (WWS/Ysaar · Air · Guard · System)</h2><span class="sec-sub">Situation → Exact Rashid Answer · SF6 2026-12-17 Patch</span></div><div class="grid-2"><div class="card"><div class="card-title">Whirlwind Shot (236K) &amp; Ysaar (SA2) Rules</div><p style="margin:0;font-size:13px;">Respect stocked OD Spire (unenhanced/non-OD Spires are NOT projectile-invincible!). Use charged 236K on wakeup when she doesn&#x27;t have SA2.</p></div><div class="card"><div class="card-title">Air, Anti-Air &amp; Wall-Jump Rules</div><p style="margin:0;font-size:13px;">Crouch-block Condor Dive (NOT an overhead) and max-punish with 5HK or 5HP. Anti-air normal jumps cleanly with 236HP.</p></div><div class="card"><div class="card-title">Default Guard &amp; Neutral Pokes</div><p style="margin:0;font-size:13px;">Punish close blocked meterless Condor Wind attacks (-8) with 5MK/6MP/2MK (OD is -5). Whiff-punish 2HP and 4HP (extra whiff rec + expanded hurtbox in 12/17 patch) with 5HK.</p></div><div class="card"><div class="card-title">SF6 System Counterplay (Parry · DI · DRev · Supers)</div><p style="margin:0;font-size:13px;">Against Condor Spire: Drive Impact unenhanced (1-hit) or mid/far enhanced (2-hit) Spire, NEVER point-blank enhanced (3-hit); use Drive Reversal or Perfect Parry close to deny her +frames &amp; 360P grab 50/50. Also DI predictable slow 214MP/HP cancels (watch SA3).</p></div></div>
+    <div class="sec-head"><span class="sec-num">SPECIALS L/M/H/OD</span><h2>Signature Specials — Strength-by-Strength Breakdown</h2><span class="sec-sub">100% live from SF6FrameData.json · Know which strength is plus, safe, or punishable</span></div><div class="card table-wrap"><table><thead><tr><th>Special &amp; Input</th><th>Startup</th><th>On Block</th><th>Rashid Answer &amp; Key Property</th></tr></thead><tbody><tr class="bucket-row"><td colspan="4">Condor Spire (L / M / H / OD Breakdown)</td></tr><tr><td><strong>LK Condor Spire</strong> <span class="mono" style="color:var(--muted);">(236LK)</span></td><td class="mono">17f</td><td class="minus">-8(4)</td><td style="font-size:12.5px;"><strong>Punish:</strong> 5MK (8f) · 5MP/2MP (6f). <span style="color:var(--muted);">Airborne on frames 8-31 (Forced Knockdown state)</span></td></tr><tr><td><strong>MK Condor Spire</strong> <span class="mono" style="color:var(--muted);">(236MK)</span></td><td class="mono">21f</td><td class="minus">-8(4)</td><td style="font-size:12.5px;"><strong>Punish:</strong> 5MK (8f) · 5MP/2MP (6f). <span style="color:var(--muted);">Airborne on frames 9-35 (Forced Knockdown state)</span></td></tr><tr><td><strong>HK Condor Spire</strong> <span class="mono" style="color:var(--muted);">(236HK)</span></td><td class="mono">25f</td><td class="minus">-8(4)</td><td style="font-size:12.5px;"><strong>Punish:</strong> 5MK (8f) · 5MP/2MP (6f). <span style="color:var(--muted);">Airborne on frames 11-39 (Forced Knockdown state)</span></td></tr><tr><td><strong>OD Condor Spire</strong> <span class="mono" style="color:var(--muted);">(236KK)</span></td><td class="mono">15f</td><td class="minus">-8(4)</td><td style="font-size:12.5px;"><strong>Punish:</strong> 5MK (8f) · 5MP/2MP (6f). <span style="color:var(--muted);">Has a short version input with LK+MK / LK+HK and a far version input with MK+HK</span></td></tr><tr class="bucket-row"><td colspan="4">Condor Spire (enhanced) (L / M / H / OD Breakdown)</td></tr><tr><td><strong>LK Condor Spire (enhanced)</strong> <span class="mono" style="color:var(--muted);">(236LK (enhanced))</span></td><td class="mono">9*20f</td><td class="plus">1(7)</td><td style="font-size:12.5px;"><strong>Plus oB:</strong> hold block or Perfect Parry slow windup. <span style="color:var(--muted);">Enhanced: Faster start-up / 3 hits / better frame advantage and KDA</span></td></tr><tr><td><strong>MK Condor Spire (enhanced)</strong> <span class="mono" style="color:var(--muted);">(236MK (enhanced))</span></td><td class="mono">13*24f</td><td class="plus">1(7)</td><td style="font-size:12.5px;"><strong>Plus oB:</strong> hold block or Perfect Parry slow windup. <span style="color:var(--muted);">Enhanced: Faster start-up / 3 hits / better frame advantage and KDA</span></td></tr><tr><td><strong>HK Condor Spire (enhanced)</strong> <span class="mono" style="color:var(--muted);">(236HK (enhanced))</span></td><td class="mono">17*28f</td><td class="plus">1(7)</td><td style="font-size:12.5px;"><strong>Plus oB:</strong> hold block or Perfect Parry slow windup. <span style="color:var(--muted);">Enhanced: Faster start-up / 3 hits / better frame advantage and KDA</span></td></tr><tr><td><strong>OD Condor Spire (enhanced)</strong> <span class="mono" style="color:var(--muted);">(236KK (enhanced))</span></td><td class="mono">9f</td><td class="plus">2(8)</td><td style="font-size:12.5px;"><strong>Plus oB:</strong> hold block or Perfect Parry slow windup. <span style="color:var(--muted);">Has a short version input with LK+MK / LK+HK and a far version input with MK+HK</span></td></tr><tr class="bucket-row"><td colspan="4">Condor Wind (attack) (L / M / H / OD Breakdown)</td></tr><tr><td><strong>LP Condor Wind (attack)</strong> <span class="mono" style="color:var(--muted);">(214LP)</span></td><td class="mono">19f</td><td class="minus">-8</td><td style="font-size:12.5px;"><strong>Punish:</strong> 5MK (8f) · 5MP/2MP (6f). <span style="color:var(--muted);">Does not grant a Windclad stock</span></td></tr><tr><td><strong>OD Condor Wind (attack)</strong> <span class="mono" style="color:var(--muted);">(214PP)</span></td><td class="mono">19(4)f</td><td class="minus">-5</td><td style="font-size:12.5px;"><strong>Punish:</strong> 2LP (5f) · 5LP/5LK (4f). <span style="color:var(--muted);">Grants 1 Windclad stock on the first active frame</span></td></tr><tr class="bucket-row"><td colspan="4">Mexican Typhoon (L / M / H / OD Breakdown)</td></tr><tr><td><strong>LP Mexican Typhoon</strong> <span class="mono" style="color:var(--muted);">(4268LP)</span></td><td class="mono">5f</td><td class="plus">Unblockable</td><td style="font-size:12.5px;"><strong>Cmd Grab:</strong> neutral-jump or backdash on read (throw-tech loses). <span style="color:var(--muted);">Range: 1.38</span></td></tr><tr><td><strong>MP Mexican Typhoon</strong> <span class="mono" style="color:var(--muted);">(4268MP)</span></td><td class="mono">5f</td><td class="plus">Unblockable</td><td style="font-size:12.5px;"><strong>Cmd Grab:</strong> neutral-jump or backdash on read (throw-tech loses). <span style="color:var(--muted);">Range: 1.23</span></td></tr><tr><td><strong>HP Mexican Typhoon</strong> <span class="mono" style="color:var(--muted);">(4268HP)</span></td><td class="mono">5f</td><td class="plus">Unblockable</td><td style="font-size:12.5px;"><strong>Cmd Grab:</strong> neutral-jump or backdash on read (throw-tech loses). <span style="color:var(--muted);">Range: 0.98</span></td></tr><tr><td><strong>OD Mexican Typhoon</strong> <span class="mono" style="color:var(--muted);">(4268PP)</span></td><td class="mono">5f</td><td class="plus">Unblockable</td><td style="font-size:12.5px;"><strong>Cmd Grab:</strong> neutral-jump or backdash on read (throw-tech loses). <span style="color:var(--muted);">Range: 1.38</span></td></tr></tbody></table></div>
 
     <div class="sec-head">
       <span class="sec-num">PLUS FRAMES</span>
@@ -525,19 +761,19 @@ tr.bucket-row td { background: var(--surface-2); font-weight: 800; color: var(--
       <span class="sec-sub">Canonical SF6FrameData.json · Hover any chip for move property</span>
     </div>
     <div class="grid-2">
-      <div class="card c-warn">
-        <div class="card-title">⛔ Do Not Mash — Grounded Plus-on-Block</div>
-        <div class="chip-list plus-on-block-list"><span class="chip" title="Cross-up">⛔ Great Spin <span class="mono" style="color:var(--muted);">(2HP (air))</span> <span class="plus">7~11</span> <span style="color:var(--muted);">(9f)</span></span><span class="chip" title="Has a short version input with LK+MK / LK+HK and a far version input with MK+HK">⛔ OD Condor Spire (enhanced) <span class="mono" style="color:var(--muted);">(236KK (enhanced))</span> <span class="plus">2(8)</span> <span style="color:var(--muted);">(9f)</span></span><span class="chip" title="Enhanced: Faster start-up / 3 hits / better frame advantage and KDA">⛔ HK Condor Spire (enhanced) <span class="mono" style="color:var(--muted);">(236HK (enhanced))</span> <span class="plus">1(7)</span> <span style="color:var(--muted);">(17*28f)</span></span><span class="chip" title="Enhanced: Faster start-up / 3 hits / better frame advantage and KDA">⛔ MK Condor Spire (enhanced) <span class="mono" style="color:var(--muted);">(236MK (enhanced))</span> <span class="plus">1(7)</span> <span style="color:var(--muted);">(13*24f)</span></span><span class="chip" title="Enhanced: Faster start-up / 3 hits / better frame advantage and KDA">⛔ LK Condor Spire (enhanced) <span class="mono" style="color:var(--muted);">(236LK (enhanced))</span> <span class="plus">1(7)</span> <span style="color:var(--muted);">(9*20f)</span></span></div>
+      <div class="card">
+        <div class="card-title">Do Not Mash — Grounded Plus-on-Block</div>
+        <div class="chip-list plus-on-block-list"><span class="chip" title="Cross-up">Great Spin <span class="mono" style="color:var(--muted);">(2HP (air))</span> <span class="plus">7~11</span> <span style="color:var(--muted);">(9f)</span></span><span class="chip" title="Has a short version input with LK+MK / LK+HK and a far version input with MK+HK">OD Condor Spire (enhanced) <span class="mono" style="color:var(--muted);">(236KK (enhanced))</span> <span class="plus">2(8)</span> <span style="color:var(--muted);">(9f)</span></span><span class="chip" title="Enhanced: Faster start-up / 3 hits / better frame advantage and KDA">HK Condor Spire (enhanced) <span class="mono" style="color:var(--muted);">(236HK (enhanced))</span> <span class="plus">1(7)</span> <span style="color:var(--muted);">(17*28f)</span></span><span class="chip" title="Enhanced: Faster start-up / 3 hits / better frame advantage and KDA">MK Condor Spire (enhanced) <span class="mono" style="color:var(--muted);">(236MK (enhanced))</span> <span class="plus">1(7)</span> <span style="color:var(--muted);">(13*24f)</span></span><span class="chip" title="Enhanced: Faster start-up / 3 hits / better frame advantage and KDA">LK Condor Spire (enhanced) <span class="mono" style="color:var(--muted);">(236LK (enhanced))</span> <span class="plus">1(7)</span> <span style="color:var(--muted);">(9*20f)</span></span></div>
       </div>
       <div class="card">
-        <div class="card-title">⚠ Top Empirical Threats Hitting Rashid</div>
+        <div class="card-title">Top Empirical Threats Hitting Rashid</div>
         <div class="kv"><span><strong>2HP</strong></span><span class="mono">0.68/rnd · 1650 dmg</span></div><div class="kv"><span><strong>SA3 Raging Typhoon</strong></span><span class="mono">0.61/rnd · 1133 dmg</span></div><div class="kv"><span><strong>Condorspire Wind L</strong></span><span class="mono">0.43/rnd · 760 dmg</span></div><div class="kv"><span><strong>2LP</strong></span><span class="mono">0.34/rnd · 772 dmg</span></div>
       </div>
     </div>
 
     <div class="sec-head"><span class="sec-num">BLOCKSTRINGS</span><h2>Common Lily Blockstrings &amp; High-MMR Counters</h2><span class="sec-sub">Mined from 69 high-MMR replays · End frames from SF6FrameData.json</span></div><div class="card table-wrap"><table><thead><tr><th>Blockstring</th><th>Seen</th><th>Frame Truth</th><th>High-MMR Rashid Defense</th><th>Verified Counter</th></tr></thead><tbody><tr><td><strong class="mono">2HP → Condor Wind</strong></td><td class="mono">31x <span style="color:var(--accent-danger);">(1 hit)</span></td><td class="minus">End: -8 oB</td><td style="font-size:12px;color:var(--muted);">Block &amp; Reset 63%, Drive Impact 17%</td><td>Punish on block w/ 8f 5MK / 2MK (verify range if spaced).</td></tr><tr><td><strong class="mono">2HP → Condorwind Od → Condor Wind</strong></td><td class="mono">15x</td><td class="minus">End: -8 oB</td><td style="font-size:12px;color:var(--muted);">Block &amp; Reset 67%, Drive Impact 20%</td><td>Punish on block w/ 8f 5MK / 2MK (verify range if spaced).</td></tr><tr><td><strong class="mono">6MP → Condor Wind</strong></td><td class="mono">12x</td><td class="minus">End: -8 oB</td><td style="font-size:12px;color:var(--muted);">Block &amp; Reset 67%, Drive Impact 25%</td><td>Punish on block w/ 8f 5MK / 2MK (verify range if spaced).</td></tr><tr><td><strong class="mono">4HP → Condor Wind</strong></td><td class="mono">11x</td><td class="minus">End: -8 oB</td><td style="font-size:12px;color:var(--muted);">Block &amp; Reset 55%, Drive Impact 36%</td><td>Punish on block w/ 8f 5MK / 2MK (verify range if spaced).</td></tr><tr><td><strong class="mono">6MP → Condorwind Od → Condor Wind</strong></td><td class="mono">9x <span style="color:var(--accent-danger);">(1 hit)</span></td><td class="minus">End: -8 oB</td><td style="font-size:12px;color:var(--muted);">Block &amp; Reset 88%, Drive Impact 12%</td><td>Punish on block w/ 8f 5MK / 2MK (verify range if spaced).</td></tr><tr><td><strong class="mono">2HP → Condorspire Wind L</strong></td><td class="mono">9x</td><td class="mono">Tight string</td><td style="font-size:12px;color:var(--muted);">Block &amp; Reset 78%, Drive Impact 11%</td><td>Block through string patiently, then take your turn or Drive Reversal.</td></tr></tbody></table></div>
     
-    <div class="sec-head"><span class="sec-num">DISCORD LAB</span><h2>Verified Rashid Matchup Tech vs. Lily</h2><span class="sec-sub">Cross-checked against SF6FrameData.json + 2026-12-17 Patch</span></div><div class="grid-2"><div class="card c-good"><div class="card-title" style="text-transform:none;font-size:13px;"><span><span class="badge badge-good" style="margin-right:6px;">⚡ YSAAR</span>Don&#x27;t throw WWS/Ysaar vs stocked OD Spire</span><span class="mono" style="color:var(--muted);">2024-01</span></div><p style="font-size:12.8px;">When Lily has Windclad stock + 2 Drive bars, don&#x27;t throw raw 236K or neutral Ysaar—enhanced OD Condor Spire (236KK, 9f) is projectile-invincible frames 9-32 and punishes both on reaction. Unenhanced/non-OD Spires are NOT projectile-invincible.</p><p style="margin:0;font-size:11.5px;color:var(--muted);border-top:1px solid var(--border);padding-top:5px;"><strong style="color:var(--accent-good);">✓ Verified:</strong> OD Condor Spire (enhanced) [236KK] st=9, projectile invincible frames 9-32; non-OD enhanced Spires and unenhanced Spires have no projectile invincibility.</p></div><div class="card c-good"><div class="card-title" style="text-transform:none;font-size:13px;"><span><span class="badge badge-good" style="margin-right:6px;">⚡ PUNISH</span>Punish -8 Condor Wind attacks &amp; DI slow cancels</span><span class="mono" style="color:var(--muted);">2025-07</span></div><p style="font-size:12.8px;">Meterless Condor Wind attacks (214LP/MP/HP, 19-25f startup) are -8 on block—punish close with 5MK/6MP (8f) or 2MK (7f), or DI predictable 214MP/HP cancels (watch for SA3 cancel). OD Condor Wind is -5 oB.</p><p style="margin:0;font-size:11.5px;color:var(--muted);border-top:1px solid var(--border);padding-top:5px;"><strong style="color:var(--accent-good);">✓ Verified:</strong> LP/MP/HP Condor Wind [214LP/MP/HP] st=19/23/25, oB=-8, xx=su3; OD Condor Wind [214PP] st=19, oB=-5. Rashid 5MK/6MP=8f, 2MK=7f.</p></div><div class="card c-good"><div class="card-title" style="text-transform:none;font-size:13px;"><span><span class="badge badge-good" style="margin-right:6px;">⚡ OKI</span>Abuse meaty strikes &amp; charged WWS vs no OD DP</span><span class="mono" style="color:var(--muted);">2025-06</span></div><p style="font-size:12.8px;">Lily&#x27;s OD Tomahawk Buster (623PP) is NOT strike-invincible (air/throw invuln 1-10f only) and SA1 (10f) isn&#x27;t projectile-invuln. Abuse meaty strikes and charged 236K on wakeup whenever she lacks SA2 (236236K, 9f, full+projectile invuln).</p><p style="margin:0;font-size:11.5px;color:var(--muted);border-top:1px solid var(--border);padding-top:5px;"><strong style="color:var(--accent-good);">✓ Verified:</strong> OD Tomahawk Buster [623PP] has 0 grounded strike invuln (air/throw invuln 1-10f only); SA1 [236236P] st=10, strike/throw invuln 1-11f; SA2 [236236K] st=9, full invuln 1-12f &amp; projectile invuln 13-41f.</p></div><div class="card c-good"><div class="card-title" style="text-transform:none;font-size:13px;"><span><span class="badge badge-good" style="margin-right:6px;">⚡ GIMMICK</span>Spire counterplay: DI far/unenhanced, PP/DRev close</span><span class="mono" style="color:var(--muted);">2025-07</span></div><p style="font-size:12.8px;">Against Condor Spire, use DI on unenhanced (1-hit) or mid/far enhanced Spire (2 hits)—NOT point-blank enhanced Spire (3 hits breaks DI). Use Drive Reversal (watch late-spaced short OD Spire) or PP &gt; punish against +1~+8 oB enhanced Spire.</p><p style="margin:0;font-size:11.5px;color:var(--muted);border-top:1px solid var(--border);padding-top:5px;"><strong style="color:var(--accent-good);">✓ Verified:</strong> Enhanced Condor Spire [236K/KK] is 3 hits close (breaks DI&#x27;s 2-hit armor), 2 hits mid/far, oB=+1(+7) / +2(+8); short OD Spire [LK+MK] can space late to block Drive Reversal.</p></div><div class="card c-good"><div class="card-title" style="text-transform:none;font-size:13px;"><span><span class="badge badge-good" style="margin-right:6px;">⚡ PUNISH</span>Punish -19~-24 Condor Dive &amp; whiff-punish 2HP/4HP</span><span class="mono" style="color:var(--muted);">2023-08</span></div><p style="font-size:12.8px;">Condor Dive (all versions) is NOT an overhead and is -24 to -19 oB—crouch-block and punish with 5HK (13f) or 5HP (9f). Whiff-punish 2HP (37f total) and 4HP (+2f whiff rec &amp; expanded hurtbox 2026-12-17) with 5HK (1.964 range).</p><p style="margin:0;font-size:11.5px;color:var(--muted);border-top:1px solid var(--border);padding-top:5px;"><strong style="color:var(--accent-good);">✓ Verified:</strong> Condor Dive [8/9PP] lvl=H (not overhead), oB=-24(-19); 2HP tot=37; 4HP (2026-12-17: +2f whiff rec &amp; forward hurtbox expansion); Rashid 5HK st=13, rng=1.964.</p></div></div>
+    <div class="sec-head"><span class="sec-num">DISCORD LAB</span><h2>Verified Rashid Matchup Tech vs. Lily</h2><span class="sec-sub">Cross-checked against SF6FrameData.json + 2026-12-17 Patch</span></div><div class="grid-2"><div class="card"><div class="card-title" style="text-transform:none;font-size:12.5px;"><span><span class="badge badge-good" style="margin-right:6px;">YSAAR</span>Don&#x27;t throw WWS/Ysaar vs stocked OD Spire</span><span class="mono" style="color:var(--muted);">2024-01</span></div><p style="font-size:12.8px;">When Lily has Windclad stock + 2 Drive bars, don&#x27;t throw raw 236K or neutral Ysaar—enhanced OD Condor Spire (236KK, 9f) is projectile-invincible frames 9-32 and punishes both on reaction. Unenhanced/non-OD Spires are NOT projectile-invincible.</p><p style="margin:0;font-size:11.5px;color:var(--muted);border-top:1px solid var(--border);padding-top:5px;"><strong style="color:var(--accent-good);">Verified:</strong> OD Condor Spire (enhanced) [236KK] st=9, projectile invincible frames 9-32; non-OD enhanced Spires and unenhanced Spires have no projectile invincibility.</p></div><div class="card"><div class="card-title" style="text-transform:none;font-size:12.5px;"><span><span class="badge badge-good" style="margin-right:6px;">PUNISH</span>Punish -8 Condor Wind attacks &amp; DI slow cancels</span><span class="mono" style="color:var(--muted);">2025-07</span></div><p style="font-size:12.8px;">Meterless Condor Wind attacks (214LP/MP/HP, 19-25f startup) are -8 on block—punish close with 5MK/6MP (8f) or 2MK (7f), or DI predictable 214MP/HP cancels (watch for SA3 cancel). OD Condor Wind is -5 oB.</p><p style="margin:0;font-size:11.5px;color:var(--muted);border-top:1px solid var(--border);padding-top:5px;"><strong style="color:var(--accent-good);">Verified:</strong> LP/MP/HP Condor Wind [214LP/MP/HP] st=19/23/25, oB=-8, xx=su3; OD Condor Wind [214PP] st=19, oB=-5. Rashid 5MK/6MP=8f, 2MK=7f.</p></div><div class="card"><div class="card-title" style="text-transform:none;font-size:12.5px;"><span><span class="badge badge-good" style="margin-right:6px;">OKI</span>Abuse meaty strikes &amp; charged WWS vs no OD DP</span><span class="mono" style="color:var(--muted);">2025-06</span></div><p style="font-size:12.8px;">Lily&#x27;s OD Tomahawk Buster (623PP) is NOT strike-invincible (air/throw invuln 1-10f only) and SA1 (10f) isn&#x27;t projectile-invuln. Abuse meaty strikes and charged 236K on wakeup whenever she lacks SA2 (236236K, 9f, full+projectile invuln).</p><p style="margin:0;font-size:11.5px;color:var(--muted);border-top:1px solid var(--border);padding-top:5px;"><strong style="color:var(--accent-good);">Verified:</strong> OD Tomahawk Buster [623PP] has 0 grounded strike invuln (air/throw invuln 1-10f only); SA1 [236236P] st=10, strike/throw invuln 1-11f; SA2 [236236K] st=9, full invuln 1-12f &amp; projectile invuln 13-41f.</p></div><div class="card"><div class="card-title" style="text-transform:none;font-size:12.5px;"><span><span class="badge badge-good" style="margin-right:6px;">GIMMICK</span>Spire counterplay: DI far/unenhanced, PP/DRev close</span><span class="mono" style="color:var(--muted);">2025-07</span></div><p style="font-size:12.8px;">Against Condor Spire, use DI on unenhanced (1-hit) or mid/far enhanced Spire (2 hits)—NOT point-blank enhanced Spire (3 hits breaks DI). Use Drive Reversal (watch late-spaced short OD Spire) or PP &gt; punish against +1~+8 oB enhanced Spire.</p><p style="margin:0;font-size:11.5px;color:var(--muted);border-top:1px solid var(--border);padding-top:5px;"><strong style="color:var(--accent-good);">Verified:</strong> Enhanced Condor Spire [236K/KK] is 3 hits close (breaks DI&#x27;s 2-hit armor), 2 hits mid/far, oB=+1(+7) / +2(+8); short OD Spire [LK+MK] can space late to block Drive Reversal.</p></div><div class="card"><div class="card-title" style="text-transform:none;font-size:12.5px;"><span><span class="badge badge-good" style="margin-right:6px;">PUNISH</span>Punish -19~-24 Condor Dive &amp; whiff-punish 2HP/4HP</span><span class="mono" style="color:var(--muted);">2023-08</span></div><p style="font-size:12.8px;">Condor Dive (all versions) is NOT an overhead and is -24 to -19 oB—crouch-block and punish with 5HK (13f) or 5HP (9f). Whiff-punish 2HP (37f total) and 4HP (+2f whiff rec &amp; expanded hurtbox 2026-12-17) with 5HK (1.964 range).</p><p style="margin:0;font-size:11.5px;color:var(--muted);border-top:1px solid var(--border);padding-top:5px;"><strong style="color:var(--accent-good);">Verified:</strong> Condor Dive [8/9PP] lvl=H (not overhead), oB=-24(-19); 2HP tot=37; 4HP (2026-12-17: +2f whiff rec &amp; forward hurtbox expansion); Rashid 5HK st=13, rng=1.964.</p></div></div>
 
     <div class="sec-head">
       <span class="sec-num">PUNISHES</span>
@@ -547,7 +783,7 @@ tr.bucket-row td { background: var(--surface-2); font-weight: 800; color: var(--
     <div class="card table-wrap">
       <table>
         <thead><tr><th>Opponent Move</th><th>Type</th><th>Startup</th><th>On Block</th><th>Rashid Optimal Punish</th></tr></thead>
-        <tbody><tr class="bucket-row"><td colspan="5">⚡ -13f &amp; Worse — Full Punish Counter Combos (5HK / 5HP PC)</td></tr><tr><td><strong>Thunderbird</strong> <span class="mono" style="color:var(--muted);">236236K</span></td><td><span class="badge badge-neutral">SUPER</span></td><td class="mono">9f</td><td class="minus">-60(-66)</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>Thunderbird (enhanced)</strong> <span class="mono" style="color:var(--muted);">236236K (enhanced)</span></td><td><span class="badge badge-neutral">SUPER</span></td><td class="mono">9f</td><td class="minus">-59(-65)</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>Soaring Thunderbird</strong> <span class="mono" style="color:var(--muted);">236236K (air)</span></td><td><span class="badge badge-neutral">SUPER</span></td><td class="mono">9f</td><td class="minus">-54(-66)</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>Soaring Thunderbird (enhanced)</strong> <span class="mono" style="color:var(--muted);">236236K (air ehanced)</span></td><td><span class="badge badge-neutral">SUPER</span></td><td class="mono">9f</td><td class="minus">-51(-65)</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>HP Tomahawk Buster</strong> <span class="mono" style="color:var(--muted);">623HP</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">10f</td><td class="minus">-35</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>OD Tomahawk Buster</strong> <span class="mono" style="color:var(--muted);">623PP</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">6f</td><td class="minus">-35</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>OD Tomahawk Buster (enhanced)</strong> <span class="mono" style="color:var(--muted);">623PP (enhanced)</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">4f</td><td class="minus">-35</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>HP Tomahawk Buster (enhanced)</strong> <span class="mono" style="color:var(--muted);">623HP (enhanced)</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">8f</td><td class="minus">-33</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>MP Tomahawk Buster</strong> <span class="mono" style="color:var(--muted);">623MP</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">8f</td><td class="minus">-32</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>MP Tomahawk Buster (enhanced)</strong> <span class="mono" style="color:var(--muted);">623MP (enhanced)</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">6f</td><td class="minus">-30</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>LP Tomahawk Buster</strong> <span class="mono" style="color:var(--muted);">623LP</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">6f</td><td class="minus">-27</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>LP Tomahawk Buster (enhanced)</strong> <span class="mono" style="color:var(--muted);">623LP (enhanced)</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">4f</td><td class="minus">-25</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>Condor Dive</strong> <span class="mono" style="color:var(--muted);">8 or 9PP</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">12f</td><td class="minus">-24(-19)</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>Condor Dive (enhanced)</strong> <span class="mono" style="color:var(--muted);">8 or 9PP (enhanced)</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">12f</td><td class="minus">-24(-19)</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>Condor Dive (follow-up)</strong> <span class="mono" style="color:var(--muted);">8 or 9PP &gt; PP (enhanced)</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">12f</td><td class="minus">-24(-19)</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>OD Condor Dive</strong> <span class="mono" style="color:var(--muted);">8 or 9PPP</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">12f</td><td class="minus">-24(-19)</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>OD Condor Dive (enhanced)</strong> <span class="mono" style="color:var(--muted);">8 or 9PPP (enhanced)</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">12f</td><td class="minus">-24(-19)</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>OD Condor Dive (follow-up)</strong> <span class="mono" style="color:var(--muted);">8 or 9PPP &gt; PPP (enhanced)</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">12f</td><td class="minus">-24(-19)</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>Desert Storm Final</strong> <span class="mono" style="color:var(--muted);">6HP &gt; HP &gt; HP</span></td><td><span class="badge badge-neutral">NORMAL</span></td><td class="mono">20f</td><td class="minus">-23</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr class="bucket-row"><td colspan="5">⚡ -7f to -12f — Medium / Heavy Punishes (2MK / 5MK / 5HP / 2HP)</td></tr><tr><td><strong>Crouch HK</strong> <span class="mono" style="color:var(--muted);">2HK</span></td><td><span class="badge badge-neutral">NORMAL</span></td><td class="mono">11f</td><td class="minus">-12</td><td>2HP (12f) · 5HP (9f) → Full Combo</td></tr><tr><td><strong>Desert Storm 2</strong> <span class="mono" style="color:var(--muted);">6HP &gt; HP</span></td><td><span class="badge badge-neutral">NORMAL</span></td><td class="mono">20f</td><td class="minus">-9</td><td>5HP (9f) · 2HK (9f)</td></tr><tr class="bucket-row"><td colspan="5">⚡ -4f to -6f — Fast Light / Medium Punishes (5LP / 5LK / 5MP / 2MP)</td></tr><tr><td><strong>Crouch MK</strong> <span class="mono" style="color:var(--muted);">2MK</span> <span class="badge badge-warn" title="Whiffs at max tip — hold block or walk in if spaced">⚠ SPACED-SAFE</span></td><td><span class="badge badge-neutral">NORMAL</span></td><td class="mono">9f</td><td class="minus">-5</td><td>2LP (5f) · 5LP/5LK (4f)</td></tr><tr><td><strong>Stand HK</strong> <span class="mono" style="color:var(--muted);">5HK</span> <span class="badge badge-warn" title="Whiffs at max tip — hold block or walk in if spaced">⚠ SPACED-SAFE</span></td><td><span class="badge badge-neutral">NORMAL</span></td><td class="mono">14f</td><td class="minus">-5</td><td>2LP (5f) · 5LP/5LK (4f)</td></tr><tr><td><strong>Stand HP</strong> <span class="mono" style="color:var(--muted);">5HP</span> <span class="badge badge-warn" title="Whiffs at max tip — hold block or walk in if spaced">⚠ SPACED-SAFE</span></td><td><span class="badge badge-neutral">NORMAL</span></td><td class="mono">10f</td><td class="minus">-5</td><td>2LP (5f) · 5LP/5LK (4f)</td></tr><tr><td><strong>Desert Storm 1</strong> <span class="mono" style="color:var(--muted);">6HP</span></td><td><span class="badge badge-neutral">NORMAL</span></td><td class="mono">16f</td><td class="minus">-4</td><td>5LP / 5LK (4f)</td></tr><tr><td><strong>Stand MP</strong> <span class="mono" style="color:var(--muted);">5MP</span> <span class="badge badge-warn" title="Whiffs at max tip — hold block or walk in if spaced">⚠ SPACED-SAFE</span></td><td><span class="badge badge-neutral">NORMAL</span></td><td class="mono">9f</td><td class="minus">-4</td><td>5LP / 5LK (4f)</td></tr></tbody>
+        <tbody><tr class="bucket-row"><td colspan="5">-13f &amp; Worse — Full Punish Counter Combos (5HK / 5HP PC)</td></tr><tr><td><strong>Thunderbird</strong> <span class="mono" style="color:var(--muted);">236236K</span></td><td><span class="badge badge-neutral">SUPER</span></td><td class="mono">9f</td><td class="minus">-60(-66)</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>Thunderbird (enhanced)</strong> <span class="mono" style="color:var(--muted);">236236K (enhanced)</span></td><td><span class="badge badge-neutral">SUPER</span></td><td class="mono">9f</td><td class="minus">-59(-65)</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>Soaring Thunderbird</strong> <span class="mono" style="color:var(--muted);">236236K (air)</span></td><td><span class="badge badge-neutral">SUPER</span></td><td class="mono">9f</td><td class="minus">-54(-66)</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>Soaring Thunderbird (enhanced)</strong> <span class="mono" style="color:var(--muted);">236236K (air ehanced)</span></td><td><span class="badge badge-neutral">SUPER</span></td><td class="mono">9f</td><td class="minus">-51(-65)</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>HP Tomahawk Buster</strong> <span class="mono" style="color:var(--muted);">623HP</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">10f</td><td class="minus">-35</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>OD Tomahawk Buster</strong> <span class="mono" style="color:var(--muted);">623PP</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">6f</td><td class="minus">-35</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>OD Tomahawk Buster (enhanced)</strong> <span class="mono" style="color:var(--muted);">623PP (enhanced)</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">4f</td><td class="minus">-35</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>HP Tomahawk Buster (enhanced)</strong> <span class="mono" style="color:var(--muted);">623HP (enhanced)</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">8f</td><td class="minus">-33</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>MP Tomahawk Buster</strong> <span class="mono" style="color:var(--muted);">623MP</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">8f</td><td class="minus">-32</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>MP Tomahawk Buster (enhanced)</strong> <span class="mono" style="color:var(--muted);">623MP (enhanced)</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">6f</td><td class="minus">-30</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>LP Tomahawk Buster</strong> <span class="mono" style="color:var(--muted);">623LP</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">6f</td><td class="minus">-27</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>LP Tomahawk Buster (enhanced)</strong> <span class="mono" style="color:var(--muted);">623LP (enhanced)</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">4f</td><td class="minus">-25</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>Condor Dive</strong> <span class="mono" style="color:var(--muted);">8 or 9PP</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">12f</td><td class="minus">-24(-19)</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>Condor Dive (enhanced)</strong> <span class="mono" style="color:var(--muted);">8 or 9PP (enhanced)</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">12f</td><td class="minus">-24(-19)</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>Condor Dive (follow-up)</strong> <span class="mono" style="color:var(--muted);">8 or 9PP &gt; PP (enhanced)</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">12f</td><td class="minus">-24(-19)</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>OD Condor Dive</strong> <span class="mono" style="color:var(--muted);">8 or 9PPP</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">12f</td><td class="minus">-24(-19)</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>OD Condor Dive (enhanced)</strong> <span class="mono" style="color:var(--muted);">8 or 9PPP (enhanced)</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">12f</td><td class="minus">-24(-19)</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>OD Condor Dive (follow-up)</strong> <span class="mono" style="color:var(--muted);">8 or 9PPP &gt; PPP (enhanced)</span></td><td><span class="badge badge-neutral">SPECIAL</span></td><td class="mono">12f</td><td class="minus">-24(-19)</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr><td><strong>Desert Storm Final</strong> <span class="mono" style="color:var(--muted);">6HP &gt; HP &gt; HP</span></td><td><span class="badge badge-neutral">NORMAL</span></td><td class="mono">20f</td><td class="minus">-23</td><td>5HK PC (13f) / 5HP PC (9f) → Full Combo</td></tr><tr class="bucket-row"><td colspan="5">-7f to -12f — Medium / Heavy Punishes (2MK / 5MK / 5HP / 2HP)</td></tr><tr><td><strong>Crouch HK</strong> <span class="mono" style="color:var(--muted);">2HK</span></td><td><span class="badge badge-neutral">NORMAL</span></td><td class="mono">11f</td><td class="minus">-12</td><td>2HP (12f) · 5HP (9f) → Full Combo</td></tr><tr><td><strong>Desert Storm 2</strong> <span class="mono" style="color:var(--muted);">6HP &gt; HP</span></td><td><span class="badge badge-neutral">NORMAL</span></td><td class="mono">20f</td><td class="minus">-9</td><td>5HP (9f) · 2HK (9f)</td></tr><tr class="bucket-row"><td colspan="5">-4f to -6f — Fast Light / Medium Punishes (5LP / 5LK / 5MP / 2MP)</td></tr><tr><td><strong>Crouch MK</strong> <span class="mono" style="color:var(--muted);">2MK</span> <span class="badge badge-warn badge-hard" title="Whiffs at max tip — hold block or walk in if spaced">SPACED-SAFE</span></td><td><span class="badge badge-neutral">NORMAL</span></td><td class="mono">9f</td><td class="minus">-5</td><td>2LP (5f) · 5LP/5LK (4f)</td></tr><tr><td><strong>Stand HK</strong> <span class="mono" style="color:var(--muted);">5HK</span> <span class="badge badge-warn badge-hard" title="Whiffs at max tip — hold block or walk in if spaced">SPACED-SAFE</span></td><td><span class="badge badge-neutral">NORMAL</span></td><td class="mono">14f</td><td class="minus">-5</td><td>2LP (5f) · 5LP/5LK (4f)</td></tr><tr><td><strong>Stand HP</strong> <span class="mono" style="color:var(--muted);">5HP</span> <span class="badge badge-warn badge-hard" title="Whiffs at max tip — hold block or walk in if spaced">SPACED-SAFE</span></td><td><span class="badge badge-neutral">NORMAL</span></td><td class="mono">10f</td><td class="minus">-5</td><td>2LP (5f) · 5LP/5LK (4f)</td></tr><tr><td><strong>Desert Storm 1</strong> <span class="mono" style="color:var(--muted);">6HP</span></td><td><span class="badge badge-neutral">NORMAL</span></td><td class="mono">16f</td><td class="minus">-4</td><td>5LP / 5LK (4f)</td></tr><tr><td><strong>Stand MP</strong> <span class="mono" style="color:var(--muted);">5MP</span> <span class="badge badge-warn badge-hard" title="Whiffs at max tip — hold block or walk in if spaced">SPACED-SAFE</span></td><td><span class="badge badge-neutral">NORMAL</span></td><td class="mono">9f</td><td class="minus">-4</td><td>5LP / 5LK (4f)</td></tr></tbody>
       </table>
     </div>
 
@@ -557,16 +793,16 @@ tr.bucket-row td { background: var(--surface-2); font-weight: 800; color: var(--
       <span class="sec-sub">Burnout adds +4f blockstun (+8f with Drive Rush)</span>
     </div>
     <div class="grid-2">
-      <div class="card c-good">
-        <div class="card-title">⚡ Rashid Offense (Lily in Burnout)</div>
+      <div class="card">
+        <div class="card-title">Rashid Offense (Lily in Burnout)</div>
         <p style="font-size:12.5px;">These Rashid moves flip from minus/even to <strong>plus on block</strong>; DR normals → Corner DI checkmate unless Lily spends an invincible Super:</p>
-        <div class="chip-list"><span class="chip">⚡ <strong>236LP</strong> (-3 → <span class="minus">+1</span>)</span><span class="chip">⚡ <strong>236K (lvl 2)</strong> (0 → <span class="minus">+4</span>)</span><span class="chip">⚡ <strong>236KK</strong> (-2 → <span class="minus">+2</span>)</span><span class="chip">⚡ <strong>214HP</strong> (-2 → <span class="minus">+2</span>)</span><span class="chip">⚡ <strong>5LP</strong> (-1 → <span class="minus">+3</span>)</span><span class="chip">⚡ <strong>5LK</strong> (-1 → <span class="minus">+3</span>)</span><span class="chip">⚡ <strong>2LP</strong> (-1 → <span class="minus">+3</span>)</span></div>
+        <div class="chip-list"><span class="chip"><strong>236LP</strong> (-3 → <span class="minus">+1</span>)</span><span class="chip"><strong>236K (lvl 2)</strong> (0 → <span class="minus">+4</span>)</span><span class="chip"><strong>236KK</strong> (-2 → <span class="minus">+2</span>)</span><span class="chip"><strong>214HP</strong> (-2 → <span class="minus">+2</span>)</span><span class="chip"><strong>5LP</strong> (-1 → <span class="minus">+3</span>)</span><span class="chip"><strong>5LK</strong> (-1 → <span class="minus">+3</span>)</span><span class="chip"><strong>2LP</strong> (-1 → <span class="minus">+3</span>)</span></div>
         <p style="margin-top:8px;font-size:12.5px;"><strong>Lily Corner DI Escapes:</strong> <strong>SA3 Raging Typhoon</strong> <span class="mono" style="color:var(--muted);">(214214P)</span> (5+2f), <strong>SA2 Thunderbird</strong> <span class="mono" style="color:var(--muted);">(236236K)</span> (9f), <strong>SA2 Thunderbird (enhanced)</strong> <span class="mono" style="color:var(--muted);">(236236K (enhanced))</span> (9f), <strong>SA2 Soaring Thunderbird</strong> <span class="mono" style="color:var(--muted);">(236236K (air))</span> (9f)</p>
       </div>
-      <div class="card c-danger">
-        <div class="card-title">⛔ Lily Loops (Rashid in Burnout)</div>
+      <div class="card">
+        <div class="card-title">Lily Loops (Rashid in Burnout)</div>
         <p style="font-size:12.5px;">Watch these Lily moves flipping to <strong>plus on block</strong> if Rashid burns out:</p>
-        <div class="chip-list"><span class="chip">⛔ <strong>5MK</strong> (-1 → <span class="plus">+3</span>)</span><span class="chip">⛔ <strong>5LP</strong> (-1 → <span class="plus">+3</span>)</span><span class="chip">⛔ <strong>5LK</strong> (-1 → <span class="plus">+3</span>)</span><span class="chip">⛔ <strong>2LP</strong> (-1 → <span class="plus">+3</span>)</span><span class="chip">⛔ <strong>2HP</strong> (-2 → <span class="plus">+2</span>)</span><span class="chip">⛔ <strong>4HP</strong> (-2 → <span class="plus">+2</span>)</span></div>
+        <div class="chip-list"><span class="chip"><strong>5MK</strong> (-1 → <span class="plus">+3</span>)</span><span class="chip"><strong>5LP</strong> (-1 → <span class="plus">+3</span>)</span><span class="chip"><strong>5LK</strong> (-1 → <span class="plus">+3</span>)</span><span class="chip"><strong>2LP</strong> (-1 → <span class="plus">+3</span>)</span><span class="chip"><strong>2HP</strong> (-2 → <span class="plus">+2</span>)</span><span class="chip"><strong>4HP</strong> (-2 → <span class="plus">+2</span>)</span></div>
       </div>
     </div>
 
@@ -575,9 +811,9 @@ tr.bucket-row td { background: var(--surface-2); font-weight: 800; color: var(--
       <h2>Modern Controls Delta vs. Lily</h2>
       <span class="sec-sub">4–7f faster DP · 6–10f faster Super reactions</span>
     </div>
-    <div class="card c-warn">
-      <p><strong>⛔ 1-Button Reaction Threats:</strong> 1-button SA3 Raging Typhoon (5+2f, 6–10f faster reaction) threatens charged 236K / raw Ysaar; 1-button SP specials cut 4–7f off reversal &amp; AA reactions.</p>
-      <p style="margin:0;"><strong>⚠ Kit &amp; Shortcut Differences:</strong> 1-button SP Mexican Typhoon &amp; 1-button SA3 threaten instant grabs after blocked Condor Spire.</p>
+    <div class="card callout-warn">
+      <p><strong>1-Button Reaction Threats:</strong> 1-button SA3 Raging Typhoon (5+2f, 6–10f faster reaction) threatens charged 236K / raw Ysaar; 1-button SP specials cut 4–7f off reversal &amp; AA reactions.</p>
+      <p style="margin:0;"><strong>Kit &amp; Shortcut Differences:</strong> 1-button SP Mexican Typhoon &amp; 1-button SA3 threaten instant grabs after blocked Condor Spire.</p>
     </div>
 
     <div class="sec-head">
@@ -586,16 +822,16 @@ tr.bucket-row td { background: var(--surface-2); font-weight: 800; color: var(--
       <span class="sec-sub">Group threats by human reactability</span>
     </div>
     <div class="grid-3">
-      <div class="card c-danger">
-        <div class="card-title">⛔ Default Block / Read (≤15f)</div>
+      <div class="card">
+        <div class="card-title">Default Block / Read (≤15f)</div>
         <ul><li><strong>Throw</strong> <span class="mono" style="color:var(--muted);">(LP+LK)</span> <span class="mono">(5f, oB Tech)</span></li><li><strong>Stand LK</strong> <span class="mono" style="color:var(--muted);">(5LK)</span> <span class="mono">(4f, oB -1)</span></li><li><strong>Crouch MK</strong> <span class="mono" style="color:var(--muted);">(2MK)</span> <span class="mono">(9f, oB -5)</span></li><li><strong>Stand HP</strong> <span class="mono" style="color:var(--muted);">(5HP)</span> <span class="mono">(10f, oB -5)</span></li><li><strong>Stand HK</strong> <span class="mono" style="color:var(--muted);">(5HK)</span> <span class="mono">(14f, oB -5)</span></li></ul>
       </div>
-      <div class="card c-warn">
-        <div class="card-title">⚠ Mental-Stack Sensitive (19–26f)</div>
+      <div class="card">
+        <div class="card-title">Mental-Stack Sensitive (19–26f)</div>
         <ul><li><strong>Ridge Thrust [Overhead]</strong> <span class="mono" style="color:var(--muted);">(3HP)</span> <span class="mono">(25f, oB -3)</span></li><li><strong>LP Condor Wind (attack)</strong> <span class="mono" style="color:var(--muted);">(214LP)</span> <span class="mono">(19f, oB -8)</span></li><li><strong>MP Condor Wind</strong> <span class="mono" style="color:var(--muted);">(214MP)</span> <span class="mono">(23(4)f, oB -8)</span></li><li><strong>HP Condor Wind</strong> <span class="mono" style="color:var(--muted);">(214HP)</span> <span class="mono">(25(4)f, oB -8)</span></li><li><strong>OD Condor Wind (attack)</strong> <span class="mono" style="color:var(--muted);">(214PP)</span> <span class="mono">(19(4)f, oB -5)</span></li></ul>
       </div>
-      <div class="card c-good">
-        <div class="card-title">⚡ Reliably Reactable (≥30f / Flash)</div>
+      <div class="card">
+        <div class="card-title">Reliably Reactable (≥30f / Flash)</div>
         <ul><li><strong>LP Condor Wind (1 stock)</strong> <span class="mono" style="color:var(--muted);">(214LP (hold Lv.1))</span> <span class="mono">(46f, oB N/A)</span></li><li><strong>LP Condor Wind (2 stocks)</strong> <span class="mono" style="color:var(--muted);">(214LP (hold Lv.2))</span> <span class="mono">(71f, oB N/A)</span></li><li><strong>LP Condor Wind (3 stocks)</strong> <span class="mono" style="color:var(--muted);">(214LP (hold Lv.3))</span> <span class="mono">(90f, oB N/A)</span></li><li><strong>OD Condor Wind (hold)</strong> <span class="mono" style="color:var(--muted);">(214PP (hold))</span> <span class="mono">(38f, oB N/A)</span></li><li><strong>Forward Jump</strong> <span class="mono" style="color:var(--muted);">(9)</span> <span class="mono">(~45f, oB AA w/ 236HP / 236MP / j.MP)</span></li></ul>
       </div>
     </div>
@@ -605,8 +841,8 @@ tr.bucket-row td { background: var(--surface-2); font-weight: 800; color: var(--
       <h2>Signature Gimmicks &amp; Exact Rashid Answers</h2>
       <span class="sec-sub">100% interpolated from SF6FrameData.json</span>
     </div>
-    <div class="grid-2"><div class="card c-warn"><div class="card-title" style="text-transform:none;font-size:13.5px;">⚡ Great Spin (9f · 2HP (air), oB 7~11)</div><p style="margin:0;font-size:13px;">Opponent is 7~11 on block — hold block or tap Perfect Parry on slow windup instead of mashing lights. Cross-up</p><div class="ranked-only"><strong>Ranked (&lt;1700 MR) Note:</strong> Lily uses Great Spin (2HP (air), 7~11 oB) to keep their turn. Respect the plus frames or Perfect Parry predictable timings.</div></div><div class="card c-warn"><div class="card-title" style="text-transform:none;font-size:13.5px;">⚡ LP Condor Wind (attack) (214LP · 19f, oB -8)</div><p style="margin:0;font-size:13px;">Punishable on block (-8): 5MK (8f) · 5MP/2MP (6f).</p><div class="ranked-only"><strong>Ranked (&lt;1700 MR) Note:</strong> Don&#x27;t let Lily get away with blocked LP Condor Wind (attack) (214LP). Lab the exact spacing and punish consistently with 5MK (8f) · 5MP/2MP (6f).</div></div><div class="card c-warn"><div class="card-title" style="text-transform:none;font-size:13.5px;">⚡ Command Grab: LP Mexican Typhoon (4268LP · 5f, 1.38 sq, Unblockable)</div><p style="margin:0;font-size:13px;">Unblockable &amp; untechable — pressing throw-tech loses cleanly. Neutral-jump or backdash on close grab reads for a full Punish Counter. (Range: 1.38)</p><div class="ranked-only"><strong>Ranked (&lt;1700 MR) Note:</strong> Unlike normal 5f throws, you cannot break LP Mexican Typhoon (4268LP) by pressing throw. When Lily walks into grab range after plus frames, jump or backdash on read for a huge punish.</div></div><div class="card c-warn"><div class="card-title" style="text-transform:none;font-size:13.5px;">⚡ Crouch MK (2MK · 9f, 1.36 sq, oB -5)</div><p style="margin:0;font-size:13px;">Respect Crouch MK spacing; whiff-punish with Rashid 5MK/5HP/5HK or step back out of tip range.</p><div class="ranked-only"><strong>Ranked (&lt;1700 MR) Note:</strong> Crouch-block at mid-range against Lily&#x27;s Crouch MK (2MK) and avoid walking forward mindlessly into its tip.</div></div></div>
-    <div class="sec-head"><span class="sec-num">APEX OS</span><h2>Cognitive Compression &amp; Drive Gauge Governance</h2><span class="sec-sub">Mizen 2-Choice + Other · Nikotaro Drive Zones · Null_8ll Post-DRC EV</span></div><div class="grid-2"><div class="card c-good"><div class="card-title">⚡ 2-Choice vs. Other Oki Compression &amp; Tempo Exposure</div><p style="margin:0 0 6px;"><strong>Primary Binary:</strong> Throw vs. Meaty Strike &nbsp;·&nbsp; <strong>Other:</strong> Wakeup Drive Reversal / Jump</p><p style="margin:0;font-size:12.5px;color:var(--muted);">Lily lacks a classic OD DP / low tech rate — keep oki lean on Throw vs. Meaty Strike until they prove Delay Tech; probe early with meaty Throw and punish Drive Reversal (-6 oB).</p></div><div class="card c-warn"><div class="card-title">⚠ Drive Governance Zones &amp; Post-DRC Non-Linear Mixup</div><ul style="margin:0;font-size:12.5px;"><li><strong>Green (5–6 bars):</strong> Safe window for 3-bar DRC &amp; OD reversal buffer. <strong>Yellow (3–4 bars):</strong> Skip raw 3-bar DRC; use 2-bar OD (2.0s cooldown) or 1-bar Raw DR.</li><li><strong>Parry Cliff (≤1.5 bars):</strong> Never fish read-PP (PC Throw = 1.5 bars → instant Burnout). <strong>Opp ~2 bars:</strong> Burnout Engineering zone (self-BO checkmate viable if opp 1,400–2,000 HP &amp; you hold ~4+ bars).</li><li><strong>Post-DRC EV &amp; Dec 2026 DI:</strong> Attacker 0–1 bar spikes Throw EV; Shimmy spikes again at opp 0–0.5 bars (panic parry → Burnout). Never fish PP vs. corner DI (-3F safe since Dec 17, 2026).</li></ul></div></div>
+    <div class="grid-2"><div class="card"><div class="card-title" style="text-transform:none;font-size:13px;">Great Spin (9f · 2HP (air), oB 7~11)</div><p style="margin:0;font-size:13px;">Opponent is 7~11 on block — hold block or tap Perfect Parry on slow windup instead of mashing lights. Cross-up</p><div class="ranked-only"><strong>Ranked (&lt;1700 MR) Note:</strong> Lily uses Great Spin (2HP (air), 7~11 oB) to keep their turn. Respect the plus frames or Perfect Parry predictable timings.</div></div><div class="card"><div class="card-title" style="text-transform:none;font-size:13px;">LP Condor Wind (attack) (214LP · 19f, oB -8)</div><p style="margin:0;font-size:13px;">Punishable on block (-8): 5MK (8f) · 5MP/2MP (6f).</p><div class="ranked-only"><strong>Ranked (&lt;1700 MR) Note:</strong> Don&#x27;t let Lily get away with blocked LP Condor Wind (attack) (214LP). Lab the exact spacing and punish consistently with 5MK (8f) · 5MP/2MP (6f).</div></div><div class="card"><div class="card-title" style="text-transform:none;font-size:13px;">Command Grab: LP Mexican Typhoon (4268LP · 5f, 1.38 sq, Unblockable)</div><p style="margin:0;font-size:13px;">Unblockable &amp; untechable — pressing throw-tech loses cleanly. Neutral-jump or backdash on close grab reads for a full Punish Counter. (Range: 1.38)</p><div class="ranked-only"><strong>Ranked (&lt;1700 MR) Note:</strong> Unlike normal 5f throws, you cannot break LP Mexican Typhoon (4268LP) by pressing throw. When Lily walks into grab range after plus frames, jump or backdash on read for a huge punish.</div></div><div class="card"><div class="card-title" style="text-transform:none;font-size:13px;">Crouch MK (2MK · 9f, 1.36 sq, oB -5)</div><p style="margin:0;font-size:13px;">Respect Crouch MK spacing; whiff-punish with Rashid 5MK/5HP/5HK or step back out of tip range.</p><div class="ranked-only"><strong>Ranked (&lt;1700 MR) Note:</strong> Crouch-block at mid-range against Lily&#x27;s Crouch MK (2MK) and avoid walking forward mindlessly into its tip.</div></div></div>
+    <div class="sec-head"><span class="sec-num">APEX OS</span><h2>Cognitive Compression &amp; Drive Gauge Governance</h2><span class="sec-sub">Mizen 2-Choice + Other · Nikotaro Drive Zones · Null_8ll Post-DRC EV</span></div><div class="grid-2"><div class="card"><div class="card-title">2-Choice vs. Other Oki Compression &amp; Tempo Exposure</div><p style="margin:0 0 6px;"><strong>Primary Binary:</strong> Throw vs. Meaty Strike &nbsp;·&nbsp; <strong>Other:</strong> Wakeup Drive Reversal / Jump</p><p style="margin:0;font-size:12.5px;color:var(--muted);">Lily lacks a classic OD DP / low tech rate — keep oki lean on Throw vs. Meaty Strike until they prove Delay Tech; probe early with meaty Throw and punish Drive Reversal (-6 oB).</p></div><div class="card"><div class="card-title">Drive Governance Zones &amp; Post-DRC Non-Linear Mixup</div><ul style="margin:0;font-size:12.5px;"><li><strong>Green (5–6 bars):</strong> Safe window for 3-bar DRC &amp; OD reversal buffer. <strong>Yellow (3–4 bars):</strong> Skip raw 3-bar DRC; use 2-bar OD (2.0s cooldown) or 1-bar Raw DR.</li><li><strong>Parry Cliff (≤1.5 bars):</strong> Never fish read-PP (PC Throw = 1.5 bars → instant Burnout). <strong>Opp ~2 bars:</strong> Burnout Engineering zone (self-BO checkmate viable if opp 1,400–2,000 HP &amp; you hold ~4+ bars).</li><li><strong>Post-DRC EV &amp; Dec 2026 DI:</strong> Attacker 0–1 bar spikes Throw EV; Shimmy spikes again at opp 0–0.5 bars (panic parry → Burnout). Never fish PP vs. corner DI (-3F safe since Dec 17, 2026).</li></ul></div></div>
   </section>
 
   <!-- TIER 3: LAB & TELEMETRY -->
@@ -624,17 +860,17 @@ tr.bucket-row td { background: var(--surface-2); font-weight: 800; color: var(--
       <span class="sec-sub">Unified engine hitbox/hurtbox math (step_back_f = 0)</span>
     </div>
     <div class="grid-2">
-      <div class="card c-good">
-        <div class="card-title">⚡ Rashid Offense — Walk-Back Whiff-Punish Traps</div>
+      <div class="card">
+        <div class="card-title">Rashid Offense — Walk-Back Whiff-Punish Traps</div>
         <ul><li><strong class="mono">5HK</strong> (oB -5) → <span class="mono">walkb:4f</span> → Lily <strong>2MK</strong> whiffs by <span class="mono">0.11 sq</span> → Rashid <strong style="color:var(--accent-good);">5HK PC</strong> <span style="color:var(--accent-danger);">[watch 5MP, 5HK]</span></li><li><strong class="mono">5HK</strong> (oB -5) → <span class="mono">walkb:0f</span> → Lily <strong>5HP</strong> whiffs by <span class="mono">0.12 sq</span> → Rashid <strong style="color:var(--accent-good);">6MP PC</strong> <span style="color:var(--accent-danger);">[watch 5MP]</span></li><li><strong class="mono">6HP</strong> (oB -3) → <span class="mono">walkb:0f</span> → Lily <strong>5HP</strong> whiffs by <span class="mono">0.12 sq</span> → Rashid <strong style="color:var(--accent-good);">6MP PC</strong> <span style="color:var(--accent-danger);">[watch 5MP]</span></li><li><strong class="mono">3HK</strong> (oB -3) → <span class="mono">walkb:0f</span> → Lily <strong>5HP</strong> whiffs by <span class="mono">0.12 sq</span> → Rashid <strong style="color:var(--accent-good);">6MP PC</strong> <span style="color:var(--accent-danger);">[watch 5MP]</span></li><li><strong class="mono">2MK</strong> (oB -5) → <span class="mono">walkb:4f</span> → Lily <strong>5MK</strong> whiffs by <span class="mono">0.12 sq</span> → Rashid <strong style="color:var(--accent-good);">5HK PC</strong> <span style="color:var(--accent-danger);">[watch 5MP, 5HK]</span></li><li><strong class="mono">2HP</strong> (oB -4) → <span class="mono">walkb:4f</span> → Lily <strong>5HP</strong> whiffs by <span class="mono">0.12 sq</span> → Rashid <strong style="color:var(--accent-good);">5HK PC</strong> <span style="color:var(--accent-danger);">[watch 5MP, 5HK]</span></li></ul>
       </div>
-      <div class="card c-warn">
-        <div class="card-title">⚠ Defense — Post-Block Reach vs. Lily</div>
+      <div class="card">
+        <div class="card-title">Defense — Post-Block Reach vs. Lily</div>
         <ul><li>After blocking Lily <strong class="mono">5MP</strong> (oB -4, d=2.26 sq): Reaches: <strong style="color:var(--accent-good);">5HK</strong> · Whiffs: <strong style="color:var(--accent-danger);">2LP, 5MP, 2MP, 5MK, 2MK, 5HP</strong></li><li>After blocking Lily <strong class="mono">2MP</strong> (oB -3, d=1.95 sq): Reaches: <strong style="color:var(--accent-good);">5MK, 5HK</strong> · Whiffs: <strong style="color:var(--accent-danger);">2LP, 5MP, 2MP, 2MK, 5HP</strong></li><li>After blocking Lily <strong class="mono">5MK</strong> (oB -1, d=1.84 sq): Reaches: <strong style="color:var(--accent-good);">5MK, 5HP, 5HK</strong> · Whiffs: <strong style="color:var(--accent-danger);">2LP, 5MP, 2MP, 2MK</strong></li><li>After blocking Lily <strong class="mono">2MK</strong> (oB -5, d=1.99 sq): Reaches: <strong style="color:var(--accent-good);">5HK</strong> · Whiffs: <strong style="color:var(--accent-danger);">2LP, 5MP, 2MP, 5MK, 2MK, 5HP</strong></li><li>After blocking Lily <strong class="mono">5HP</strong> (oB -5, d=2.05 sq): Reaches: <strong style="color:var(--accent-good);">5HK</strong> · Whiffs: <strong style="color:var(--accent-danger);">2LP, 5MP, 2MP, 5MK, 2MK, 5HP</strong></li><li>After blocking Lily <strong class="mono">2HP</strong> (oB -14, d=2.30 sq): Reaches: <strong style="color:var(--accent-good);">5HK</strong> · Whiffs: <strong style="color:var(--accent-danger);">2LP, 5MP, 2MP, 5MK, 2MK, 5HP</strong></li></ul>
       </div>
     </div>
 
-    <div class="sec-head"><span class="sec-num">NASH LP SOLVER</span><h2>Vitality-Calibrated Corner Okizeme &amp; Burnout Checkmate Equilibrium</h2><span class="sec-sub">10,000 HP (standard) · NO Frame-1 OD Reversal (meaty/throw value surges)</span></div><div class="grid-3"><div class="card c-good"><div class="card-title">⚡ Mid-Round Corner Oki <span class="badge badge-good">EV +710 HP-eq</span></div><div class="bar-row" title="Meaty Strike: 42.1% (Exact Mid-Round Nash attacker mix)"><div class="bar-label">Meaty Strike</div><div class="bar-track"><div class="bar-fill " style="width:42.1%"></div></div><div class="bar-val">42.1%</div></div><div class="bar-row" title="Throw: 36.2% (Exact Mid-Round Nash attacker mix)"><div class="bar-label">Throw</div><div class="bar-track"><div class="bar-fill " style="width:36.2%"></div></div><div class="bar-val">36.2%</div></div><div class="bar-row" title="Shimmy: 21.7% (Exact Mid-Round Nash attacker mix)"><div class="bar-label">Shimmy</div><div class="bar-track"><div class="bar-fill " style="width:21.7%"></div></div><div class="bar-val">21.7%</div></div><div class="sub-note">Optimal Lily Delay Tech: <strong>24.1%</strong> · Season 4 Throw-Tech (+0.5 Drive / 0 SA).</div></div><div class="card c-danger"><div class="card-title">⛔ Lethal Corner Oki <span class="badge badge-danger">EV +912 HP-eq</span></div><div class="bar-row" title="Meaty Strike: 40.9% (Exact Lethal Nash attacker mix)"><div class="bar-label">Meaty Strike</div><div class="bar-track"><div class="bar-fill danger" style="width:40.9%"></div></div><div class="bar-val">40.9%</div></div><div class="bar-row" title="Throw: 41.9% (Exact Lethal Nash attacker mix)"><div class="bar-label">Throw</div><div class="bar-track"><div class="bar-fill danger" style="width:41.9%"></div></div><div class="bar-val">41.9%</div></div><div class="bar-row" title="Shimmy: 17.2% (Exact Lethal Nash attacker mix)"><div class="bar-label">Shimmy</div><div class="bar-track"><div class="bar-fill danger" style="width:17.2%"></div></div><div class="bar-val">17.2%</div></div><div class="sub-note">At lethal shimmy risk, optimal Lily Delay Tech collapses to <strong>18.7%</strong> &amp; Block rises to <strong>59.8%</strong> — throw more!</div></div><div class="card c-warn"><div class="card-title">⚠ Burnout Checkmate (4×4) <span class="badge badge-warn">EV +833 HP-eq</span></div><div class="bar-row" title="Corner DI Stun: 21.8% (Burnout 4x4 Checkmate Nash mix)"><div class="bar-label">Corner DI Stun</div><div class="bar-track"><div class="bar-fill warn" style="width:21.8%"></div></div><div class="bar-val">21.8%</div></div><div class="bar-row" title="Chip Special / SA Blockstring: 10.9% (Burnout 4x4 Checkmate Nash mix)"><div class="bar-label">Chip Special / SA Blockstring</div><div class="bar-track"><div class="bar-fill warn" style="width:10.9%"></div></div><div class="bar-val">10.9%</div></div><div class="bar-row" title="Frame-Trap / Throw: 0.0% (Burnout 4x4 Checkmate Nash mix)"><div class="bar-label">Frame-Trap / Throw</div><div class="bar-track"><div class="bar-fill warn" style="width:0.0%"></div></div><div class="bar-val">0.0%</div></div><div class="bar-row" title="Bait Super / Hold Space: 67.3% (Burnout 4x4 Checkmate Nash mix)"><div class="bar-label">Bait Super / Hold Space</div><div class="bar-track"><div class="bar-fill warn" style="width:67.3%"></div></div><div class="bar-val">67.3%</div></div><div class="sub-note">Assumes Lily at 2,500 HP with invincible Super.</div></div></div>
+    <div class="sec-head"><span class="sec-num">NASH LP SOLVER</span><h2>Vitality-Calibrated Corner Okizeme &amp; Burnout Checkmate Equilibrium</h2><span class="sec-sub">10,000 HP (standard) · NO Frame-1 OD Reversal (meaty/throw value surges)</span></div><div class="grid-3"><div class="card"><div class="card-title">Mid-Round Corner Oki <span class="badge badge-good">EV +710 HP-eq</span></div><div class="bar-row" title="Meaty Strike: 42.1% (Exact Mid-Round Nash attacker mix)"><div class="bar-label">Meaty Strike</div><div class="bar-track"><div class="bar-fill " style="width:42.1%"></div></div><div class="bar-val">42.1%</div></div><div class="bar-row" title="Throw: 36.2% (Exact Mid-Round Nash attacker mix)"><div class="bar-label">Throw</div><div class="bar-track"><div class="bar-fill " style="width:36.2%"></div></div><div class="bar-val">36.2%</div></div><div class="bar-row" title="Shimmy: 21.7% (Exact Mid-Round Nash attacker mix)"><div class="bar-label">Shimmy</div><div class="bar-track"><div class="bar-fill " style="width:21.7%"></div></div><div class="bar-val">21.7%</div></div><div class="sub-note">Optimal Lily Delay Tech: <strong>24.1%</strong> · Season 4 Throw-Tech (+0.5 Drive / 0 SA).</div></div><div class="card"><div class="card-title">Lethal Corner Oki <span class="badge badge-danger">EV +912 HP-eq</span></div><div class="bar-row" title="Meaty Strike: 40.9% (Exact Lethal Nash attacker mix)"><div class="bar-label">Meaty Strike</div><div class="bar-track"><div class="bar-fill danger" style="width:40.9%"></div></div><div class="bar-val">40.9%</div></div><div class="bar-row" title="Throw: 41.9% (Exact Lethal Nash attacker mix)"><div class="bar-label">Throw</div><div class="bar-track"><div class="bar-fill danger" style="width:41.9%"></div></div><div class="bar-val">41.9%</div></div><div class="bar-row" title="Shimmy: 17.2% (Exact Lethal Nash attacker mix)"><div class="bar-label">Shimmy</div><div class="bar-track"><div class="bar-fill danger" style="width:17.2%"></div></div><div class="bar-val">17.2%</div></div><div class="sub-note">At lethal shimmy risk, optimal Lily Delay Tech collapses to <strong>18.7%</strong> &amp; Block rises to <strong>59.8%</strong> — throw more!</div></div><div class="card"><div class="card-title">Burnout Checkmate (4×4) <span class="badge badge-warn">EV +833 HP-eq</span></div><div class="bar-row" title="Corner DI Stun: 21.8% (Burnout 4x4 Checkmate Nash mix)"><div class="bar-label">Corner DI Stun</div><div class="bar-track"><div class="bar-fill warn" style="width:21.8%"></div></div><div class="bar-val">21.8%</div></div><div class="bar-row" title="Chip Special / SA Blockstring: 10.9% (Burnout 4x4 Checkmate Nash mix)"><div class="bar-label">Chip Special / SA Blockstring</div><div class="bar-track"><div class="bar-fill warn" style="width:10.9%"></div></div><div class="bar-val">10.9%</div></div><div class="bar-row" title="Frame-Trap / Throw: 0.0% (Burnout 4x4 Checkmate Nash mix)"><div class="bar-label">Frame-Trap / Throw</div><div class="bar-track"><div class="bar-fill warn" style="width:0.0%"></div></div><div class="bar-val">0.0%</div></div><div class="bar-row" title="Bait Super / Hold Space: 67.3% (Burnout 4x4 Checkmate Nash mix)"><div class="bar-label">Bait Super / Hold Space</div><div class="bar-track"><div class="bar-fill warn" style="width:67.3%"></div></div><div class="bar-val">67.3%</div></div><div class="sub-note">Assumes Lily at 2,500 HP with invincible Super.</div></div></div>
 
     <div class="sec-head">
       <span class="sec-num">ANTI-AIR &amp; KIT</span>
@@ -642,24 +878,24 @@ tr.bucket-row td { background: var(--surface-2); font-weight: 800; color: var(--
       <span class="sec-sub">Opp Forward Jumps: 1.18/rnd · Rashid AA Hits: 0.36/rnd</span>
     </div>
     <div class="grid-3">
-      <div class="card c-good">
-        <div class="card-title">⚡ Anti-Air &amp; Cross-Up Map</div>
+      <div class="card">
+        <div class="card-title">Anti-Air &amp; Cross-Up Map</div>
         <p><strong>Cross-Up Threats:</strong> <span class="warn-txt">j.MK, j.LK, j.HP</span> — use <strong>j.MP</strong> or <strong>crosscut 236HP</strong>.</p>
         <p><strong>Front Jump-Ins (236HP / 236MP Mixer):</strong> j.MP, j.HK, j.LP</p>
-        <div style="margin-top:6px;font-size:11.5px;color:var(--muted);font-weight:700;">EMPIRICAL RASHID AA HITS:</div>
-        <div class="chip-list"><span class="chip">⚡ <strong>H Mixer</strong> (15)</span><span class="chip">⚡ <strong>Whirlwind Shot</strong> (6)</span><span class="chip">⚡ <strong>M Mixer</strong> (6)</span><span class="chip">⚡ <strong>2MP</strong> (5)</span><span class="chip">⚡ <strong>AA Strike</strong> (5)</span></div>
+        <div style="margin-top:6px;font-size:11px;color:var(--muted);font-weight:700;font-family:var(--font-mono);">EMPIRICAL RASHID AA HITS:</div>
+        <div class="chip-list"><span class="chip"><strong>H Mixer</strong> (15)</span><span class="chip"><strong>Whirlwind Shot</strong> (6)</span><span class="chip"><strong>M Mixer</strong> (6)</span><span class="chip"><strong>2MP</strong> (5)</span><span class="chip"><strong>AA Strike</strong> (5)</span></div>
       </div>
-      <div class="card c-warn">
-        <div class="card-title">⚠ DI-able Pokes &amp; Duckable Highs</div>
+      <div class="card">
+        <div class="card-title">DI-able Pokes &amp; Duckable Highs</div>
         <p><strong>Non-Cancelable (DI-Vulnerable):</strong></p>
         <div class="chip-list"><span class="chip" title="Stand MP (9f, oB -4)">5MP (9f)</span><span class="chip" title="Stand HK (14f, oB -5)">5HK (14f)</span><span class="chip" title="Crouch HK (11f, oB -12)">2HK (11f)</span><span class="chip" title="Ridge Thrust (25f, oB -3)">3HP (25f)</span></div>
         
         <p style="margin-top:8px;"><strong>Duckable Highs (Crouch &amp; PC):</strong></p>
-        <div class="chip-list"><span class="chip">⚡ <strong>LP Tomahawk Buster (enhanced) (4f, oB -25)</strong></span><span class="chip">⚡ <strong>MP Tomahawk Buster (enhanced) (6f, oB -30)</strong></span><span class="chip">⚡ <strong>HP Tomahawk Buster (enhanced) (8f, oB -33)</strong></span><span class="chip">⚡ <strong>OD Tomahawk Buster (enhanced) (4f, oB -35)</strong></span></div>
+        <div class="chip-list"><span class="chip"><strong>LP Tomahawk Buster (enhanced) (4f, oB -25)</strong></span><span class="chip"><strong>MP Tomahawk Buster (enhanced) (6f, oB -30)</strong></span><span class="chip"><strong>HP Tomahawk Buster (enhanced) (8f, oB -33)</strong></span><span class="chip"><strong>OD Tomahawk Buster (enhanced) (4f, oB -35)</strong></span></div>
       </div>
-      <div class="card c-danger">
-        <div class="card-title">⛔ Command Throws &amp; Special Kit</div>
-        <ul><li><span class="badge badge-danger">⛔ CMD THROW</span> <strong>LP Mexican Typhoon</strong> <span class="mono" style="color:var(--muted);">(4268LP)</span> (5f), <strong>MP Mexican Typhoon</strong> <span class="mono" style="color:var(--muted);">(4268MP)</span> (5f), <strong>HP Mexican Typhoon</strong> <span class="mono" style="color:var(--muted);">(4268HP)</span> (5f), <strong>OD Mexican Typhoon</strong> <span class="mono" style="color:var(--muted);">(4268PP)</span> (5f)<div class="sub-note" style="margin-top:3px;">Range: 1.38</div></li><li><span class="badge badge-good">PROJECTILES</span> <strong>OD Condor Spire (enhanced)</strong> <span class="mono" style="color:var(--muted);">(236KK (enhanced))</span> (9f, oB 2(8))</li></ul>
+      <div class="card">
+        <div class="card-title">Command Throws &amp; Special Kit</div>
+        <ul><li><span class="badge badge-danger badge-hard">⛔ CMD THROW</span> <strong>LP Mexican Typhoon</strong> <span class="mono" style="color:var(--muted);">(4268LP)</span> (5f), <strong>MP Mexican Typhoon</strong> <span class="mono" style="color:var(--muted);">(4268MP)</span> (5f), <strong>HP Mexican Typhoon</strong> <span class="mono" style="color:var(--muted);">(4268HP)</span> (5f), <strong>OD Mexican Typhoon</strong> <span class="mono" style="color:var(--muted);">(4268PP)</span> (5f)<div class="sub-note" style="margin-top:3px;">Range: 1.38</div></li><li><span class="badge badge-good">PROJECTILES</span> <strong>OD Condor Spire (enhanced)</strong> <span class="mono" style="color:var(--muted);">(236KK (enhanced))</span> (9f, oB 2(8))</li></ul>
       </div>
     </div>
 
@@ -683,19 +919,19 @@ tr.bucket-row td { background: var(--surface-2); font-weight: 800; color: var(--
         <div class="bar-row" title="2HP: 11.6% (n=399 neutral uses)"><div class="bar-label">2HP</div><div class="bar-track"><div class="bar-fill danger" style="width:11.6%"></div></div><div class="bar-val">11.6%</div></div><div class="bar-row" title="Condor Wind: 11.1% (n=381 neutral uses)"><div class="bar-label">Condor Wind</div><div class="bar-track"><div class="bar-fill danger" style="width:11.1%"></div></div><div class="bar-val">11.1%</div></div><div class="bar-row" title="2LP: 7.9% (n=272 neutral uses)"><div class="bar-label">2LP</div><div class="bar-track"><div class="bar-fill danger" style="width:7.9%"></div></div><div class="bar-val">7.9%</div></div><div class="bar-row" title="Drive Rush: 6.4% (n=220 neutral uses)"><div class="bar-label">Drive Rush</div><div class="bar-track"><div class="bar-fill danger" style="width:6.4%"></div></div><div class="bar-val">6.4%</div></div><div class="bar-row" title="LP Condor Wind: 6.1% (n=210 neutral uses)"><div class="bar-label">LP Condor Wind</div><div class="bar-track"><div class="bar-fill danger" style="width:6.1%"></div></div><div class="bar-val">6.1%</div></div><div class="bar-row" title="4HP: 5.2% (n=179 neutral uses)"><div class="bar-label">4HP</div><div class="bar-track"><div class="bar-fill danger" style="width:5.2%"></div></div><div class="bar-val">5.2%</div></div>
       </div>
     </div>
-    <div class="card c-good" style="margin-top:12px;">
-      <div class="card-title">⚡ Rashid Neutral Core (Share · 4s Composite Impact Score: HP + Drive + Corner Push)</div>
+    <div class="card" style="margin-top:10px;">
+      <div class="card-title">Rashid Neutral Core (Share · 4s Composite Impact Score: HP + Drive + Corner Push)</div>
       <div class="chip-list"><span class="chip" title="4s Net HP: +128 | Drive: +0.07 bars | Corner Push: +0.22 sq | Context: 43% pressure/frame trap, 26% post-DR, 17% close neutral"><strong>5LP</strong> 7.6% · Score +158 <span style="color:var(--muted);">(43% pressure/frame trap, 26% post-DR, 17% close neutral)</span></span><span class="chip" title="4s Net HP: +344 | Drive: -0.70 bars | Corner Push: +0.91 sq | Context: 50% DRC/pressure, 38% raw neutral, 13% oki approach"><strong>Drive Rush</strong> 7.5% · Score +249 <span style="color:var(--muted);">(50% DRC/pressure, 38% raw neutral, 13% oki approach)</span></span><span class="chip" title="4s Net HP: +58 | Drive: +0.05 bars | Corner Push: -0.55 sq | Context: 54% far zoning, 20% midrange zoning, 16% oki meaty"><strong>Whirlwind Shot</strong> 7.4% · Score +33 <span style="color:var(--muted);">(54% far zoning, 20% midrange zoning, 16% oki meaty)</span></span><span class="chip" title="4s Net HP: +27 | Drive: +0.12 bars | Corner Push: -0.64 sq | Context: 65% midrange poke, 19% wakeup oki, 14% pressure/frame trap"><strong>Whirlwindshot L</strong> 4.6% · Score +12 <span style="color:var(--muted);">(65% midrange poke, 19% wakeup oki, 14% pressure/frame trap)</span></span><span class="chip" title="4s Net HP: +163 | Drive: +0.17 bars | Corner Push: +1.55 sq | Context: 60% close jump-in, 36% mid/far jump-in"><strong>Fwd Jump</strong> 4.6% · Score +301 <span style="color:var(--muted);">(60% close jump-in, 36% mid/far jump-in)</span></span></div>
     </div>
-    <div class="card c-good" style="margin-top:12px;">
-      <div class="card-title">⚡ Round-Start Tendencies &amp; Ysaar (SA2) Conversion</div>
+    <div class="card" style="margin-top:10px;">
+      <div class="card-title">Round-Start Tendencies &amp; Ysaar (SA2) Conversion</div>
       <p><strong>Rashid Opens:</strong> <strong>Raw Drive Rush</strong> (14.7%) · <strong>Whirlwindshot L</strong> (13.3%) · <strong>Backdash</strong> (11.3%)</p>
       <p><strong>Lily Opens:</strong> <strong>Fwd Jump</strong> (14.8%) · <strong>6MP</strong> (10.4%) · <strong>2HP</strong> (10.4%)</p>
-      <p style="margin:0;font-size:12.5px;color:var(--muted);"><strong>Ysaar (SA2):</strong> Cast <strong>0.23/replay</strong> (11/16 casts) · <strong>68.8%</strong> open-up rate (95% Wilson CI 44.4–85.8%) <span class="badge badge-warn">Low-n (n&lt;30)</span></p>
+      <p style="margin:0;font-size:12px;color:var(--muted);"><strong>Ysaar (SA2):</strong> Cast <strong>0.23/replay</strong> (11/16 casts) · <strong>68.8%</strong> open-up rate (95% Wilson CI 44.4–85.8%) <span class="badge badge-warn">Low-n (n&lt;30)</span></p>
     </div>
 
-    <div class="sec-head"><span class="sec-num">FUZZY &amp; OS</span><h2>Minus-Frame Fuzzy Defense &amp; High-MMR Option Selects (Shikomi)</h2><span class="sec-sub">Norakuman -F Matrix Outside Throw Range · Invisible Input Layering</span></div><div class="grid-2"><div class="card c-warn"><div class="card-title">⚠ Minus-Frame Fuzzy Defense (Outside Throw Range)</div><ul style="margin:0;font-size:12.5px;"><li><strong>Low-Risk Habit-Gathering Defaults:</strong> Crouch Guard (beats all immediate pokes), <strong>Fuzzy Light</strong> (blocks immediate pokes + interrupts walk-up throw; loses to delayed strike), <strong>Fuzzy Back Jump</strong> (escapes walk-up throw).</li><li><strong>Targeted Pivots:</strong> <strong>Back-Walk Guard</strong> whiffs walk-up throws &amp; creates space (safety spikes whenever Lily holds ≤3 Drive bars); <strong>Timed PP</strong> vs. auto counter-pokes ONLY above the 1.5-bar Parry Cliff.</li></ul></div><div class="card c-good"><div class="card-title">⚡ Invisible High-MMR Option Selects (Shikomi)</div><ul style="margin:0;font-size:12.5px;"><li><strong>Just Parry + DR OS:</strong> Hold MP+MK → 6,6+LP vs. Lily&#x27;s projectiles/heavy pokes (absorbs fast fireball into Just Parry; fires Raw DR on feint/whiff).</li><li><strong>Backstep OS (Bakusute Shikomi):</strong> Post-block 4,4 + check normal (intercepts Raw DR; safely backsteps otherwise).</li><li><strong>Anti-DRC Reversal OS &amp; Freeze Double-Tap:</strong> Buffer OD Mixer/SA during Lily's DRC freeze (blocks true 4f strings, punishes gaps); double-tap 2MP check normals to prevent Raw DR freeze input-eating.</li></ul></div></div>
-    <div class="sec-head"><span class="sec-num">TRAINING DRILL</span><h2>3-Slot Native SF6 Training Mode Drill vs. Lily</h2><span class="sec-sub">Cowan ≤ 4 Chunks · Adaptive 7/10 Challenge Point Gate (Zero Reset-to-Zero)</span></div><div class="card c-good"><div class="card-title"><span>⚡ Native 3-Slot Corner Wakeup Drill (Weighted to 100%)</span><button type="button" class="export-btn" id="sf6-tools-download" data-filename="sf6_tools_rashid_vs_lily_slots.json">⬇ Download SF6_Tools Slot JSON</button></div><div class="grid-3"><div class="slot-card"><div class="slot-head"><span>Slot 1: Block</span><span class="badge badge-good">83%</span></div><div style="font-size:12px;color:var(--muted);">Block</div></div><div class="slot-card"><div class="slot-head"><span>Slot 2: Parry</span><span class="badge badge-good">9%</span></div><div style="font-size:12px;color:var(--muted);">Parry</div></div><div class="slot-card"><div class="slot-head"><span>Slot 3: Jump/Backdash</span><span class="badge badge-good">8%</span></div><div style="font-size:12px;color:var(--muted);">Jump/Backdash</div></div></div><div class="cue-box"><strong>👁 Midpoint Gaze Anchor &amp; External Focus (sako / Tokido):</strong> Watch Lily&#x27;s wakeup delay-tech and jump-out habits on P1 &amp; P2 sides — loop meaty strike/throw without fearing an OD DP. Rest fovea on the midpoint / Lily's max poke boundary (never stare at Rashid); let periphery catch jump arcs &amp; green DR flash; check HUD meters strictly on downtime saccades.</div><div style="margin-top:9px;font-size:12.5px;"><strong>Native 10-Slot Wake-Up Reversal Menu (No Mod Required):</strong></div><div class="chip-list"><span class="chip" title="Set Guard: Guard After First Hit + Do Nothing"><strong>Slots 1–7</strong>: Block (70%)</span><span class="chip" title="Assign directly in Wake-Up Reversal"><strong>Slot 8</strong>: Parry (10%)</span><span class="chip" title="Record in Dummy Recording Slot first, then assign to Wake-Up Reversal"><strong>Slot 9</strong>: Jump/Backdash (10%)</span><span class="chip" title="Record in Dummy Recording Slot first, then assign to Wake-Up Reversal"><strong>Slot 10</strong>: Delay Tech (10%)</span></div><ul style="font-size:12.5px;margin-top:8px;"><li><strong>Stage 1 · Core Contrast (Top 2 Wakeup Habits):</strong> Enable ONLY Block + Parry first so your primary exploit read (e.g. shimmy vs. meaty) stabilizes cleanly. <span class="mono" style="color:var(--accent-good);">[Gate: 7 out of 10 clean conversions (~70%) on both corners.]</span></li><li><strong>Stage 2 · 3-Slot Native Mix (Top 3 Habits):</strong> Add the 3rd branch (Block + Parry + Jump/Backdash) and alternate Left/Right corners. <span class="mono" style="color:var(--accent-good);">[Gate: 7 out of 10 clean conversions (~70%–80%) on both corners.]</span></li><li><strong>Stage 3 · Replay Takeover &amp; Optional PC Mod Export (All Slots):</strong> Run 5 min in SF6 Replay Takeover on the Module 6 Smart Replay Reel, or export all 5 weighted slots (74% Block, 8% Parry, 7% Jump/Backdash, 6% Delay Tech, 5% Mash (4f)) to SF6_Tools / Mechanical Training. <span class="mono" style="color:var(--accent-good);">[Gate: 75%+ clean reads across 20 knockdowns (no reset-to-zero forfeit).]</span></li></ul><p class="sub-note" style="margin-top:6px;"><strong>Apex Lab Gate &amp; Kamone-shiki Setup:</strong> Do not close Training Mode until ≥80% (8/10) clean anti-airs; speak "Counter DI" or "Rush Overhead" aloud on every cue (including misses). Set Battle BGM 0, Max SA/Drive/Hit/Footstep SE, hide opp name/rank, lock Training Room floor grid.</p><script type="application/json" id="sf6-tools-slot-json">{
+    <div class="sec-head"><span class="sec-num">FUZZY &amp; OS</span><h2>Minus-Frame Fuzzy Defense &amp; High-MMR Option Selects (Shikomi)</h2><span class="sec-sub">Norakuman -F Matrix Outside Throw Range · Invisible Input Layering</span></div><div class="grid-2"><div class="card"><div class="card-title">Minus-Frame Fuzzy Defense (Outside Throw Range)</div><ul style="margin:0;font-size:12.5px;"><li><strong>Low-Risk Habit-Gathering Defaults:</strong> Crouch Guard (beats all immediate pokes), <strong>Fuzzy Light</strong> (blocks immediate pokes + interrupts walk-up throw; loses to delayed strike), <strong>Fuzzy Back Jump</strong> (escapes walk-up throw).</li><li><strong>Targeted Pivots:</strong> <strong>Back-Walk Guard</strong> whiffs walk-up throws &amp; creates space (safety spikes whenever Lily holds ≤3 Drive bars); <strong>Timed PP</strong> vs. auto counter-pokes ONLY above the 1.5-bar Parry Cliff.</li></ul></div><div class="card"><div class="card-title">Invisible High-MMR Option Selects (Shikomi)</div><ul style="margin:0;font-size:12.5px;"><li><strong>Just Parry + DR OS:</strong> Hold MP+MK → 6,6+LP vs. Lily&#x27;s projectiles/heavy pokes (absorbs fast fireball into Just Parry; fires Raw DR on feint/whiff).</li><li><strong>Backstep OS (Bakusute Shikomi):</strong> Post-block 4,4 + check normal (intercepts Raw DR; safely backsteps otherwise).</li><li><strong>Anti-DRC Reversal OS &amp; Freeze Double-Tap:</strong> Buffer OD Mixer/SA during Lily's DRC freeze (blocks true 4f strings, punishes gaps); double-tap 2MP check normals to prevent Raw DR freeze input-eating.</li></ul></div></div>
+    <div class="sec-head"><span class="sec-num">TRAINING DRILL</span><h2>3-Slot Native SF6 Training Mode Drill vs. Lily</h2><span class="sec-sub">Cowan ≤ 4 Chunks · Adaptive 7/10 Challenge Point Gate (Zero Reset-to-Zero)</span></div><div class="card"><div class="card-title"><span>Native 3-Slot Corner Wakeup Drill (Weighted to 100%)</span><button type="button" class="export-btn" id="sf6-tools-download" data-filename="sf6_tools_rashid_vs_lily_slots.json">Export SF6_Tools JSON</button></div><div class="grid-3"><div class="slot-card"><div class="slot-head"><span>Slot 1: Block</span><span class="badge badge-good">83%</span></div><div style="font-size:12px;color:var(--muted);">Block</div></div><div class="slot-card"><div class="slot-head"><span>Slot 2: Parry</span><span class="badge badge-good">9%</span></div><div style="font-size:12px;color:var(--muted);">Parry</div></div><div class="slot-card"><div class="slot-head"><span>Slot 3: Jump/Backdash</span><span class="badge badge-good">8%</span></div><div style="font-size:12px;color:var(--muted);">Jump/Backdash</div></div></div><div class="cue-box"><strong>Midpoint Gaze Anchor &amp; External Focus (sako / Tokido):</strong> Watch Lily&#x27;s wakeup delay-tech and jump-out habits on P1 &amp; P2 sides — loop meaty strike/throw without fearing an OD DP. Rest fovea on the midpoint / Lily's max poke boundary (never stare at Rashid); let periphery catch jump arcs &amp; green DR flash; check HUD meters strictly on downtime saccades.</div><div style="margin-top:9px;font-size:12.5px;"><strong>Native 10-Slot Wake-Up Reversal Menu (No Mod Required):</strong></div><div class="chip-list"><span class="chip" title="Set Guard: Guard After First Hit + Do Nothing"><strong>Slots 1–7</strong>: Block (70%)</span><span class="chip" title="Assign directly in Wake-Up Reversal"><strong>Slot 8</strong>: Parry (10%)</span><span class="chip" title="Record in Dummy Recording Slot first, then assign to Wake-Up Reversal"><strong>Slot 9</strong>: Jump/Backdash (10%)</span><span class="chip" title="Record in Dummy Recording Slot first, then assign to Wake-Up Reversal"><strong>Slot 10</strong>: Delay Tech (10%)</span></div><ul style="font-size:12.5px;margin-top:8px;"><li><strong>Stage 1 · Core Contrast (Top 2 Wakeup Habits):</strong> Enable ONLY Block + Parry first so your primary exploit read (e.g. shimmy vs. meaty) stabilizes cleanly. <span class="mono" style="color:var(--accent-good);">[Gate: 7 out of 10 clean conversions (~70%) on both corners.]</span></li><li><strong>Stage 2 · 3-Slot Native Mix (Top 3 Habits):</strong> Add the 3rd branch (Block + Parry + Jump/Backdash) and alternate Left/Right corners. <span class="mono" style="color:var(--accent-good);">[Gate: 7 out of 10 clean conversions (~70%–80%) on both corners.]</span></li><li><strong>Stage 3 · Replay Takeover &amp; Optional PC Mod Export (All Slots):</strong> Run 5 min in SF6 Replay Takeover on the Module 6 Smart Replay Reel, or export all 5 weighted slots (74% Block, 8% Parry, 7% Jump/Backdash, 6% Delay Tech, 5% Mash (4f)) to SF6_Tools / Mechanical Training. <span class="mono" style="color:var(--accent-good);">[Gate: 75%+ clean reads across 20 knockdowns (no reset-to-zero forfeit).]</span></li></ul><p class="sub-note" style="margin-top:6px;"><strong>Apex Lab Gate &amp; Kamone-shiki Setup:</strong> Do not close Training Mode until ≥80% (8/10) clean anti-airs; speak "Counter DI" or "Rush Overhead" aloud on every cue (including misses). Set Battle BGM 0, Max SA/Drive/Hit/Footstep SE, hide opp name/rank, lock Training Room floor grid.</p><script type="application/json" id="sf6-tools-slot-json">{
   "format": "SF6_Tools/RecordingSlotManager/v1.0",
   "compatible_scripts": [
     "SF6_RecordingSlotManager.lua",
@@ -707,7 +943,7 @@ tr.bucket-row td { background: var(--surface-2); font-weight: 800; color: var(--
     "online_blocked": true,
     "require_runtime_safety_lua": true
   },
-  "generated_at": "2026-12-21 18:19:56",
+  "generated_at": "2026-12-21 20:06:47",
   "opponent_profile": {
     "player": "HighMR_Lily",
     "character": "Lily",
@@ -920,7 +1156,7 @@ tr.bucket-row td { background: var(--surface-2); font-weight: 800; color: var(--
   "drill_protocol": "Load into Training Mode via SF6_RecordingSlotManager.lua (74% Block, 8% Parry, 7% Jump/Backdash, 6% Delay Tech, 5% Mash (4f)) OR build natively in SF6 Reversal Settings -> Wake-Up Reversal using the 10 duplicate slots above (Guard: Guard After First Hit). Progress through Stage 1 (Top 2) -> Stage 2 (Top 3) -> Stage 3 (Full 25-knockdown set) per Guadagnoli & Lee (2004)."
 }</script></div>
     <div class="card c-warn" style="margin-top:12px;"><div class="card-title">Verified Engine-Geometry Matchup Notes</div><ul><li>Rashid vs. Lily Midrange Defense (Engine-Verified): Lily 2MK (-5, d_post=1.99u): reaches: 5HK (+0.37u); whiffs: 5MK (-0.01u -&gt; Lily 5HP PC), 2MK (-0.19u -&gt; Lily 5MP/2MK PC) | Lily 5MK (-1, d_post=1.84u): reaches: 5MK (+0.14u), 5HP (+0.01u); whiffs: 2MK (-0.03u). (Lily 2MP (-3, d_post=1.95u): reaches: 5MK (+0.03u), 5HK (+0.42u); whiffs: 2MK (-0.14u -&gt; Lily 5MP/5HP PC), 5HP (-0.10u -&gt; Lily 5HP PC))</li><li>Rashid Offense vs. Lily (Engine-Verified): 5HK (-5) +walkb:4f -&gt; Lily 2MK whiffs 0.11u -&gt; Rashid 5HK PC [watch 5MP,5HK] | 5HK (-5) (0f) -&gt; Lily 5HP whiffs 0.12u -&gt; Rashid 6MP PC [watch 5MP]. Use Rashid 5MK (+0.83u disjoint) &amp; 2MP (+1, 0.69u hurtbox) over 5MP (0.94u).</li><li>Rashid Oki vs. Lily (Engine-Verified): 214KK (+43f) -&gt; j.HK (safejump vs SA1; no OD DP) | 236HP (+40f) -&gt; j.HK (safejump vs SA1; no OD DP). Late-active meaties: L Eagle Spike (+25f) -&gt; dash -&gt; 2LP (+7 oH, unlocks 5MP) or M Mixer (+30f) -&gt; 5LK -&gt; 2HP (+7 oH, unlocks 5MP).</li><li>Rashid vs. Lily Ideal Spacing: Play at max 5MK range (just outside Lily 2MK) — your 5MK (+0.83u disjoint) reaches while Lily 2MK whiffs. Avoid hovering right at Lily&#x27;s max 5HP tip.</li><li>Rashid vs. Lily AA, Reversals &amp; Shimmy (Engine-Verified): NO invincible OD DP (run greedy late-active meaties &amp; throw loops), fastest invuln SA=80f. Shimmy Lily 5f throw with walkb:13f. Watch command throws: NGS_MexicanTyphoon(5f), NGS_MexicanTyphoon(5f). Cross-up jump-ins (j.MK, j.LK, j.HP): use j.MP / crosscut Mixer over 2HP.</li></ul></div>
-    <details class="card c-danger" style="margin-top:11px;cursor:pointer;"><summary style="font-size:12.5px;font-weight:700;color:var(--accent-danger);">⚠ Outdated / Debunked Discord Claims Caught (2) — click to inspect</summary><ul style="margin:8px 0 0 18px;padding:0;font-size:12px;"><li><strong style="color:var(--accent-danger);">⛔ Myth/Outdated:</strong> You can DI any non-EX Condor Spire. <span style="color:var(--muted);">— <em>Close-range wind-enhanced LK/MK/HK Condor Spire hits 3 times (act=5(6)11*7), breaking Drive Impact&#x27;s 2-hit armor (DI only works on unenhanced 1-hit Spire or mid/far enhanced Spire where hit 1 whiffs).</em></span></li><li><strong style="color:var(--accent-danger);">⛔ Myth/Outdated:</strong> Drive Reversal always beats Condor Spire. <span style="color:var(--muted);">— <em>Short-version enhanced OD Condor Spire (LK+MK) spaced to connect on late active frames can recover in time to block Drive Reversal (-6 oB).</em></span></li></ul></details>
+    <details class="card callout-danger" style="margin-top:10px;cursor:pointer;"><summary style="font-size:12px;font-weight:700;color:var(--accent-danger);font-family:var(--font-mono);">Outdated / Debunked Discord Claims Caught (2) — click to inspect</summary><ul style="margin:8px 0 0 18px;padding:0;font-size:12px;"><li><strong style="color:var(--accent-danger);">⛔ Myth/Outdated:</strong> You can DI any non-EX Condor Spire. <span style="color:var(--muted);">— <em>Close-range wind-enhanced LK/MK/HK Condor Spire hits 3 times (act=5(6)11*7), breaking Drive Impact&#x27;s 2-hit armor (DI only works on unenhanced 1-hit Spire or mid/far enhanced Spire where hit 1 whiffs).</em></span></li><li><strong style="color:var(--accent-danger);">⛔ Myth/Outdated:</strong> Drive Reversal always beats Condor Spire. <span style="color:var(--muted);">— <em>Short-version enhanced OD Condor Spire (LK+MK) spaced to connect on late active frames can recover in time to block Drive Reversal (-6 oB).</em></span></li></ul></details>
   </section>
 
   <div class="footer">
@@ -1003,6 +1239,12 @@ tr.bucket-row td { background: var(--surface-2); font-weight: 800; color: var(--
       setTimeout(() => { dlBtn.textContent = prev; }, 1800);
     });
   }
+  function syncTopbarHeight() {
+    const tb = document.querySelector('.topbar');
+    if (tb) root.style.setProperty('--topbar-h', tb.offsetHeight + 'px');
+  }
+  syncTopbarHeight();
+  window.addEventListener('resize', syncTopbarHeight);
   updateControls();
 })();
 </script>
