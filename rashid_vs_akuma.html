@@ -232,14 +232,10 @@ code {
   border-radius: 2px;
   overflow-x: clip;
 }
-@media (max-width: 720px) {
-  .ledger-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-  .mu-ledger thead th { position: static; top: auto; }
-  .mu-ledger td, .mu-ledger thead th { padding: 6px 7px; font-size: 12px; }
-}
 .mu-ledger {
   width: 100%;
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
   font-size: 13px;
   font-variant-numeric: tabular-nums;
 }
@@ -259,16 +255,15 @@ code {
   white-space: nowrap;
 }
 .mu-ledger tbody tr.mu-row {
-  border-bottom: 1px solid var(--border);
   cursor: pointer;
 }
-.mu-ledger tbody tr.mu-row:last-child { border-bottom: none; }
-.mu-ledger tbody tr.mu-row:hover { background: var(--surface-hover); }
-.mu-ledger td {
+.mu-ledger tbody tr.mu-row:hover td { background: var(--surface-hover); }
+.mu-ledger tbody td {
   padding: 6px 10px;
   vertical-align: middle;
-  border-bottom: none;
+  border-bottom: 1px solid var(--border);
 }
+.mu-ledger tbody tr.mu-row:last-child td { border-bottom: none; }
 .mu-char-link {
   font-weight: 800;
   color: var(--text-strong);
@@ -294,6 +289,18 @@ code {
   color: var(--warn);
   margin-left: 5px;
   text-transform: uppercase;
+}
+.hp-sample { color: var(--muted); }
+@media (max-width: 720px) {
+  .mu-ledger { font-size: 12px; }
+  .mu-ledger thead th { padding: 6px 5px; font-size: 9.5px; letter-spacing: 0.03em; white-space: normal; line-height: 1.2; }
+  .mu-ledger tbody td { padding: 6px 5px; }
+  .mu-char-link { font-size: 12.5px; }
+  .mu-arch { display: none; }
+  .mu-ledger .badge-rev { font-size: 9.5px; padding: 1.5px 4px; white-space: normal; line-height: 1.2; }
+  .wr-ci { display: block; margin-left: 0; font-size: 10px; }
+  .hp-sample { display: block; font-size: 10px; }
+  .exp-mark { margin-left: 3px; font-size: 9px; }
 }
 
 /* Tier Panels */
@@ -947,7 +954,7 @@ tr.bucket-row td {
     "online_blocked": true,
     "require_runtime_safety_lua": true
   },
-  "generated_at": "2026-12-21 20:24:17",
+  "generated_at": "2026-12-21 20:27:15",
   "opponent_profile": {
     "player": "HighMR_Akuma",
     "character": "Akuma",
@@ -1266,10 +1273,11 @@ tr.bucket-row td {
   }
   function syncTopbarHeight() {
     const tb = document.querySelector('.topbar');
-    if (tb) root.style.setProperty('--topbar-h', tb.offsetHeight + 'px');
+    if (tb) root.style.setProperty('--topbar-h', tb.getBoundingClientRect().height + 'px');
   }
   syncTopbarHeight();
   window.addEventListener('resize', syncTopbarHeight);
+  window.addEventListener('load', syncTopbarHeight);
   updateControls();
 })();
 </script>
