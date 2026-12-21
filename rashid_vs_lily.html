@@ -336,6 +336,48 @@ code {
   font-size: 17px;
   line-height: 1.32;
 }
+#tier-1 .trigger-list li.trigger-item {
+  cursor: pointer;
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+#tier-1 .trigger-list li.trigger-item:hover {
+  background: var(--surface-3, rgba(148, 163, 184, 0.14));
+}
+#tier-1 .trigger-list li.trigger-item.open {
+  border-left-color: var(--accent-danger);
+}
+#tier-1 .trigger-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+#tier-1 .trig-chev {
+  flex: 0 0 auto;
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 3px;
+  transition: transform 0.16s ease, color 0.16s ease;
+  user-select: none;
+}
+#tier-1 .trigger-item:hover .trig-chev,
+#tier-1 .trigger-item.open .trig-chev { color: var(--accent-good); }
+#tier-1 .trigger-item.open .trig-chev { transform: rotate(180deg); }
+#tier-1 .trig-explain {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border);
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--text);
+  font-weight: 400;
+}
+#tier-1 .trig-explain-meta {
+  margin-top: 5px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--muted);
+}
 #tier-1 .trigger-if { font-weight: 800; color: var(--accent-danger); }
 #tier-1 .trigger-then { font-weight: 700; color: var(--text-strong); }
 
@@ -725,7 +767,7 @@ tr.bucket-row td {
     </div>
     <div class="trigger-card">
       <div class="card-title"><span>Core 3 Matchup Triggers</span> <span class="badge badge-neutral">39w</span></div>
-      <ul id="vs-core-triggers" class="trigger-list"><li><span class="trigger-if">⛔ If Windclad OD Spire (236KK)</span> → <span class="trigger-then">⚡ never throw raw WWS/Ysaar; PP or Drive Reversal close.</span></li><li><span class="trigger-if">⛔ If Condor Wind (214P)</span> → <span class="trigger-then">⚡ punish blocked attacks; DI slow unenhanced Spire.</span></li><li><span class="trigger-if">⛔ If knockdown oki</span> → <span class="trigger-then">⚡ no OD DP — press meaties; jump close 360P grab reads.</span></li></ul>
+      <ul id="vs-core-triggers" class="trigger-list"><li class="trigger-item" data-trig-idx="0" role="button" tabindex="0" aria-expanded="false" title="Click to expand explanation"><div class="trigger-row"><span><span class="trigger-if">⛔ If Windclad OD Spire (236KK)</span> → <span class="trigger-then">⚡ never throw raw WWS/Ysaar; PP or Drive Reversal close.</span></span><span class="trig-chev" aria-hidden="true">▾</span></div></li><li class="trigger-item" data-trig-idx="1" role="button" tabindex="0" aria-expanded="false" title="Click to expand explanation"><div class="trigger-row"><span><span class="trigger-if">⛔ If Condor Wind (214P)</span> → <span class="trigger-then">⚡ punish blocked attacks; DI slow unenhanced Spire.</span></span><span class="trig-chev" aria-hidden="true">▾</span></div></li><li class="trigger-item" data-trig-idx="2" role="button" tabindex="0" aria-expanded="false" title="Click to expand explanation"><div class="trigger-row"><span><span class="trigger-if">⛔ If knockdown oki</span> → <span class="trigger-then">⚡ no OD DP — press meaties; jump close 360P grab reads.</span></span><span class="trig-chev" aria-hidden="true">▾</span></div></li></ul>
     </div>
     <div class="grid-2">
       <div class="card callout-warn">
@@ -954,7 +996,7 @@ tr.bucket-row td {
     "online_blocked": true,
     "require_runtime_safety_lua": true
   },
-  "generated_at": "2026-12-21 20:27:16",
+  "generated_at": "2026-12-21 21:26:49",
   "opponent_profile": {
     "player": "HighMR_Lily",
     "character": "Lily",
@@ -1175,6 +1217,7 @@ tr.bucket-row td {
     <span>Zero hardcoded frame data · True 0–100% chart scale · RMP + 95% Wilson CIs</span>
   </div>
 </div>
+<script type="application/json" id="vs-trigger-details">[{"body": "Don't throw WWS/Ysaar vs stocked OD Spire: When Lily has Windclad stock + 2 Drive bars, don't throw raw 236K or neutral Ysaar—enhanced OD Condor Spire (236KK, 9f) is projectile-invincible frames 9-32 and punishes both on reaction. Unenhanced/non-OD Spires are NOT projectile-invincible.", "meta": "Replay-Verified Matchup Note · OD Condor Spire (236KK: 15f, oB -8(4))"}, {"body": "Punish -8 Condor Wind attacks & DI slow cancels: Meterless Condor Wind attacks (214LP/MP/HP, 19-25f startup) are -8 on block—punish close with 5MK/6MP (8f) or 2MK (7f), or DI predictable 214MP/HP cancels (watch for SA3 cancel). OD Condor Wind is -5 oB.", "meta": "Replay-Verified Matchup Note"}, {"body": "No OD DP — pressure wakeups aggressively with meaty strike/throw; watch invincible Supers.", "meta": "OD Reversal: None (no frame-1 invincible OD DP) · Invuln Supers: SA3 Raging Typhoon (5+2f, oB Throw / Unblockable), SA2 Thunderbird (9f, oB -60(-66))"}]</script>
 <script>
 (function() {
   const root = document.documentElement;
@@ -1230,6 +1273,48 @@ tr.bucket-row td {
     if (e.target && (e.target.tagName === 'SELECT' || e.target.tagName === 'INPUT')) return;
     if (e.key === '1' || e.key === '2' || e.key === '3') setTier(e.key);
   });
+
+  const trigDataEl = document.getElementById('vs-trigger-details');
+  if (trigDataEl) {
+    let trigDetails = [];
+    try { trigDetails = JSON.parse(trigDataEl.textContent || '[]'); } catch (_) { trigDetails = []; }
+    document.querySelectorAll('#vs-core-triggers li.trigger-item').forEach((li) => {
+      const idx = parseInt(li.getAttribute('data-trig-idx') || '-1', 10);
+      const info = trigDetails[idx];
+      if (!info) return;
+      function toggleTrigger() {
+        const isOpen = li.classList.toggle('open');
+        li.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        let box = li.querySelector('.trig-explain');
+        if (isOpen) {
+          if (!box) {
+            box = document.createElement('div');
+            box.className = 'trig-explain';
+            const bodyP = document.createElement('div');
+            bodyP.textContent = info.body || '';
+            box.appendChild(bodyP);
+            if (info.meta) {
+              const metaDiv = document.createElement('div');
+              metaDiv.className = 'trig-explain-meta';
+              metaDiv.textContent = info.meta;
+              box.appendChild(metaDiv);
+            }
+            li.appendChild(box);
+          }
+          box.style.display = 'block';
+        } else if (box) {
+          box.style.display = 'none';
+        }
+      }
+      li.addEventListener('click', toggleTrigger);
+      li.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          toggleTrigger();
+        }
+      });
+    });
+  }
 
   const dlBtn = document.getElementById('sf6-tools-download');
   const dlData = document.getElementById('sf6-tools-slot-json');
