@@ -3,115 +3,180 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Rashid Matchup Cheatsheets — All 32 SF6 Matchups &amp; Must-Know Combos</title>
+<title>Rashid Matchup Cheatsheets | All 32 SF6 Matchups &amp; Must-Know Combos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root {
-  /* Japanese CRT / Arcade Service-Manual Charcoal (low-glare, zero neon) */
-  --bg: #131416;
-  --surface: #1a1c1f;
-  --surface-2: #222529;
-  --surface-hover: #272b30;
-  --border: #2c3036;
-  --border-hi: #434952;
-  --text: #d8dce2;
-  --text-strong: #f2f4f7;
-  --muted: #8b929c;
-  /* Max 3 colorblind-safe semantic accents (muted printed-manual ink) */
-  --accent-good: #5ca4cf;       /* Blueprint Steel Blue: Punish / Rashid Advantage */
-  --accent-good-bg: rgba(92, 164, 207, 0.11);
-  --accent-danger: #e06b42;     /* Service-Manual Vermilion: Danger / Opp Plus */
-  --accent-danger-bg: rgba(224, 107, 66, 0.12);
-  --warn: #c79a3b;              /* Archival Ochre: Warning / Spaced-Safe */
-  --warn-bg: rgba(199, 154, 59, 0.12);
-  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
-  --font-mono: 'Cascadia Mono', 'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
-  --topbar-h: 42px;
-  --sticky-offset: 112px;
+  /* Turbulent Studio Editorial — Deep Obsidian Ink (zero muddy slate or neon purple) */
+  --bg: #0d1015;
+  --surface: #141920;
+  --surface-2: #1b222c;
+  --surface-hover: #212a36;
+  --topbar-bg: rgba(13, 16, 21, 0.88);
+  --border: #242d3a;
+  --border-hi: #364356;
+  --text: #d7dfe9;
+  --text-strong: #f4f7fb;
+  --muted: #8fa0b5;
+  /* Max 3 colorblind-safe semantic accents (Wind Cyan / Signal Vermilion / Amber Gold) */
+  --accent-good: #38bdf8;
+  --accent-good-bg: rgba(56, 189, 248, 0.11);
+  --accent-danger: #f97352;
+  --accent-danger-bg: rgba(249, 115, 82, 0.12);
+  --warn: #eab308;
+  --warn-bg: rgba(234, 179, 8, 0.11);
+  /* Strictly 2 font families: Space Grotesk (display/headings) + Inter (body & tabular data) */
+  --font-display: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  /* 4-step compact data-workspace type scale (zero < 13px text above the fold) */
+  --text-h2: 1.0625rem;
+  --text-body: 0.9375rem;
+  --text-sm: 0.8125rem;
+  --text-xs: 0.75rem;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --topbar-h: 54px;
+  --sticky-offset: 132px;
 }
 [data-theme="light"] {
-  /* Warm Archival Newsprint / Laminated Arcade Binder */
-  --bg: #f2ede3;
-  --surface: #faf7f0;
-  --surface-2: #ece5d8;
-  --surface-hover: #e5ddc9;
-  --border: #d4cbb8;
-  --border-hi: #a39780;
-  --text: #22201c;
-  --text-strong: #11100d;
-  --muted: #615b50;
-  --accent-good: #185a82;
-  --accent-good-bg: rgba(24, 90, 130, 0.09);
-  --accent-danger: #b83a14;
-  --accent-danger-bg: rgba(184, 58, 20, 0.09);
-  --warn: #8a600e;
-  --warn-bg: rgba(138, 96, 14, 0.10);
+  /* Crisp Architectural Stone & Gallery Paper (zero warm beige) */
+  --bg: #f4f6f9;
+  --surface: #ffffff;
+  --surface-2: #eaeef4;
+  --surface-hover: #e2e8f0;
+  --topbar-bg: rgba(244, 246, 249, 0.9);
+  --border: #dce2eb;
+  --border-hi: #b8c4d4;
+  --text: #1e293b;
+  --text-strong: #0b111c;
+  --muted: #475569;
+  --accent-good: #0369a1;
+  --accent-good-bg: rgba(3, 105, 161, 0.09);
+  --accent-danger: #c2410c;
+  --accent-danger-bg: rgba(194, 65, 12, 0.09);
+  --warn: #a16207;
+  --warn-bg: rgba(161, 98, 7, 0.10);
 }
 * { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
 body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-sans);
-  font-size: 13.5px;
-  line-height: 1.44;
+  font-size: var(--text-body);
+  line-height: 1.52;
   font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
-a { color: var(--accent-good); text-decoration: none; }
+a {
+  color: var(--accent-good);
+  text-decoration: none;
+  transition: color 160ms var(--ease-out);
+}
 a:hover { text-decoration: underline; }
 code {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.92em;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
   background: var(--surface-2);
-  padding: 1px 4px;
-  border-radius: 2px;
+  color: var(--text-strong);
+  padding: 1px 6px;
+  border-radius: 4px;
 }
 
-/* Sticky Service-Manual Topbar */
+/* Single-Line Sticky Topbar with Clean Surface Separation */
 .topbar {
   position: sticky;
   top: 0;
   z-index: 100;
   min-height: var(--topbar-h);
-  background: var(--surface);
-  border-bottom: 1px solid var(--border-hi);
-  padding: 6px 16px;
+  background: var(--topbar-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+  padding: 8px 24px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 10px 16px;
 }
-.topbar-group { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+.topbar-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .brand-mark {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
   color: var(--text-strong);
-  padding-right: 8px;
+  padding-right: 14px;
   margin-right: 4px;
   border-right: 1px solid var(--border-hi);
+  white-space: nowrap;
 }
+/* Connected Segmented Control Track (replaces clusters of separate bordered buttons) */
+.seg-track {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.seg-track .tab-btn,
+.seg-track .seg-btn {
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 5px 11px;
+  background: transparent;
+  color: var(--muted);
+  font-weight: 600;
+}
+.seg-track .tab-btn:hover,
+.seg-track .seg-btn:hover {
+  background: transparent;
+  border-color: transparent;
+  color: var(--text-strong);
+}
+.seg-track .tab-btn.active,
+.seg-track .seg-btn.active {
+  background: var(--surface);
+  color: var(--text-strong);
+  border-color: var(--border-hi);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.22);
+}
+[data-theme="light"] .seg-track .tab-btn.active,
+[data-theme="light"] .seg-track .seg-btn.active {
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+}
+
 .nav-btn, .tab-btn, .seg-btn {
   background: transparent;
   color: var(--text);
-  border: 1px solid var(--border-hi);
-  border-radius: 2px;
-  padding: 4px 9px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 6px 11px;
   font-family: var(--font-sans);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.01em;
+  font-size: var(--text-sm);
+  font-weight: 600;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
+  white-space: nowrap;
+  transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), color 160ms var(--ease-out);
 }
 .nav-btn:hover, .tab-btn:hover, .seg-btn:hover {
   background: var(--surface-2);
-  border-color: var(--accent-good);
+  border-color: var(--border-hi);
   color: var(--text-strong);
   text-decoration: none;
 }
@@ -121,100 +186,134 @@ code {
   border-color: var(--text-strong);
 }
 .quick-select {
-  background: var(--surface-2);
+  background: var(--surface);
   color: var(--text-strong);
-  border: 1px solid var(--border-hi);
-  border-radius: 2px;
-  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 6px 10px;
   font-family: var(--font-sans);
-  font-size: 12px;
+  font-size: var(--text-sm);
   font-weight: 600;
+  cursor: pointer;
+  transition: border-color 160ms var(--ease-out);
+}
+.quick-select:hover, .quick-select:focus {
+  border-color: var(--accent-good);
+  outline: none;
 }
 .search-wrap {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 10px;
+  gap: 10px;
+  margin-bottom: 14px;
 }
 .search-input {
   flex: 1;
-  max-width: 420px;
+  max-width: 460px;
   background: var(--surface);
   color: var(--text-strong);
   border: 1px solid var(--border-hi);
-  border-radius: 2px;
-  padding: 6px 10px;
-  font-family: var(--font-mono);
-  font-size: 12.5px;
+  border-radius: var(--radius-sm);
+  padding: 9px 14px;
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
   outline: none;
+  transition: border-color 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
 }
 .search-input:focus {
   border-color: var(--accent-good);
+  box-shadow: 0 0 0 3px var(--accent-good-bg);
 }
-.search-input::placeholder { color: var(--muted); font-family: var(--font-sans); }
+.search-input::placeholder { color: var(--muted); }
 .kbd {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  opacity: 0.78;
-  padding: 0 3px;
-  border-radius: 2px;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 700;
+  opacity: 0.72;
+  padding: 0 5px;
+  border-radius: 4px;
   border: 1px solid currentColor;
+  line-height: 1.4;
 }
 
-.wrap { max-width: 1240px; margin: 0 auto; padding: 14px 16px 40px; }
+.wrap { max-width: 1260px; margin: 0 auto; padding: 20px 24px 56px; }
 
-/* Archival Spec Sheet Header (Hero) */
+/* Borderless Editorial Masthead (opens directly into live workspace) */
 .hero {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-bottom: 2px solid var(--border-hi);
-  border-radius: 2px;
-  padding: 12px 16px;
-  margin-bottom: 14px;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  padding: 4px 0 18px 0;
+  margin-bottom: 20px;
 }
-.hero-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 14px; }
+.hero-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px 20px;
+}
 .hero h1 {
   margin: 0;
-  font-size: 20px;
-  font-weight: 800;
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 3.2vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.035em;
   color: var(--text-strong);
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
 }
 .hero h1 .r { color: var(--accent-good); }
-.hero h1 .vs { color: var(--muted); font-weight: 600; font-size: 13px; margin: 0 6px; text-transform: lowercase; }
-.hero h1 .o { color: var(--accent-danger); }
-.hero-badges { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.hero h1 .vs {
+  color: var(--muted);
+  font-weight: 500;
+  font-size: 0.58em;
+  margin: 0 8px;
+  letter-spacing: 0;
+}
+.hero h1 .o { color: var(--text-strong); }
+.hero-lead {
+  margin: 8px 0 0 0;
+  max-width: 65ch;
+  font-size: var(--text-body);
+  color: var(--muted);
+  line-height: 1.5;
+}
+.hero-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  align-items: center;
+}
 
-/* Status Tags: reserve bordered tags strictly for reversal status & hard frame/trap states */
+/* Semantic Status Indicators (bordered only for critical reversal / hard trap states) */
 .badge {
-  display: inline-block;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.03em;
-  padding: 1.5px 6px;
-  border-radius: 2px;
-  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 5px;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
 .badge-good { background: var(--accent-good-bg); color: var(--accent-good); border: none; }
 .badge-danger { background: var(--accent-danger-bg); color: var(--accent-danger); border: none; }
 .badge-warn { background: var(--warn-bg); color: var(--warn); border: none; }
-.badge-neutral { background: transparent; color: var(--muted); border: none; padding: 1px 0; }
-.badge-rev { border: 1px solid currentColor; padding: 2px 7px; font-weight: 800; }
-.badge-hard { border: 1px solid currentColor; padding: 1.5px 6px; font-weight: 800; }
+.badge-neutral { background: transparent; color: var(--muted); border: none; padding: 2px 0; font-weight: 500; }
+.badge-rev { border: 1px solid currentColor; padding: 2px 9px; font-weight: 700; }
+.badge-hard { border: 1px solid currentColor; padding: 2px 8px; font-weight: 700; }
 
 .stats-strip {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 16px;
-  margin-top: 9px;
-  padding-top: 8px;
+  gap: 6px 24px;
+  margin-top: 12px;
+  padding-top: 12px;
   border-top: 1px solid var(--border);
-  font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: var(--text-sm);
   color: var(--muted);
 }
 .stat-pill {
@@ -224,14 +323,14 @@ code {
   color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
-.stat-pill strong { color: var(--text-strong); font-weight: 700; }
+.stat-pill strong { color: var(--text-strong); font-weight: 600; }
 
 /* Matchup Hub Ledger Table */
 .ledger-wrap {
   position: relative;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 2px;
+  border-radius: var(--radius-md);
   overflow-x: auto;
   overflow-y: visible;
   -webkit-overflow-scrolling: touch;
@@ -241,21 +340,19 @@ code {
 }
 .mu-ledger {
   width: 100%;
-  min-width: 680px;
+  min-width: 720px;
   border-collapse: separate;
   border-spacing: 0;
-  font-size: 13px;
+  font-size: var(--text-body);
   font-variant-numeric: tabular-nums;
 }
 .mu-ledger thead th {
   background: var(--surface-2);
   color: var(--muted);
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  padding: 7px 10px;
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  padding: 10px 14px;
   border-bottom: 1px solid var(--border-hi);
   white-space: nowrap;
 }
@@ -277,114 +374,108 @@ code {
 .mu-ledger tbody tr.mu-row {
   cursor: pointer;
 }
+.mu-ledger tbody tr.mu-row td {
+  transition: background-color 140ms var(--ease-out);
+}
 .mu-ledger tbody tr.mu-row:hover td,
 .mu-ledger tbody tr.mu-row:hover td:first-child { background: var(--surface-hover); }
 .mu-ledger tbody td {
-  padding: 6px 10px;
+  padding: 10px 14px;
   vertical-align: middle;
   border-bottom: 1px solid var(--border);
 }
 .mu-ledger tbody tr.mu-row:last-child td { border-bottom: none; }
 .mu-char-link {
-  font-weight: 800;
+  font-family: var(--font-display);
+  font-weight: 700;
   color: var(--text-strong);
-  font-size: 13.5px;
+  font-size: 0.96875rem;
 }
-.mu-ledger tbody tr.mu-row:hover .mu-char-link { color: var(--accent-good); text-decoration: underline; }
+.mu-ledger tbody tr.mu-row:hover .mu-char-link { color: var(--accent-good); text-decoration: none; }
 .mu-arch {
   display: block;
-  font-size: 11px;
+  font-size: var(--text-sm);
   color: var(--muted);
   font-weight: 400;
-  line-height: 1.25;
+  line-height: 1.3;
+  margin-top: 1px;
 }
-.num-col { text-align: right; font-family: var(--font-mono); white-space: nowrap; }
-.wr-main { font-weight: 800; color: var(--text-strong); }
-.wr-ci { color: var(--muted); font-size: 11.5px; margin-left: 4px; }
+.num-col { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.wr-main { font-weight: 700; color: var(--text-strong); }
+.wr-ci { color: var(--muted); font-size: var(--text-sm); margin-left: 5px; }
 .elo-pos { color: var(--accent-good); font-weight: 700; }
 .elo-neg { color: var(--accent-danger); font-weight: 700; }
 .elo-flat { color: var(--muted); }
 .exp-mark {
-  font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: var(--text-xs);
+  font-weight: 600;
   color: var(--warn);
   margin-left: 5px;
-  text-transform: uppercase;
 }
-.hp-sample { color: var(--muted); }
+.hp-sample { color: var(--muted); font-size: var(--text-sm); }
 .scroll-hint {
   display: none;
   align-items: center;
   justify-content: flex-end;
   gap: 6px;
-  font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: var(--text-xs);
   color: var(--muted);
-  margin: 0 0 4px 0;
+  margin: 0 0 6px 0;
 }
 .scroll-hint.visible { display: flex; }
-@media (max-width: 720px) {
-  .mu-ledger { font-size: 12.5px; min-width: 640px; }
-  .mu-ledger thead th { padding: 6px 8px; font-size: 10px; }
-  .mu-ledger tbody td { padding: 6px 8px; }
-  .mu-char-link { font-size: 13px; }
-  .mu-arch { font-size: 10.5px; }
-}
 
 /* Tier Panels */
 .tier-panel { display: none; }
 .tier-panel.active { display: block; }
 
-/* Tier 1 VS-Screen — Laminated Arcade Cabinet Sticker (1080p/2nd-monitor distance) */
-#tier-1 { font-size: 15.5px; }
+/* Tier 1 VS-Screen — High-Speed Tournament Brief (<=10s Glanceability) */
+#tier-1 { font-size: var(--text-body); }
 #tier-1 #vs-general-gameplan {
   border-left: 3px solid var(--accent-good);
-  padding: 10px 14px;
-  margin-bottom: 10px;
+  padding: 14px 18px;
+  margin-bottom: 14px;
 }
 #tier-1 #vs-round-start {
-  padding: 8px 14px;
-  margin-bottom: 10px;
+  padding: 12px 18px;
+  margin-bottom: 14px;
   background: var(--surface);
   border: 1px solid var(--border);
 }
 #tier-1 #vs-wakeup-rise {
-  padding: 8px 14px;
-  margin-top: 10px;
+  padding: 12px 18px;
+  margin-top: 14px;
 }
-#tier-1 #vs-wakeup-rise .chip-list { gap: 5px 7px; margin-top: 3px; align-items: center; }
-#tier-1 #vs-wakeup-rise .chip { font-size: 12.5px; padding: 2.5px 8px; }
+#tier-1 #vs-wakeup-rise .chip-list { gap: 6px 8px; margin-top: 6px; align-items: center; }
+#tier-1 #vs-wakeup-rise .chip { font-size: var(--text-sm); padding: 4px 10px; }
 #tier-1 #vs-wakeup-rise .wu-sep {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 800;
+  font-size: var(--text-sm);
+  font-weight: 700;
   color: var(--muted);
-  text-transform: uppercase;
-  padding-left: 6px;
+  padding-left: 10px;
   border-left: 1px solid var(--border-hi);
 }
 #tier-1 .trigger-card {
   background: var(--surface);
-  border: 1.5px solid var(--border-hi);
-  border-radius: 2px;
-  padding: 11px 14px;
-  margin-bottom: 10px;
+  border: 1px solid var(--border-hi);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  margin-bottom: 14px;
 }
-#tier-1 .trigger-list { list-style: none; margin: 6px 0 0 0; padding: 0; display: grid; gap: 6px; }
+#tier-1 .trigger-list { list-style: none; margin: 10px 0 0 0; padding: 0; display: grid; gap: 8px; }
 #tier-1 .trigger-list li {
   background: var(--surface-2);
-  border-left: 4px solid var(--accent-good);
-  border-radius: 0;
-  padding: 8px 12px;
-  font-size: 17px;
-  line-height: 1.32;
+  border-left: 3px solid var(--accent-good);
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+  font-size: 1.0625rem;
+  line-height: 1.38;
 }
 #tier-1 .trigger-list li.trigger-item {
   cursor: pointer;
-  transition: background 0.14s ease, border-color 0.14s ease;
+  transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out);
 }
 #tier-1 .trigger-list li.trigger-item:hover {
-  background: var(--surface-3, rgba(148, 163, 184, 0.14));
+  background: var(--surface-hover);
 }
 #tier-1 .trigger-list li.trigger-item.open {
   border-left-color: var(--accent-danger);
@@ -393,45 +484,46 @@ code {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 10px;
+  gap: 12px;
 }
 #tier-1 .trig-chev {
   flex: 0 0 auto;
-  font-size: 13px;
+  font-size: var(--text-sm);
   color: var(--muted);
   margin-top: 3px;
-  transition: transform 0.16s ease, color 0.16s ease;
+  transition: transform 180ms var(--ease-out), color 180ms var(--ease-out);
   user-select: none;
 }
 #tier-1 .trigger-item:hover .trig-chev,
 #tier-1 .trigger-item.open .trig-chev { color: var(--accent-good); }
 #tier-1 .trigger-item.open .trig-chev { transform: rotate(180deg); }
 #tier-1 .trig-explain {
-  margin-top: 8px;
-  padding-top: 8px;
-  border-top: 1px dashed var(--border);
-  font-size: 13.5px;
-  line-height: 1.5;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  font-size: var(--text-body);
+  line-height: 1.55;
   color: var(--text);
   font-weight: 400;
+  max-width: 65ch;
 }
 #tier-1 .trig-explain-meta {
-  margin-top: 5px;
-  font-family: var(--font-mono);
-  font-size: 11.5px;
+  margin-top: 6px;
+  font-size: var(--text-sm);
   color: var(--muted);
 }
-#tier-1 .trigger-if { font-weight: 800; color: var(--accent-danger); }
-#tier-1 .trigger-then { font-weight: 700; color: var(--text-strong); }
+#tier-1 .trigger-if { font-weight: 700; color: var(--accent-danger); }
+#tier-1 .trigger-then { font-weight: 600; color: var(--text-strong); }
 
 /* Audience Mode */
 body[data-audience="elite"] .ranked-only { display: none; }
 .ranked-only {
-  margin-top: 6px;
-  padding: 6px 10px;
+  margin-top: 10px;
+  padding: 10px 14px;
   border-left: 3px solid var(--warn);
   background: var(--warn-bg);
-  font-size: 12.5px;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-size: var(--text-body);
 }
 
 /* Sticky Tier Jump Index & Pillar Organization (Tier 2 & Tier 3) */
@@ -439,23 +531,25 @@ body[data-audience="elite"] .ranked-only { display: none; }
   position: sticky;
   top: var(--topbar-h);
   z-index: 60;
-  background: var(--surface);
-  border: 1px solid var(--border-hi);
-  border-radius: 2px;
-  padding: 7px 10px;
-  margin-bottom: 14px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+  background: var(--topbar-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 10px 14px;
+  margin-bottom: 20px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.24);
 }
 [data-theme="light"] .tier-toc {
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
 }
 .toc-top {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 6px 10px;
-  padding-bottom: 6px;
+  gap: 8px 12px;
+  padding-bottom: 8px;
   border-bottom: 1px solid var(--border);
 }
 .toc-groups {
@@ -467,41 +561,42 @@ body[data-audience="elite"] .ranked-only { display: none; }
 .toc-actions {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 6px;
 }
 .toc-group-btn {
   background: transparent;
-  color: var(--text);
-  border: 1px solid var(--border);
-  border-radius: 2px;
-  padding: 3px 8px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 700;
+  color: var(--muted);
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  padding: 4px 10px;
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
+  transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out), border-color 160ms var(--ease-out);
 }
 .toc-group-btn:hover {
   background: var(--surface-2);
-  border-color: var(--accent-good);
   color: var(--text-strong);
 }
 .toc-group-btn.active {
-  background: var(--text-strong);
-  color: var(--bg);
-  border-color: var(--text-strong);
+  background: var(--surface-2);
+  color: var(--text-strong);
+  border-color: var(--border-hi);
 }
 .toc-util-btn {
   background: transparent;
   color: var(--muted);
   border: 1px solid var(--border);
-  border-radius: 2px;
-  padding: 3px 7px;
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  font-weight: 700;
+  border-radius: var(--radius-sm);
+  padding: 4px 9px;
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
+  transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out), border-color 160ms var(--ease-out);
 }
 .toc-util-btn:hover {
   background: var(--surface-2);
@@ -512,98 +607,83 @@ body[data-audience="elite"] .ranked-only { display: none; }
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 4px 5px;
-  padding-top: 6px;
+  gap: 5px 6px;
+  padding-top: 8px;
 }
 .toc-label {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  font-size: var(--text-sm);
+  font-weight: 600;
   color: var(--muted);
-  margin-right: 2px;
+  margin-right: 4px;
   white-space: nowrap;
 }
 .toc-sep {
   width: 1px;
   height: 14px;
   background: var(--border-hi);
-  margin: 0 3px;
+  margin: 0 4px;
   flex: 0 0 auto;
 }
 .toc-chip {
   display: inline-flex;
   align-items: center;
-  padding: 2px 7px;
-  border-radius: 2px;
-  background: var(--surface-2);
+  padding: 3px 9px;
+  border-radius: var(--radius-sm);
+  background: transparent;
   border: 1px solid transparent;
-  color: var(--text);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 600;
+  color: var(--muted);
+  font-size: var(--text-sm);
+  font-weight: 500;
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
+  transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out), border-color 160ms var(--ease-out);
 }
 .toc-chip:hover {
-  border-color: var(--accent-good);
+  background: var(--surface-2);
   color: var(--text-strong);
   text-decoration: none;
 }
 .toc-chip.active {
   background: var(--accent-good-bg);
-  border-color: var(--accent-good);
+  border-color: transparent;
   color: var(--accent-good);
-  font-weight: 800;
-}
-@media (max-width: 760px) {
-  .tier-toc { padding: 6px 8px; }
-  .toc-top { flex-wrap: nowrap; gap: 6px; padding-bottom: 5px; }
-  .toc-groups { flex: 1 1 auto; min-width: 0; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
-  .toc-groups::-webkit-scrollbar { display: none; }
-  .toc-actions { flex: 0 0 auto; }
-  .toc-links { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-top: 5px; }
-  .toc-links::-webkit-scrollbar { display: none; }
+  font-weight: 600;
 }
 
 .pillar-banner {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: 8px;
-  margin: 22px 0 8px 0;
-  padding: 5px 10px;
-  background: var(--surface-2);
+  gap: 6px 14px;
+  margin: 30px 0 12px 0;
+  padding: 12px 0 8px 14px;
+  background: transparent;
+  border: none;
   border-left: 3px solid var(--accent-good);
   border-top: 1px solid var(--border);
-  border-right: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-  border-radius: 2px;
 }
-.pillar-banner:first-of-type { margin-top: 6px; }
+.pillar-banner:first-of-type { margin-top: 8px; border-top: none; }
 .pillar-title {
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  font-weight: 800;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
+  font-family: var(--font-display);
+  font-size: 1.1875rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
   color: var(--text-strong);
 }
 .pillar-idx {
-  color: var(--accent-good);
-  margin-right: 6px;
+  display: none;
 }
 .pillar-desc {
-  font-size: 11.5px;
+  font-size: var(--text-sm);
   color: var(--muted);
 }
 .topic-sec {
   scroll-margin-top: var(--sticky-offset);
 }
 .topic-sec .sec-head {
-  margin-top: 14px;
+  margin-top: 18px;
   cursor: pointer;
   user-select: none;
 }
@@ -612,17 +692,16 @@ body[data-audience="elite"] .ranked-only { display: none; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 18px;
-  height: 18px;
-  border-radius: 2px;
+  width: 22px;
+  height: 22px;
+  border-radius: var(--radius-sm);
   background: var(--surface-2);
   border: 1px solid var(--border);
   color: var(--muted);
-  font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: var(--text-sm);
   line-height: 1;
   flex: 0 0 auto;
-  transition: transform 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+  transition: transform 160ms var(--ease-out), color 160ms var(--ease-out), border-color 160ms var(--ease-out);
 }
 .topic-sec .sec-head:hover .sec-toggle {
   color: var(--accent-good);
@@ -635,59 +714,58 @@ body[data-audience="elite"] .ranked-only { display: none; }
   display: none;
 }
 .topic-sec.collapsed .sec-head {
-  margin-bottom: 4px;
-  opacity: 0.86;
+  margin-bottom: 6px;
+  opacity: 0.84;
 }
 .topic-sec.is-hidden,
 .pillar-banner.is-hidden {
   display: none;
 }
 
-/* Editorial / Ledger Section Headers */
+/* Editorial Section Headers */
 .sec-head {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 6px 10px;
-  margin: 22px 0 8px 0;
-  padding-bottom: 5px;
-  border-bottom: 1.5px solid var(--border-hi);
+  gap: 6px 12px;
+  margin: 26px 0 12px 0;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
 }
 .sec-num {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   background: transparent;
   color: var(--accent-good);
   border: none;
-  font-weight: 800;
-  font-size: 10.5px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-weight: 600;
+  font-size: var(--text-sm);
   padding: 0;
 }
 .sec-head h2 {
   margin: 0;
-  font-size: 14.5px;
-  font-weight: 800;
+  font-family: var(--font-display);
+  font-size: var(--text-h2);
+  font-weight: 700;
   color: var(--text-strong);
-  letter-spacing: 0.01em;
+  letter-spacing: -0.02em;
+  transition: color 160ms var(--ease-out);
 }
 .sec-sub {
   margin-left: auto;
-  font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: var(--text-sm);
   color: var(--muted);
 }
 
-/* Grids & Ledger Panels (zero border-top: 3px card-soup) */
-.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+/* Grids & Clean Surface Panels (whitespace + 1px rules, zero card-in-card clutter) */
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 @media (max-width: 860px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
 
 .card {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 2px;
-  padding: 10px 13px;
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
   min-width: 0;
 }
 .card.c-good, .card.c-danger, .card.c-warn { border-top: 1px solid var(--border); }
@@ -696,78 +774,80 @@ body[data-audience="elite"] .ranked-only { display: none; }
 .card.callout-warn { border-left: 3px solid var(--warn); }
 
 .card-title {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: 700;
   color: var(--muted);
-  padding-bottom: 5px;
-  margin-bottom: 8px;
+  padding-bottom: 8px;
+  margin-bottom: 10px;
   border-bottom: 1px solid var(--border);
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
 }
 .card-title strong, .card-title > span:first-child { color: var(--text-strong); }
-.card ul { margin: 4px 0 0 0; padding-left: 16px; }
-.card li { margin-bottom: 4px; }
-.card p { margin: 0 0 6px 0; }
+.card ul { margin: 6px 0 0 0; padding-left: 18px; font-size: var(--text-body); }
+.card li { margin-bottom: 6px; max-width: 65ch; }
+.card p { margin: 0 0 8px 0; font-size: var(--text-body); max-width: 65ch; }
 .kv {
   display: flex;
   justify-content: space-between;
-  gap: 8px;
-  padding: 4px 0;
+  gap: 10px;
+  padding: 6px 0;
   border-bottom: 1px solid var(--border);
-  font-size: 12.5px;
+  font-size: var(--text-sm);
 }
 .kv:last-child { border-bottom: none; }
-.mono { font-family: var(--font-mono); font-size: 12px; font-variant-numeric: tabular-nums; }
+.mono {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "ss01" 1;
+}
 .plus {
   color: var(--accent-danger);
-  font-weight: 800;
-  font-family: var(--font-mono);
+  font-weight: 700;
   background: var(--accent-danger-bg);
-  padding: 0 4px;
-  border-radius: 2px;
+  padding: 1px 6px;
+  border-radius: 4px;
 }
 .minus {
   color: var(--accent-good);
-  font-weight: 800;
-  font-family: var(--font-mono);
+  font-weight: 700;
   background: var(--accent-good-bg);
-  padding: 0 4px;
-  border-radius: 2px;
+  padding: 1px 6px;
+  border-radius: 4px;
 }
-.warn-txt { color: var(--warn); font-weight: 700; }
+.warn-txt { color: var(--warn); font-weight: 600; }
 
 /* Combo Ledger Entries (index.html Tab 2) */
 .combo-card {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 10px;
 }
 .combo-head {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 8px;
+  gap: 10px;
 }
 .combo-title {
-  font-size: 13px;
-  font-weight: 800;
+  font-family: var(--font-display);
+  font-size: var(--text-body);
+  font-weight: 700;
   color: var(--text-strong);
 }
 .combo-route {
-  font-family: var(--font-mono);
-  font-size: 13.5px;
-  font-weight: 700;
-  line-height: 1.4;
+  font-size: var(--text-body);
+  font-weight: 600;
+  line-height: 1.45;
   color: var(--text-strong);
   background: var(--surface-2);
   border-left: 3px solid var(--accent-good);
-  padding: 7px 10px;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  padding: 10px 14px;
   margin: 0;
   word-break: break-word;
 }
@@ -775,24 +855,22 @@ body[data-audience="elite"] .ranked-only { display: none; }
 .combo-card.c-warn .combo-route { border-left-color: var(--warn); }
 .combo-when {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--text-sm);
   color: var(--muted);
 }
 .combo-meta {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 3px 12px;
-  padding-top: 6px;
+  gap: 4px 14px;
+  padding-top: 8px;
   border-top: 1px solid var(--border);
-  font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: var(--text-sm);
   color: var(--muted);
 }
 .combo-meta strong { color: var(--text-strong); }
 .combo-fd {
-  font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: var(--text-xs);
   color: var(--muted);
 }
 
@@ -806,77 +884,72 @@ body[data-audience="elite"] .ranked-only { display: none; }
   scrollbar-color: var(--border-hi) transparent;
 }
 .table-wrap > table {
-  min-width: 600px;
+  min-width: 620px;
 }
-table { width: 100%; border-collapse: collapse; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
 th {
   text-align: left;
   background: var(--surface-2);
   color: var(--muted);
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  padding: 6px 9px;
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  padding: 9px 12px;
   border-bottom: 1px solid var(--border-hi);
   white-space: nowrap;
 }
-td { padding: 5px 9px; border-bottom: 1px solid var(--border); vertical-align: top; }
+td { padding: 8px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
 tbody tr:last-child td { border-bottom: none; }
 tr.bucket-row td {
   background: var(--surface-2);
-  font-family: var(--font-mono);
-  font-weight: 800;
+  font-weight: 700;
   color: var(--text-strong);
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  padding: 5px 9px;
+  font-size: var(--text-sm);
+  padding: 7px 12px;
 }
 
 /* Common 0-100% Scale Horizontal Bars */
-.bar-row { display: grid; grid-template-columns: minmax(115px, 164px) 1fr 48px; align-items: center; gap: 8px; margin-bottom: 5px; font-size: 12px; }
+.bar-row { display: grid; grid-template-columns: minmax(115px, 168px) 1fr 50px; align-items: center; gap: 10px; margin-bottom: 7px; font-size: var(--text-sm); }
 .bar-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.bar-track { background: var(--surface-2); height: 8px; border-radius: 1px; overflow: hidden; border: 1px solid var(--border); }
-.bar-fill { height: 100%; border-radius: 0; background: var(--accent-good); }
+.bar-track { background: var(--surface-2); height: 8px; border-radius: 4px; overflow: hidden; border: none; }
+.bar-fill { height: 100%; border-radius: 4px; background: var(--accent-good); }
 .bar-fill.danger { background: var(--accent-danger); }
 .bar-fill.warn { background: var(--warn); }
-.bar-val { text-align: right; font-weight: 700; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
-.bar-sub { font-size: 11px; color: var(--muted); margin-top: 6px; font-family: var(--font-mono); }
+.bar-val { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+.bar-sub { font-size: var(--text-xs); color: var(--muted); margin-top: 8px; line-height: 1.45; }
 
-/* Borderless Inline Ledger Tokens */
-.chip-list { display: flex; flex-wrap: wrap; gap: 4px 6px; margin-top: 4px; }
+/* Inline Data Tokens (clean borderless surface tint) */
+.chip-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
 .chip {
   background: var(--surface-2);
   border: none;
-  border-radius: 2px;
-  padding: 2px 7px;
-  font-family: var(--font-mono);
-  font-size: 11.5px;
+  border-radius: 5px;
+  padding: 4px 9px;
+  font-size: var(--text-sm);
   color: var(--text);
+  font-variant-numeric: tabular-nums;
 }
 
 /* SVG Spacing Ruler */
 .ruler-wrap { overflow: visible; }
 .ruler-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .spacing-ruler { width: 100%; min-width: 520px; height: auto; display: block; color: var(--muted); }
-.ruler-help { margin-bottom: 8px; }
+.ruler-help { margin-bottom: 10px; }
 .ruler-help > summary {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
   cursor: pointer;
   list-style: none;
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  font-weight: 700;
+  font-size: var(--text-sm);
+  font-weight: 600;
   color: var(--muted);
   background: var(--surface-2);
   border: 1px solid var(--border);
-  border-radius: 2px;
-  padding: 3px 8px;
+  border-radius: var(--radius-sm);
+  padding: 5px 10px;
   user-select: none;
+  transition: color 160ms var(--ease-out), border-color 160ms var(--ease-out);
 }
 .ruler-help > summary::-webkit-details-marker { display: none; }
 .ruler-help > summary:hover, .ruler-help[open] > summary { color: var(--text-strong); border-color: var(--accent-good); }
@@ -884,88 +957,126 @@ tr.bucket-row td {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 15px;
-  height: 15px;
-  border-radius: 2px;
+  width: 17px;
+  height: 17px;
+  border-radius: 4px;
   background: var(--accent-good-bg);
   color: var(--accent-good);
-  font-size: 11px;
-  font-weight: 800;
+  font-size: var(--text-xs);
+  font-weight: 700;
 }
 .ruler-help-body {
-  margin-top: 6px;
-  padding: 7px 10px;
+  margin-top: 8px;
+  padding: 10px 14px;
   background: var(--surface-2);
   border-left: 3px solid var(--accent-good);
-  font-size: 12px;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-size: var(--text-sm);
   color: var(--text);
 }
 .ruler-help-body ul { margin: 0; padding-left: 16px; }
-.ruler-help-body li { margin-bottom: 3px; }
+.ruler-help-body li { margin-bottom: 4px; }
 .ruler-help-body li:last-child { margin-bottom: 0; }
 
-/* Callouts & Training Drill Slots */
+/* Callouts & Training Drill Slots (flat tint, no nested border cages) */
 .cue-box {
-  margin-top: 8px;
-  padding: 7px 10px;
+  margin-top: 10px;
+  padding: 10px 14px;
   border-left: 3px solid var(--accent-good);
   background: var(--accent-good-bg);
-  font-size: 12.5px;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-size: var(--text-body);
 }
 .dont-box {
-  margin-top: 8px;
-  padding: 7px 10px;
+  margin-top: 10px;
+  padding: 10px 14px;
   border-left: 3px solid var(--accent-danger);
   background: var(--accent-danger-bg);
-  font-size: 12.5px;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-size: var(--text-body);
 }
-.dont-box ul { margin: 4px 0 0 0; padding-left: 16px; }
-.dont-box li { margin-bottom: 3px; }
+.dont-box ul { margin: 6px 0 0 0; padding-left: 18px; }
+.dont-box li { margin-bottom: 4px; }
 .slot-card {
   background: var(--surface-2);
-  border: 1px solid var(--border);
-  border-radius: 2px;
-  padding: 8px 10px;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
 }
 .slot-head {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 6px;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 800;
+  gap: 8px;
+  font-size: var(--text-sm);
+  font-weight: 700;
   color: var(--text-strong);
-  margin-bottom: 3px;
+  margin-bottom: 4px;
 }
 .export-btn {
-  background: var(--text-strong);
-  color: var(--bg);
-  border: 1px solid var(--text-strong);
-  border-radius: 2px;
-  padding: 4px 10px;
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  font-weight: 800;
+  background: var(--accent-good);
+  color: #0b111c;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  padding: 6px 13px;
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: 700;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
+  transition: opacity 160ms var(--ease-out), transform 160ms var(--ease-out);
 }
-.export-btn:hover { opacity: 0.88; }
-.sub-note { font-size: 11.5px; color: var(--muted); margin-top: 6px; }
+[data-theme="light"] .export-btn { color: #ffffff; }
+.export-btn:hover { opacity: 0.9; }
+.export-btn:active { transform: translateY(1px); }
+.sub-note { font-size: var(--text-xs); color: var(--muted); margin-top: 8px; line-height: 1.45; }
 
 .footer {
-  margin-top: 22px;
-  padding-top: 9px;
-  border-top: 1px solid var(--border-hi);
-  font-family: var(--font-mono);
-  font-size: 11px;
+  margin-top: 32px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  font-size: var(--text-xs);
   color: var(--muted);
   display: flex;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 8px;
+}
+
+@media (max-width: 760px) {
+  .topbar { padding: 8px 12px; gap: 6px; max-width: 100%; }
+  .topbar-group { min-width: 0; max-width: 100%; gap: 6px; }
+  .seg-track { min-width: 0; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .seg-track::-webkit-scrollbar { display: none; }
+  .seg-track .tab-btn, .seg-track .seg-btn { padding: 5px 9px; font-size: 0.78rem; }
+  .nav-btn, .quick-select { padding: 5px 8px; font-size: 0.78rem; }
+  .wrap { padding: 14px 12px 44px; max-width: 100%; }
+  .card { padding: 14px; overflow-wrap: break-word; }
+  #tier-1 .trigger-list { grid-template-columns: minmax(0, 1fr); }
+  #tier-1 .trigger-list li { min-width: 0; overflow-wrap: break-word; font-size: 0.95rem; }
+  .badge { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+  .brand-mark { border-right: none; padding-right: 0; }
+  .tier-toc { padding: 8px 10px; }
+  .toc-top { flex-wrap: nowrap; gap: 6px; padding-bottom: 6px; }
+  .toc-groups { flex: 1 1 auto; min-width: 0; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .toc-groups::-webkit-scrollbar { display: none; }
+  .toc-actions { flex: 0 0 auto; }
+  .toc-links { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-top: 6px; }
+  .toc-links::-webkit-scrollbar { display: none; }
+  .mu-ledger { font-size: var(--text-sm); min-width: 640px; }
+  .mu-ledger thead th { padding: 8px 10px; }
+  .mu-ledger tbody td { padding: 8px 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 @media print {
@@ -982,27 +1093,29 @@ tr.bucket-row td {
 </style>
 </head>
 <body data-audience="elite">
-<div class="topbar">
+<header class="topbar">
   <div class="topbar-group">
-    <span class="brand-mark">RASHID TELEMETRY BINDER</span>
-    <button class="tab-btn active" type="button" data-tier="1"><span class="kbd">1</span> All 32 Matchups</button>
-    <button class="tab-btn" type="button" data-tier="2"><span class="kbd">2</span> Must-Know Combos (38)</button>
+    <span class="brand-mark">Rashid Telemetry Binder</span>
+    <div class="seg-track" role="tablist" aria-label="Binder Views">
+      <button class="tab-btn active" type="button" data-tier="1" role="tab"><span class="kbd">1</span> All 32 Matchups</button>
+      <button class="tab-btn" type="button" data-tier="2" role="tab"><span class="kbd">2</span> Must-Know Combos (38)</button>
+    </div>
   </div>
   <div class="topbar-group">
     <button class="nav-btn" id="theme-toggle" type="button">☀ Light</button>
   </div>
-</div>
+</header>
 <div class="wrap">
   <div class="hero">
     <div class="hero-top">
-      <h1><span class="r">RASHID</span> <span class="vs">/</span> <span>MATCHUP LEDGER &amp; COMBO MANUAL</span></h1>
+      <h1><span class="r">Rashid</span> Matchup Ledger &amp; Combo Manual</h1>
       <div class="hero-badges">
         <a class="badge badge-good" href="https://x.com/Marshall_Power" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">@Marshall_Power ↗</a>
         <span class="badge badge-neutral">9,059 Classic Rashid Replays</span>
         <span class="badge badge-neutral">SF6 2026-12-17 · 3-Tier System</span>
       </div>
     </div>
-    <p style="margin:7px 0 0 0;font-size:12.5px;color:var(--muted);">
+    <p class="hero-lead">
       Made by <a href="https://x.com/Marshall_Power" target="_blank" rel="noopener noreferrer"><strong>@Marshall_Power</strong></a>.
       Press <code>1</code> / <code>2</code> to switch between the 32-matchup ledger and Rashid&#x27;s replay-mined <strong>Must-Know Combos</strong>, or <code>/</code> to filter.
       All frame values compile from <code>SF6FrameData.json</code> with Elo-adjusted win rates and 95% Wilson CIs.
@@ -1037,7 +1150,7 @@ tr.bucket-row td {
 
   <!-- TAB 2: MUST-KNOW COMBOS -->
   <section id="tier-2" class="tier-panel" aria-label="Rashid Must-Know Combos">
-    <div class="card callout-good" style="margin-bottom:12px;"><div class="card-title"><span>Data-Driven Rashid Must-Know Combos (38 Core Routes)</span><span class="badge badge-neutral">49,349 Combos Mined · 9,059 Replays</span></div><p style="margin:0;font-size:12.5px;color:var(--muted);">Selected strictly from high-MMR Classic Rashid replay frequency, damage efficiency, corner carry, and round win rate. All starter startups and knockdown advantages compile programmatically from <code>SF6FrameData.json</code>.</p></div><div class="search-wrap" style="margin-bottom:10px;"><input id="combo-search" class="search-input" type="search" placeholder="Filter combos (e.g. 2MK, side-switch, dash, corner, Ysaar, SA3, 0 Drive)…" autocomplete="off" aria-label="Filter combos" /><span id="combo-count" class="badge badge-neutral">38 / 38</span><button id="combo-clear" class="nav-btn" type="button" style="display:none;">✕ Clear</button></div><div class="topbar-group" style="flex-wrap:wrap;gap:5px;margin-bottom:10px;"><button class="seg-btn combo-cat-btn active" type="button" data-cat="all">All (38)</button><button class="seg-btn combo-cat-btn" type="button" data-cat="light_confirms">Light Confirms (4f–5f) (5)</button><button class="seg-btn combo-cat-btn" type="button" data-cat="midscreen_bnb">Midscreen BnBs (9)</button><button class="seg-btn combo-cat-btn" type="button" data-cat="punish_heavy_jump">Punishes &amp; Jump-Ins (7)</button><button class="seg-btn combo-cat-btn" type="button" data-cat="corner_offense">Corner Offense (7)</button><button class="seg-btn combo-cat-btn" type="button" data-cat="corner_escape_swap">Corner Escapes, Carries &amp; Side-Switches (5)</button><button class="seg-btn combo-cat-btn" type="button" data-cat="super_ysaar">SA2 Ysaar &amp; Super Cash-Outs (5)</button></div><div id="combo-empty" class="card callout-warn" style="display:none;margin-bottom:12px;">No combos match that filter.</div><div class="combo-cat-section" data-cat="light_confirms"><div class="sec-head" style="margin-top:18px;"><span class="sec-num">01 · 5 ROUTES</span><h2>Light Confirms (4f–5f)</h2><span class="sec-sub">Fastest jab &amp; 2LK confirms — including the normal-hit DR 2LK &gt; 5MP (+220 dmg / 2× carry) upgrade.</span></div><div class="grid-2"><div class="card c-good combo-card" data-cat="light_confirms" data-search="5f counter / dr 2lk light confirm (dr &gt; 2lk / ch·pc 2lp) &gt; 2mk &gt; l.eagle spike (214lk) 0–1 drive · bread &amp; butter counter-hit 2lp (+7), punish counter 2lp (+9), or raw dr 2lk (+7) into 7f 2mk; normal 2lp is only +5. light_confirms 66 (69%), dr (11%), 2mp (8%)"><div class="combo-head"><span class="combo-title">5f Counter / DR 2LK Light Confirm</span><span class="badge badge-good">0–1 Drive · Bread &amp; Butter</span></div><div class="combo-route">(DR &gt; 2LK / CH·PC 2LP) &gt; 2MK &gt; L.Eagle Spike (214LK)</div><p class="combo-when">Counter-Hit 2LP (+7), Punish Counter 2LP (+9), or Raw DR 2LK (+7) into 7f 2MK; normal 2LP is only +5.</p><div class="combo-meta"><span>DMG <strong>1,530/1,879</strong></span><span>USE <strong>875×</strong></span><span>COST <strong>0.4 Drv</strong></span><span>CARRY <strong>+2.3u</strong></span><span title="Conditional round WR (95% Wilson CI 61.7–68.0%; reflects state selection bias — compare routes primarily by DMG, carry &amp; oki)">WR <strong>64.9%</strong></span><span>OKI <strong>66 (69%), DR (11%), 2MP (8%)</strong></span></div><div class="combo-fd">Starter: Crouch LP (5f) · Ender: LK Eagle Spike (KD +30(42))</div></div><div class="card c-good combo-card" data-cat="light_confirms" data-search="high-damage 4f / dr jab confirm (dr &gt; / ch·pc) 5lp &gt; 5mp &gt; m.eagle spike (214mk) 0–1 drive · huge carry ch 5lp (+6), pc 5lp (+8), or dr 5lp (+8) into 6f 5mp (normal 5lp is +4). must use m.spike (21f); h.spike (26f) drops grounded. light_confirms 66 (28%), whirlwind (18%), 2lp (13%)"><div class="combo-head"><span class="combo-title">High-Damage 4f / DR Jab Confirm</span><span class="badge badge-good">0–1 Drive · Huge Carry</span></div><div class="combo-route">(DR &gt; / CH·PC) 5LP &gt; 5MP &gt; M.Eagle Spike (214MK)</div><p class="combo-when">CH 5LP (+6), PC 5LP (+8), or DR 5LP (+8) into 6f 5MP (normal 5LP is +4). Must use M.Spike (21f); H.Spike (26f) drops grounded.</p><div class="combo-meta"><span>DMG <strong>1,750/2,150</strong></span><span>USE <strong>1,316×</strong></span><span>COST <strong>0.3 Drv</strong></span><span>CARRY <strong>+4.5u</strong></span><span title="Conditional round WR (95% Wilson CI 62.6–67.8%; reflects state selection bias — compare routes primarily by DMG, carry &amp; oki)">WR <strong>65.2%</strong></span><span>OKI <strong>66 (28%), Whirlwind (18%), 2LP (13%)</strong></span></div><div class="combo-fd">Starter: Stand LP (4f) · Ender: MK Eagle Spike (KD +52(64))</div></div><div class="card c-good combo-card" data-cat="light_confirms" data-search="triple-light abare / close confirm 2lk / 5lp &gt; 5lp &gt; (5lp &gt;) m.spinning mixer (236mp) 0 drive · reliable knockdown rapid-cancel light confirm when spaced out of 5mp link. light_confirms dr (27%), 66 (20%), whirlwind (15%)"><div class="combo-head"><span class="combo-title">Triple-Light Abare / Close Confirm</span><span class="badge badge-good">0 Drive · Reliable Knockdown</span></div><div class="combo-route">2LK / 5LP &gt; 5LP &gt; (5LP &gt;) M.Spinning Mixer (236MP)</div><p class="combo-when">Rapid-cancel light confirm when spaced out of 5MP link.</p><div class="combo-meta"><span>DMG <strong>1,050/1,420</strong></span><span>USE <strong>1,060×</strong></span><span>COST <strong>0.0 Drv</strong></span><span>CARRY <strong>+2.4u</strong></span><span title="Conditional round WR (95% Wilson CI 62.5–68.2%; reflects state selection bias — compare routes primarily by DMG, carry &amp; oki)">WR <strong>65.4%</strong></span><span>OKI <strong>DR (27%), 66 (20%), Whirlwind (15%)</strong></span></div><div class="combo-fd">Starter: Stand LP (4f) · Ender: MP Spinning Mixer (KD +31)</div></div><div class="card c-warn combo-card" data-cat="light_confirms" data-search="optimal raw dr 2lk &gt; 5mp low confirm dr &gt; 2lk &gt; 5mp &gt; m.eagle spike (214mk) 1 drive · +220 dmg &amp; 2× carry normal-hit raw dr 2lk is +7 (links directly into 6f 5mp). strictly outperforms dr 2lk &gt; 2mk &gt; l.spike (+220 dmg, +4.9u carry vs +2.7u, +52 kd). light_confirms 66 (23%), whirlwind (16%), 2lp (14%)"><div class="combo-head"><span class="combo-title">Optimal Raw DR 2LK &gt; 5MP Low Confirm</span><span class="badge badge-warn">1 Drive · +220 Dmg &amp; 2× Carry</span></div><div class="combo-route">DR &gt; 2LK &gt; 5MP &gt; M.Eagle Spike (214MK)</div><p class="combo-when">Normal-hit Raw DR 2LK is +7 (links directly into 6f 5MP). Strictly outperforms DR 2LK &gt; 2MK &gt; L.Spike (+220 dmg, +4.9u carry vs +2.7u, +52 KD).</p><div class="combo-meta"><span>DMG <strong>1,630/2,220</strong></span><span>USE <strong>271×</strong></span><span>COST <strong>0.8 Drv</strong></span><span>CARRY <strong>+4.6u</strong></span><span title="Conditional round WR (95% Wilson CI 61.0–72.1%; reflects state selection bias — compare routes primarily by DMG, carry &amp; oki)">WR <strong>66.8%</strong></span><span>OKI <strong>66 (23%), Whirlwind (16%), 2LP (14%)</strong></span></div><div class="combo-fd">Starter: Crouch LK (5f) · Ender: MK Eagle Spike (KD +52(64))</div></div><div class="card c-warn combo-card" data-cat="light_confirms" data-search="4f light drive rush cancel extension 5lp &gt; drc &gt; 5lp &gt; 5mk &gt; 5mp &gt; m.eagle spike (or corner wing loop) 3 drive · hit-confirm conversion converting a 4f jab into full corner carry or corner safe-jump. light_confirms j.hk (23%), 66 (20%), whirlwind (12%)"><div class="combo-head"><span class="combo-title">4f Light Drive Rush Cancel Extension</span><span class="badge badge-warn">3 Drive · Hit-Confirm Conversion</span></div><div class="combo-route">5LP &gt; DRC &gt; 5LP &gt; 5MK &gt; 5MP &gt; M.Eagle Spike (or Corner Wing Loop)</div><p class="combo-when">Converting a 4f jab into full corner carry or corner safe-jump.</p><div class="combo-meta"><span>DMG <strong>1,777/3,200</strong></span><span>USE <strong>835×</strong></span><span>COST <strong>2.9 Drv</strong></span><span>CARRY <strong>+4.3u</strong></span><span title="Conditional round WR (95% Wilson CI 67.0–73.2%; reflects state selection bias — compare routes primarily by DMG, carry &amp; oki)">WR <strong>70.2%</strong></span><span>OKI <strong>j.HK (23%), 66 (20%), Whirlwind (12%)</strong></span></div><div class="combo-fd">Starter: Stand LP (4f) · Ender: MK Eagle Spike (KD +52(64))</div></div></div></div><div class="combo-cat-section" data-cat="midscreen_bnb"><div class="sec-head" style="margin-top:18px;"><span class="sec-num">02 · 9 ROUTES</span><h2>Midscreen BnBs</h2><span class="sec-sub">High-frequency neutral poke, Punish-Counter 2MK/5MK upgrades, and Wind-buffed routes mined from 9,059 Classic replays (9,286 Rashid perspectives).</span></div><div class="grid-2"><div class="card c-warn combo-card" data-cat="midscreen_bnb" data-search="signature 2mk drive rush cancel bnb 2mk &gt; drc &gt; 5mk &gt; 5hp &gt; m.eagle spike (214mk) 3 drive · #1 most-used route primary footsie low confirm into massive corner carry + oki / sa2. midscreen_bnb 66 (27%), whirlwind (16%), 5mk (12%)"><div class="combo-head"><span class="combo-title">Signature 2MK Drive Rush Cancel BnB</span><span class="badge badge-warn">3 Drive · #1 Most-Used Route</span></div><div class="combo-route">2MK &gt; DRC &gt; 5MK &gt; 5HP &gt; M.Eagle Spike (214MK)</div><p class="combo-when">Primary footsie low confirm into massive corner carry + oki / SA2.</p><div class="combo-meta"><span>DMG <strong>2,068/3,043</strong></span><span>USE <strong>2,449×</strong></span><span>COST <strong>2.9 Drv</strong></span><span>CARRY <strong>+5.5u</strong></span><span title="Conditional round WR (95% Wilson CI 59.3–63.2%; reflects state selection bias — compare routes primarily by DMG, carry &amp; oki)">WR <strong>61.3%</strong></span><span>OKI <strong>66 (27%), Whirlwind (16%), 5MK (12%)</strong></span></div><div class="combo-fd">Starter: Crouch MK (7f) · Ender: MK Eagle Spike (KD +52(64))</div></div><div class="card c-warn combo-card" data-cat="midscreen_bnb" data-search="punish-counter 2mk drc &gt; 2hp upgrade pc 2mk &gt; drc &gt; 2hp &gt; 5hp &gt; m.eagle spike (214mk) 3 drive · +304 free whiff-punish dmg on punish counter (whiff-punish) 2mk up to ~1.8u, drc gives +12f to link 12f 2hp instead of 5mk (+304 dmg for the exact same 3 drive). midscreen_bnb 66 (24%), whirlwind (22%), 2lp (12%)"><div class="combo-head"><span class="combo-title">Punish-Counter 2MK DRC &gt; 2HP Upgrade</span><span class="badge badge-warn">3 Drive · +304 Free Whiff-Punish Dmg</span></div><div class="combo-route">PC 2MK &gt; DRC &gt; 2HP &gt; 5HP &gt; M.Eagle Spike (214MK)</div><p class="combo-when">On Punish Counter (whiff-punish) 2MK up to ~1.8u, DRC gives +12f to link 12f 2HP instead of 5MK (+304 dmg for the exact same 3 Drive).</p><div class="combo-meta"><span>DMG <strong>2,347/3,230</strong></span><span>USE <strong>475×</strong></span><span>COST <strong>2.9 Drv</strong></span><span>CARRY <strong>+4.8u</strong></span><span title="Conditional round WR (95% Wilson CI 66.5–74.6%; reflects state selection bias — compare routes primarily by DMG, carry &amp; oki)">WR <strong>70.7%</strong></span><span>OKI <strong>66 (24%), Whirlwind (22%), 2LP (12%)</strong></span></div><div class="combo-fd">Starter: Crouch MK (7f) · Ender: MK Eagle Spike (KD +52(64))</div></div><div class="card c-good combo-card" data-cat="midscreen_bnb" data-search="meterless 2mp counter / whiff confirm 2mp &gt; 5lk &gt; l.eagle spike (214lk) 0 drive · core meterless meterless 6f midscreen confirm; preserves drive while pushing forward. midscreen_bnb 66 (54%), 2mp (23%), dr (6%)"><div class="combo-head"><span class="combo-title">Meterless 2MP Counter / Whiff Confirm</span><span class="badge badge-good">0 Drive · Core Meterless</span></div><div class="combo-route">2MP &gt; 5LK &gt; L.Eagle Spike (214LK)</div><p class="combo-when">Meterless 6f midscreen confirm; preserves Drive while pushing forward.</p><div class="combo-meta"><span>DMG <strong>1,780/2,060</strong></span><span>USE <strong>597×</strong></span><span>COST <strong>0.0 Drv</strong></span><span>CARRY <strong>+1.6u</strong></span><span title="Conditional round WR (95% Wilson CI 64.5–71.9%; reflects state selection bias — compare routes primarily by DMG, carry &amp; oki)">WR <strong>68.3%</strong></span><span>OKI <strong>66 (54%), 2MP (23%), DR (6%)</strong></span></div><div class="combo-fd">Starter: Crouch MP (6f) · Ender: LK Eagle Spike (KD +30(42))</div></div><div class="card c-warn combo-card" data-cat="midscreen_bnb" data-search="flapping spin (6mp) drc conversion 6mp &gt; drc &gt; 2hp &gt; 5hp &gt; m.eagle spike (214mk) 3 drive · high damage midscreen converting 6mp hit into 2,400+ damage and ~5u corner carry. midscreen_bnb 66 (33%), whirlwind (14%), sa2(ysaar) (12%)"><div class="combo-head"><span class="combo-title">Flapping Spin (6MP) DRC Conversion</span><span class="badge badge-warn">3 Drive · High Damage Midscreen</span></div><div class="combo-route">6MP &gt; DRC &gt; 2HP &gt; 5HP &gt; M.Eagle Spike (214MK)</div><p class="combo-when">Converting 6MP hit into 2,400+ damage and ~5u corner carry.</p><div class="combo-meta"><span>DMG <strong>2,436/3,096</strong></span><span>USE <strong>442×</strong></span><span>COST <strong>2.9 Drv</strong></span><span>CARRY <strong>+4.9u</strong></span><span title="Conditional round WR (95% Wilson CI 63.6–72.3%; reflects state selection bias — compare routes primarily by DMG, carry &amp; oki)">WR <strong>68.1%</strong></span><span>OKI <strong>66 (33%), Whirlwind (14%), SA2(Ysaar) (12%)</strong></span></div><div class="combo-fd">Starter: Flapping Spin (8*24f) · Ender: MK Eagle Spike (KD +52(64))</div></div><div class="card c-good combo-card" data-cat="midscreen_bnb" data-search="6f punish / dr 5mp &gt; 5hp confirm (pc / dr) 5mp &gt; 5hp &gt; m.eagle spike (214mk) 0–1 drive · pc / dr cash 6f punish counter 5mp (+9) or raw dr 5mp (+9) into 9f 5hp; does not link on normal (+5) or counter hit (+7). midscreen_bnb 66 (24%), whirlwind (18%), 2lp (11%)"><div class="combo-head"><span class="combo-title">6f Punish / DR 5MP &gt; 5HP Confirm</span><span class="badge badge-good">0–1 Drive · PC / DR Cash</span></div><div class="combo-route">(PC / DR) 5MP &gt; 5HP &gt; M.Eagle Spike (214MK)</div><p class="combo-when">6f Punish Counter 5MP (+9) or Raw DR 5MP (+9) into 9f 5HP; does NOT link on normal (+5) or Counter Hit (+7).</p><div class="combo-meta"><span>DMG <strong>2,560/3,160</strong></span><span>USE <strong>932×</strong></span><span>COST <strong>0.1 Drv</strong></span><span>CARRY <strong>+3.8u</strong></span><span title="Conditional round WR (95% Wilson CI 66.2–72.1%; reflects state selection bias — compare routes primarily by DMG, carry &amp; oki)">WR <strong>69.2%</strong></span><span>OKI <strong>66 (24%), Whirlwind (18%), 2LP (11%)</strong></span></div><div class="combo-fd">Starter: Stand MP (6f) · Ender: MK Eagle Spike (KD +52(64))</div></div><div class="card c-good combo-card" data-cat="midscreen_bnb" data-search="close/mid 5mk punish / dr &gt; 5hp cash-out (pc / dr) 5mk &gt; 5hp &gt; m.eagle spike (214mk) 0–1 drive · +940 dmg over sweep inside ~1.25u, punish counter or raw dr 5mk (+10) links into 9f 5hp xx m.spike (2,560 dmg &amp; +4.8u carry vs 1,620 dmg on 5mk &gt; 2hk). midscreen_bnb 66 (26%), 2lp (17%), whirlwind (15%)"><div class="combo-head"><span class="combo-title">Close/Mid 5MK Punish / DR &gt; 5HP Cash-Out</span><span class="badge badge-good">0–1 Drive · +940 Dmg Over Sweep</span></div><div class="combo-route">(PC / DR) 5MK &gt; 5HP &gt; M.Eagle Spike (214MK)</div><p class="combo-when">Inside ~1.25u, Punish Counter or Raw DR 5MK (+10) links into 9f 5HP xx M.Spike (2,560 dmg &amp; +4.8u carry vs 1,620 dmg on 5MK &gt; 2HK).</p><div class="combo-meta"><span>DMG <strong>2,560</strong></span><span>USE <strong>243×</strong></span><span>COST <strong>0.2 Drv</strong></span><span>CARRY <strong>+4.1u</strong></span><span title="Conditional round WR (95% Wilson CI 61.4–73.1%; reflects state selection bias — compare routes primarily by DMG, carry &amp; oki)">WR <strong>67.5%</strong></span><span>OKI <strong>66 (26%), 2LP (17%), Whirlwind (15%)</strong></span></div><div class="combo-fd">Starter: Stand MK (8f) · Ender: MK Eagle Spike (KD +52(64))</div></div><div class="card c-good combo-card" data-cat="midscreen_bnb" data-search="counter-hit 5mk &gt; 6mp &gt; m.eagle spike ch 5mk &gt; 6mp &gt; m.eagle spike (214mk) 0 drive · mid-range ch poke confirm counter-hit 5mk (+8) links into 8f flapping spin (6mp hit 1, 21f hitstun) xx 21f m.spike up to ~1.35u (close normal-hit 5mk +6 also links 6f 5mp). midscreen_bnb 66 (32%), 2lk (15%), 2lp (13%)"><div class="combo-head"><span class="combo-title">Counter-Hit 5MK &gt; 6MP &gt; M.Eagle Spike</span><span class="badge badge-good">0 Drive · Mid-Range CH Poke Confirm</span></div><div class="combo-route">CH 5MK &gt; 6MP &gt; M.Eagle Spike (214MK)</div><p class="combo-when">Counter-Hit 5MK (+8) links into 8f Flapping Spin (6MP Hit 1, 21f hitstun) xx 21f M.Spike up to ~1.35u (close normal-hit 5MK +6 also links 6f 5MP).</p><div class="combo-meta"><span>DMG <strong>2,060</strong></span><span>USE <strong>302×</strong></span><span>COST <strong>0.1 Drv</strong></span><span>CARRY <strong>+4.0u</strong></span><span title="Conditional round WR (95% Wilson CI 64.5–74.8%; reflects state selection bias — compare routes primarily by DMG, carry &amp; oki)">WR <strong>69.9%</strong></span><span>OKI <strong>66 (32%), 2LK (15%), 2LP (13%)</strong></span></div><div class="combo-fd">Starter: Stand MK (8f) · Ender: MK Eagle Spike (KD +52(64))</div></div><div class="card c-good combo-card" data-cat="midscreen_bnb" data-search="wind-buffed l.spinning mixer hit-confirm wind l.spinning mixer (236lp) &gt; 5mp &gt; m.eagle spike (214mk) 0 drive · wind stock conversion with wind buff active, 236lp advances plus on block and +6 on hit (+8 ch), linking meterlessly into 6f 5mp &gt; m.spike (or 4f 5lk &gt; l.spike at max range). midscreen_bnb 66 (43%), 2mp (23%), 2lk (7%)"><div class="combo-head"><span class="combo-title">Wind-Buffed L.Spinning Mixer Hit-Confirm</span><span class="badge badge-good">0 Drive · Wind Stock Conversion</span></div><div class="combo-route">Wind L.Spinning Mixer (236LP) &gt; 5MP &gt; M.Eagle Spike (214MK)</div><p class="combo-when">With Wind buff active, 236LP advances plus on block and +6 on hit (+8 CH), linking meterlessly into 6f 5MP &gt; M.Spike (or 4f 5LK &gt; L.Spike at max range).</p><div class="combo-meta"><span>DMG <strong>2,278/3,380</strong></span><span>USE <strong>368×</strong></span><span>COST <strong>0.0 Drv</strong></span><span>CARRY <strong>+4.9u</strong></span><span title="Conditional round WR (95% Wilson CI 64.7–74.0%; reflects state selection bias — compare routes primarily by DMG, carry &amp; oki)">WR <strong>69.6%</strong></span><span>OKI <strong>66 (43%), 2MP (23%), 2LK (7%)</strong></span></div><div class="combo-fd">Starter: LP Spinning Mixer (8f) · Ender: MK Eagle Spike (KD +52(64))</div></div><div class="card c-good combo-card" data-cat="midscreen_bnb" data-search="max-tip 5mk punish-counter sweep 5mk (pc/dr) &gt; 2hk 0 drive · tip-range (&gt;1.35u) only max-tip punish counter 5mk (+10) or dr 5mk (+10) into 9f sweep when spaced too far for 5hp/6mp; ch 5mk (+8) is 1f short. midscreen_bnb 66 (78%), dr (11%), 6kk (3%)"><div class="combo-head"><span class="combo-title">Max-Tip 5MK Punish-Counter Sweep</span><span class="badge badge-good">0 Drive · Tip-Range (&gt;1.35u) Only</span></div><div class="combo-route">5MK (PC/DR) &gt; 2HK</div><p class="combo-when">Max-tip Punish Counter 5MK (+10) or DR 5MK (+10) into 9f sweep when spaced too far for 5HP/6MP; CH 5MK (+8) is 1f short.</p><div class="combo-meta"><span>DMG <strong>1,620</strong></span><span>USE <strong>277×</strong></span><span>COST <strong>0.0 Drv</strong></span><span>CARRY <strong>+0.5u</strong></span><span title="Conditional round WR (95% Wilson CI 63.6–74.5%; reflects state selection bias — compare routes primarily by DMG, carry &amp; oki)">WR <strong>69.3%</strong></span><span>OKI <strong>66 (78%), DR (11%), 6KK (3%)</strong></span></div><div class="combo-fd">Starter: Stand MK (8f) · Ender: Crouch HK (KD +31)</div></div></div></div><div class="combo-cat-section" data-cat="punish_heavy_jump"><div class="sec-head" style="margin-top:18px;"><span class="sec-num">03 · 7 ROUTES</span><h2>Punishes &amp; Jump-Ins</h2><span class="sec-sub">Optimal heavy whiff-punish, DR/DRC 6HP overhead Skyhigh route, meterless DI wall-splat, and jump-in conversions.</span></div><div class="grid-2"><div class="card c-warn combo-card" data-cat="punish_heavy_jump" data-search="heavy / whiff-punish 5hp drc bnb 5hp &gt; drc &gt; 2hp &gt; 5hp &gt; m.eagle spike (214mk) 3 drive · 3,000+ damage whiff-punishing heavy pokes or punishing -9f+ moves midscreen. punish_heavy_jump 66 (23%), whirlwind (18%), 5mk (12%)"><div class="combo-head"><span class="combo-title">Heavy / Whiff-Punish 5HP DRC BnB</span><span class="badge badge-warn">3 Drive · 3,000+ Damage</span></div><div class="combo-route">5HP &gt; DRC &gt; 2HP &gt; 5HP &gt; M.Eagle Spike (214MK)</div><p class="combo-when">Whiff-punishing heavy pokes or punishing -9f+ moves midscreen.</p><div class="combo-meta"><span>DMG <strong>3,036/4,081</strong></span><span>USE <strong>1,372×</strong></span><span>COST <strong>3.1 Drv</strong></span><span>CARRY <strong>+4.3u</strong></span><span title="Conditional round WR (95% Wilson CI 74.9–79.3%; reflects state selection bias — compare routes primarily by DMG, carry &amp; oki)">WR <strong>77.2%</strong></span><span>KO <strong>23%</strong></span><span>OKI <strong>66 (23%), Whirlwind (18%), 5MK (12%)</strong></span></div><div class="combo-fd">Starter: Stand HP (9f) · Ender: MK Eagle Spike (KD +52(64))</div></div><div class="card c-good combo-card" data-cat="punish_heavy_jump" data-search="5hk punish counter / meaty dr 5hk starter (pc / meaty dr) 5hk &gt; 6mp &gt; l.eagle spike (214lk) 0–1 drive · standard pc/meaty punish counter 5hk stagger, airborne juggle, or late-active meaty dr 5hk (8 active frames); does not link on normal grounded hit (-1). punish_heavy_jump 66 (52%), dr (21%), whirlwind (13%)"><div class="combo-head"><span class="combo-title">5HK Punish Counter / Meaty DR 5HK Starter</span><span class="badge badge-good">0–1 Drive · Standard PC/Meaty</span></div><div class="combo-route">(PC / Meaty DR) 5HK &gt; 6MP &gt; L.Eagle Spike (214LK)</div><p class="combo-when">Punish Counter 5HK stagger, airborne juggle, or late-active meaty DR 5HK (8 active frames); does NOT link on normal grounded hit (-1).</p><div class="combo-meta"><span>DMG <strong>2,140/3,042</strong></span><span>USE <strong>680×</strong></span><span>COST <strong>0.3 Drv</strong></span><span>CARRY <strong>+3.6u</strong></span><span title="Conditional round WR (95% Wilson CI 68.1–74.9%; reflects state selection bias — compare routes primarily by DMG, carry &amp; oki)">WR <strong>71.6%</strong></span><span>OKI <strong>66 (52%), DR (21%), Whirlwind (13%)</strong></span></div><div class="combo-fd">Starter: Stand HK (13f) · Ender: LK Eagle Spike (KD +30(42))</div></div><div class="card c-good combo-card" data-cat="punish_heavy_jump" data-search="meterless 5hp &gt; m.eagle spike 5hp &gt; m.eagle spike (214mk)  [h.spike on ch/pc/wind] 0 drive · fast carry + oki low-drive whiff punish or dp punish when saving meter. punish_heavy_jump 66 (29%), 2lp (21%), whirlwind (17%)"><div class="combo-head"><span class="combo-title">Meterless 5HP &gt; M.Eagle Spike</span><span class="badge badge-good">0 Drive · Fast Carry + Oki</span></div><div class="combo-route">5HP &gt; M.Eagle Spike (214MK)  [H.Spike on CH/PC/Wind]</div><p class="combo-when">Low-Drive whiff punish or DP punish when saving meter.</p><div class="combo-meta"><span>DMG <strong>2,460/3,260</strong></span><span>USE <strong>1,274×</strong></span><span>COST <strong>0.0 Drv</strong></span><span>CARRY <strong>+4.7u</strong></span><span title="Conditional round WR (95% Wilson CI 67.0–72.0%; reflects state selection bias — compare routes primarily by DMG, carry &amp; oki)">WR <strong>69.5%</strong></span><span>OKI <strong>66 (29%), 2LP (21%), Whirlwind (17%)</strong></span></div><div class="combo-fd">Starter: Stand HP (9f) · Ender: MK Eagle Spike (KD +52(64))</div></div><div class="card c-good combo-card" data-cat="punish_heavy_jump" data-search="front jump-in (j.hk) meterless bnb j.hk &gt; 5hp &gt; m.eagle spike (214mk) 0 drive · 2,800 damage clean front jump-in over fireballs or heavy whiffs. punish_heavy_jump 66 (21%), whirlwind (19%), 2lp (11%)"><div class="combo-head"><span class="combo-title">Front Jump-In (j.HK) Meterless BnB</span><span class="badge badge-good">0 Drive · 2,800 Damage</span></div><div class="combo-route">j.HK &gt; 5HP &gt; M.Eagle Spike (214MK)</div><p class="combo-when">Clean front jump-in over fireballs or heavy whiffs.</p><div class="combo-meta"><span>DMG <strong>2,800</strong></span><span>USE <strong>669×</strong></span><span>COST <strong>0.0 Drv</strong></span><span>CARRY <strong>+4.2u</strong></span><span title="Conditional round WR (95% Wilson CI 66.2–73.1%; reflects state selection bias — compare routes primarily by DMG, carry &amp; oki)">WR <strong>69.8%</strong></span><span>OKI <strong>66 (21%), Whirlwind (19%), 2LP (11%)</strong></span></div><div class="combo-fd">Starter: Jump HK (10f) · Ender: MK Eagle Spike (KD +52(64))</div></div><div class="card c-good combo-card" data-cat="punish_heavy_jump" data-search="cross-up j.mk meterless confirm j.mk &gt; 2mp &gt; 5lk &gt; l.eagle spike (214lk) 0 drive · cross-up staple standard meterless conversion off cross-up j.mk. punish_heavy_jump 66 (56%), 2mp (14%), dr (11%)"><div class="combo-head"><span class="combo-title">Cross-Up j.MK Meterless Confirm</span><span class="badge badge-good">0 Drive · Cross-Up Staple</span></div><div class="combo-route">j.MK &gt; 2MP &gt; 5LK &gt; L.Eagle Spike (214LK)</div><p class="combo-when">Standard meterless conversion off cross-up j.MK.</p><div class="combo-meta"><span>DMG <strong>2,210/2,510</strong></span><span>USE <strong>255×</strong></span><span>COST <strong>0.0 Drv</strong></span><span>CARRY <strong>+5.7u</strong></span><span title="Conditional round WR (95% Wilson CI 59.5–71.1%; reflects state selection bias — compare routes primarily by DMG, carry &amp; oki)">WR <strong>65.5%</strong></span><span>OKI <strong>66 (56%), 2MP (14%), DR (11%)</strong></span></div><div class="combo-fd">Starter: Jump MK (7f) · Ender: LK Eagle Spike (KD +30(42))</div></div><div class="card c-warn combo-card" data-cat="punish_heavy_jump" data-search="dr / drc overhead 6hp &gt; skyhigh &gt; blitz route (dr / drc) 6hp &gt; 5mp~hk &gt; h.cyclone (214hp) &gt; 4k (wing) &gt; j.mp &gt; h.arabian skyhigh (214hk) &gt; j.2hp 1–3 drive · 2,872 dmg + 5u carry drive rush / drc beak assault overhead (6hp) is +7 on normal hit, linking into 6f 5mp~hk launcher for +600 more damage and +5u carry over 6hp &gt; 5lp &gt; 5lk &gt; l.spike. punish_heavy_jump j.2hp (100%)"><div class="combo-head"><span class="combo-title">DR / DRC Overhead 6HP &gt; Skyhigh &gt; Blitz Route</span><span class="badge badge-warn">1–3 Drive · 2,872 Dmg + 5u Carry</span></div><div class="combo-route">(DR / DRC) 6HP &gt; 5MP~HK &gt; H.Cyclone (214HP) &gt; 4K (Wing) &gt; j.MP &gt; H.Arabian Skyhigh (214HK) &gt; j.2HP</div><p class="combo-when">Drive Rush / DRC Beak Assault overhead (6HP) is +7 on normal hit, linking into 6f 5MP~HK launcher for +600 more damage and +5u carry over 6HP &gt; 5LP &gt; 5LK &gt; L.Spike.</p><div class="combo-meta"><span>DMG <strong>2,872/3,032</strong></span><span>USE <strong>57×</strong></span><span>COST <strong>1.2 Drv</strong></span><span>CARRY <strong>+3.1u</strong></span><span title="Conditional round WR (95% Wilson CI 70.6–90.2%; reflects state selection bias — compare routes primarily by DMG, carry &amp; oki)">WR <strong>82.5%</strong></span><span>OKI <strong>j.2HP (100%)</strong></span></div><div class="combo-fd">Starter: Beak Assault (22f) · Ender: Blitz Strike (-9~-1 (KD))</div></div><div class="card c-good combo-card" data-cat="punish_heavy_jump" data-search="meterless di wall-splat / stun skyhigh punish di wall-splat &gt; j.hk &gt; 5hk &gt; j.mp &gt; h.arabian skyhigh (214hk) &gt; j.2hp 0 drive · meterless wall-splat / stun zero-drive airborne wall-splat or burnout stun conversion preserving all drive gauge while keeping corner control. punish_heavy_jump j.2hp (100%)"><div class="combo-head"><span class="combo-title">Meterless DI Wall-Splat / Stun Skyhigh Punish</span><span class="badge badge-good">0 Drive · Meterless Wall-Splat / Stun</span></div><div class="combo-route">DI Wall-Splat &gt; j.HK &gt; 5HK &gt; j.MP &gt; H.Arabian Skyhigh (214HK) &gt; j.2HP</div><p class="combo-when">Zero-Drive airborne wall-splat or Burnout stun conversion preserving all Drive gauge while keeping corner control.</p><div class="combo-meta"><span>DMG <strong>2,300</strong></span><span>USE <strong>60×</strong></span><span>COST <strong>0.1 Drv</strong></span><span>CARRY <strong>+0.6u</strong></span><span title="Conditional round WR (95% Wilson CI 64.6–85.6%; reflects state selection bias — compare routes primarily by DMG, carry &amp; oki)">WR <strong>76.7%</strong></span><span>OKI <strong>j.2HP (100%)</strong></span></div><div class="combo-fd">Starter: Jump HK (10f) · Ender: Blitz Strike (-9~-1 (KD))</div></div></div></div><div class="combo-cat-section" data-cat="corner_offense"><div class="sec-head" style="margin-top:18px;"><span class="sec-num">04 · 7 ROUTES</span><h2>Corner Offense</h2><span class="sec-sub">Corner safe-jump Wing Stroke loops, 0-Drive 2.9k–3.0k M/H Cyclone routes, and 2-Drive 3,420-dmg Nail &gt; OD Mixer shimmy cash-out.</span></div><div class="grid-2"><div class="card c-warn combo-card" data-cat="corner_offense" data-search="corner safe-jump loop (wing stroke) (2mk/5lp &gt; drc &gt; 5mk / j.2hp &gt; j.hp &gt; 5mk) &gt; 5mp~hk &gt; l.mixer &gt; 6mp &gt; l.cyclone &gt; 4k (wing) 0–3 drive · safe-jump vortex rashid&#x27;s defining corner loop: sets up auto-timed safe-jump j.hp / j.2hp. corner_offense j.hk (96%), j.hp (3%), j.lp (0%)"><div class="combo-head"><span class="combo-title">Corner Safe-Jump Loop (Wing Stroke)</span><span class="badge badge-warn">0–3 Drive · Safe-Jump Vortex</span></div><div class="combo-route">(2MK/5LP &gt; DRC &gt; 5MK / j.2HP &gt; j.HP &gt; 5MK) &gt; 5MP~HK &gt; L.Mixer &gt; 6MP &gt; L.Cyclone &gt; 4K (Wing)</div><p class="combo-when">Rashid&#x27;s defining corner loop: sets up auto-timed safe-jump j.HP / j.2HP.</p><div class="combo-meta"><span>DMG <strong>1,990/4,190</strong></span><span>USE <strong>1,475×</strong></span><span>COST <strong>1.9 Drv</strong></span><span>CARRY <strong>+0.5u</strong></span><span title="Conditional round WR (95% Wilson CI 78.4–82.5%; reflects state selection bias — compare routes primarily by DMG, carry &amp; oki)">WR <strong>80.5%</strong></span><span>OKI <strong>j.HK (96%), j.HP (3%), j.LP (0%)</strong></span></div><div class="combo-fd">Starter: Crouch MK (7f)</div></div><div class="card c-good combo-card" data-cat="corner_offense" data-search="meterless pc / dr 5hp &gt; h.cyclone &gt; roll &gt; h.mixer 5hp (pc/dr) &gt; h.cyclone (214hp) &gt; 6k (roll) &gt; h.spinning mixer (236hp) 0 drive · 2,920 dmg (corner &amp; &lt;1.45u mid) punish counter or raw dr 5hp (28f hitstun &gt;= 27f h.cyclone); works both in the corner (whiff-2mk framekill) and midscreen inside ~1.45u (+460 dmg over 5hp &gt; h.spike). drops on normal-hit 5hp (24f). corner_offense 2mk (39%), 66 (16%), whirlwind (12%)"><div class="combo-head"><span class="combo-title">Meterless PC / DR 5HP &gt; H.Cyclone &gt; Roll &gt; H.Mixer</span><span class="badge badge-good">0 Drive · 2,920 Dmg (Corner &amp; &lt;1.45u Mid)</span></div><div class="combo-route">5HP (PC/DR) &gt; H.Cyclone (214HP) &gt; 6K (Roll) &gt; H.Spinning Mixer (236HP)</div><p class="combo-when">Punish Counter or Raw DR 5HP (28f hitstun &gt;= 27f H.Cyclone); works both in the corner (whiff-2MK framekill) and midscreen inside ~1.45u (+460 dmg over 5HP &gt; H.Spike). Drops on normal-hit 5HP (24f).</p><div class="combo-meta"><span>DMG <strong>2,920/3,485</strong></span><span>USE <strong>493×</strong></span><span>COST <strong>0.1 Drv</strong></span><span>CARRY <strong>+1.9u</strong></span><span title="Conditional round WR (95% Wilson CI 73.8–81.1%; reflects state selection bias — compare routes primarily by DMG, carry &amp; oki)">WR <strong>77.7%</strong></span><span>OKI <strong>2MK (39%), 66 (16%), Whirlwind (12%)</strong></span></div><div class="combo-fd">Starter: Stand HP (9f) · Ender: HP Spinning Mixer (KD +33)</div></div><div class="card c-warn combo-card" data-cat="corner_offense" data-search="corner 2-bar shimmy cash: nail assault &gt; od.mixer 5hp (pc/dr) &gt; h.cyclone (214hp) &gt; 6k (roll) &gt; roll~k (nail) &gt; od.spinning mixer (236pp) 2 drive · 3,420 dmg (beats 3-bar drc!) corner punish counter 5hp shimmy extension: spends only 2 drive bars for 3,420 damage (+384 more damage than 3-bar 5hp drc while saving 1 full drive bar). corner_offense 2mp (62%), 2lp (12%), 5mk (12%)"><div class="combo-head"><span class="combo-title">Corner 2-Bar Shimmy Cash: Nail Assault &gt; OD.Mixer</span><span class="badge badge-warn">2 Drive · 3,420 Dmg (Beats 3-Bar DRC!)</span></div><div class="combo-route">5HP (PC/DR) &gt; H.Cyclone (214HP) &gt; 6K (Roll) &gt; Roll~K (Nail) &gt; OD.Spinning Mixer (236PP)</div><p class="combo-when">Corner Punish Counter 5HP shimmy extension: spends only 2 Drive bars for 3,420 damage (+384 more damage than 3-bar 5HP DRC while saving 1 full Drive bar).</p><div class="combo-meta"><span>DMG <strong>3,420</strong></span><span>USE <strong>42×</strong></span><span>COST <strong>1.1 Drv</strong></span><span>CARRY <strong>+0.3u</strong></span><span title="Conditional round WR (95% Wilson CI 75.0–94.8%; reflects state selection bias — compare routes primarily by DMG, carry &amp; oki)">WR <strong>88.1%</strong></span><span>OKI <strong>2MP (62%), 2LP (12%), 5MK (12%)</strong></span></div><div class="combo-fd">Starter: Stand HP (9f) · Ender: OD Spinning Mixer (KD +9)</div></div><div class="card c-good combo-card" data-cat="corner_offense" data-search="corner counter/meaty 2mp &gt; m.cyclone link 2mp (ch/pc/meaty) &gt; 5mp &gt; m.cyclone (214mp) &gt; 5lk &gt; l.eagle spike (214lk) 0 drive · 2,910 dmg + 2mp framekill corner ch (+6), pc (+8), dr (+8), or meaty 2mp into 6f 5mp (normal 2mp is +4 and links into 5lk instead). corner_offense 2mp (55%), 2lk (24%), 2mk (13%)"><div class="combo-head"><span class="combo-title">Corner Counter/Meaty 2MP &gt; M.Cyclone Link</span><span class="badge badge-good">0 Drive · 2,910 Dmg + 2MP Framekill</span></div><div class="combo-route">2MP (CH/PC/Meaty) &gt; 5MP &gt; M.Cyclone (214MP) &gt; 5LK &gt; L.Eagle Spike (214LK)</div><p class="combo-when">Corner CH (+6), PC (+8), DR (+8), or meaty 2MP into 6f 5MP (normal 2MP is +4 and links into 5LK instead).</p><div class="combo-meta"><span>DMG <strong>2,910/4,910</strong></span><span>USE <strong>161×</strong></span><span>COST <strong>0.2 Drv</strong></span><span>CARRY <strong>+0.1u</strong></span><span title="Conditional round WR (95% Wilson CI 72.6–85.0%; reflects state selection bias — compare routes primarily by DMG, carry &amp; oki)">WR <strong>79.5%</strong></span><span>OKI <strong>2MP (55%), 2LK (24%), 2MK (13%)</strong></span></div><div class="combo-fd">Starter: Crouch MP (6f) · Ender: LK Eagle Spike (KD +30(42))</div></div><div class="card c-warn combo-card" data-cat="corner_offense" data-search="corner dr / drc overhead 6hp &gt; m.cyclone cash-out (dr / drc / pc) 6hp &gt; 5mp &gt; m.cyclone (214mp) &gt; 5lk &gt; l.eagle spike (214lk) 1–3 drive · 2,990 dmg (+880 over 5lp route) corner dr, drc, or punish counter 6hp overhead is +7 on hit, linking into 6f 5mp &gt; m.cyclone &gt; 5lk &gt; l.spike for 2,990 damage instead of 2,110. corner_offense 2mp (77%), 2lk (11%), 2mk (7%)"><div class="combo-head"><span class="combo-title">Corner DR / DRC Overhead 6HP &gt; M.Cyclone Cash-Out</span><span class="badge badge-warn">1–3 Drive · 2,990 Dmg (+880 Over 5LP Route)</span></div><div class="combo-route">(DR / DRC / PC) 6HP &gt; 5MP &gt; M.Cyclone (214MP) &gt; 5LK &gt; L.Eagle Spike (214LK)</div><p class="combo-when">Corner DR, DRC, or Punish Counter 6HP overhead is +7 on hit, linking into 6f 5MP &gt; M.Cyclone &gt; 5LK &gt; L.Spike for 2,990 damage instead of 2,110.</p><div class="combo-meta"><span>DMG <strong>2,990/5,240</strong></span><span>USE <strong>65×</strong></span><span>COST <strong>1.1 Drv</strong></span><span>CARRY <strong>-0.0u</strong></span><span title="Conditional round WR (95% Wilson CI 70.4–89.1%; reflects state selection bias — compare routes primarily by DMG, carry &amp; oki)">WR <strong>81.5%</strong></span><span>OKI <strong>2MP (77%), 2LK (11%), 2MK (7%)</strong></span></div><div class="combo-fd">Starter: Beak Assault (22f) · Ender: LK Eagle Spike (KD +30(42))</div></div><div class="card c-good combo-card" data-cat="corner_offense" data-search="corner meterless overhead 6hp &gt; 5lp route 6hp (ch/pc/dr/meaty) &gt; 5lp &gt; 5lk &gt; l.eagle spike (214lk) 0 drive · meterless meaty/ch overhead corner 6hp overhead on ch (+5) or meaty (+4/+5) into 4f 5lp when you don&#x27;t have +7 for 5mp; normal frame-1 hit is only +3. corner_offense 2mp (57%), 2lk (24%), 2mk (9%)"><div class="combo-head"><span class="combo-title">Corner Meterless Overhead 6HP &gt; 5LP Route</span><span class="badge badge-good">0 Drive · Meterless Meaty/CH Overhead</span></div><div class="combo-route">6HP (CH/PC/DR/Meaty) &gt; 5LP &gt; 5LK &gt; L.Eagle Spike (214LK)</div><p class="combo-when">Corner 6HP overhead on CH (+5) or meaty (+4/+5) into 4f 5LP when you don&#x27;t have +7 for 5MP; normal frame-1 hit is only +3.</p><div class="combo-meta"><span>DMG <strong>2,110/4,320</strong></span><span>USE <strong>202×</strong></span><span>COST <strong>0.0 Drv</strong></span><span>CARRY <strong>+0.2u</strong></span><span title="Conditional round WR (95% Wilson CI 71.0–82.5%; reflects state selection bias — compare routes primarily by DMG, carry &amp; oki)">WR <strong>77.2%</strong></span><span>OKI <strong>2MP (57%), 2LK (24%), 2MK (9%)</strong></span></div><div class="combo-fd">Starter: Beak Assault (22f) · Ender: LK Eagle Spike (KD +30(42))</div></div><div class="card c-good combo-card" data-cat="corner_offense" data-search="corner 4f counter / dr jab &gt; m.cyclone route (ch / pc / dr) 5lp &gt; 5mp &gt; m.cyclone (214mp) &gt; 5lk &gt; l.eagle spike (214lk) 0 drive · 2,200 dmg off a 4f jab! corner ch 5lp (+6), pc/dr 5lp (+8), or ch 2lp (+7) into 6f 5mp &gt; m.cyclone &gt; 5lk &gt; l.spike (+450 more damage than 5lp &gt; 5mp &gt; m.spike for 0 drive). corner_offense 2mp (59%), 2lk (19%), l.cyclone (7%)"><div class="combo-head"><span class="combo-title">Corner 4f Counter / DR Jab &gt; M.Cyclone Route</span><span class="badge badge-good">0 Drive · 2,200 Dmg Off a 4f Jab!</span></div><div class="combo-route">(CH / PC / DR) 5LP &gt; 5MP &gt; M.Cyclone (214MP) &gt; 5LK &gt; L.Eagle Spike (214LK)</div><p class="combo-when">Corner CH 5LP (+6), PC/DR 5LP (+8), or CH 2LP (+7) into 6f 5MP &gt; M.Cyclone &gt; 5LK &gt; L.Spike (+450 more damage than 5LP &gt; 5MP &gt; M.Spike for 0 Drive).</p><div class="combo-meta"><span>DMG <strong>2,200/3,893</strong></span><span>USE <strong>126×</strong></span><span>COST <strong>0.5 Drv</strong></span><span>CARRY <strong>+0.2u</strong></span><span title="Conditional round WR (95% Wilson CI 67.2–82.1%; reflects state selection bias — compare routes primarily by DMG, carry &amp; oki)">WR <strong>75.4%</strong></span><span>OKI <strong>2MP (59%), 2LK (19%), L.Cyclone (7%)</strong></span></div><div class="combo-fd">Starter: Stand LP (4f) · Ender: LK Eagle Spike (KD +30(42))</div></div></div></div><div class="combo-cat-section" data-cat="corner_escape_swap"><div class="sec-head" style="margin-top:18px;"><span class="sec-num">05 · 5 ROUTES</span><h2>Corner Escapes, Carries &amp; Side-Switches</h2><span class="sec-sub">Verified corner escapes when Rashid is cornered — clearly distinguishing full-screen forward carries (OD Spike / OD Cyclone) from true facing-flip side-switches (Backup 66&gt;6P &amp; Cross-Up j.MK).</span></div><div class="grid-2"><div class="card c-warn combo-card" data-cat="corner_escape_swap" data-search="corner-to-corner carry escape (2 drive) (5lp/2lp &gt; 5mp / 5hp) &gt; od.eagle spike (214kk) &gt; l.cyclone &gt; 4k (wing) 2 drive · #1 corner escape carry escapes your corner by carrying the opponent forward (+11u) to the opposite corner (not a side switch). corner_escape_swap j.hk (87%), j.hp (9%), j.lp (2%)"><div class="combo-head"><span class="combo-title">Corner-to-Corner Carry Escape (2 Drive)</span><span class="badge badge-warn">2 Drive · #1 Corner Escape Carry</span></div><div class="combo-route">(5LP/2LP &gt; 5MP / 5HP) &gt; OD.Eagle Spike (214KK) &gt; L.Cyclone &gt; 4K (Wing)</div><p class="combo-when">Escapes your corner by carrying the opponent forward (+11u) to the opposite corner (not a side switch).</p><div class="combo-meta"><span>DMG <strong>1,740/2,940</strong></span><span>USE <strong>405×</strong></span><span>COST <strong>1.8 Drv</strong></span><span>CARRY <strong>+11.0u</strong></span><span title="Conditional round WR (95% Wilson CI 49.9–59.6%; reflects state selection bias — compare routes primarily by DMG, carry &amp; oki)">WR <strong>54.8%</strong></span><span>OKI <strong>j.HK (87%), j.HP (9%), j.LP (2%)</strong></span></div><div class="combo-fd">Starter: Stand LP (4f)</div></div><div class="card c-warn combo-card" data-cat="corner_escape_swap" data-search="max corner-to-corner carry escape (3 drive) (5mp/2hp &gt; 5hp / 2mk [ch/pc]) &gt; od.eagle spike &gt; raw dr &gt; 6mp &gt; l.cyclone &gt; 4k (wing) 3 drive · full-screen carry (0.1u) upgraded od spike forward carry (+13.2u) pinning the opponent dead in the opposite corner with wing stroke safe-jump. corner_escape_swap j.hk (97%), 5lp (1%), j.hp (1%)"><div class="combo-head"><span class="combo-title">Max Corner-to-Corner Carry Escape (3 Drive)</span><span class="badge badge-warn">3 Drive · Full-Screen Carry (0.1u)</span></div><div class="combo-route">(5MP/2HP &gt; 5HP / 2MK [CH/PC]) &gt; OD.Eagle Spike &gt; Raw DR &gt; 6MP &gt; L.Cyclone &gt; 4K (Wing)</div><p class="combo-when">Upgraded OD Spike forward carry (+13.2u) pinning the opponent dead in the opposite corner with Wing Stroke safe-jump.</p><div class="combo-meta"><span>DMG <strong>2,635/3,194</strong></span><span>USE <strong>198×</strong></span><span>COST <strong>2.8 Drv</strong></span><span>CARRY <strong>+13.1u</strong></span><span title="Conditional round WR (95% Wilson CI 48.6–62.3%; reflects state selection bias — compare routes primarily by DMG, carry &amp; oki)">WR <strong>55.6%</strong></span><span>OKI <strong>j.HK (97%), 5LP (1%), j.HP (1%)</strong></span></div><div class="combo-fd">Starter: Stand HP (9f)</div></div><div class="card c-danger combo-card" data-cat="corner_escape_swap" data-search="true run side-switch: backup (66&gt;6p) &gt; sa1 / 6mp 66 (run) &gt; backup (66&gt;6p) &gt; sa1 (or 6mp &gt; m.eagle spike) 0–1 super · true facing-flip swap true dash/run side switch using the punch follow-up backup (66&gt;6p) to cross under and flip sides (2,640–2,840 dmg w/ sa1). corner_escape_swap 66 (67%), whirlwind (13%), 5mk (13%)"><div class="combo-head"><span class="combo-title">True Run Side-Switch: Backup (66&gt;6P) &gt; SA1 / 6MP</span><span class="badge badge-danger">0–1 Super · True Facing-Flip Swap</span></div><div class="combo-route">66 (Run) &gt; Backup (66&gt;6P) &gt; SA1 (or 6MP &gt; M.Eagle Spike)</div><p class="combo-when">True dash/run side switch using the PUNCH follow-up Backup (66&gt;6P) to cross under and flip sides (2,640–2,840 dmg w/ SA1).</p><div class="combo-meta"><span>DMG <strong>2,443/4,560</strong></span><span>USE <strong>41×</strong></span><span>COST <strong>0.0 Drv + 1 SA</strong></span><span>CARRY <strong>+8.6u</strong></span><span title="Conditional round WR (95% Wilson CI 58.1–84.3%; reflects state selection bias — compare routes primarily by DMG, carry &amp; oki)">WR <strong>73.2%</strong></span><span>KO <strong>24%</strong></span><span>OKI <strong>66 (67%), Whirlwind (13%), 5MK (13%)</strong></span></div><div class="combo-fd">Starter: Backup (18+8f) · Ender: Super Rashid Kick (KD +1(+7~14))</div></div><div class="card c-good combo-card" data-cat="corner_escape_swap" data-search="true side-switch: cross-up j.mk corner loop (0 drive) cross-up j.mk &gt; 5mk &gt; 5mp~hk &gt; l.mixer &gt; 6mp &gt; l.cyclone &gt; 4k (wing) 0 drive · true side-switch + safe-jump true facing-flip escape: cross-up j.mk jumps over the opponent first, pinning them in your old corner so l.mixer &gt; 6mp connects. corner_escape_swap j.hk (89%), j.hp (11%)"><div class="combo-head"><span class="combo-title">True Side-Switch: Cross-Up j.MK Corner Loop (0 Drive) <span class="badge badge-neutral" style="font-size:10px;margin-left:4px;">[Situational]</span></span><span class="badge badge-good">0 Drive · True Side-Switch + Safe-Jump</span></div><div class="combo-route">Cross-Up j.MK &gt; 5MK &gt; 5MP~HK &gt; L.Mixer &gt; 6MP &gt; L.Cyclone &gt; 4K (Wing)</div><p class="combo-when">True facing-flip escape: cross-up j.MK jumps over the opponent first, pinning them in your old corner so L.Mixer &gt; 6MP connects.</p><div class="combo-meta"><span>DMG <strong>2,550</strong></span><span>USE <strong>28×</strong></span><span>COST <strong>0.0 Drv</strong></span><span>CARRY <strong>+14.0u</strong></span><span title="Conditional round WR (95% Wilson CI 32.6–67.4%; reflects state selection bias — compare routes primarily by DMG, carry &amp; oki)">WR <strong>50.0%</strong></span><span>OKI <strong>j.HK (89%), j.HP (11%)</strong></span></div><div class="combo-fd">Starter: Jump MK (7f)</div></div><div class="card c-warn combo-card" data-cat="corner_escape_swap" data-search="od cyclone &gt; run &gt; tempest moon carry (2 drive) (starter) &gt; 5mp~hk &gt; od.cyclone (214pp) &gt; 66 (run) &gt; tempest moon (66&gt;6k) &gt; m.mixer (or sa1) 2 drive · full-screen carry + oki corner-to-corner forward carry (+10.2u, not a side switch) using kick follow-up tempest moon into m.mixer (+31 kd) or sa1. corner_escape_swap 66 (55%), sa2(ysaar) (21%), whirlwind (16%)"><div class="combo-head"><span class="combo-title">OD Cyclone &gt; Run &gt; Tempest Moon Carry (2 Drive)</span><span class="badge badge-warn">2 Drive · Full-Screen Carry + Oki</span></div><div class="combo-route">(Starter) &gt; 5MP~HK &gt; OD.Cyclone (214PP) &gt; 66 (Run) &gt; Tempest Moon (66&gt;6K) &gt; M.Mixer (or SA1)</div><p class="combo-when">Corner-to-corner forward carry (+10.2u, NOT a side switch) using kick follow-up Tempest Moon into M.Mixer (+31 KD) or SA1.</p><div class="combo-meta"><span>DMG <strong>2,610/3,180</strong></span><span>USE <strong>65×</strong></span><span>COST <strong>1.5 Drv</strong></span><span>CARRY <strong>+10.2u</strong></span><span title="Conditional round WR (95% Wilson CI 49.4–72.4%; reflects state selection bias — compare routes primarily by DMG, carry &amp; oki)">WR <strong>61.5%</strong></span><span>OKI <strong>66 (55%), SA2(Ysaar) (21%), Whirlwind (16%)</strong></span></div><div class="combo-fd">Starter: Stand MP (6f) · Ender: MP Spinning Mixer (KD +31)</div></div></div></div><div class="combo-cat-section" data-cat="super_ysaar"><div class="sec-head" style="margin-top:18px;"><span class="sec-num">06 · 5 ROUTES</span><h2>SA2 Ysaar &amp; Super Cash-Outs</h2><span class="sec-sub">Ysaar (SA2) win-condition activations and lethal SA1 / SA3 / CA round closers.</span></div><div class="grid-2"><div class="card c-danger combo-card" data-cat="super_ysaar" data-search="primary sa2 (ysaar) activation route (2mk &gt; drc &gt; 5mk &gt; 5hp / 5hp / 5mp &gt; 5hp) &gt; m.eagle spike &gt; sa2 (ysaar) 2 super · #1 win-condition setup knockdown into immediate ysaar tornado mixup (70–82% round wr in replays). super_ysaar sa2(ysaar) (100%), l.cyclone (0%)"><div class="combo-head"><span class="combo-title">Primary SA2 (Ysaar) Activation Route</span><span class="badge badge-danger">2 Super · #1 Win-Condition Setup</span></div><div class="combo-route">(2MK &gt; DRC &gt; 5MK &gt; 5HP / 5HP / 5MP &gt; 5HP) &gt; M.Eagle Spike &gt; SA2 (Ysaar)</div><p class="combo-when">Knockdown into immediate Ysaar tornado mixup (70–82% round WR in replays).</p><div class="combo-meta"><span>DMG <strong>2,140/4,081</strong></span><span>USE <strong>1,823×</strong></span><span>COST <strong>1.6 Drv + 2 SA</strong></span><span>CARRY <strong>+5.0u</strong></span><span title="Conditional round WR (95% Wilson CI 68.8–73.0%; reflects state selection bias — compare routes primarily by DMG, carry &amp; oki)">WR <strong>70.9%</strong></span><span>OKI <strong>SA2(Ysaar) (100%), L.Cyclone (0%)</strong></span></div><div class="combo-fd">Starter: Crouch MK (7f) · Ender: Ysaar (KD +104)</div></div><div class="card c-danger combo-card" data-cat="super_ysaar" data-search="max-damage double-drc sa3 / ca cash-out 5hp &gt; drc &gt; 2hp &gt; 5hp &gt; drc &gt; 2hp &gt; 5hp &gt; l.eagle spike &gt; sa3 / ca 5–6 drive + 3 super · up to 5,920 dmg round-ending punish / whiff-punish lethal cash-out (91% ko rate). super_ysaar 66 (100%)"><div class="combo-head"><span class="combo-title">Max-Damage Double-DRC SA3 / CA Cash-Out</span><span class="badge badge-danger">5–6 Drive + 3 Super · Up to 5,920 Dmg</span></div><div class="combo-route">5HP &gt; DRC &gt; 2HP &gt; 5HP &gt; DRC &gt; 2HP &gt; 5HP &gt; L.Eagle Spike &gt; SA3 / CA</div><p class="combo-when">Round-ending punish / whiff-punish lethal cash-out (91% KO rate).</p><div class="combo-meta"><span>DMG <strong>4,800/5,920</strong></span><span>USE <strong>63×</strong></span><span>COST <strong>4.4 Drv + 3 SA</strong></span><span>CARRY <strong>+0.8u</strong></span><span title="Conditional round WR (95% Wilson CI 94.3–100.0%; reflects state selection bias — compare routes primarily by DMG, carry &amp; oki)">WR <strong>100.0%</strong></span><span>KO <strong>97%</strong></span><span>OKI <strong>66 (100%)</strong></span></div><div class="combo-fd">Starter: Stand HP (9f) · Ender: Altair (HKD +17)</div></div><div class="card c-danger combo-card" data-cat="super_ysaar" data-search="2mk low-starter lethal sa3 / ca cash-out 2mk &gt; drc &gt; 5mk &gt; 5hp &gt; (drc &gt; 2hp &gt; 5hp &gt;) l.eagle spike &gt; sa3 / ca 3–6 drive + 3 super · lethal low closing the round off a footsie 2mk low confirm (3,200–4,650 dmg). super_ysaar 6hp (60%), 66 (40%)"><div class="combo-head"><span class="combo-title">2MK Low-Starter Lethal SA3 / CA Cash-Out</span><span class="badge badge-danger">3–6 Drive + 3 Super · Lethal Low</span></div><div class="combo-route">2MK &gt; DRC &gt; 5MK &gt; 5HP &gt; (DRC &gt; 2HP &gt; 5HP &gt;) L.Eagle Spike &gt; SA3 / CA</div><p class="combo-when">Closing the round off a footsie 2MK low confirm (3,200–4,650 dmg).</p><div class="combo-meta"><span>DMG <strong>3,680/5,605</strong></span><span>USE <strong>139×</strong></span><span>COST <strong>3.6 Drv + 3 SA</strong></span><span>CARRY <strong>+1.4u</strong></span><span title="Conditional round WR (95% Wilson CI 90.0–97.5%; reflects state selection bias — compare routes primarily by DMG, carry &amp; oki)">WR <strong>95.0%</strong></span><span>KO <strong>83%</strong></span><span>OKI <strong>6HP (60%), 66 (40%)</strong></span></div><div class="combo-fd">Starter: Crouch MK (7f) · Ender: Altair (HKD +17)</div></div><div class="card c-danger combo-card" data-cat="super_ysaar" data-search="1-drc sa3 cash-out (meter-conserving lethal) 5hp &gt; drc &gt; 2hp &gt; 5hp &gt; l.eagle spike &gt; sa3 / ca 3 drive + 3 super · 4,300–5,168 dmg lethal punish when you only have 3 drive bars (avoids burnout). super_ysaar 66 (33%), 3hk (33%), 6hp (17%)"><div class="combo-head"><span class="combo-title">1-DRC SA3 Cash-Out (Meter-Conserving Lethal)</span><span class="badge badge-danger">3 Drive + 3 Super · 4,300–5,168 Dmg</span></div><div class="combo-route">5HP &gt; DRC &gt; 2HP &gt; 5HP &gt; L.Eagle Spike &gt; SA3 / CA</div><p class="combo-when">Lethal punish when you only have 3 Drive bars (avoids burnout).</p><div class="combo-meta"><span>DMG <strong>4,600/5,747</strong></span><span>USE <strong>83×</strong></span><span>COST <strong>2.4 Drv + 3 SA</strong></span><span>CARRY <strong>+1.1u</strong></span><span title="Conditional round WR (95% Wilson CI 83.6–95.9%; reflects state selection bias — compare routes primarily by DMG, carry &amp; oki)">WR <strong>91.6%</strong></span><span>KO <strong>65%</strong></span><span>OKI <strong>66 (33%), 3HK (33%), 6HP (17%)</strong></span></div><div class="combo-fd">Starter: Stand HP (9f) · Ender: Altair (HKD +17)</div></div><div class="card c-danger combo-card" data-cat="super_ysaar" data-search="sa1 (super rashid kick) quick lethal (backup 66&gt;6p / 2hp / 2mk &gt; drc &gt; 5mk &gt; 5hp) &gt; sa1 1 super · fast round closer guaranteed 1-bar kill off backup, anti-air/punish 2hp, or 2mk drc. super_ysaar —"><div class="combo-head"><span class="combo-title">SA1 (Super Rashid Kick) Quick Lethal</span><span class="badge badge-danger">1 Super · Fast Round Closer</span></div><div class="combo-route">(Backup 66&gt;6P / 2HP / 2MK &gt; DRC &gt; 5MK &gt; 5HP) &gt; SA1</div><p class="combo-when">Guaranteed 1-bar kill off Backup, anti-air/punish 2HP, or 2MK DRC.</p><div class="combo-meta"><span>DMG <strong>2,640/4,330</strong></span><span>USE <strong>300×</strong></span><span>COST <strong>2.4 Drv + 1 SA</strong></span><span>CARRY <strong>+1.0u</strong></span><span title="Conditional round WR (95% Wilson CI 88.0–94.3%; reflects state selection bias — compare routes primarily by DMG, carry &amp; oki)">WR <strong>91.7%</strong></span><span>KO <strong>70%</strong></span><span>OKI <strong>—</strong></span></div><div class="combo-fd">Starter: Crouch HP (12f) · Ender: Super Rashid Kick (KD +1(+7~14))</div></div></div></div>
+    <div class="card callout-good" style="margin-bottom:12px;"><div class="card-title"><span>Data-Driven Rashid Must-Know Combos (38 Core Routes)</span><span class="badge badge-neutral">49,349 Combos Mined · 9,059 Replays</span></div><p style="margin:0;font-size:12.5px;color:var(--muted);">Selected strictly from high-MMR Classic Rashid replay frequency, damage efficiency, corner carry, and round win rate. All starter startups and knockdown advantages compile programmatically from <code>SF6FrameData.json</code>.</p></div><div class="search-wrap" style="margin-bottom:10px;"><input id="combo-search" class="search-input" type="search" placeholder="Filter combos (e.g. 2MK, side-switch, dash, corner, Ysaar, SA3, 0 Drive)…" autocomplete="off" aria-label="Filter combos" /><span id="combo-count" class="badge badge-neutral">38 / 38</span><button id="combo-clear" class="nav-btn" type="button" style="display:none;">✕ Clear</button></div><div class="seg-track" style="flex-wrap:wrap;margin-bottom:14px;"><button class="seg-btn combo-cat-btn active" type="button" data-cat="all">All (38)</button><button class="seg-btn combo-cat-btn" type="button" data-cat="light_confirms">Light Confirms (4f–5f) (5)</button><button class="seg-btn combo-cat-btn" type="button" data-cat="midscreen_bnb">Midscreen BnBs (9)</button><button class="seg-btn combo-cat-btn" type="button" data-cat="punish_heavy_jump">Punishes &amp; Jump-Ins (7)</button><button class="seg-btn combo-cat-btn" type="button" data-cat="corner_offense">Corner Offense (7)</button><button class="seg-btn combo-cat-btn" type="button" data-cat="corner_escape_swap">Corner Escapes, Carries &amp; Side-Switches (5)</button><button class="seg-btn combo-cat-btn" type="button" data-cat="super_ysaar">SA2 Ysaar &amp; Super Cash-Outs (5)</button></div><div id="combo-empty" class="card callout-warn" style="display:none;margin-bottom:12px;">No combos match that filter.</div><div class="combo-cat-section" data-cat="light_confirms"><div class="sec-head" style="margin-top:18px;"><span class="sec-num">01 · 5 ROUTES</span><h2>Light Confirms (4f–5f)</h2><span class="sec-sub">Fastest jab &amp; 2LK confirms — including the normal-hit DR 2LK &gt; 5MP (+220 dmg / 2× carry) upgrade.</span></div><div class="grid-2"><div class="card c-good combo-card" data-cat="light_confirms" data-search="5f counter / dr 2lk light confirm (dr &gt; 2lk / ch·pc 2lp) &gt; 2mk &gt; l.eagle spike (214lk) 0–1 drive · bread &amp; butter counter-hit 2lp (+7), punish counter 2lp (+9), or raw dr 2lk (+7) into 7f 2mk; normal 2lp is only +5. light_confirms 66 (69%), dr (11%), 2mp (8%)"><div class="combo-head"><span class="combo-title">5f Counter / DR 2LK Light Confirm</span><span class="badge badge-good">0–1 Drive · Bread &amp; Butter</span></div><div class="combo-route">(DR &gt; 2LK / CH·PC 2LP) &gt; 2MK &gt; L.Eagle Spike (214LK)</div><p class="combo-when">Counter-Hit 2LP (+7), Punish Counter 2LP (+9), or Raw DR 2LK (+7) into 7f 2MK; normal 2LP is only +5.</p><div class="combo-meta"><span>DMG <strong>1,530/1,879</strong></span><span>USE <strong>875×</strong></span><span>COST <strong>0.4 Drv</strong></span><span>CARRY <strong>+2.3u</strong></span><span title="Conditional round WR (95% Wilson CI 61.7–68.0%; reflects state selection bias — compare routes primarily by DMG, carry &amp; oki)">WR <strong>64.9%</strong></span><span>OKI <strong>66 (69%), DR (11%), 2MP (8%)</strong></span></div><div class="combo-fd">Starter: Crouch LP (5f) · Ender: LK Eagle Spike (KD +30(42))</div></div><div class="card c-good combo-card" data-cat="light_confirms" data-search="high-damage 4f / dr jab confirm (dr &gt; / ch·pc) 5lp &gt; 5mp &gt; m.eagle spike (214mk) 0–1 drive · huge carry ch 5lp (+6), pc 5lp (+8), or dr 5lp (+8) into 6f 5mp (normal 5lp is +4). must use m.spike (21f); h.spike (26f) drops grounded. light_confirms 66 (28%), whirlwind (18%), 2lp (13%)"><div class="combo-head"><span class="combo-title">High-Damage 4f / DR Jab Confirm</span><span class="badge badge-good">0–1 Drive · Huge Carry</span></div><div class="combo-route">(DR &gt; / CH·PC) 5LP &gt; 5MP &gt; M.Eagle Spike (214MK)</div><p class="combo-when">CH 5LP (+6), PC 5LP (+8), or DR 5LP (+8) into 6f 5MP (normal 5LP is +4). Must use M.Spike (21f); H.Spike (26f) drops grounded.</p><div class="combo-meta"><span>DMG <strong>1,750/2,150</strong></span><span>USE <strong>1,316×</strong></span><span>COST <strong>0.3 Drv</strong></span><span>CARRY <strong>+4.5u</strong></span><span title="Conditional round WR (95% Wilson CI 62.6–67.8%; reflects state selection bias — compare routes primarily by DMG, carry &amp; oki)">WR <strong>65.2%</strong></span><span>OKI <strong>66 (28%), Whirlwind (18%), 2LP (13%)</strong></span></div><div class="combo-fd">Starter: Stand LP (4f) · Ender: MK Eagle Spike (KD +52(64))</div></div><div class="card c-good combo-card" data-cat="light_confirms" data-search="triple-light abare / close confirm 2lk / 5lp &gt; 5lp &gt; (5lp &gt;) m.spinning mixer (236mp) 0 drive · reliable knockdown rapid-cancel light confirm when spaced out of 5mp link. light_confirms dr (27%), 66 (20%), whirlwind (15%)"><div class="combo-head"><span class="combo-title">Triple-Light Abare / Close Confirm</span><span class="badge badge-good">0 Drive · Reliable Knockdown</span></div><div class="combo-route">2LK / 5LP &gt; 5LP &gt; (5LP &gt;) M.Spinning Mixer (236MP)</div><p class="combo-when">Rapid-cancel light confirm when spaced out of 5MP link.</p><div class="combo-meta"><span>DMG <strong>1,050/1,420</strong></span><span>USE <strong>1,060×</strong></span><span>COST <strong>0.0 Drv</strong></span><span>CARRY <strong>+2.4u</strong></span><span title="Conditional round WR (95% Wilson CI 62.5–68.2%; reflects state selection bias — compare routes primarily by DMG, carry &amp; oki)">WR <strong>65.4%</strong></span><span>OKI <strong>DR (27%), 66 (20%), Whirlwind (15%)</strong></span></div><div class="combo-fd">Starter: Stand LP (4f) · Ender: MP Spinning Mixer (KD +31)</div></div><div class="card c-warn combo-card" data-cat="light_confirms" data-search="optimal raw dr 2lk &gt; 5mp low confirm dr &gt; 2lk &gt; 5mp &gt; m.eagle spike (214mk) 1 drive · +220 dmg &amp; 2× carry normal-hit raw dr 2lk is +7 (links directly into 6f 5mp). strictly outperforms dr 2lk &gt; 2mk &gt; l.spike (+220 dmg, +4.9u carry vs +2.7u, +52 kd). light_confirms 66 (23%), whirlwind (16%), 2lp (14%)"><div class="combo-head"><span class="combo-title">Optimal Raw DR 2LK &gt; 5MP Low Confirm</span><span class="badge badge-warn">1 Drive · +220 Dmg &amp; 2× Carry</span></div><div class="combo-route">DR &gt; 2LK &gt; 5MP &gt; M.Eagle Spike (214MK)</div><p class="combo-when">Normal-hit Raw DR 2LK is +7 (links directly into 6f 5MP). Strictly outperforms DR 2LK &gt; 2MK &gt; L.Spike (+220 dmg, +4.9u carry vs +2.7u, +52 KD).</p><div class="combo-meta"><span>DMG <strong>1,630/2,220</strong></span><span>USE <strong>271×</strong></span><span>COST <strong>0.8 Drv</strong></span><span>CARRY <strong>+4.6u</strong></span><span title="Conditional round WR (95% Wilson CI 61.0–72.1%; reflects state selection bias — compare routes primarily by DMG, carry &amp; oki)">WR <strong>66.8%</strong></span><span>OKI <strong>66 (23%), Whirlwind (16%), 2LP (14%)</strong></span></div><div class="combo-fd">Starter: Crouch LK (5f) · Ender: MK Eagle Spike (KD +52(64))</div></div><div class="card c-warn combo-card" data-cat="light_confirms" data-search="4f light drive rush cancel extension 5lp &gt; drc &gt; 5lp &gt; 5mk &gt; 5mp &gt; m.eagle spike (or corner wing loop) 3 drive · hit-confirm conversion converting a 4f jab into full corner carry or corner safe-jump. light_confirms j.hk (23%), 66 (20%), whirlwind (12%)"><div class="combo-head"><span class="combo-title">4f Light Drive Rush Cancel Extension</span><span class="badge badge-warn">3 Drive · Hit-Confirm Conversion</span></div><div class="combo-route">5LP &gt; DRC &gt; 5LP &gt; 5MK &gt; 5MP &gt; M.Eagle Spike (or Corner Wing Loop)</div><p class="combo-when">Converting a 4f jab into full corner carry or corner safe-jump.</p><div class="combo-meta"><span>DMG <strong>1,777/3,200</strong></span><span>USE <strong>835×</strong></span><span>COST <strong>2.9 Drv</strong></span><span>CARRY <strong>+4.3u</strong></span><span title="Conditional round WR (95% Wilson CI 67.0–73.2%; reflects state selection bias — compare routes primarily by DMG, carry &amp; oki)">WR <strong>70.2%</strong></span><span>OKI <strong>j.HK (23%), 66 (20%), Whirlwind (12%)</strong></span></div><div class="combo-fd">Starter: Stand LP (4f) · Ender: MK Eagle Spike (KD +52(64))</div></div></div></div><div class="combo-cat-section" data-cat="midscreen_bnb"><div class="sec-head" style="margin-top:18px;"><span class="sec-num">02 · 9 ROUTES</span><h2>Midscreen BnBs</h2><span class="sec-sub">High-frequency neutral poke, Punish-Counter 2MK/5MK upgrades, and Wind-buffed routes mined from 9,059 Classic replays (9,286 Rashid perspectives).</span></div><div class="grid-2"><div class="card c-warn combo-card" data-cat="midscreen_bnb" data-search="signature 2mk drive rush cancel bnb 2mk &gt; drc &gt; 5mk &gt; 5hp &gt; m.eagle spike (214mk) 3 drive · #1 most-used route primary footsie low confirm into massive corner carry + oki / sa2. midscreen_bnb 66 (27%), whirlwind (16%), 5mk (12%)"><div class="combo-head"><span class="combo-title">Signature 2MK Drive Rush Cancel BnB</span><span class="badge badge-warn">3 Drive · #1 Most-Used Route</span></div><div class="combo-route">2MK &gt; DRC &gt; 5MK &gt; 5HP &gt; M.Eagle Spike (214MK)</div><p class="combo-when">Primary footsie low confirm into massive corner carry + oki / SA2.</p><div class="combo-meta"><span>DMG <strong>2,068/3,043</strong></span><span>USE <strong>2,449×</strong></span><span>COST <strong>2.9 Drv</strong></span><span>CARRY <strong>+5.5u</strong></span><span title="Conditional round WR (95% Wilson CI 59.3–63.2%; reflects state selection bias — compare routes primarily by DMG, carry &amp; oki)">WR <strong>61.3%</strong></span><span>OKI <strong>66 (27%), Whirlwind (16%), 5MK (12%)</strong></span></div><div class="combo-fd">Starter: Crouch MK (7f) · Ender: MK Eagle Spike (KD +52(64))</div></div><div class="card c-warn combo-card" data-cat="midscreen_bnb" data-search="punish-counter 2mk drc &gt; 2hp upgrade pc 2mk &gt; drc &gt; 2hp &gt; 5hp &gt; m.eagle spike (214mk) 3 drive · +304 free whiff-punish dmg on punish counter (whiff-punish) 2mk up to ~1.8u, drc gives +12f to link 12f 2hp instead of 5mk (+304 dmg for the exact same 3 drive). midscreen_bnb 66 (24%), whirlwind (22%), 2lp (12%)"><div class="combo-head"><span class="combo-title">Punish-Counter 2MK DRC &gt; 2HP Upgrade</span><span class="badge badge-warn">3 Drive · +304 Free Whiff-Punish Dmg</span></div><div class="combo-route">PC 2MK &gt; DRC &gt; 2HP &gt; 5HP &gt; M.Eagle Spike (214MK)</div><p class="combo-when">On Punish Counter (whiff-punish) 2MK up to ~1.8u, DRC gives +12f to link 12f 2HP instead of 5MK (+304 dmg for the exact same 3 Drive).</p><div class="combo-meta"><span>DMG <strong>2,347/3,230</strong></span><span>USE <strong>475×</strong></span><span>COST <strong>2.9 Drv</strong></span><span>CARRY <strong>+4.8u</strong></span><span title="Conditional round WR (95% Wilson CI 66.5–74.6%; reflects state selection bias — compare routes primarily by DMG, carry &amp; oki)">WR <strong>70.7%</strong></span><span>OKI <strong>66 (24%), Whirlwind (22%), 2LP (12%)</strong></span></div><div class="combo-fd">Starter: Crouch MK (7f) · Ender: MK Eagle Spike (KD +52(64))</div></div><div class="card c-good combo-card" data-cat="midscreen_bnb" data-search="meterless 2mp counter / whiff confirm 2mp &gt; 5lk &gt; l.eagle spike (214lk) 0 drive · core meterless meterless 6f midscreen confirm; preserves drive while pushing forward. midscreen_bnb 66 (54%), 2mp (23%), dr (6%)"><div class="combo-head"><span class="combo-title">Meterless 2MP Counter / Whiff Confirm</span><span class="badge badge-good">0 Drive · Core Meterless</span></div><div class="combo-route">2MP &gt; 5LK &gt; L.Eagle Spike (214LK)</div><p class="combo-when">Meterless 6f midscreen confirm; preserves Drive while pushing forward.</p><div class="combo-meta"><span>DMG <strong>1,780/2,060</strong></span><span>USE <strong>597×</strong></span><span>COST <strong>0.0 Drv</strong></span><span>CARRY <strong>+1.6u</strong></span><span title="Conditional round WR (95% Wilson CI 64.5–71.9%; reflects state selection bias — compare routes primarily by DMG, carry &amp; oki)">WR <strong>68.3%</strong></span><span>OKI <strong>66 (54%), 2MP (23%), DR (6%)</strong></span></div><div class="combo-fd">Starter: Crouch MP (6f) · Ender: LK Eagle Spike (KD +30(42))</div></div><div class="card c-warn combo-card" data-cat="midscreen_bnb" data-search="flapping spin (6mp) drc conversion 6mp &gt; drc &gt; 2hp &gt; 5hp &gt; m.eagle spike (214mk) 3 drive · high damage midscreen converting 6mp hit into 2,400+ damage and ~5u corner carry. midscreen_bnb 66 (33%), whirlwind (14%), sa2(ysaar) (12%)"><div class="combo-head"><span class="combo-title">Flapping Spin (6MP) DRC Conversion</span><span class="badge badge-warn">3 Drive · High Damage Midscreen</span></div><div class="combo-route">6MP &gt; DRC &gt; 2HP &gt; 5HP &gt; M.Eagle Spike (214MK)</div><p class="combo-when">Converting 6MP hit into 2,400+ damage and ~5u corner carry.</p><div class="combo-meta"><span>DMG <strong>2,436/3,096</strong></span><span>USE <strong>442×</strong></span><span>COST <strong>2.9 Drv</strong></span><span>CARRY <strong>+4.9u</strong></span><span title="Conditional round WR (95% Wilson CI 63.6–72.3%; reflects state selection bias — compare routes primarily by DMG, carry &amp; oki)">WR <strong>68.1%</strong></span><span>OKI <strong>66 (33%), Whirlwind (14%), SA2(Ysaar) (12%)</strong></span></div><div class="combo-fd">Starter: Flapping Spin (8*24f) · Ender: MK Eagle Spike (KD +52(64))</div></div><div class="card c-good combo-card" data-cat="midscreen_bnb" data-search="6f punish / dr 5mp &gt; 5hp confirm (pc / dr) 5mp &gt; 5hp &gt; m.eagle spike (214mk) 0–1 drive · pc / dr cash 6f punish counter 5mp (+9) or raw dr 5mp (+9) into 9f 5hp; does not link on normal (+5) or counter hit (+7). midscreen_bnb 66 (24%), whirlwind (18%), 2lp (11%)"><div class="combo-head"><span class="combo-title">6f Punish / DR 5MP &gt; 5HP Confirm</span><span class="badge badge-good">0–1 Drive · PC / DR Cash</span></div><div class="combo-route">(PC / DR) 5MP &gt; 5HP &gt; M.Eagle Spike (214MK)</div><p class="combo-when">6f Punish Counter 5MP (+9) or Raw DR 5MP (+9) into 9f 5HP; does NOT link on normal (+5) or Counter Hit (+7).</p><div class="combo-meta"><span>DMG <strong>2,560/3,160</strong></span><span>USE <strong>932×</strong></span><span>COST <strong>0.1 Drv</strong></span><span>CARRY <strong>+3.8u</strong></span><span title="Conditional round WR (95% Wilson CI 66.2–72.1%; reflects state selection bias — compare routes primarily by DMG, carry &amp; oki)">WR <strong>69.2%</strong></span><span>OKI <strong>66 (24%), Whirlwind (18%), 2LP (11%)</strong></span></div><div class="combo-fd">Starter: Stand MP (6f) · Ender: MK Eagle Spike (KD +52(64))</div></div><div class="card c-good combo-card" data-cat="midscreen_bnb" data-search="close/mid 5mk punish / dr &gt; 5hp cash-out (pc / dr) 5mk &gt; 5hp &gt; m.eagle spike (214mk) 0–1 drive · +940 dmg over sweep inside ~1.25u, punish counter or raw dr 5mk (+10) links into 9f 5hp xx m.spike (2,560 dmg &amp; +4.8u carry vs 1,620 dmg on 5mk &gt; 2hk). midscreen_bnb 66 (26%), 2lp (17%), whirlwind (15%)"><div class="combo-head"><span class="combo-title">Close/Mid 5MK Punish / DR &gt; 5HP Cash-Out</span><span class="badge badge-good">0–1 Drive · +940 Dmg Over Sweep</span></div><div class="combo-route">(PC / DR) 5MK &gt; 5HP &gt; M.Eagle Spike (214MK)</div><p class="combo-when">Inside ~1.25u, Punish Counter or Raw DR 5MK (+10) links into 9f 5HP xx M.Spike (2,560 dmg &amp; +4.8u carry vs 1,620 dmg on 5MK &gt; 2HK).</p><div class="combo-meta"><span>DMG <strong>2,560</strong></span><span>USE <strong>243×</strong></span><span>COST <strong>0.2 Drv</strong></span><span>CARRY <strong>+4.1u</strong></span><span title="Conditional round WR (95% Wilson CI 61.4–73.1%; reflects state selection bias — compare routes primarily by DMG, carry &amp; oki)">WR <strong>67.5%</strong></span><span>OKI <strong>66 (26%), 2LP (17%), Whirlwind (15%)</strong></span></div><div class="combo-fd">Starter: Stand MK (8f) · Ender: MK Eagle Spike (KD +52(64))</div></div><div class="card c-good combo-card" data-cat="midscreen_bnb" data-search="counter-hit 5mk &gt; 6mp &gt; m.eagle spike ch 5mk &gt; 6mp &gt; m.eagle spike (214mk) 0 drive · mid-range ch poke confirm counter-hit 5mk (+8) links into 8f flapping spin (6mp hit 1, 21f hitstun) xx 21f m.spike up to ~1.35u (close normal-hit 5mk +6 also links 6f 5mp). midscreen_bnb 66 (32%), 2lk (15%), 2lp (13%)"><div class="combo-head"><span class="combo-title">Counter-Hit 5MK &gt; 6MP &gt; M.Eagle Spike</span><span class="badge badge-good">0 Drive · Mid-Range CH Poke Confirm</span></div><div class="combo-route">CH 5MK &gt; 6MP &gt; M.Eagle Spike (214MK)</div><p class="combo-when">Counter-Hit 5MK (+8) links into 8f Flapping Spin (6MP Hit 1, 21f hitstun) xx 21f M.Spike up to ~1.35u (close normal-hit 5MK +6 also links 6f 5MP).</p><div class="combo-meta"><span>DMG <strong>2,060</strong></span><span>USE <strong>302×</strong></span><span>COST <strong>0.1 Drv</strong></span><span>CARRY <strong>+4.0u</strong></span><span title="Conditional round WR (95% Wilson CI 64.5–74.8%; reflects state selection bias — compare routes primarily by DMG, carry &amp; oki)">WR <strong>69.9%</strong></span><span>OKI <strong>66 (32%), 2LK (15%), 2LP (13%)</strong></span></div><div class="combo-fd">Starter: Stand MK (8f) · Ender: MK Eagle Spike (KD +52(64))</div></div><div class="card c-good combo-card" data-cat="midscreen_bnb" data-search="wind-buffed l.spinning mixer hit-confirm wind l.spinning mixer (236lp) &gt; 5mp &gt; m.eagle spike (214mk) 0 drive · wind stock conversion with wind buff active, 236lp advances plus on block and +6 on hit (+8 ch), linking meterlessly into 6f 5mp &gt; m.spike (or 4f 5lk &gt; l.spike at max range). midscreen_bnb 66 (43%), 2mp (23%), 2lk (7%)"><div class="combo-head"><span class="combo-title">Wind-Buffed L.Spinning Mixer Hit-Confirm</span><span class="badge badge-good">0 Drive · Wind Stock Conversion</span></div><div class="combo-route">Wind L.Spinning Mixer (236LP) &gt; 5MP &gt; M.Eagle Spike (214MK)</div><p class="combo-when">With Wind buff active, 236LP advances plus on block and +6 on hit (+8 CH), linking meterlessly into 6f 5MP &gt; M.Spike (or 4f 5LK &gt; L.Spike at max range).</p><div class="combo-meta"><span>DMG <strong>2,278/3,380</strong></span><span>USE <strong>368×</strong></span><span>COST <strong>0.0 Drv</strong></span><span>CARRY <strong>+4.9u</strong></span><span title="Conditional round WR (95% Wilson CI 64.7–74.0%; reflects state selection bias — compare routes primarily by DMG, carry &amp; oki)">WR <strong>69.6%</strong></span><span>OKI <strong>66 (43%), 2MP (23%), 2LK (7%)</strong></span></div><div class="combo-fd">Starter: LP Spinning Mixer (8f) · Ender: MK Eagle Spike (KD +52(64))</div></div><div class="card c-good combo-card" data-cat="midscreen_bnb" data-search="max-tip 5mk punish-counter sweep 5mk (pc/dr) &gt; 2hk 0 drive · tip-range (&gt;1.35u) only max-tip punish counter 5mk (+10) or dr 5mk (+10) into 9f sweep when spaced too far for 5hp/6mp; ch 5mk (+8) is 1f short. midscreen_bnb 66 (78%), dr (11%), 6kk (3%)"><div class="combo-head"><span class="combo-title">Max-Tip 5MK Punish-Counter Sweep</span><span class="badge badge-good">0 Drive · Tip-Range (&gt;1.35u) Only</span></div><div class="combo-route">5MK (PC/DR) &gt; 2HK</div><p class="combo-when">Max-tip Punish Counter 5MK (+10) or DR 5MK (+10) into 9f sweep when spaced too far for 5HP/6MP; CH 5MK (+8) is 1f short.</p><div class="combo-meta"><span>DMG <strong>1,620</strong></span><span>USE <strong>277×</strong></span><span>COST <strong>0.0 Drv</strong></span><span>CARRY <strong>+0.5u</strong></span><span title="Conditional round WR (95% Wilson CI 63.6–74.5%; reflects state selection bias — compare routes primarily by DMG, carry &amp; oki)">WR <strong>69.3%</strong></span><span>OKI <strong>66 (78%), DR (11%), 6KK (3%)</strong></span></div><div class="combo-fd">Starter: Stand MK (8f) · Ender: Crouch HK (KD +31)</div></div></div></div><div class="combo-cat-section" data-cat="punish_heavy_jump"><div class="sec-head" style="margin-top:18px;"><span class="sec-num">03 · 7 ROUTES</span><h2>Punishes &amp; Jump-Ins</h2><span class="sec-sub">Optimal heavy whiff-punish, DR/DRC 6HP overhead Skyhigh route, meterless DI wall-splat, and jump-in conversions.</span></div><div class="grid-2"><div class="card c-warn combo-card" data-cat="punish_heavy_jump" data-search="heavy / whiff-punish 5hp drc bnb 5hp &gt; drc &gt; 2hp &gt; 5hp &gt; m.eagle spike (214mk) 3 drive · 3,000+ damage whiff-punishing heavy pokes or punishing -9f+ moves midscreen. punish_heavy_jump 66 (23%), whirlwind (18%), 5mk (12%)"><div class="combo-head"><span class="combo-title">Heavy / Whiff-Punish 5HP DRC BnB</span><span class="badge badge-warn">3 Drive · 3,000+ Damage</span></div><div class="combo-route">5HP &gt; DRC &gt; 2HP &gt; 5HP &gt; M.Eagle Spike (214MK)</div><p class="combo-when">Whiff-punishing heavy pokes or punishing -9f+ moves midscreen.</p><div class="combo-meta"><span>DMG <strong>3,036/4,081</strong></span><span>USE <strong>1,372×</strong></span><span>COST <strong>3.1 Drv</strong></span><span>CARRY <strong>+4.3u</strong></span><span title="Conditional round WR (95% Wilson CI 74.9–79.3%; reflects state selection bias — compare routes primarily by DMG, carry &amp; oki)">WR <strong>77.2%</strong></span><span>KO <strong>23%</strong></span><span>OKI <strong>66 (23%), Whirlwind (18%), 5MK (12%)</strong></span></div><div class="combo-fd">Starter: Stand HP (9f) · Ender: MK Eagle Spike (KD +52(64))</div></div><div class="card c-good combo-card" data-cat="punish_heavy_jump" data-search="5hk punish counter / meaty dr 5hk starter (pc / meaty dr) 5hk &gt; 6mp &gt; l.eagle spike (214lk) 0–1 drive · standard pc/meaty punish counter 5hk stagger, airborne juggle, or late-active meaty dr 5hk (8 active frames); does not link on normal grounded hit (-1). punish_heavy_jump 66 (52%), dr (21%), whirlwind (13%)"><div class="combo-head"><span class="combo-title">5HK Punish Counter / Meaty DR 5HK Starter</span><span class="badge badge-good">0–1 Drive · Standard PC/Meaty</span></div><div class="combo-route">(PC / Meaty DR) 5HK &gt; 6MP &gt; L.Eagle Spike (214LK)</div><p class="combo-when">Punish Counter 5HK stagger, airborne juggle, or late-active meaty DR 5HK (8 active frames); does NOT link on normal grounded hit (-1).</p><div class="combo-meta"><span>DMG <strong>2,140/3,042</strong></span><span>USE <strong>680×</strong></span><span>COST <strong>0.3 Drv</strong></span><span>CARRY <strong>+3.6u</strong></span><span title="Conditional round WR (95% Wilson CI 68.1–74.9%; reflects state selection bias — compare routes primarily by DMG, carry &amp; oki)">WR <strong>71.6%</strong></span><span>OKI <strong>66 (52%), DR (21%), Whirlwind (13%)</strong></span></div><div class="combo-fd">Starter: Stand HK (13f) · Ender: LK Eagle Spike (KD +30(42))</div></div><div class="card c-good combo-card" data-cat="punish_heavy_jump" data-search="meterless 5hp &gt; m.eagle spike 5hp &gt; m.eagle spike (214mk)  [h.spike on ch/pc/wind] 0 drive · fast carry + oki low-drive whiff punish or dp punish when saving meter. punish_heavy_jump 66 (29%), 2lp (21%), whirlwind (17%)"><div class="combo-head"><span class="combo-title">Meterless 5HP &gt; M.Eagle Spike</span><span class="badge badge-good">0 Drive · Fast Carry + Oki</span></div><div class="combo-route">5HP &gt; M.Eagle Spike (214MK)  [H.Spike on CH/PC/Wind]</div><p class="combo-when">Low-Drive whiff punish or DP punish when saving meter.</p><div class="combo-meta"><span>DMG <strong>2,460/3,260</strong></span><span>USE <strong>1,274×</strong></span><span>COST <strong>0.0 Drv</strong></span><span>CARRY <strong>+4.7u</strong></span><span title="Conditional round WR (95% Wilson CI 67.0–72.0%; reflects state selection bias — compare routes primarily by DMG, carry &amp; oki)">WR <strong>69.5%</strong></span><span>OKI <strong>66 (29%), 2LP (21%), Whirlwind (17%)</strong></span></div><div class="combo-fd">Starter: Stand HP (9f) · Ender: MK Eagle Spike (KD +52(64))</div></div><div class="card c-good combo-card" data-cat="punish_heavy_jump" data-search="front jump-in (j.hk) meterless bnb j.hk &gt; 5hp &gt; m.eagle spike (214mk) 0 drive · 2,800 damage clean front jump-in over fireballs or heavy whiffs. punish_heavy_jump 66 (21%), whirlwind (19%), 2lp (11%)"><div class="combo-head"><span class="combo-title">Front Jump-In (j.HK) Meterless BnB</span><span class="badge badge-good">0 Drive · 2,800 Damage</span></div><div class="combo-route">j.HK &gt; 5HP &gt; M.Eagle Spike (214MK)</div><p class="combo-when">Clean front jump-in over fireballs or heavy whiffs.</p><div class="combo-meta"><span>DMG <strong>2,800</strong></span><span>USE <strong>669×</strong></span><span>COST <strong>0.0 Drv</strong></span><span>CARRY <strong>+4.2u</strong></span><span title="Conditional round WR (95% Wilson CI 66.2–73.1%; reflects state selection bias — compare routes primarily by DMG, carry &amp; oki)">WR <strong>69.8%</strong></span><span>OKI <strong>66 (21%), Whirlwind (19%), 2LP (11%)</strong></span></div><div class="combo-fd">Starter: Jump HK (10f) · Ender: MK Eagle Spike (KD +52(64))</div></div><div class="card c-good combo-card" data-cat="punish_heavy_jump" data-search="cross-up j.mk meterless confirm j.mk &gt; 2mp &gt; 5lk &gt; l.eagle spike (214lk) 0 drive · cross-up staple standard meterless conversion off cross-up j.mk. punish_heavy_jump 66 (56%), 2mp (14%), dr (11%)"><div class="combo-head"><span class="combo-title">Cross-Up j.MK Meterless Confirm</span><span class="badge badge-good">0 Drive · Cross-Up Staple</span></div><div class="combo-route">j.MK &gt; 2MP &gt; 5LK &gt; L.Eagle Spike (214LK)</div><p class="combo-when">Standard meterless conversion off cross-up j.MK.</p><div class="combo-meta"><span>DMG <strong>2,210/2,510</strong></span><span>USE <strong>255×</strong></span><span>COST <strong>0.0 Drv</strong></span><span>CARRY <strong>+5.7u</strong></span><span title="Conditional round WR (95% Wilson CI 59.5–71.1%; reflects state selection bias — compare routes primarily by DMG, carry &amp; oki)">WR <strong>65.5%</strong></span><span>OKI <strong>66 (56%), 2MP (14%), DR (11%)</strong></span></div><div class="combo-fd">Starter: Jump MK (7f) · Ender: LK Eagle Spike (KD +30(42))</div></div><div class="card c-warn combo-card" data-cat="punish_heavy_jump" data-search="dr / drc overhead 6hp &gt; skyhigh &gt; blitz route (dr / drc) 6hp &gt; 5mp~hk &gt; h.cyclone (214hp) &gt; 4k (wing) &gt; j.mp &gt; h.arabian skyhigh (214hk) &gt; j.2hp 1–3 drive · 2,872 dmg + 5u carry drive rush / drc beak assault overhead (6hp) is +7 on normal hit, linking into 6f 5mp~hk launcher for +600 more damage and +5u carry over 6hp &gt; 5lp &gt; 5lk &gt; l.spike. punish_heavy_jump j.2hp (100%)"><div class="combo-head"><span class="combo-title">DR / DRC Overhead 6HP &gt; Skyhigh &gt; Blitz Route</span><span class="badge badge-warn">1–3 Drive · 2,872 Dmg + 5u Carry</span></div><div class="combo-route">(DR / DRC) 6HP &gt; 5MP~HK &gt; H.Cyclone (214HP) &gt; 4K (Wing) &gt; j.MP &gt; H.Arabian Skyhigh (214HK) &gt; j.2HP</div><p class="combo-when">Drive Rush / DRC Beak Assault overhead (6HP) is +7 on normal hit, linking into 6f 5MP~HK launcher for +600 more damage and +5u carry over 6HP &gt; 5LP &gt; 5LK &gt; L.Spike.</p><div class="combo-meta"><span>DMG <strong>2,872/3,032</strong></span><span>USE <strong>57×</strong></span><span>COST <strong>1.2 Drv</strong></span><span>CARRY <strong>+3.1u</strong></span><span title="Conditional round WR (95% Wilson CI 70.6–90.2%; reflects state selection bias — compare routes primarily by DMG, carry &amp; oki)">WR <strong>82.5%</strong></span><span>OKI <strong>j.2HP (100%)</strong></span></div><div class="combo-fd">Starter: Beak Assault (22f) · Ender: Blitz Strike (-9~-1 (KD))</div></div><div class="card c-good combo-card" data-cat="punish_heavy_jump" data-search="meterless di wall-splat / stun skyhigh punish di wall-splat &gt; j.hk &gt; 5hk &gt; j.mp &gt; h.arabian skyhigh (214hk) &gt; j.2hp 0 drive · meterless wall-splat / stun zero-drive airborne wall-splat or burnout stun conversion preserving all drive gauge while keeping corner control. punish_heavy_jump j.2hp (100%)"><div class="combo-head"><span class="combo-title">Meterless DI Wall-Splat / Stun Skyhigh Punish</span><span class="badge badge-good">0 Drive · Meterless Wall-Splat / Stun</span></div><div class="combo-route">DI Wall-Splat &gt; j.HK &gt; 5HK &gt; j.MP &gt; H.Arabian Skyhigh (214HK) &gt; j.2HP</div><p class="combo-when">Zero-Drive airborne wall-splat or Burnout stun conversion preserving all Drive gauge while keeping corner control.</p><div class="combo-meta"><span>DMG <strong>2,300</strong></span><span>USE <strong>60×</strong></span><span>COST <strong>0.1 Drv</strong></span><span>CARRY <strong>+0.6u</strong></span><span title="Conditional round WR (95% Wilson CI 64.6–85.6%; reflects state selection bias — compare routes primarily by DMG, carry &amp; oki)">WR <strong>76.7%</strong></span><span>OKI <strong>j.2HP (100%)</strong></span></div><div class="combo-fd">Starter: Jump HK (10f) · Ender: Blitz Strike (-9~-1 (KD))</div></div></div></div><div class="combo-cat-section" data-cat="corner_offense"><div class="sec-head" style="margin-top:18px;"><span class="sec-num">04 · 7 ROUTES</span><h2>Corner Offense</h2><span class="sec-sub">Corner safe-jump Wing Stroke loops, 0-Drive 2.9k–3.0k M/H Cyclone routes, and 2-Drive 3,420-dmg Nail &gt; OD Mixer shimmy cash-out.</span></div><div class="grid-2"><div class="card c-warn combo-card" data-cat="corner_offense" data-search="corner safe-jump loop (wing stroke) (2mk/5lp &gt; drc &gt; 5mk / j.2hp &gt; j.hp &gt; 5mk) &gt; 5mp~hk &gt; l.mixer &gt; 6mp &gt; l.cyclone &gt; 4k (wing) 0–3 drive · safe-jump vortex rashid&#x27;s defining corner loop: sets up auto-timed safe-jump j.hp / j.2hp. corner_offense j.hk (96%), j.hp (3%), j.lp (0%)"><div class="combo-head"><span class="combo-title">Corner Safe-Jump Loop (Wing Stroke)</span><span class="badge badge-warn">0–3 Drive · Safe-Jump Vortex</span></div><div class="combo-route">(2MK/5LP &gt; DRC &gt; 5MK / j.2HP &gt; j.HP &gt; 5MK) &gt; 5MP~HK &gt; L.Mixer &gt; 6MP &gt; L.Cyclone &gt; 4K (Wing)</div><p class="combo-when">Rashid&#x27;s defining corner loop: sets up auto-timed safe-jump j.HP / j.2HP.</p><div class="combo-meta"><span>DMG <strong>1,990/4,190</strong></span><span>USE <strong>1,475×</strong></span><span>COST <strong>1.9 Drv</strong></span><span>CARRY <strong>+0.5u</strong></span><span title="Conditional round WR (95% Wilson CI 78.4–82.5%; reflects state selection bias — compare routes primarily by DMG, carry &amp; oki)">WR <strong>80.5%</strong></span><span>OKI <strong>j.HK (96%), j.HP (3%), j.LP (0%)</strong></span></div><div class="combo-fd">Starter: Crouch MK (7f)</div></div><div class="card c-good combo-card" data-cat="corner_offense" data-search="meterless pc / dr 5hp &gt; h.cyclone &gt; roll &gt; h.mixer 5hp (pc/dr) &gt; h.cyclone (214hp) &gt; 6k (roll) &gt; h.spinning mixer (236hp) 0 drive · 2,920 dmg (corner &amp; &lt;1.45u mid) punish counter or raw dr 5hp (28f hitstun &gt;= 27f h.cyclone); works both in the corner (whiff-2mk framekill) and midscreen inside ~1.45u (+460 dmg over 5hp &gt; h.spike). drops on normal-hit 5hp (24f). corner_offense 2mk (39%), 66 (16%), whirlwind (12%)"><div class="combo-head"><span class="combo-title">Meterless PC / DR 5HP &gt; H.Cyclone &gt; Roll &gt; H.Mixer</span><span class="badge badge-good">0 Drive · 2,920 Dmg (Corner &amp; &lt;1.45u Mid)</span></div><div class="combo-route">5HP (PC/DR) &gt; H.Cyclone (214HP) &gt; 6K (Roll) &gt; H.Spinning Mixer (236HP)</div><p class="combo-when">Punish Counter or Raw DR 5HP (28f hitstun &gt;= 27f H.Cyclone); works both in the corner (whiff-2MK framekill) and midscreen inside ~1.45u (+460 dmg over 5HP &gt; H.Spike). Drops on normal-hit 5HP (24f).</p><div class="combo-meta"><span>DMG <strong>2,920/3,485</strong></span><span>USE <strong>493×</strong></span><span>COST <strong>0.1 Drv</strong></span><span>CARRY <strong>+1.9u</strong></span><span title="Conditional round WR (95% Wilson CI 73.8–81.1%; reflects state selection bias — compare routes primarily by DMG, carry &amp; oki)">WR <strong>77.7%</strong></span><span>OKI <strong>2MK (39%), 66 (16%), Whirlwind (12%)</strong></span></div><div class="combo-fd">Starter: Stand HP (9f) · Ender: HP Spinning Mixer (KD +33)</div></div><div class="card c-warn combo-card" data-cat="corner_offense" data-search="corner 2-bar shimmy cash: nail assault &gt; od.mixer 5hp (pc/dr) &gt; h.cyclone (214hp) &gt; 6k (roll) &gt; roll~k (nail) &gt; od.spinning mixer (236pp) 2 drive · 3,420 dmg (beats 3-bar drc!) corner punish counter 5hp shimmy extension: spends only 2 drive bars for 3,420 damage (+384 more damage than 3-bar 5hp drc while saving 1 full drive bar). corner_offense 2mp (62%), 2lp (12%), 5mk (12%)"><div class="combo-head"><span class="combo-title">Corner 2-Bar Shimmy Cash: Nail Assault &gt; OD.Mixer</span><span class="badge badge-warn">2 Drive · 3,420 Dmg (Beats 3-Bar DRC!)</span></div><div class="combo-route">5HP (PC/DR) &gt; H.Cyclone (214HP) &gt; 6K (Roll) &gt; Roll~K (Nail) &gt; OD.Spinning Mixer (236PP)</div><p class="combo-when">Corner Punish Counter 5HP shimmy extension: spends only 2 Drive bars for 3,420 damage (+384 more damage than 3-bar 5HP DRC while saving 1 full Drive bar).</p><div class="combo-meta"><span>DMG <strong>3,420</strong></span><span>USE <strong>42×</strong></span><span>COST <strong>1.1 Drv</strong></span><span>CARRY <strong>+0.3u</strong></span><span title="Conditional round WR (95% Wilson CI 75.0–94.8%; reflects state selection bias — compare routes primarily by DMG, carry &amp; oki)">WR <strong>88.1%</strong></span><span>OKI <strong>2MP (62%), 2LP (12%), 5MK (12%)</strong></span></div><div class="combo-fd">Starter: Stand HP (9f) · Ender: OD Spinning Mixer (KD +9)</div></div><div class="card c-good combo-card" data-cat="corner_offense" data-search="corner counter/meaty 2mp &gt; m.cyclone link 2mp (ch/pc/meaty) &gt; 5mp &gt; m.cyclone (214mp) &gt; 5lk &gt; l.eagle spike (214lk) 0 drive · 2,910 dmg + 2mp framekill corner ch (+6), pc (+8), dr (+8), or meaty 2mp into 6f 5mp (normal 2mp is +4 and links into 5lk instead). corner_offense 2mp (55%), 2lk (24%), 2mk (13%)"><div class="combo-head"><span class="combo-title">Corner Counter/Meaty 2MP &gt; M.Cyclone Link</span><span class="badge badge-good">0 Drive · 2,910 Dmg + 2MP Framekill</span></div><div class="combo-route">2MP (CH/PC/Meaty) &gt; 5MP &gt; M.Cyclone (214MP) &gt; 5LK &gt; L.Eagle Spike (214LK)</div><p class="combo-when">Corner CH (+6), PC (+8), DR (+8), or meaty 2MP into 6f 5MP (normal 2MP is +4 and links into 5LK instead).</p><div class="combo-meta"><span>DMG <strong>2,910/4,910</strong></span><span>USE <strong>161×</strong></span><span>COST <strong>0.2 Drv</strong></span><span>CARRY <strong>+0.1u</strong></span><span title="Conditional round WR (95% Wilson CI 72.6–85.0%; reflects state selection bias — compare routes primarily by DMG, carry &amp; oki)">WR <strong>79.5%</strong></span><span>OKI <strong>2MP (55%), 2LK (24%), 2MK (13%)</strong></span></div><div class="combo-fd">Starter: Crouch MP (6f) · Ender: LK Eagle Spike (KD +30(42))</div></div><div class="card c-warn combo-card" data-cat="corner_offense" data-search="corner dr / drc overhead 6hp &gt; m.cyclone cash-out (dr / drc / pc) 6hp &gt; 5mp &gt; m.cyclone (214mp) &gt; 5lk &gt; l.eagle spike (214lk) 1–3 drive · 2,990 dmg (+880 over 5lp route) corner dr, drc, or punish counter 6hp overhead is +7 on hit, linking into 6f 5mp &gt; m.cyclone &gt; 5lk &gt; l.spike for 2,990 damage instead of 2,110. corner_offense 2mp (77%), 2lk (11%), 2mk (7%)"><div class="combo-head"><span class="combo-title">Corner DR / DRC Overhead 6HP &gt; M.Cyclone Cash-Out</span><span class="badge badge-warn">1–3 Drive · 2,990 Dmg (+880 Over 5LP Route)</span></div><div class="combo-route">(DR / DRC / PC) 6HP &gt; 5MP &gt; M.Cyclone (214MP) &gt; 5LK &gt; L.Eagle Spike (214LK)</div><p class="combo-when">Corner DR, DRC, or Punish Counter 6HP overhead is +7 on hit, linking into 6f 5MP &gt; M.Cyclone &gt; 5LK &gt; L.Spike for 2,990 damage instead of 2,110.</p><div class="combo-meta"><span>DMG <strong>2,990/5,240</strong></span><span>USE <strong>65×</strong></span><span>COST <strong>1.1 Drv</strong></span><span>CARRY <strong>-0.0u</strong></span><span title="Conditional round WR (95% Wilson CI 70.4–89.1%; reflects state selection bias — compare routes primarily by DMG, carry &amp; oki)">WR <strong>81.5%</strong></span><span>OKI <strong>2MP (77%), 2LK (11%), 2MK (7%)</strong></span></div><div class="combo-fd">Starter: Beak Assault (22f) · Ender: LK Eagle Spike (KD +30(42))</div></div><div class="card c-good combo-card" data-cat="corner_offense" data-search="corner meterless overhead 6hp &gt; 5lp route 6hp (ch/pc/dr/meaty) &gt; 5lp &gt; 5lk &gt; l.eagle spike (214lk) 0 drive · meterless meaty/ch overhead corner 6hp overhead on ch (+5) or meaty (+4/+5) into 4f 5lp when you don&#x27;t have +7 for 5mp; normal frame-1 hit is only +3. corner_offense 2mp (57%), 2lk (24%), 2mk (9%)"><div class="combo-head"><span class="combo-title">Corner Meterless Overhead 6HP &gt; 5LP Route</span><span class="badge badge-good">0 Drive · Meterless Meaty/CH Overhead</span></div><div class="combo-route">6HP (CH/PC/DR/Meaty) &gt; 5LP &gt; 5LK &gt; L.Eagle Spike (214LK)</div><p class="combo-when">Corner 6HP overhead on CH (+5) or meaty (+4/+5) into 4f 5LP when you don&#x27;t have +7 for 5MP; normal frame-1 hit is only +3.</p><div class="combo-meta"><span>DMG <strong>2,110/4,320</strong></span><span>USE <strong>202×</strong></span><span>COST <strong>0.0 Drv</strong></span><span>CARRY <strong>+0.2u</strong></span><span title="Conditional round WR (95% Wilson CI 71.0–82.5%; reflects state selection bias — compare routes primarily by DMG, carry &amp; oki)">WR <strong>77.2%</strong></span><span>OKI <strong>2MP (57%), 2LK (24%), 2MK (9%)</strong></span></div><div class="combo-fd">Starter: Beak Assault (22f) · Ender: LK Eagle Spike (KD +30(42))</div></div><div class="card c-good combo-card" data-cat="corner_offense" data-search="corner 4f counter / dr jab &gt; m.cyclone route (ch / pc / dr) 5lp &gt; 5mp &gt; m.cyclone (214mp) &gt; 5lk &gt; l.eagle spike (214lk) 0 drive · 2,200 dmg off a 4f jab! corner ch 5lp (+6), pc/dr 5lp (+8), or ch 2lp (+7) into 6f 5mp &gt; m.cyclone &gt; 5lk &gt; l.spike (+450 more damage than 5lp &gt; 5mp &gt; m.spike for 0 drive). corner_offense 2mp (59%), 2lk (19%), l.cyclone (7%)"><div class="combo-head"><span class="combo-title">Corner 4f Counter / DR Jab &gt; M.Cyclone Route</span><span class="badge badge-good">0 Drive · 2,200 Dmg Off a 4f Jab!</span></div><div class="combo-route">(CH / PC / DR) 5LP &gt; 5MP &gt; M.Cyclone (214MP) &gt; 5LK &gt; L.Eagle Spike (214LK)</div><p class="combo-when">Corner CH 5LP (+6), PC/DR 5LP (+8), or CH 2LP (+7) into 6f 5MP &gt; M.Cyclone &gt; 5LK &gt; L.Spike (+450 more damage than 5LP &gt; 5MP &gt; M.Spike for 0 Drive).</p><div class="combo-meta"><span>DMG <strong>2,200/3,893</strong></span><span>USE <strong>126×</strong></span><span>COST <strong>0.5 Drv</strong></span><span>CARRY <strong>+0.2u</strong></span><span title="Conditional round WR (95% Wilson CI 67.2–82.1%; reflects state selection bias — compare routes primarily by DMG, carry &amp; oki)">WR <strong>75.4%</strong></span><span>OKI <strong>2MP (59%), 2LK (19%), L.Cyclone (7%)</strong></span></div><div class="combo-fd">Starter: Stand LP (4f) · Ender: LK Eagle Spike (KD +30(42))</div></div></div></div><div class="combo-cat-section" data-cat="corner_escape_swap"><div class="sec-head" style="margin-top:18px;"><span class="sec-num">05 · 5 ROUTES</span><h2>Corner Escapes, Carries &amp; Side-Switches</h2><span class="sec-sub">Verified corner escapes when Rashid is cornered — clearly distinguishing full-screen forward carries (OD Spike / OD Cyclone) from true facing-flip side-switches (Backup 66&gt;6P &amp; Cross-Up j.MK).</span></div><div class="grid-2"><div class="card c-warn combo-card" data-cat="corner_escape_swap" data-search="corner-to-corner carry escape (2 drive) (5lp/2lp &gt; 5mp / 5hp) &gt; od.eagle spike (214kk) &gt; l.cyclone &gt; 4k (wing) 2 drive · #1 corner escape carry escapes your corner by carrying the opponent forward (+11u) to the opposite corner (not a side switch). corner_escape_swap j.hk (87%), j.hp (9%), j.lp (2%)"><div class="combo-head"><span class="combo-title">Corner-to-Corner Carry Escape (2 Drive)</span><span class="badge badge-warn">2 Drive · #1 Corner Escape Carry</span></div><div class="combo-route">(5LP/2LP &gt; 5MP / 5HP) &gt; OD.Eagle Spike (214KK) &gt; L.Cyclone &gt; 4K (Wing)</div><p class="combo-when">Escapes your corner by carrying the opponent forward (+11u) to the opposite corner (not a side switch).</p><div class="combo-meta"><span>DMG <strong>1,740/2,940</strong></span><span>USE <strong>405×</strong></span><span>COST <strong>1.8 Drv</strong></span><span>CARRY <strong>+11.0u</strong></span><span title="Conditional round WR (95% Wilson CI 49.9–59.6%; reflects state selection bias — compare routes primarily by DMG, carry &amp; oki)">WR <strong>54.8%</strong></span><span>OKI <strong>j.HK (87%), j.HP (9%), j.LP (2%)</strong></span></div><div class="combo-fd">Starter: Stand LP (4f)</div></div><div class="card c-warn combo-card" data-cat="corner_escape_swap" data-search="max corner-to-corner carry escape (3 drive) (5mp/2hp &gt; 5hp / 2mk [ch/pc]) &gt; od.eagle spike &gt; raw dr &gt; 6mp &gt; l.cyclone &gt; 4k (wing) 3 drive · full-screen carry (0.1u) upgraded od spike forward carry (+13.2u) pinning the opponent dead in the opposite corner with wing stroke safe-jump. corner_escape_swap j.hk (97%), 5lp (1%), j.hp (1%)"><div class="combo-head"><span class="combo-title">Max Corner-to-Corner Carry Escape (3 Drive)</span><span class="badge badge-warn">3 Drive · Full-Screen Carry (0.1u)</span></div><div class="combo-route">(5MP/2HP &gt; 5HP / 2MK [CH/PC]) &gt; OD.Eagle Spike &gt; Raw DR &gt; 6MP &gt; L.Cyclone &gt; 4K (Wing)</div><p class="combo-when">Upgraded OD Spike forward carry (+13.2u) pinning the opponent dead in the opposite corner with Wing Stroke safe-jump.</p><div class="combo-meta"><span>DMG <strong>2,635/3,194</strong></span><span>USE <strong>198×</strong></span><span>COST <strong>2.8 Drv</strong></span><span>CARRY <strong>+13.1u</strong></span><span title="Conditional round WR (95% Wilson CI 48.6–62.3%; reflects state selection bias — compare routes primarily by DMG, carry &amp; oki)">WR <strong>55.6%</strong></span><span>OKI <strong>j.HK (97%), 5LP (1%), j.HP (1%)</strong></span></div><div class="combo-fd">Starter: Stand HP (9f)</div></div><div class="card c-danger combo-card" data-cat="corner_escape_swap" data-search="true run side-switch: backup (66&gt;6p) &gt; sa1 / 6mp 66 (run) &gt; backup (66&gt;6p) &gt; sa1 (or 6mp &gt; m.eagle spike) 0–1 super · true facing-flip swap true dash/run side switch using the punch follow-up backup (66&gt;6p) to cross under and flip sides (2,640–2,840 dmg w/ sa1). corner_escape_swap 66 (67%), whirlwind (13%), 5mk (13%)"><div class="combo-head"><span class="combo-title">True Run Side-Switch: Backup (66&gt;6P) &gt; SA1 / 6MP</span><span class="badge badge-danger">0–1 Super · True Facing-Flip Swap</span></div><div class="combo-route">66 (Run) &gt; Backup (66&gt;6P) &gt; SA1 (or 6MP &gt; M.Eagle Spike)</div><p class="combo-when">True dash/run side switch using the PUNCH follow-up Backup (66&gt;6P) to cross under and flip sides (2,640–2,840 dmg w/ SA1).</p><div class="combo-meta"><span>DMG <strong>2,443/4,560</strong></span><span>USE <strong>41×</strong></span><span>COST <strong>0.0 Drv + 1 SA</strong></span><span>CARRY <strong>+8.6u</strong></span><span title="Conditional round WR (95% Wilson CI 58.1–84.3%; reflects state selection bias — compare routes primarily by DMG, carry &amp; oki)">WR <strong>73.2%</strong></span><span>KO <strong>24%</strong></span><span>OKI <strong>66 (67%), Whirlwind (13%), 5MK (13%)</strong></span></div><div class="combo-fd">Starter: Backup (18+8f) · Ender: Super Rashid Kick (KD +1(+7~14))</div></div><div class="card c-good combo-card" data-cat="corner_escape_swap" data-search="true side-switch: cross-up j.mk corner loop (0 drive) cross-up j.mk &gt; 5mk &gt; 5mp~hk &gt; l.mixer &gt; 6mp &gt; l.cyclone &gt; 4k (wing) 0 drive · true side-switch + safe-jump true facing-flip escape: cross-up j.mk jumps over the opponent first, pinning them in your old corner so l.mixer &gt; 6mp connects. corner_escape_swap j.hk (89%), j.hp (11%)"><div class="combo-head"><span class="combo-title">True Side-Switch: Cross-Up j.MK Corner Loop (0 Drive) <span class="badge badge-neutral" style="font-size:10px;margin-left:4px;">[Situational]</span></span><span class="badge badge-good">0 Drive · True Side-Switch + Safe-Jump</span></div><div class="combo-route">Cross-Up j.MK &gt; 5MK &gt; 5MP~HK &gt; L.Mixer &gt; 6MP &gt; L.Cyclone &gt; 4K (Wing)</div><p class="combo-when">True facing-flip escape: cross-up j.MK jumps over the opponent first, pinning them in your old corner so L.Mixer &gt; 6MP connects.</p><div class="combo-meta"><span>DMG <strong>2,550</strong></span><span>USE <strong>28×</strong></span><span>COST <strong>0.0 Drv</strong></span><span>CARRY <strong>+14.0u</strong></span><span title="Conditional round WR (95% Wilson CI 32.6–67.4%; reflects state selection bias — compare routes primarily by DMG, carry &amp; oki)">WR <strong>50.0%</strong></span><span>OKI <strong>j.HK (89%), j.HP (11%)</strong></span></div><div class="combo-fd">Starter: Jump MK (7f)</div></div><div class="card c-warn combo-card" data-cat="corner_escape_swap" data-search="od cyclone &gt; run &gt; tempest moon carry (2 drive) (starter) &gt; 5mp~hk &gt; od.cyclone (214pp) &gt; 66 (run) &gt; tempest moon (66&gt;6k) &gt; m.mixer (or sa1) 2 drive · full-screen carry + oki corner-to-corner forward carry (+10.2u, not a side switch) using kick follow-up tempest moon into m.mixer (+31 kd) or sa1. corner_escape_swap 66 (55%), sa2(ysaar) (21%), whirlwind (16%)"><div class="combo-head"><span class="combo-title">OD Cyclone &gt; Run &gt; Tempest Moon Carry (2 Drive)</span><span class="badge badge-warn">2 Drive · Full-Screen Carry + Oki</span></div><div class="combo-route">(Starter) &gt; 5MP~HK &gt; OD.Cyclone (214PP) &gt; 66 (Run) &gt; Tempest Moon (66&gt;6K) &gt; M.Mixer (or SA1)</div><p class="combo-when">Corner-to-corner forward carry (+10.2u, NOT a side switch) using kick follow-up Tempest Moon into M.Mixer (+31 KD) or SA1.</p><div class="combo-meta"><span>DMG <strong>2,610/3,180</strong></span><span>USE <strong>65×</strong></span><span>COST <strong>1.5 Drv</strong></span><span>CARRY <strong>+10.2u</strong></span><span title="Conditional round WR (95% Wilson CI 49.4–72.4%; reflects state selection bias — compare routes primarily by DMG, carry &amp; oki)">WR <strong>61.5%</strong></span><span>OKI <strong>66 (55%), SA2(Ysaar) (21%), Whirlwind (16%)</strong></span></div><div class="combo-fd">Starter: Stand MP (6f) · Ender: MP Spinning Mixer (KD +31)</div></div></div></div><div class="combo-cat-section" data-cat="super_ysaar"><div class="sec-head" style="margin-top:18px;"><span class="sec-num">06 · 5 ROUTES</span><h2>SA2 Ysaar &amp; Super Cash-Outs</h2><span class="sec-sub">Ysaar (SA2) win-condition activations and lethal SA1 / SA3 / CA round closers.</span></div><div class="grid-2"><div class="card c-danger combo-card" data-cat="super_ysaar" data-search="primary sa2 (ysaar) activation route (2mk &gt; drc &gt; 5mk &gt; 5hp / 5hp / 5mp &gt; 5hp) &gt; m.eagle spike &gt; sa2 (ysaar) 2 super · #1 win-condition setup knockdown into immediate ysaar tornado mixup (70–82% round wr in replays). super_ysaar sa2(ysaar) (100%), l.cyclone (0%)"><div class="combo-head"><span class="combo-title">Primary SA2 (Ysaar) Activation Route</span><span class="badge badge-danger">2 Super · #1 Win-Condition Setup</span></div><div class="combo-route">(2MK &gt; DRC &gt; 5MK &gt; 5HP / 5HP / 5MP &gt; 5HP) &gt; M.Eagle Spike &gt; SA2 (Ysaar)</div><p class="combo-when">Knockdown into immediate Ysaar tornado mixup (70–82% round WR in replays).</p><div class="combo-meta"><span>DMG <strong>2,140/4,081</strong></span><span>USE <strong>1,823×</strong></span><span>COST <strong>1.6 Drv + 2 SA</strong></span><span>CARRY <strong>+5.0u</strong></span><span title="Conditional round WR (95% Wilson CI 68.8–73.0%; reflects state selection bias — compare routes primarily by DMG, carry &amp; oki)">WR <strong>70.9%</strong></span><span>OKI <strong>SA2(Ysaar) (100%), L.Cyclone (0%)</strong></span></div><div class="combo-fd">Starter: Crouch MK (7f) · Ender: Ysaar (KD +104)</div></div><div class="card c-danger combo-card" data-cat="super_ysaar" data-search="max-damage double-drc sa3 / ca cash-out 5hp &gt; drc &gt; 2hp &gt; 5hp &gt; drc &gt; 2hp &gt; 5hp &gt; l.eagle spike &gt; sa3 / ca 5–6 drive + 3 super · up to 5,920 dmg round-ending punish / whiff-punish lethal cash-out (91% ko rate). super_ysaar 66 (100%)"><div class="combo-head"><span class="combo-title">Max-Damage Double-DRC SA3 / CA Cash-Out</span><span class="badge badge-danger">5–6 Drive + 3 Super · Up to 5,920 Dmg</span></div><div class="combo-route">5HP &gt; DRC &gt; 2HP &gt; 5HP &gt; DRC &gt; 2HP &gt; 5HP &gt; L.Eagle Spike &gt; SA3 / CA</div><p class="combo-when">Round-ending punish / whiff-punish lethal cash-out (91% KO rate).</p><div class="combo-meta"><span>DMG <strong>4,800/5,920</strong></span><span>USE <strong>63×</strong></span><span>COST <strong>4.4 Drv + 3 SA</strong></span><span>CARRY <strong>+0.8u</strong></span><span title="Conditional round WR (95% Wilson CI 94.3–100.0%; reflects state selection bias — compare routes primarily by DMG, carry &amp; oki)">WR <strong>100.0%</strong></span><span>KO <strong>97%</strong></span><span>OKI <strong>66 (100%)</strong></span></div><div class="combo-fd">Starter: Stand HP (9f) · Ender: Altair (HKD +17)</div></div><div class="card c-danger combo-card" data-cat="super_ysaar" data-search="2mk low-starter lethal sa3 / ca cash-out 2mk &gt; drc &gt; 5mk &gt; 5hp &gt; (drc &gt; 2hp &gt; 5hp &gt;) l.eagle spike &gt; sa3 / ca 3–6 drive + 3 super · lethal low closing the round off a footsie 2mk low confirm (3,200–4,650 dmg). super_ysaar 6hp (60%), 66 (40%)"><div class="combo-head"><span class="combo-title">2MK Low-Starter Lethal SA3 / CA Cash-Out</span><span class="badge badge-danger">3–6 Drive + 3 Super · Lethal Low</span></div><div class="combo-route">2MK &gt; DRC &gt; 5MK &gt; 5HP &gt; (DRC &gt; 2HP &gt; 5HP &gt;) L.Eagle Spike &gt; SA3 / CA</div><p class="combo-when">Closing the round off a footsie 2MK low confirm (3,200–4,650 dmg).</p><div class="combo-meta"><span>DMG <strong>3,680/5,605</strong></span><span>USE <strong>139×</strong></span><span>COST <strong>3.6 Drv + 3 SA</strong></span><span>CARRY <strong>+1.4u</strong></span><span title="Conditional round WR (95% Wilson CI 90.0–97.5%; reflects state selection bias — compare routes primarily by DMG, carry &amp; oki)">WR <strong>95.0%</strong></span><span>KO <strong>83%</strong></span><span>OKI <strong>6HP (60%), 66 (40%)</strong></span></div><div class="combo-fd">Starter: Crouch MK (7f) · Ender: Altair (HKD +17)</div></div><div class="card c-danger combo-card" data-cat="super_ysaar" data-search="1-drc sa3 cash-out (meter-conserving lethal) 5hp &gt; drc &gt; 2hp &gt; 5hp &gt; l.eagle spike &gt; sa3 / ca 3 drive + 3 super · 4,300–5,168 dmg lethal punish when you only have 3 drive bars (avoids burnout). super_ysaar 66 (33%), 3hk (33%), 6hp (17%)"><div class="combo-head"><span class="combo-title">1-DRC SA3 Cash-Out (Meter-Conserving Lethal)</span><span class="badge badge-danger">3 Drive + 3 Super · 4,300–5,168 Dmg</span></div><div class="combo-route">5HP &gt; DRC &gt; 2HP &gt; 5HP &gt; L.Eagle Spike &gt; SA3 / CA</div><p class="combo-when">Lethal punish when you only have 3 Drive bars (avoids burnout).</p><div class="combo-meta"><span>DMG <strong>4,600/5,747</strong></span><span>USE <strong>83×</strong></span><span>COST <strong>2.4 Drv + 3 SA</strong></span><span>CARRY <strong>+1.1u</strong></span><span title="Conditional round WR (95% Wilson CI 83.6–95.9%; reflects state selection bias — compare routes primarily by DMG, carry &amp; oki)">WR <strong>91.6%</strong></span><span>KO <strong>65%</strong></span><span>OKI <strong>66 (33%), 3HK (33%), 6HP (17%)</strong></span></div><div class="combo-fd">Starter: Stand HP (9f) · Ender: Altair (HKD +17)</div></div><div class="card c-danger combo-card" data-cat="super_ysaar" data-search="sa1 (super rashid kick) quick lethal (backup 66&gt;6p / 2hp / 2mk &gt; drc &gt; 5mk &gt; 5hp) &gt; sa1 1 super · fast round closer guaranteed 1-bar kill off backup, anti-air/punish 2hp, or 2mk drc. super_ysaar —"><div class="combo-head"><span class="combo-title">SA1 (Super Rashid Kick) Quick Lethal</span><span class="badge badge-danger">1 Super · Fast Round Closer</span></div><div class="combo-route">(Backup 66&gt;6P / 2HP / 2MK &gt; DRC &gt; 5MK &gt; 5HP) &gt; SA1</div><p class="combo-when">Guaranteed 1-bar kill off Backup, anti-air/punish 2HP, or 2MK DRC.</p><div class="combo-meta"><span>DMG <strong>2,640/4,330</strong></span><span>USE <strong>300×</strong></span><span>COST <strong>2.4 Drv + 1 SA</strong></span><span>CARRY <strong>+1.0u</strong></span><span title="Conditional round WR (95% Wilson CI 88.0–94.3%; reflects state selection bias — compare routes primarily by DMG, carry &amp; oki)">WR <strong>91.7%</strong></span><span>KO <strong>70%</strong></span><span>OKI <strong>—</strong></span></div><div class="combo-fd">Starter: Crouch HP (12f) · Ender: Super Rashid Kick (KD +1(+7~14))</div></div></div></div>
   </section>
 
   <div class="footer">
@@ -1084,6 +1197,8 @@ tr.bucket-row td {
   document.querySelectorAll('.tab-btn').forEach(b => {
     b.addEventListener('click', () => setTier(b.getAttribute('data-tier')));
   });
+  const hashTier = location.hash && location.hash.match(/^#tier-([123])$/);
+  if (hashTier) setTier(hashTier[1]);
   document.querySelectorAll('.aud-btn').forEach(b => {
     b.addEventListener('click', () => {
       const a = b.getAttribute('data-aud');

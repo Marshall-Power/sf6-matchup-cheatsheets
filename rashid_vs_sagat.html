@@ -3,115 +3,180 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Rashid vs. Sagat — SF6 3-Tier Matchup Cheatsheet</title>
+<title>Rashid vs. Sagat | SF6 Matchup Cheatsheet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root {
-  /* Japanese CRT / Arcade Service-Manual Charcoal (low-glare, zero neon) */
-  --bg: #131416;
-  --surface: #1a1c1f;
-  --surface-2: #222529;
-  --surface-hover: #272b30;
-  --border: #2c3036;
-  --border-hi: #434952;
-  --text: #d8dce2;
-  --text-strong: #f2f4f7;
-  --muted: #8b929c;
-  /* Max 3 colorblind-safe semantic accents (muted printed-manual ink) */
-  --accent-good: #5ca4cf;       /* Blueprint Steel Blue: Punish / Rashid Advantage */
-  --accent-good-bg: rgba(92, 164, 207, 0.11);
-  --accent-danger: #e06b42;     /* Service-Manual Vermilion: Danger / Opp Plus */
-  --accent-danger-bg: rgba(224, 107, 66, 0.12);
-  --warn: #c79a3b;              /* Archival Ochre: Warning / Spaced-Safe */
-  --warn-bg: rgba(199, 154, 59, 0.12);
-  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
-  --font-mono: 'Cascadia Mono', 'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
-  --topbar-h: 42px;
-  --sticky-offset: 112px;
+  /* Turbulent Studio Editorial — Deep Obsidian Ink (zero muddy slate or neon purple) */
+  --bg: #0d1015;
+  --surface: #141920;
+  --surface-2: #1b222c;
+  --surface-hover: #212a36;
+  --topbar-bg: rgba(13, 16, 21, 0.88);
+  --border: #242d3a;
+  --border-hi: #364356;
+  --text: #d7dfe9;
+  --text-strong: #f4f7fb;
+  --muted: #8fa0b5;
+  /* Max 3 colorblind-safe semantic accents (Wind Cyan / Signal Vermilion / Amber Gold) */
+  --accent-good: #38bdf8;
+  --accent-good-bg: rgba(56, 189, 248, 0.11);
+  --accent-danger: #f97352;
+  --accent-danger-bg: rgba(249, 115, 82, 0.12);
+  --warn: #eab308;
+  --warn-bg: rgba(234, 179, 8, 0.11);
+  /* Strictly 2 font families: Space Grotesk (display/headings) + Inter (body & tabular data) */
+  --font-display: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  /* 4-step compact data-workspace type scale (zero < 13px text above the fold) */
+  --text-h2: 1.0625rem;
+  --text-body: 0.9375rem;
+  --text-sm: 0.8125rem;
+  --text-xs: 0.75rem;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --topbar-h: 54px;
+  --sticky-offset: 132px;
 }
 [data-theme="light"] {
-  /* Warm Archival Newsprint / Laminated Arcade Binder */
-  --bg: #f2ede3;
-  --surface: #faf7f0;
-  --surface-2: #ece5d8;
-  --surface-hover: #e5ddc9;
-  --border: #d4cbb8;
-  --border-hi: #a39780;
-  --text: #22201c;
-  --text-strong: #11100d;
-  --muted: #615b50;
-  --accent-good: #185a82;
-  --accent-good-bg: rgba(24, 90, 130, 0.09);
-  --accent-danger: #b83a14;
-  --accent-danger-bg: rgba(184, 58, 20, 0.09);
-  --warn: #8a600e;
-  --warn-bg: rgba(138, 96, 14, 0.10);
+  /* Crisp Architectural Stone & Gallery Paper (zero warm beige) */
+  --bg: #f4f6f9;
+  --surface: #ffffff;
+  --surface-2: #eaeef4;
+  --surface-hover: #e2e8f0;
+  --topbar-bg: rgba(244, 246, 249, 0.9);
+  --border: #dce2eb;
+  --border-hi: #b8c4d4;
+  --text: #1e293b;
+  --text-strong: #0b111c;
+  --muted: #475569;
+  --accent-good: #0369a1;
+  --accent-good-bg: rgba(3, 105, 161, 0.09);
+  --accent-danger: #c2410c;
+  --accent-danger-bg: rgba(194, 65, 12, 0.09);
+  --warn: #a16207;
+  --warn-bg: rgba(161, 98, 7, 0.10);
 }
 * { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
 body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-sans);
-  font-size: 13.5px;
-  line-height: 1.44;
+  font-size: var(--text-body);
+  line-height: 1.52;
   font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
-a { color: var(--accent-good); text-decoration: none; }
+a {
+  color: var(--accent-good);
+  text-decoration: none;
+  transition: color 160ms var(--ease-out);
+}
 a:hover { text-decoration: underline; }
 code {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.92em;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
   background: var(--surface-2);
-  padding: 1px 4px;
-  border-radius: 2px;
+  color: var(--text-strong);
+  padding: 1px 6px;
+  border-radius: 4px;
 }
 
-/* Sticky Service-Manual Topbar */
+/* Single-Line Sticky Topbar with Clean Surface Separation */
 .topbar {
   position: sticky;
   top: 0;
   z-index: 100;
   min-height: var(--topbar-h);
-  background: var(--surface);
-  border-bottom: 1px solid var(--border-hi);
-  padding: 6px 16px;
+  background: var(--topbar-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+  padding: 8px 24px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 10px 16px;
 }
-.topbar-group { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+.topbar-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .brand-mark {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
   color: var(--text-strong);
-  padding-right: 8px;
+  padding-right: 14px;
   margin-right: 4px;
   border-right: 1px solid var(--border-hi);
+  white-space: nowrap;
 }
+/* Connected Segmented Control Track (replaces clusters of separate bordered buttons) */
+.seg-track {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.seg-track .tab-btn,
+.seg-track .seg-btn {
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 5px 11px;
+  background: transparent;
+  color: var(--muted);
+  font-weight: 600;
+}
+.seg-track .tab-btn:hover,
+.seg-track .seg-btn:hover {
+  background: transparent;
+  border-color: transparent;
+  color: var(--text-strong);
+}
+.seg-track .tab-btn.active,
+.seg-track .seg-btn.active {
+  background: var(--surface);
+  color: var(--text-strong);
+  border-color: var(--border-hi);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.22);
+}
+[data-theme="light"] .seg-track .tab-btn.active,
+[data-theme="light"] .seg-track .seg-btn.active {
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+}
+
 .nav-btn, .tab-btn, .seg-btn {
   background: transparent;
   color: var(--text);
-  border: 1px solid var(--border-hi);
-  border-radius: 2px;
-  padding: 4px 9px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 6px 11px;
   font-family: var(--font-sans);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.01em;
+  font-size: var(--text-sm);
+  font-weight: 600;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
+  white-space: nowrap;
+  transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), color 160ms var(--ease-out);
 }
 .nav-btn:hover, .tab-btn:hover, .seg-btn:hover {
   background: var(--surface-2);
-  border-color: var(--accent-good);
+  border-color: var(--border-hi);
   color: var(--text-strong);
   text-decoration: none;
 }
@@ -121,100 +186,134 @@ code {
   border-color: var(--text-strong);
 }
 .quick-select {
-  background: var(--surface-2);
+  background: var(--surface);
   color: var(--text-strong);
-  border: 1px solid var(--border-hi);
-  border-radius: 2px;
-  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 6px 10px;
   font-family: var(--font-sans);
-  font-size: 12px;
+  font-size: var(--text-sm);
   font-weight: 600;
+  cursor: pointer;
+  transition: border-color 160ms var(--ease-out);
+}
+.quick-select:hover, .quick-select:focus {
+  border-color: var(--accent-good);
+  outline: none;
 }
 .search-wrap {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 10px;
+  gap: 10px;
+  margin-bottom: 14px;
 }
 .search-input {
   flex: 1;
-  max-width: 420px;
+  max-width: 460px;
   background: var(--surface);
   color: var(--text-strong);
   border: 1px solid var(--border-hi);
-  border-radius: 2px;
-  padding: 6px 10px;
-  font-family: var(--font-mono);
-  font-size: 12.5px;
+  border-radius: var(--radius-sm);
+  padding: 9px 14px;
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
   outline: none;
+  transition: border-color 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
 }
 .search-input:focus {
   border-color: var(--accent-good);
+  box-shadow: 0 0 0 3px var(--accent-good-bg);
 }
-.search-input::placeholder { color: var(--muted); font-family: var(--font-sans); }
+.search-input::placeholder { color: var(--muted); }
 .kbd {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  opacity: 0.78;
-  padding: 0 3px;
-  border-radius: 2px;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 700;
+  opacity: 0.72;
+  padding: 0 5px;
+  border-radius: 4px;
   border: 1px solid currentColor;
+  line-height: 1.4;
 }
 
-.wrap { max-width: 1240px; margin: 0 auto; padding: 14px 16px 40px; }
+.wrap { max-width: 1260px; margin: 0 auto; padding: 20px 24px 56px; }
 
-/* Archival Spec Sheet Header (Hero) */
+/* Borderless Editorial Masthead (opens directly into live workspace) */
 .hero {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-bottom: 2px solid var(--border-hi);
-  border-radius: 2px;
-  padding: 12px 16px;
-  margin-bottom: 14px;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  padding: 4px 0 18px 0;
+  margin-bottom: 20px;
 }
-.hero-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 14px; }
+.hero-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px 20px;
+}
 .hero h1 {
   margin: 0;
-  font-size: 20px;
-  font-weight: 800;
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 3.2vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.035em;
   color: var(--text-strong);
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
 }
 .hero h1 .r { color: var(--accent-good); }
-.hero h1 .vs { color: var(--muted); font-weight: 600; font-size: 13px; margin: 0 6px; text-transform: lowercase; }
-.hero h1 .o { color: var(--accent-danger); }
-.hero-badges { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.hero h1 .vs {
+  color: var(--muted);
+  font-weight: 500;
+  font-size: 0.58em;
+  margin: 0 8px;
+  letter-spacing: 0;
+}
+.hero h1 .o { color: var(--text-strong); }
+.hero-lead {
+  margin: 8px 0 0 0;
+  max-width: 65ch;
+  font-size: var(--text-body);
+  color: var(--muted);
+  line-height: 1.5;
+}
+.hero-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  align-items: center;
+}
 
-/* Status Tags: reserve bordered tags strictly for reversal status & hard frame/trap states */
+/* Semantic Status Indicators (bordered only for critical reversal / hard trap states) */
 .badge {
-  display: inline-block;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.03em;
-  padding: 1.5px 6px;
-  border-radius: 2px;
-  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 5px;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
 .badge-good { background: var(--accent-good-bg); color: var(--accent-good); border: none; }
 .badge-danger { background: var(--accent-danger-bg); color: var(--accent-danger); border: none; }
 .badge-warn { background: var(--warn-bg); color: var(--warn); border: none; }
-.badge-neutral { background: transparent; color: var(--muted); border: none; padding: 1px 0; }
-.badge-rev { border: 1px solid currentColor; padding: 2px 7px; font-weight: 800; }
-.badge-hard { border: 1px solid currentColor; padding: 1.5px 6px; font-weight: 800; }
+.badge-neutral { background: transparent; color: var(--muted); border: none; padding: 2px 0; font-weight: 500; }
+.badge-rev { border: 1px solid currentColor; padding: 2px 9px; font-weight: 700; }
+.badge-hard { border: 1px solid currentColor; padding: 2px 8px; font-weight: 700; }
 
 .stats-strip {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 16px;
-  margin-top: 9px;
-  padding-top: 8px;
+  gap: 6px 24px;
+  margin-top: 12px;
+  padding-top: 12px;
   border-top: 1px solid var(--border);
-  font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: var(--text-sm);
   color: var(--muted);
 }
 .stat-pill {
@@ -224,14 +323,14 @@ code {
   color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
-.stat-pill strong { color: var(--text-strong); font-weight: 700; }
+.stat-pill strong { color: var(--text-strong); font-weight: 600; }
 
 /* Matchup Hub Ledger Table */
 .ledger-wrap {
   position: relative;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 2px;
+  border-radius: var(--radius-md);
   overflow-x: auto;
   overflow-y: visible;
   -webkit-overflow-scrolling: touch;
@@ -241,21 +340,19 @@ code {
 }
 .mu-ledger {
   width: 100%;
-  min-width: 680px;
+  min-width: 720px;
   border-collapse: separate;
   border-spacing: 0;
-  font-size: 13px;
+  font-size: var(--text-body);
   font-variant-numeric: tabular-nums;
 }
 .mu-ledger thead th {
   background: var(--surface-2);
   color: var(--muted);
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  padding: 7px 10px;
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  padding: 10px 14px;
   border-bottom: 1px solid var(--border-hi);
   white-space: nowrap;
 }
@@ -277,114 +374,108 @@ code {
 .mu-ledger tbody tr.mu-row {
   cursor: pointer;
 }
+.mu-ledger tbody tr.mu-row td {
+  transition: background-color 140ms var(--ease-out);
+}
 .mu-ledger tbody tr.mu-row:hover td,
 .mu-ledger tbody tr.mu-row:hover td:first-child { background: var(--surface-hover); }
 .mu-ledger tbody td {
-  padding: 6px 10px;
+  padding: 10px 14px;
   vertical-align: middle;
   border-bottom: 1px solid var(--border);
 }
 .mu-ledger tbody tr.mu-row:last-child td { border-bottom: none; }
 .mu-char-link {
-  font-weight: 800;
+  font-family: var(--font-display);
+  font-weight: 700;
   color: var(--text-strong);
-  font-size: 13.5px;
+  font-size: 0.96875rem;
 }
-.mu-ledger tbody tr.mu-row:hover .mu-char-link { color: var(--accent-good); text-decoration: underline; }
+.mu-ledger tbody tr.mu-row:hover .mu-char-link { color: var(--accent-good); text-decoration: none; }
 .mu-arch {
   display: block;
-  font-size: 11px;
+  font-size: var(--text-sm);
   color: var(--muted);
   font-weight: 400;
-  line-height: 1.25;
+  line-height: 1.3;
+  margin-top: 1px;
 }
-.num-col { text-align: right; font-family: var(--font-mono); white-space: nowrap; }
-.wr-main { font-weight: 800; color: var(--text-strong); }
-.wr-ci { color: var(--muted); font-size: 11.5px; margin-left: 4px; }
+.num-col { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.wr-main { font-weight: 700; color: var(--text-strong); }
+.wr-ci { color: var(--muted); font-size: var(--text-sm); margin-left: 5px; }
 .elo-pos { color: var(--accent-good); font-weight: 700; }
 .elo-neg { color: var(--accent-danger); font-weight: 700; }
 .elo-flat { color: var(--muted); }
 .exp-mark {
-  font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: var(--text-xs);
+  font-weight: 600;
   color: var(--warn);
   margin-left: 5px;
-  text-transform: uppercase;
 }
-.hp-sample { color: var(--muted); }
+.hp-sample { color: var(--muted); font-size: var(--text-sm); }
 .scroll-hint {
   display: none;
   align-items: center;
   justify-content: flex-end;
   gap: 6px;
-  font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: var(--text-xs);
   color: var(--muted);
-  margin: 0 0 4px 0;
+  margin: 0 0 6px 0;
 }
 .scroll-hint.visible { display: flex; }
-@media (max-width: 720px) {
-  .mu-ledger { font-size: 12.5px; min-width: 640px; }
-  .mu-ledger thead th { padding: 6px 8px; font-size: 10px; }
-  .mu-ledger tbody td { padding: 6px 8px; }
-  .mu-char-link { font-size: 13px; }
-  .mu-arch { font-size: 10.5px; }
-}
 
 /* Tier Panels */
 .tier-panel { display: none; }
 .tier-panel.active { display: block; }
 
-/* Tier 1 VS-Screen — Laminated Arcade Cabinet Sticker (1080p/2nd-monitor distance) */
-#tier-1 { font-size: 15.5px; }
+/* Tier 1 VS-Screen — High-Speed Tournament Brief (<=10s Glanceability) */
+#tier-1 { font-size: var(--text-body); }
 #tier-1 #vs-general-gameplan {
   border-left: 3px solid var(--accent-good);
-  padding: 10px 14px;
-  margin-bottom: 10px;
+  padding: 14px 18px;
+  margin-bottom: 14px;
 }
 #tier-1 #vs-round-start {
-  padding: 8px 14px;
-  margin-bottom: 10px;
+  padding: 12px 18px;
+  margin-bottom: 14px;
   background: var(--surface);
   border: 1px solid var(--border);
 }
 #tier-1 #vs-wakeup-rise {
-  padding: 8px 14px;
-  margin-top: 10px;
+  padding: 12px 18px;
+  margin-top: 14px;
 }
-#tier-1 #vs-wakeup-rise .chip-list { gap: 5px 7px; margin-top: 3px; align-items: center; }
-#tier-1 #vs-wakeup-rise .chip { font-size: 12.5px; padding: 2.5px 8px; }
+#tier-1 #vs-wakeup-rise .chip-list { gap: 6px 8px; margin-top: 6px; align-items: center; }
+#tier-1 #vs-wakeup-rise .chip { font-size: var(--text-sm); padding: 4px 10px; }
 #tier-1 #vs-wakeup-rise .wu-sep {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 800;
+  font-size: var(--text-sm);
+  font-weight: 700;
   color: var(--muted);
-  text-transform: uppercase;
-  padding-left: 6px;
+  padding-left: 10px;
   border-left: 1px solid var(--border-hi);
 }
 #tier-1 .trigger-card {
   background: var(--surface);
-  border: 1.5px solid var(--border-hi);
-  border-radius: 2px;
-  padding: 11px 14px;
-  margin-bottom: 10px;
+  border: 1px solid var(--border-hi);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  margin-bottom: 14px;
 }
-#tier-1 .trigger-list { list-style: none; margin: 6px 0 0 0; padding: 0; display: grid; gap: 6px; }
+#tier-1 .trigger-list { list-style: none; margin: 10px 0 0 0; padding: 0; display: grid; gap: 8px; }
 #tier-1 .trigger-list li {
   background: var(--surface-2);
-  border-left: 4px solid var(--accent-good);
-  border-radius: 0;
-  padding: 8px 12px;
-  font-size: 17px;
-  line-height: 1.32;
+  border-left: 3px solid var(--accent-good);
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+  font-size: 1.0625rem;
+  line-height: 1.38;
 }
 #tier-1 .trigger-list li.trigger-item {
   cursor: pointer;
-  transition: background 0.14s ease, border-color 0.14s ease;
+  transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out);
 }
 #tier-1 .trigger-list li.trigger-item:hover {
-  background: var(--surface-3, rgba(148, 163, 184, 0.14));
+  background: var(--surface-hover);
 }
 #tier-1 .trigger-list li.trigger-item.open {
   border-left-color: var(--accent-danger);
@@ -393,45 +484,46 @@ code {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 10px;
+  gap: 12px;
 }
 #tier-1 .trig-chev {
   flex: 0 0 auto;
-  font-size: 13px;
+  font-size: var(--text-sm);
   color: var(--muted);
   margin-top: 3px;
-  transition: transform 0.16s ease, color 0.16s ease;
+  transition: transform 180ms var(--ease-out), color 180ms var(--ease-out);
   user-select: none;
 }
 #tier-1 .trigger-item:hover .trig-chev,
 #tier-1 .trigger-item.open .trig-chev { color: var(--accent-good); }
 #tier-1 .trigger-item.open .trig-chev { transform: rotate(180deg); }
 #tier-1 .trig-explain {
-  margin-top: 8px;
-  padding-top: 8px;
-  border-top: 1px dashed var(--border);
-  font-size: 13.5px;
-  line-height: 1.5;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  font-size: var(--text-body);
+  line-height: 1.55;
   color: var(--text);
   font-weight: 400;
+  max-width: 65ch;
 }
 #tier-1 .trig-explain-meta {
-  margin-top: 5px;
-  font-family: var(--font-mono);
-  font-size: 11.5px;
+  margin-top: 6px;
+  font-size: var(--text-sm);
   color: var(--muted);
 }
-#tier-1 .trigger-if { font-weight: 800; color: var(--accent-danger); }
-#tier-1 .trigger-then { font-weight: 700; color: var(--text-strong); }
+#tier-1 .trigger-if { font-weight: 700; color: var(--accent-danger); }
+#tier-1 .trigger-then { font-weight: 600; color: var(--text-strong); }
 
 /* Audience Mode */
 body[data-audience="elite"] .ranked-only { display: none; }
 .ranked-only {
-  margin-top: 6px;
-  padding: 6px 10px;
+  margin-top: 10px;
+  padding: 10px 14px;
   border-left: 3px solid var(--warn);
   background: var(--warn-bg);
-  font-size: 12.5px;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-size: var(--text-body);
 }
 
 /* Sticky Tier Jump Index & Pillar Organization (Tier 2 & Tier 3) */
@@ -439,23 +531,25 @@ body[data-audience="elite"] .ranked-only { display: none; }
   position: sticky;
   top: var(--topbar-h);
   z-index: 60;
-  background: var(--surface);
-  border: 1px solid var(--border-hi);
-  border-radius: 2px;
-  padding: 7px 10px;
-  margin-bottom: 14px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+  background: var(--topbar-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 10px 14px;
+  margin-bottom: 20px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.24);
 }
 [data-theme="light"] .tier-toc {
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
 }
 .toc-top {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 6px 10px;
-  padding-bottom: 6px;
+  gap: 8px 12px;
+  padding-bottom: 8px;
   border-bottom: 1px solid var(--border);
 }
 .toc-groups {
@@ -467,41 +561,42 @@ body[data-audience="elite"] .ranked-only { display: none; }
 .toc-actions {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 6px;
 }
 .toc-group-btn {
   background: transparent;
-  color: var(--text);
-  border: 1px solid var(--border);
-  border-radius: 2px;
-  padding: 3px 8px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 700;
+  color: var(--muted);
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  padding: 4px 10px;
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
+  transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out), border-color 160ms var(--ease-out);
 }
 .toc-group-btn:hover {
   background: var(--surface-2);
-  border-color: var(--accent-good);
   color: var(--text-strong);
 }
 .toc-group-btn.active {
-  background: var(--text-strong);
-  color: var(--bg);
-  border-color: var(--text-strong);
+  background: var(--surface-2);
+  color: var(--text-strong);
+  border-color: var(--border-hi);
 }
 .toc-util-btn {
   background: transparent;
   color: var(--muted);
   border: 1px solid var(--border);
-  border-radius: 2px;
-  padding: 3px 7px;
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  font-weight: 700;
+  border-radius: var(--radius-sm);
+  padding: 4px 9px;
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
+  transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out), border-color 160ms var(--ease-out);
 }
 .toc-util-btn:hover {
   background: var(--surface-2);
@@ -512,98 +607,83 @@ body[data-audience="elite"] .ranked-only { display: none; }
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 4px 5px;
-  padding-top: 6px;
+  gap: 5px 6px;
+  padding-top: 8px;
 }
 .toc-label {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  font-size: var(--text-sm);
+  font-weight: 600;
   color: var(--muted);
-  margin-right: 2px;
+  margin-right: 4px;
   white-space: nowrap;
 }
 .toc-sep {
   width: 1px;
   height: 14px;
   background: var(--border-hi);
-  margin: 0 3px;
+  margin: 0 4px;
   flex: 0 0 auto;
 }
 .toc-chip {
   display: inline-flex;
   align-items: center;
-  padding: 2px 7px;
-  border-radius: 2px;
-  background: var(--surface-2);
+  padding: 3px 9px;
+  border-radius: var(--radius-sm);
+  background: transparent;
   border: 1px solid transparent;
-  color: var(--text);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 600;
+  color: var(--muted);
+  font-size: var(--text-sm);
+  font-weight: 500;
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
+  transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out), border-color 160ms var(--ease-out);
 }
 .toc-chip:hover {
-  border-color: var(--accent-good);
+  background: var(--surface-2);
   color: var(--text-strong);
   text-decoration: none;
 }
 .toc-chip.active {
   background: var(--accent-good-bg);
-  border-color: var(--accent-good);
+  border-color: transparent;
   color: var(--accent-good);
-  font-weight: 800;
-}
-@media (max-width: 760px) {
-  .tier-toc { padding: 6px 8px; }
-  .toc-top { flex-wrap: nowrap; gap: 6px; padding-bottom: 5px; }
-  .toc-groups { flex: 1 1 auto; min-width: 0; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
-  .toc-groups::-webkit-scrollbar { display: none; }
-  .toc-actions { flex: 0 0 auto; }
-  .toc-links { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-top: 5px; }
-  .toc-links::-webkit-scrollbar { display: none; }
+  font-weight: 600;
 }
 
 .pillar-banner {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: 8px;
-  margin: 22px 0 8px 0;
-  padding: 5px 10px;
-  background: var(--surface-2);
+  gap: 6px 14px;
+  margin: 30px 0 12px 0;
+  padding: 12px 0 8px 14px;
+  background: transparent;
+  border: none;
   border-left: 3px solid var(--accent-good);
   border-top: 1px solid var(--border);
-  border-right: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-  border-radius: 2px;
 }
-.pillar-banner:first-of-type { margin-top: 6px; }
+.pillar-banner:first-of-type { margin-top: 8px; border-top: none; }
 .pillar-title {
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  font-weight: 800;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
+  font-family: var(--font-display);
+  font-size: 1.1875rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
   color: var(--text-strong);
 }
 .pillar-idx {
-  color: var(--accent-good);
-  margin-right: 6px;
+  display: none;
 }
 .pillar-desc {
-  font-size: 11.5px;
+  font-size: var(--text-sm);
   color: var(--muted);
 }
 .topic-sec {
   scroll-margin-top: var(--sticky-offset);
 }
 .topic-sec .sec-head {
-  margin-top: 14px;
+  margin-top: 18px;
   cursor: pointer;
   user-select: none;
 }
@@ -612,17 +692,16 @@ body[data-audience="elite"] .ranked-only { display: none; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 18px;
-  height: 18px;
-  border-radius: 2px;
+  width: 22px;
+  height: 22px;
+  border-radius: var(--radius-sm);
   background: var(--surface-2);
   border: 1px solid var(--border);
   color: var(--muted);
-  font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: var(--text-sm);
   line-height: 1;
   flex: 0 0 auto;
-  transition: transform 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+  transition: transform 160ms var(--ease-out), color 160ms var(--ease-out), border-color 160ms var(--ease-out);
 }
 .topic-sec .sec-head:hover .sec-toggle {
   color: var(--accent-good);
@@ -635,59 +714,58 @@ body[data-audience="elite"] .ranked-only { display: none; }
   display: none;
 }
 .topic-sec.collapsed .sec-head {
-  margin-bottom: 4px;
-  opacity: 0.86;
+  margin-bottom: 6px;
+  opacity: 0.84;
 }
 .topic-sec.is-hidden,
 .pillar-banner.is-hidden {
   display: none;
 }
 
-/* Editorial / Ledger Section Headers */
+/* Editorial Section Headers */
 .sec-head {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 6px 10px;
-  margin: 22px 0 8px 0;
-  padding-bottom: 5px;
-  border-bottom: 1.5px solid var(--border-hi);
+  gap: 6px 12px;
+  margin: 26px 0 12px 0;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
 }
 .sec-num {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   background: transparent;
   color: var(--accent-good);
   border: none;
-  font-weight: 800;
-  font-size: 10.5px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-weight: 600;
+  font-size: var(--text-sm);
   padding: 0;
 }
 .sec-head h2 {
   margin: 0;
-  font-size: 14.5px;
-  font-weight: 800;
+  font-family: var(--font-display);
+  font-size: var(--text-h2);
+  font-weight: 700;
   color: var(--text-strong);
-  letter-spacing: 0.01em;
+  letter-spacing: -0.02em;
+  transition: color 160ms var(--ease-out);
 }
 .sec-sub {
   margin-left: auto;
-  font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: var(--text-sm);
   color: var(--muted);
 }
 
-/* Grids & Ledger Panels (zero border-top: 3px card-soup) */
-.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+/* Grids & Clean Surface Panels (whitespace + 1px rules, zero card-in-card clutter) */
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 @media (max-width: 860px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
 
 .card {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 2px;
-  padding: 10px 13px;
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
   min-width: 0;
 }
 .card.c-good, .card.c-danger, .card.c-warn { border-top: 1px solid var(--border); }
@@ -696,78 +774,80 @@ body[data-audience="elite"] .ranked-only { display: none; }
 .card.callout-warn { border-left: 3px solid var(--warn); }
 
 .card-title {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: 700;
   color: var(--muted);
-  padding-bottom: 5px;
-  margin-bottom: 8px;
+  padding-bottom: 8px;
+  margin-bottom: 10px;
   border-bottom: 1px solid var(--border);
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
 }
 .card-title strong, .card-title > span:first-child { color: var(--text-strong); }
-.card ul { margin: 4px 0 0 0; padding-left: 16px; }
-.card li { margin-bottom: 4px; }
-.card p { margin: 0 0 6px 0; }
+.card ul { margin: 6px 0 0 0; padding-left: 18px; font-size: var(--text-body); }
+.card li { margin-bottom: 6px; max-width: 65ch; }
+.card p { margin: 0 0 8px 0; font-size: var(--text-body); max-width: 65ch; }
 .kv {
   display: flex;
   justify-content: space-between;
-  gap: 8px;
-  padding: 4px 0;
+  gap: 10px;
+  padding: 6px 0;
   border-bottom: 1px solid var(--border);
-  font-size: 12.5px;
+  font-size: var(--text-sm);
 }
 .kv:last-child { border-bottom: none; }
-.mono { font-family: var(--font-mono); font-size: 12px; font-variant-numeric: tabular-nums; }
+.mono {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "ss01" 1;
+}
 .plus {
   color: var(--accent-danger);
-  font-weight: 800;
-  font-family: var(--font-mono);
+  font-weight: 700;
   background: var(--accent-danger-bg);
-  padding: 0 4px;
-  border-radius: 2px;
+  padding: 1px 6px;
+  border-radius: 4px;
 }
 .minus {
   color: var(--accent-good);
-  font-weight: 800;
-  font-family: var(--font-mono);
+  font-weight: 700;
   background: var(--accent-good-bg);
-  padding: 0 4px;
-  border-radius: 2px;
+  padding: 1px 6px;
+  border-radius: 4px;
 }
-.warn-txt { color: var(--warn); font-weight: 700; }
+.warn-txt { color: var(--warn); font-weight: 600; }
 
 /* Combo Ledger Entries (index.html Tab 2) */
 .combo-card {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 10px;
 }
 .combo-head {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 8px;
+  gap: 10px;
 }
 .combo-title {
-  font-size: 13px;
-  font-weight: 800;
+  font-family: var(--font-display);
+  font-size: var(--text-body);
+  font-weight: 700;
   color: var(--text-strong);
 }
 .combo-route {
-  font-family: var(--font-mono);
-  font-size: 13.5px;
-  font-weight: 700;
-  line-height: 1.4;
+  font-size: var(--text-body);
+  font-weight: 600;
+  line-height: 1.45;
   color: var(--text-strong);
   background: var(--surface-2);
   border-left: 3px solid var(--accent-good);
-  padding: 7px 10px;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  padding: 10px 14px;
   margin: 0;
   word-break: break-word;
 }
@@ -775,24 +855,22 @@ body[data-audience="elite"] .ranked-only { display: none; }
 .combo-card.c-warn .combo-route { border-left-color: var(--warn); }
 .combo-when {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--text-sm);
   color: var(--muted);
 }
 .combo-meta {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 3px 12px;
-  padding-top: 6px;
+  gap: 4px 14px;
+  padding-top: 8px;
   border-top: 1px solid var(--border);
-  font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: var(--text-sm);
   color: var(--muted);
 }
 .combo-meta strong { color: var(--text-strong); }
 .combo-fd {
-  font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: var(--text-xs);
   color: var(--muted);
 }
 
@@ -806,77 +884,72 @@ body[data-audience="elite"] .ranked-only { display: none; }
   scrollbar-color: var(--border-hi) transparent;
 }
 .table-wrap > table {
-  min-width: 600px;
+  min-width: 620px;
 }
-table { width: 100%; border-collapse: collapse; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
 th {
   text-align: left;
   background: var(--surface-2);
   color: var(--muted);
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  padding: 6px 9px;
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  padding: 9px 12px;
   border-bottom: 1px solid var(--border-hi);
   white-space: nowrap;
 }
-td { padding: 5px 9px; border-bottom: 1px solid var(--border); vertical-align: top; }
+td { padding: 8px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
 tbody tr:last-child td { border-bottom: none; }
 tr.bucket-row td {
   background: var(--surface-2);
-  font-family: var(--font-mono);
-  font-weight: 800;
+  font-weight: 700;
   color: var(--text-strong);
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  padding: 5px 9px;
+  font-size: var(--text-sm);
+  padding: 7px 12px;
 }
 
 /* Common 0-100% Scale Horizontal Bars */
-.bar-row { display: grid; grid-template-columns: minmax(115px, 164px) 1fr 48px; align-items: center; gap: 8px; margin-bottom: 5px; font-size: 12px; }
+.bar-row { display: grid; grid-template-columns: minmax(115px, 168px) 1fr 50px; align-items: center; gap: 10px; margin-bottom: 7px; font-size: var(--text-sm); }
 .bar-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.bar-track { background: var(--surface-2); height: 8px; border-radius: 1px; overflow: hidden; border: 1px solid var(--border); }
-.bar-fill { height: 100%; border-radius: 0; background: var(--accent-good); }
+.bar-track { background: var(--surface-2); height: 8px; border-radius: 4px; overflow: hidden; border: none; }
+.bar-fill { height: 100%; border-radius: 4px; background: var(--accent-good); }
 .bar-fill.danger { background: var(--accent-danger); }
 .bar-fill.warn { background: var(--warn); }
-.bar-val { text-align: right; font-weight: 700; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
-.bar-sub { font-size: 11px; color: var(--muted); margin-top: 6px; font-family: var(--font-mono); }
+.bar-val { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+.bar-sub { font-size: var(--text-xs); color: var(--muted); margin-top: 8px; line-height: 1.45; }
 
-/* Borderless Inline Ledger Tokens */
-.chip-list { display: flex; flex-wrap: wrap; gap: 4px 6px; margin-top: 4px; }
+/* Inline Data Tokens (clean borderless surface tint) */
+.chip-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
 .chip {
   background: var(--surface-2);
   border: none;
-  border-radius: 2px;
-  padding: 2px 7px;
-  font-family: var(--font-mono);
-  font-size: 11.5px;
+  border-radius: 5px;
+  padding: 4px 9px;
+  font-size: var(--text-sm);
   color: var(--text);
+  font-variant-numeric: tabular-nums;
 }
 
 /* SVG Spacing Ruler */
 .ruler-wrap { overflow: visible; }
 .ruler-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .spacing-ruler { width: 100%; min-width: 520px; height: auto; display: block; color: var(--muted); }
-.ruler-help { margin-bottom: 8px; }
+.ruler-help { margin-bottom: 10px; }
 .ruler-help > summary {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
   cursor: pointer;
   list-style: none;
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  font-weight: 700;
+  font-size: var(--text-sm);
+  font-weight: 600;
   color: var(--muted);
   background: var(--surface-2);
   border: 1px solid var(--border);
-  border-radius: 2px;
-  padding: 3px 8px;
+  border-radius: var(--radius-sm);
+  padding: 5px 10px;
   user-select: none;
+  transition: color 160ms var(--ease-out), border-color 160ms var(--ease-out);
 }
 .ruler-help > summary::-webkit-details-marker { display: none; }
 .ruler-help > summary:hover, .ruler-help[open] > summary { color: var(--text-strong); border-color: var(--accent-good); }
@@ -884,88 +957,126 @@ tr.bucket-row td {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 15px;
-  height: 15px;
-  border-radius: 2px;
+  width: 17px;
+  height: 17px;
+  border-radius: 4px;
   background: var(--accent-good-bg);
   color: var(--accent-good);
-  font-size: 11px;
-  font-weight: 800;
+  font-size: var(--text-xs);
+  font-weight: 700;
 }
 .ruler-help-body {
-  margin-top: 6px;
-  padding: 7px 10px;
+  margin-top: 8px;
+  padding: 10px 14px;
   background: var(--surface-2);
   border-left: 3px solid var(--accent-good);
-  font-size: 12px;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-size: var(--text-sm);
   color: var(--text);
 }
 .ruler-help-body ul { margin: 0; padding-left: 16px; }
-.ruler-help-body li { margin-bottom: 3px; }
+.ruler-help-body li { margin-bottom: 4px; }
 .ruler-help-body li:last-child { margin-bottom: 0; }
 
-/* Callouts & Training Drill Slots */
+/* Callouts & Training Drill Slots (flat tint, no nested border cages) */
 .cue-box {
-  margin-top: 8px;
-  padding: 7px 10px;
+  margin-top: 10px;
+  padding: 10px 14px;
   border-left: 3px solid var(--accent-good);
   background: var(--accent-good-bg);
-  font-size: 12.5px;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-size: var(--text-body);
 }
 .dont-box {
-  margin-top: 8px;
-  padding: 7px 10px;
+  margin-top: 10px;
+  padding: 10px 14px;
   border-left: 3px solid var(--accent-danger);
   background: var(--accent-danger-bg);
-  font-size: 12.5px;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-size: var(--text-body);
 }
-.dont-box ul { margin: 4px 0 0 0; padding-left: 16px; }
-.dont-box li { margin-bottom: 3px; }
+.dont-box ul { margin: 6px 0 0 0; padding-left: 18px; }
+.dont-box li { margin-bottom: 4px; }
 .slot-card {
   background: var(--surface-2);
-  border: 1px solid var(--border);
-  border-radius: 2px;
-  padding: 8px 10px;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
 }
 .slot-head {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 6px;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 800;
+  gap: 8px;
+  font-size: var(--text-sm);
+  font-weight: 700;
   color: var(--text-strong);
-  margin-bottom: 3px;
+  margin-bottom: 4px;
 }
 .export-btn {
-  background: var(--text-strong);
-  color: var(--bg);
-  border: 1px solid var(--text-strong);
-  border-radius: 2px;
-  padding: 4px 10px;
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  font-weight: 800;
+  background: var(--accent-good);
+  color: #0b111c;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  padding: 6px 13px;
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: 700;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
+  transition: opacity 160ms var(--ease-out), transform 160ms var(--ease-out);
 }
-.export-btn:hover { opacity: 0.88; }
-.sub-note { font-size: 11.5px; color: var(--muted); margin-top: 6px; }
+[data-theme="light"] .export-btn { color: #ffffff; }
+.export-btn:hover { opacity: 0.9; }
+.export-btn:active { transform: translateY(1px); }
+.sub-note { font-size: var(--text-xs); color: var(--muted); margin-top: 8px; line-height: 1.45; }
 
 .footer {
-  margin-top: 22px;
-  padding-top: 9px;
-  border-top: 1px solid var(--border-hi);
-  font-family: var(--font-mono);
-  font-size: 11px;
+  margin-top: 32px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  font-size: var(--text-xs);
   color: var(--muted);
   display: flex;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 8px;
+}
+
+@media (max-width: 760px) {
+  .topbar { padding: 8px 12px; gap: 6px; max-width: 100%; }
+  .topbar-group { min-width: 0; max-width: 100%; gap: 6px; }
+  .seg-track { min-width: 0; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .seg-track::-webkit-scrollbar { display: none; }
+  .seg-track .tab-btn, .seg-track .seg-btn { padding: 5px 9px; font-size: 0.78rem; }
+  .nav-btn, .quick-select { padding: 5px 8px; font-size: 0.78rem; }
+  .wrap { padding: 14px 12px 44px; max-width: 100%; }
+  .card { padding: 14px; overflow-wrap: break-word; }
+  #tier-1 .trigger-list { grid-template-columns: minmax(0, 1fr); }
+  #tier-1 .trigger-list li { min-width: 0; overflow-wrap: break-word; font-size: 0.95rem; }
+  .badge { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+  .brand-mark { border-right: none; padding-right: 0; }
+  .tier-toc { padding: 8px 10px; }
+  .toc-top { flex-wrap: nowrap; gap: 6px; padding-bottom: 6px; }
+  .toc-groups { flex: 1 1 auto; min-width: 0; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .toc-groups::-webkit-scrollbar { display: none; }
+  .toc-actions { flex: 0 0 auto; }
+  .toc-links { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-top: 6px; }
+  .toc-links::-webkit-scrollbar { display: none; }
+  .mu-ledger { font-size: var(--text-sm); min-width: 640px; }
+  .mu-ledger thead th { padding: 8px 10px; }
+  .mu-ledger tbody td { padding: 8px 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 @media print {
@@ -982,7 +1093,7 @@ tr.bucket-row td {
 </style>
 </head>
 <body data-audience="elite">
-<div class="topbar">
+<header class="topbar">
   <div class="topbar-group">
     <a class="nav-btn" href="index.html">← All 32 Matchups</a>
     <a class="nav-btn" href="index.html#combos" title="Open all 38 frame-validated Rashid combos">Combos (38) ↗</a>
@@ -990,23 +1101,25 @@ tr.bucket-row td {
       <option value="index.html">Roster Hub (All 32)</option><option value="rashid_vs_aki.html">vs. A.K.I.</option><option value="rashid_vs_akuma.html">vs. Akuma</option><option value="rashid_vs_alex.html">vs. Alex</option><option value="rashid_vs_arjun.html">vs. Arjun</option><option value="rashid_vs_blanka.html">vs. Blanka</option><option value="rashid_vs_c_viper.html">vs. C.Viper</option><option value="rashid_vs_cammy.html">vs. Cammy</option><option value="rashid_vs_chun_li.html">vs. Chun-Li</option><option value="rashid_vs_dee_jay.html">vs. Dee Jay</option><option value="rashid_vs_dhalsim.html">vs. Dhalsim</option><option value="rashid_vs_e_honda.html">vs. E.Honda</option><option value="rashid_vs_ed.html">vs. Ed</option><option value="rashid_vs_elena.html">vs. Elena</option><option value="rashid_vs_guile.html">vs. Guile</option><option value="rashid_vs_ingrid.html">vs. Ingrid</option><option value="rashid_vs_jp.html">vs. JP</option><option value="rashid_vs_jamie.html">vs. Jamie</option><option value="rashid_vs_juri.html">vs. Juri</option><option value="rashid_vs_ken.html">vs. Ken</option><option value="rashid_vs_kimberly.html">vs. Kimberly</option><option value="rashid_vs_lily.html">vs. Lily</option><option value="rashid_vs_luke.html">vs. Luke</option><option value="rashid_vs_m_bison.html">vs. M.Bison</option><option value="rashid_vs_mai.html">vs. Mai</option><option value="rashid_vs_manon.html">vs. Manon</option><option value="rashid_vs_marisa.html">vs. Marisa</option><option value="rashid_vs_rashid.html">vs. Rashid</option><option value="rashid_vs_ryu.html">vs. Ryu</option><option value="rashid_vs_sagat.html" selected>vs. Sagat</option><option value="rashid_vs_terry.html">vs. Terry</option><option value="rashid_vs_yasmine.html">vs. Yasmine</option><option value="rashid_vs_zangief.html">vs. Zangief</option>
     </select>
   </div>
-  <div class="topbar-group" role="tablist" aria-label="Cheatsheet Tiers">
+  <div class="seg-track" role="tablist" aria-label="Cheatsheet Tiers">
     <button class="tab-btn active" data-tier="1" role="tab"><span class="kbd">1</span> VS Screen (≤10s)</button>
     <button class="tab-btn" data-tier="2" role="tab"><span class="kbd">2</span> Between Games</button>
     <button class="tab-btn" data-tier="3" role="tab"><span class="kbd">3</span> Lab &amp; Telemetry</button>
   </div>
   <div class="topbar-group">
-    <button class="seg-btn aud-btn active" data-aud="elite" title="Terse tournament triggers">Elite</button>
-    <button class="seg-btn aud-btn" data-aud="ranked" title="Adds Ranked <1700 MR explanations">Ranked (&lt;1700)</button>
+    <div class="seg-track" role="group" aria-label="Audience Mode">
+      <button class="seg-btn aud-btn active" data-aud="elite" title="Terse tournament triggers">Elite</button>
+      <button class="seg-btn aud-btn" data-aud="ranked" title="Adds Ranked <1700 MR explanations">Ranked (&lt;1700)</button>
+    </div>
     <button class="nav-btn" id="theme-toggle" type="button">☀ Light</button>
     <button class="nav-btn" type="button" onclick="window.print()">Print / PDF</button>
   </div>
-</div>
+</header>
 
 <div class="wrap">
   <div class="hero">
     <div class="hero-top">
-      <h1><span class="r">RASHID</span><span class="vs">vs.</span><span class="o">SAGAT</span></h1>
+      <h1><span class="r">Rashid</span><span class="vs">vs.</span><span class="o">Sagat</span></h1>
       <div class="hero-badges">
         <span class="badge badge-danger badge-rev">⛔ 8F OD DP</span>
         <span class="badge badge-good">WR: 56.8% (95% CI 53.1–60.4%)</span>
@@ -1025,7 +1138,7 @@ tr.bucket-row td {
 
   <!-- TIER 1: VS SCREEN (<=40w core triggers, full General Gameplan + round start, NO raw engine units) -->
   <section id="tier-1" class="tier-panel active" aria-label="VS Screen Brief">
-    <div class="card callout-good" id="vs-general-gameplan"><div class="card-title"><span>Rashid General Gameplan</span><span style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;"><span class="badge badge-danger mono">⛔ WWS: LOW (2.2/rnd)</span><span class="badge badge-warn">Micro-Walk Footsies &amp; Spacing</span></span></div><p style="margin:0;font-size:15px;font-weight:600;color:var(--text-strong);line-height:1.42;">Winning Rashids stay strictly grounded (jumping bleeds massive WR) and dial back raw neutral WWS — walk and Drive Rush in using 6MP/2LK/5HK, switch guard by range (crouch outside Knee, stand inside), and block/DRev Tiger Nexus patiently.</p></div>
+    <div class="card callout-good" id="vs-general-gameplan"><div class="card-title"><span>Rashid General Gameplan</span><span style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;"><span class="badge badge-danger mono">⛔ WWS: LOW (2.2/rnd)</span><span class="badge badge-warn">Micro-Walk Footsies &amp; Spacing</span></span></div><p style="margin:0;font-size:15px;font-weight:600;color:var(--text-strong);line-height:1.42;">Winning Rashids stay strictly grounded (jumping bleeds massive WR) and dial back raw neutral WWS — walk and Drive Rush in using 6MP/2LK/5HK, switch guard by range (crouch outside Knee, stand inside), and block/DRev Tiger Nexus patiently.</p><div style="margin-top:10px;padding-top:8px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:var(--text-sm);"><span style="font-weight:700;color:var(--muted);">Best Neutral Buttons:</span><span class="chip" title="0.79/rnd · Impact +804 · Hit 36%"><strong>5HP</strong></span><span class="chip" title="0.57/rnd · Impact +710 · Hit 32%"><strong>5MP</strong></span><span class="chip" title="0.43/rnd · Impact +528 · Hit 34%"><strong>2MP</strong></span><span class="chip" title="0.56/rnd · Impact +386 · Hit 27%"><strong>5MK</strong></span></div></div>
     <div class="card" id="vs-round-start">
       <div class="card-title">Round-Start Tendencies</div>
       <div class="grid-2" style="gap:6px 14px;font-size:13.5px;">
@@ -1056,7 +1169,7 @@ tr.bucket-row td {
 <div class="pillar-banner" data-group="gameplan"><span class="pillar-title"><span class="pillar-idx">01</span>Gameplan &amp; Neutral</span><span class="pillar-desc">Macro neutral blueprint, WWS/Ysaar rules &amp; opponent kit summary</span></div>
 <div class="topic-sec" id="t2-playstyle" data-group="gameplan"><div class="sec-head"><span class="sec-toggle" aria-hidden="true">▾</span><span class="sec-num">PLAYSTYLE</span><h2>Empirical Playstyle &amp; Winning Telemetry vs. Sagat</h2><span class="sec-sub">60-FPS Replay Fingerprint (288 replays · 715 rounds · Ranks 1–32)</span></div><div class="topic-body"><div class="grid-2"><div class="card"><div class="card-title">Winning Rashid Telemetry</div><p style="margin:0;font-size:13px;">Top-impact Rashid tools: <strong>Drive Rush</strong> (+364 — <span style="color:var(--muted);">67% raw neutral, 31% DRC/pressure</span>); <strong>2MK</strong> (+312 — <span style="color:var(--muted);">61% midrange poke, 25% pressure/frame trap</span>) · Equal-HP Neutral WR Lift (HP ≥ 90%, n=708): Walk-Fwd <strong>+2.5%</strong> · Raw DR <strong>+4.7%</strong> · Fwd Jump <strong>-7.7%</strong> · Cyclone <strong>+2.5%</strong> · Parry <strong>-0.7%</strong> · Sagat cornered <strong>+10.8%</strong> more in Rashid wins (30.9% vs 20.2%).</p><div style="margin-top:8px;padding-top:7px;border-top:1px solid var(--border);font-size:12.5px;"><span class="badge badge-danger" style="margin-right:6px;">⛔ WWS USAGE: LOW (Vol #13/32)</span><span class="mono">2.19/rnd (W 2.17 vs L 2.20) · EqHP -4.1% (Lv3 -7.3%, OD -2.5%) · NeuPun 15.9% · Net -33 / OD +117 · Lv3 30%</span><div class="sub-note" style="margin-top:3px;">Dial WWS back in open neutral — earn grounded space/knockdowns first before charging Wind.</div></div><div class="sub-note" style="margin-top:6px;"><em>Methodology:</em> Equal-HP Neutral WR Lift is measured before either player drops below 90% HP (de-confounded from snowball/winning-state pressure).</div></div><div class="card"><div class="card-title"><span>How Sagat Empirically Plays</span><span class="badge badge-warn">Micro-Walk Footsies &amp; Spacing</span></div><div class="chip-list"><span class="chip">Walk-Back: <strong>16.5%</strong> <span style="color:var(--muted);">#19</span></span><span class="chip">Walk-Fwd: <strong>11.2%</strong> <span style="color:var(--muted);">#22</span></span><span class="chip">Retreat Ratio: <strong>59.6%</strong></span><span class="chip">Avg Range: <strong>2.38 sq</strong> <span style="color:var(--muted);">#10</span></span><span class="chip">Projectiles: <strong>1.85/rnd</strong> <span style="color:var(--muted);">#12</span></span><span class="chip">Raw DR: <strong>0.42/rnd</strong> <span class="minus">#29</span></span><span class="chip">Fwd Jumps: <strong>0.75/rnd</strong> <span class="minus">#29</span></span><span class="chip">Whiff-Punishes: <strong>0.63/rnd</strong> (6.2% <span style="color:var(--muted);">#18</span>)</span><span class="chip">Poke Volume: <strong>8.28/rnd</strong> <span style="color:var(--muted);">#8</span></span></div><div class="sub-note">Ranks are #1 (highest) to #32 (lowest) across all SF6 matchups vs. Classic Rashid.</div></div></div><div class="card" id="rashid-neutral-blueprint" style="margin-top:12px;"><div class="card-title"><span>Rashid Neutral Movement, Best Buttons &amp; Pro Outlier Edge vs. Sagat</span><span><span class="badge badge-warn" style="margin-right:6px;">Shoto / Standard Mid-Range Footsies</span><span class="badge badge-warn">Balanced Footsies (Eq-HP +0.8%)</span></span></div><div class="chip-list" style="margin-bottom:8px;"><span class="chip">Walk Fwd/Back: <strong>11.1% / 15.9%</strong> (WFR <strong>41.1%</strong>)</span><span class="chip">Spacing: <strong>2.37u</strong></span><span class="chip">Fwd Dash: <strong>0.53/rnd</strong> · Run: <strong>0.28/rnd</strong> (53%)</span><span class="chip">Backdash: <strong>0.56/rnd</strong></span><span class="chip">Raw DR vs DRC: <strong>0.71</strong> vs <strong>1.13/rnd</strong></span><span class="chip">Fwd Jump: <strong>0.78/rnd</strong> · Skyhigh: <strong>0.13/rnd</strong></span><span class="chip">Neutral Parry: <strong>0.93/rnd</strong></span></div><p style="margin:0 0 4px 0;font-size:13px;"><strong>Most-Used Footsie Normals:</strong> <strong>2MK</strong> (0.99/rnd), <strong>5HP</strong> (0.79/rnd), <strong>2HP</strong> (0.71/rnd), <strong>5MP</strong> (0.57/rnd)</p><p style="margin:0 0 6px 0;font-size:13px;"><strong>Highest-Impact Normals (4s Net HP + Drive + Push):</strong> <strong>2HK</strong> (+1141, hit 56%), <strong>5HP</strong> (+804, hit 36%), <strong>5MP</strong> (+710, hit 32%)</p><ul style="margin:4px 0 0 18px;font-size:12.5px;"><li><strong>Dual_Kevin, night_crawler</strong> — 2-Hit OD Whirlwind Shot (25.3%–35.8% of WWS) + 40%–45% Anti-Air Wall: Trade greedy bare Lv3 WWS charges for 2-hit OD WWS (236KK) to win fireball/midrange lanes safely while locking down jump-ins with H.Mixer (close/cross-up) and M.Mixer (far).</li></ul><div class="sub-note" style="margin-top:6px;"><strong>Matchup-Controlled 2100+ MR Edge (vs 1800–1999 MR):</strong> WF Ratio <strong>+4.7pp</strong> · Raw DR <strong>-0.33/rnd</strong> · DRC <strong>+0.34/rnd</strong> · Fwd Jump <strong>-0.38/rnd</strong> · Dash→Run <strong>-15.4pp</strong> · More 5HP/2MK/5HK/2HP/2MP, fewer 5LP whiffs.</div></div></div></div>
 <div class="topic-sec" id="t2-playbook" data-group="gameplan"><div class="sec-head"><span class="sec-toggle" aria-hidden="true">▾</span><span class="sec-num">RASHID PLAYBOOK</span><h2>Rashid-Specific Matchup Rules (WWS/Ysaar · Air · Guard · System)</h2><span class="sec-sub">Situation → Exact Rashid Answer · SF6 2026-12-17 Patch</span></div><div class="topic-body"><div class="grid-2"><div class="card"><div class="card-title">Whirlwind Shot (236K) &amp; Ysaar (SA2) Rules</div><p style="margin:0;font-size:13px;">Dial back raw neutral WWS (heavily punished at 16.1% with negative net damage) — earn ground via walk-Parry and Drive Rush first, saving WWS for knockdown oki (2HP also ducks close MP/HP High Tiger Shot).</p></div><div class="card"><div class="card-title">Air, Anti-Air &amp; Wall-Jump Rules</div><p style="margin:0;font-size:13px;">Avoid gimmicky corner Wall Jumps / Skyhigh (save OD Skyhigh for whiffed throws). Anti-air Sagat&#x27;s slow jumps cleanly with 236HP.</p></div><div class="card"><div class="card-title">Default Guard &amp; Neutral Pokes</div><p style="margin:0;font-size:13px;">Mix guard by range: crouch-block outside Knee range (ducks MP/HP High Shot &amp; 6MK Nexus), stand-block inside Knee range (punish close LK -8 / MK -7 / HK -5). Jab the 4f gap in 5MP &gt; 2MP, punish close Low Shot (-7), and whiff-punish 5HP/5MK with 2HK/5HP/5MK.</p></div><div class="card"><div class="card-title">SF6 System Counterplay (Parry · DI · DRev · Supers)</div><p style="margin:0;font-size:13px;">Against Tiger Nexus (236K): crouch-block 6MK (whiffs for -24/-26!) and stay patient with block or Drive Reversal instead of mashing lights blindly (PP/DI 6HK &amp; 6LK overhead only on a clean read).</p></div></div></div></div>
-<div class="topic-sec" id="t2-kit" data-group="gameplan"><div class="sec-head"><span class="sec-toggle" aria-hidden="true">▾</span><span class="sec-num">KIT &amp; GIMMICKS</span><h2>Sagat Kit Summary, Matchup Traps &amp; Wakeup Protocol</h2><span class="sec-sub">Plain-English kit guide + canonical SF6FrameData.json reversals</span></div><div class="topic-body"><div class="grid-2"><div class="card"><div class="card-title">What Sagat&#x27;s Kit Does (Plain English)</div><ul><li>Tiger Nexus (236K Rekka): L/M Nexus is -5 if uncancelled; 6LK overhead (-5) loses to DI, 6MK (+4) WHIFFS ON CROUCH (-24/-26!), and 6HK (+2) has an interruptible 4f/DI gap!</li><li>High Tiger Shot (236P) vs Tiger Knee (623K): Crouching ducks MP/HP High Shot &amp; 6HK, BUT Tiger Knee whiffs early frames on crouch to become PLUS (+2 to +5) — stand-block in Knee range!</li><li>Non-Cancelable Lows: Sagat&#x27;s 2MK and 6LK aren&#x27;t special-cancelable, making walk-back shimmies super effective.</li></ul><div class="dont-box"><strong>Don&#x27;t Do This (Matchup Traps):</strong><ul><li>Don&#x27;t crouch-block inside Tiger Knee range — crouching makes Knee hit late and become +2 to +5 (stand-block Knee to punish close L/M/H!).</li><li>Don&#x27;t try raw corner Wall Jump or Skyhigh — Sagat&#x27;s 5f LP DP and 16f air-invuln 6HK destroy them.</li><li>Don&#x27;t let 5MP &gt; 2MP go unchallenged — 5MP pushes him out so 2MP leaves a 4f gap beaten by 5LP/5LK.</li></ul></div></div><div class="card"><div class="card-title"><span>Reversal, Oki &amp; Post-Throw Protocol</span> <span class="badge badge-danger badge-rev">⛔ 8F OD DP</span></div><p><strong>OD Reversal:</strong> <strong>OD Tiger Uppercut</strong> (623PP) <span class="mono">8f · oB -43 · f1–12 full invuln</span></p><p><strong>Invuln Supers:</strong> <span class="badge badge-neutral">SA2</span> <strong>Savage Tiger</strong> <span class="mono" style="color:var(--muted);">(214214K)</span> (10f, -58) · <span class="badge badge-neutral">SA3</span> <strong>Tiger Vanquisher</strong> <span class="mono" style="color:var(--muted);">(236236K)</span> (12(2)f, -51) · <span class="badge badge-neutral">SA1</span> <strong>Tiger Cannon</strong> <span class="mono" style="color:var(--muted);">(236236P)</span> (13f, -31)</p><p style="margin:6px 0 0 0;"><strong>Oki Rule:</strong> Respect 8f OD reversal: lead oki with safejumps — Corner 5MP~HK &gt; L.Mixer &gt; 6MP &gt; L.Cyclone &gt; 4K (Wing) &gt; j.HP, OD Eagle Spike &gt; L.Cyclone &gt; 4K (Wing) &gt; j.HP, or Corner L.Eagle Spike (+42) / Nail Assault (214P&gt;6K&gt;K, +44) &gt; fwd jump j.HP.</p><p style="margin:6px 0 0 0;"><strong>Post-Throw &amp; Wakeup Truth:</strong> Safejump OD Tiger Uppercut (623PP, 8f) on knockdown. Respect his charged 623HP DP oki (HKD +23) and avoid raw corner Wall Jump escapes.</p></div></div></div></div>
+<div class="topic-sec" id="t2-kit" data-group="gameplan"><div class="sec-head"><span class="sec-toggle" aria-hidden="true">▾</span><span class="sec-num">KIT &amp; GIMMICKS</span><h2>Sagat Kit Summary, Matchup Traps &amp; Wakeup Protocol</h2><span class="sec-sub">Plain-English kit guide + canonical SF6FrameData.json reversals</span></div><div class="topic-body"><div class="grid-2"><div class="card"><div class="card-title">What Sagat&#x27;s Kit Does (Plain English)</div><ul><li>Tiger Nexus (236K Rekka): L/M Nexus is -5 if uncancelled; 6LK overhead (-5) loses to DI, 6MK (+4) WHIFFS ON CROUCH (-24/-26!), and 6HK (+2) has an interruptible 4f/DI gap!</li><li>High Tiger Shot (236P) vs Tiger Knee (623K): Crouching ducks MP/HP High Shot &amp; 6HK, BUT Tiger Knee whiffs early frames on crouch to become PLUS (+2 to +5) — stand-block in Knee range!</li><li>Non-Cancelable Lows: Sagat&#x27;s 2MK and 6LK aren&#x27;t special-cancelable, making walk-back shimmies super effective.</li></ul><div class="dont-box"><strong>Don&#x27;t Do This (Matchup Traps):</strong><ul><li>Don&#x27;t crouch-block inside Tiger Knee range — crouching makes Knee hit late and become +2 to +5 (stand-block Knee to punish close L/M/H!).</li><li>Don&#x27;t try raw corner Wall Jump or Skyhigh — Sagat&#x27;s 5f LP DP and 16f air-invuln 6HK destroy them.</li><li>Don&#x27;t let 5MP &gt; 2MP go unchallenged — 5MP pushes him out so 2MP leaves a 4f gap beaten by 5LP/5LK.</li></ul></div></div><div class="card"><div class="card-title"><span>Reversal, Oki &amp; Post-Throw Protocol</span> <span class="badge badge-danger badge-rev">⛔ 8F OD DP</span></div><p><strong>OD Reversal:</strong> <strong>OD Tiger Uppercut</strong> (623PP) <span class="mono">8f · oB -43 · f1–12 full invuln</span></p><p><strong>Invuln Supers:</strong> <span class="badge badge-neutral">SA2</span> <strong>Savage Tiger</strong> <span class="mono" style="color:var(--muted);">(214214K)</span> (10f, -58) · <span class="badge badge-neutral">SA3</span> <strong>Tiger Vanquisher</strong> <span class="mono" style="color:var(--muted);">(236236K)</span> (12(2)f, -51) · <span class="badge badge-neutral">SA1</span> <strong>Tiger Cannon</strong> <span class="mono" style="color:var(--muted);">(236236P)</span> (13f, -31)</p><p style="margin:6px 0 0 0;"><strong>Oki Rule:</strong> Respect 8f OD reversal: lead oki with safejumps — Corner 5MP~HK &gt; L.Mixer &gt; 6MP &gt; L.Cyclone &gt; 4K (Wing) &gt; j.HP, OD Eagle Spike &gt; L.Cyclone &gt; 4K (Wing) &gt; j.HP, or Corner L.Eagle Spike (+42) / Nail Assault (214P&gt;6K&gt;K, +44) &gt; fwd jump j.HP.</p><p style="margin:6px 0 0 0;"><strong>Post-Throw &amp; Wakeup Truth:</strong> Safejump OD Tiger Uppercut (623PP, 8f) on knockdown. Respect his charged 623HP DP oki (HKD +23) and avoid raw corner Wall Jump escapes.</p><div style="margin-top:8px;padding:8px 10px;border-radius:8px;background:var(--surface-2,rgba(128,128,128,0.08));border:1px solid var(--border);font-size:12px;"><div style="font-weight:700;margin-bottom:4px;">Verified 6KK (Side Flip) Oki Setups <span style="font-weight:400;opacity:0.75;">(from 214MK KD +52)</span></div><ul style="margin:0 0 5px 16px;padding:0;line-height:1.45;"><li><strong>Midscreen &amp; Corner:</strong> <code>214MK → 6KK</code> (<strong>+20f</strong>) → Meaty <code>6HP</code> overhead (22f), Walk-Throw, or <code>Dash → 2LK</code>/Shimmy <span style="opacity:0.75;">(n=1,413; +356 mid / +323 corner net HP)</span></li><li><strong>Corner Frame-Kill:</strong> <code>214MK → 2LK (whiff, 15f) → 6KK</code> (<strong>+5f</strong>) → Throw, Meaty <code>2MP</code>, or Layer-2 neutral-jump <code>j.HK</code> <span style="opacity:0.75;">(n=268 Exploratory; +362 overall / +538 at 2k+ MR)</span></li></ul><div style="font-size:11.5px;opacity:0.9;"><strong>Safe Reversal Bait:</strong> <code>6KK</code> (32f) finishes 5f before wakeup — hold down-back after <code>2LK → 6KK</code> to block frame-1 OD reversals &amp; Supers.</div></div></div></div></div></div>
 <div class="pillar-banner" data-group="defense"><span class="pillar-title"><span class="pillar-idx">02</span>Defense &amp; Counterplay</span><span class="pillar-desc">Plus frames, blockstrings, specials, gimmicks &amp; wakeup recovery</span></div>
 <div class="topic-sec" id="t2-plus" data-group="defense"><div class="sec-head"><span class="sec-toggle" aria-hidden="true">▾</span><span class="sec-num">PLUS FRAMES</span><h2>Do Not Mash (Grounded Plus-on-Block) &amp; Top Replay Threats</h2><span class="sec-sub">Canonical SF6FrameData.json · Hover any chip for move property</span></div><div class="topic-body"><div class="grid-2"><div class="card"><div class="card-title">Do Not Mash — Grounded Plus-on-Block</div><div class="chip-list plus-on-block-list"><span class="chip" title="3-hit OD projectile">OD High Tiger Shot <span class="mono" style="color:var(--muted);">(236MPHP)</span> <span class="plus">+6</span> <span style="color:var(--muted);">(21f)</span></span><span class="chip" title="Plus on block follow-up that whiffs on crouching opponents (resulting in -19 on hit / -26 on block from LK/MK version and -17 on hit / -24 on block from HK…">Greedy Tiger <span class="mono" style="color:var(--muted);">(214K &gt; 6MK)</span> <span class="plus">4(-24~26)</span> <span style="color:var(--muted);">(17f)</span></span><span class="chip" title="Plus on block follow-up that whiffs on crouching opponents (resulting in -17 on hit / -24 on block)">OD Greedy Tiger <span class="mono" style="color:var(--muted);">(214KK &gt; 6MK)</span> <span class="plus">4(-24)</span> <span style="color:var(--muted);">(17f)</span></span><span class="chip" title="Upper body / Kicking leg is invincible to airborne strikes on frames 14-19">High Step Kick <span class="mono" style="color:var(--muted);">(6HK)</span> <span class="plus">+4</span> <span style="color:var(--muted);">(16f)</span></span><span class="chip" title="1-hit projectile">MP High Tiger Shot <span class="mono" style="color:var(--muted);">(236MP)</span> <span class="plus">+3</span> <span style="color:var(--muted);">(16f)</span></span><span class="chip" title="Launcher that&#x27;s advantageous on block and hits both Standing and Crouching">Nova Tiger <span class="mono" style="color:var(--muted);">(214K &gt; 6HK)</span> <span class="plus">+2</span> <span style="color:var(--muted);">(21f)</span></span><span class="chip" title="Launcher that&#x27;s advantageous on block and hits both Standing and Crouching">OD Nova Tiger <span class="mono" style="color:var(--muted);">(214KK &gt; 6HK)</span> <span class="plus">+2</span> <span style="color:var(--muted);">(21f)</span></span><span class="chip" title="Sagat&#x27;s core combo / frametrap tool">Stand MP <span class="mono" style="color:var(--muted);">(5MP)</span> <span class="plus">+2</span> <span style="color:var(--muted);">(6f)</span></span></div></div><div class="card"><div class="card-title">Top Empirical Threats Hitting Rashid</div><div class="kv"><span><strong>Fwd Throw</strong></span><span class="mono">0.66/rnd · 1078 dmg</span></div><div class="kv"><span><strong>2MP</strong></span><span class="mono">0.48/rnd · 1304 dmg</span></div><div class="kv"><span><strong>LP Tiger Uppercut</strong></span><span class="mono">0.42/rnd · 936 dmg</span></div><div class="kv"><span><strong>2LP</strong></span><span class="mono">0.41/rnd · 996 dmg</span></div></div></div></div></div>
 <div class="topic-sec" id="t2-blockstrings" data-group="defense"><div class="sec-head"><span class="sec-toggle" aria-hidden="true">▾</span><span class="sec-num">BLOCKSTRINGS</span><h2>Common Sagat Blockstrings &amp; High-MMR Counters</h2><span class="sec-sub">Mined from 288 high-MMR replays · End frames from SF6FrameData.json</span></div><div class="topic-body"><div class="card table-wrap"><table><thead><tr><th>Blockstring</th><th>Seen</th><th>Frame Truth</th><th>High-MMR Rashid Defense</th><th>Verified Counter</th></tr></thead><tbody><tr><td><strong class="mono">2MP → DRC → 5MP</strong></td><td class="mono">48x <span style="color:var(--accent-danger);">(10 hit)</span></td><td class="plus">DRC End: +6 oB</td><td style="font-size:12px;color:var(--muted);">Block &amp; Reset 66%, Drive Impact 26%</td><td>Respect +6 DRC pressure — hold block, tap Drive Reversal, or OD reversal on fake gaps.</td></tr><tr><td><strong class="mono">2HP → DRC → 5MP</strong></td><td class="mono">37x <span style="color:var(--accent-danger);">(6 hit)</span></td><td class="plus">DRC End: +6 oB</td><td style="font-size:12px;color:var(--muted);">Block &amp; Reset 58%, Drive Impact 19%</td><td>Respect +6 DRC pressure — hold block, tap Drive Reversal, or OD reversal on fake gaps.</td></tr><tr><td><strong class="mono">5MP → 2MP</strong></td><td class="mono">35x</td><td class="mono">End: -1 oB (safe)</td><td style="font-size:12px;color:var(--muted);">Block &amp; Reset 31%, 4f/5f Check 26%</td><td>Safe end (-1 oB) — block through string, then take your turn w/ 5MP/2MK or walk-up throw.</td></tr><tr><td><strong class="mono">5MP → Throw</strong></td><td class="mono">34x <span style="color:var(--accent-danger);">(34 hit)</span></td><td class="mono">Tick-Throw</td><td style="font-size:12px;color:var(--muted);">Delay Tech / Backdash</td><td>Delay tech, backdash, or jump throw timing (watch shimmy).</td></tr><tr><td><strong class="mono">2MP → DRC → 2MK</strong></td><td class="mono">32x <span style="color:var(--accent-danger);">(1 hit)</span></td><td class="plus">DRC End: +2 oB</td><td style="font-size:12px;color:var(--muted);">Block &amp; Reset 77%, Drive Impact 10%</td><td>Respect +2 DRC pressure — hold block, tap Drive Reversal, or OD reversal on fake gaps.</td></tr><tr><td><strong class="mono">2LP → 2MK</strong></td><td class="mono">21x <span style="color:var(--accent-danger);">(3 hit)</span></td><td class="mono">End: -2 oB (safe)</td><td style="font-size:12px;color:var(--muted);">Block &amp; Reset 78%, Med/Heavy Punish 17%</td><td>Safe end (-2 oB) — block through string, then take your turn w/ 5MP/2MK or walk-up throw.</td></tr></tbody></table></div></div></div>
@@ -1070,7 +1183,7 @@ tr.bucket-row td {
 <div class="topic-sec" id="t2-burnout" data-group="offense"><div class="sec-head"><span class="sec-toggle" aria-hidden="true">▾</span><span class="sec-num">BURNOUT +4F</span><h2>Burnout Protocol &amp; Corner DI Checkmate</h2><span class="sec-sub">Burnout adds +4f blockstun (+8f with Drive Rush)</span></div><div class="topic-body"><div class="grid-2"><div class="card"><div class="card-title">Rashid Offense (Sagat in Burnout)</div><p style="font-size:12.5px;">These Rashid moves flip from minus/even to <strong>plus on block</strong>; DR normals → Corner DI checkmate unless Sagat spends an invincible Super:</p><div class="chip-list"><span class="chip"><strong>236LP</strong> (-3 → <span class="minus">+1</span>)</span><span class="chip"><strong>236K (lvl 2)</strong> (0 → <span class="minus">+4</span>)</span><span class="chip"><strong>236KK</strong> (-2 → <span class="minus">+2</span>)</span><span class="chip"><strong>214HP</strong> (-2 → <span class="minus">+2</span>)</span><span class="chip"><strong>5LP</strong> (-1 → <span class="minus">+3</span>)</span><span class="chip"><strong>5LK</strong> (-1 → <span class="minus">+3</span>)</span><span class="chip"><strong>2LP</strong> (-1 → <span class="minus">+3</span>)</span></div><p style="margin-top:8px;font-size:12.5px;"><strong>Sagat Corner DI Escapes:</strong> <strong>SA2 Savage Tiger</strong> <span class="mono" style="color:var(--muted);">(214214K)</span> (10f), <strong>SA3 Tiger Vanquisher</strong> <span class="mono" style="color:var(--muted);">(236236K)</span> (12(2)f), <strong>SA1 Tiger Cannon</strong> <span class="mono" style="color:var(--muted);">(236236P)</span> (13f)</p></div><div class="card"><div class="card-title">Sagat Loops (Rashid in Burnout)</div><p style="font-size:12.5px;">Watch these Sagat moves flipping to <strong>plus on block</strong> if Rashid burns out:</p><div class="chip-list"><span class="chip"><strong>236HP</strong> (-1 → <span class="plus">+3</span>)</span><span class="chip"><strong>236LPMP or LPHP</strong> (-1 → <span class="plus">+3</span>)</span><span class="chip"><strong>236KK</strong> (-2 → <span class="plus">+2</span>)</span><span class="chip"><strong>214HK</strong> (-3 → <span class="plus">+1</span>)</span><span class="chip"><strong>214KK</strong> (-3 → <span class="plus">+1</span>)</span><span class="chip"><strong>214KK &gt; 6LK</strong> (-3 → <span class="plus">+1</span>)</span></div></div></div></div></div>
 <div class="pillar-banner" data-group="adaptations"><span class="pillar-title"><span class="pillar-idx">04</span>Tech &amp; Situational Adaptations</span><span class="pillar-desc">Discord lab tech, mental stack, Modern delta &amp; Drive zones</span></div>
 <div class="topic-sec" id="t2-discord" data-group="adaptations"><div class="sec-head"><span class="sec-toggle" aria-hidden="true">▾</span><span class="sec-num">DISCORD LAB</span><h2>Verified Rashid Matchup Tech vs. Sagat</h2><span class="sec-sub">Cross-checked against SF6FrameData.json + 2026-12-17 Patch</span></div><div class="topic-body"><div class="grid-2"><div class="card"><div class="card-title" style="text-transform:none;font-size:12.5px;"><span><span class="badge badge-good" style="margin-right:6px;">GAP</span>Counter Tiger Nexus: crouch 6MK, block/DRev pressure</span><span class="mono" style="color:var(--muted);">2025-10</span></div><p style="font-size:12.8px;">LK/MK Nexus is -5 oB (4f punish if uncancelled). Crouch-block 6MK (+4 oB) so it whiffs (-24/-26 oB), and stay patient with block or Drive Reversal instead of mashing lights blindly (PP/DI 6HK +2 oB or 6LK overhead on a clean read).</p><p style="margin:0;font-size:11.5px;color:var(--muted);border-top:1px solid var(--border);padding-top:5px;"><strong style="color:var(--accent-good);">Verified:</strong> Sagat 214LK/MK oB=-5; 6LK lvl=M oB=-5 (OD -3, DI punishes after LK/MK); 6MK oB=+4 whiffs on crouch (-26 LK/MK, -24 HK/OD); 6HK oB=+2 interruptible gap.</p></div><div class="card"><div class="card-title" style="text-transform:none;font-size:12.5px;"><span><span class="badge badge-good" style="margin-right:6px;">NEUTRAL</span>Mix stand/crouch block vs High Shot &amp; Tiger Knee</span><span class="mono" style="color:var(--muted);">2025-08</span></div><p style="font-size:12.8px;">Crouching ducks MP/HP High Shot and 6HK (+4 oB), but Tiger Knee whiffs early frames on crouch for +2 to +5 oB (OD Knee is +2 oB on crouch per 2026-12-17). Stand-block in Knee range to punish close LK -8/MK -7/HK -5.</p><p style="margin:0;font-size:11.5px;color:var(--muted);border-top:1px solid var(--border);padding-top:5px;"><strong style="color:var(--accent-good);">Verified:</strong> Sagat 236MP/HP &amp; 6HK (+4 oB) whiff on crouch; 236LK/MK/HK oB=-8(+2)/-7(+3)/-5(+5) (whiff early active on crouch); 2026-12-17 buffed OD Knee crouch oB from +1 to +2.</p></div><div class="card"><div class="card-title" style="text-transform:none;font-size:12.5px;"><span><span class="badge badge-good" style="margin-right:6px;">PUNISH</span>Whiff punish 5HP/5MK; poke under High Shot with 2HP</span><span class="mono" style="color:var(--muted);">2026-12</span></div><p style="font-size:12.8px;">Sagat&#x27;s 5HP (25f whiff rec) and 5MK (19f rec) leave 10f extended hurtboxes—whiff punish with 2HK (9f), 5HP (9f), or 5MK (8f). Rashid&#x27;s 2HP (12f) ducks MP/HP High Shot (f8-14); punish close Low Shot (-7 oB).</p><p style="margin:0;font-size:11.5px;color:var(--muted);border-top:1px solid var(--border);padding-top:5px;"><strong style="color:var(--accent-good);">Verified:</strong> Sagat 5HP rec=25 whiff (10f arm hurtbox), 5MK rec=19 (10f leg hurtbox), 236LP oB=-7; Rashid 2HP st=12 proj-invuln f8-14 (explicitly avoids Sagat MP/HP Tiger Shot).</p></div><div class="card"><div class="card-title" style="text-transform:none;font-size:12.5px;"><span><span class="badge badge-good" style="margin-right:6px;">GAP</span>Jab 5MP &gt; 2MP; abuse his lack of cancelable lows</span><span class="mono" style="color:var(--muted);">2026-06</span></div><p style="font-size:12.8px;">5MP (+2 oB) pushes Sagat out of 5MP range—his 7f 2MP follow-up has a 4f gap beaten by Rashid&#x27;s 4f 5LP/5LK. Because Sagat&#x27;s 2MK (9f) and 6LK (18f) aren&#x27;t cancelable, walk back after 5MP x2 and lean on shimmies.</p><p style="margin:0;font-size:11.5px;color:var(--muted);border-top:1px solid var(--border);padding-top:5px;"><strong style="color:var(--accent-good);">Verified:</strong> Sagat 5MP st=6 oB=+2 (high pushback), 2MP st=7 (7-2=5f -&gt; 4f gap beaten by 4f 5LP/5LK); 2MK &amp; 6LK have no xx cancels; fWalk=0.039.</p></div><div class="card"><div class="card-title" style="text-transform:none;font-size:12.5px;"><span><span class="badge badge-good" style="margin-right:6px;">OKI</span>Respect corner anti-airs &amp; charged HP DP oki</span><span class="mono" style="color:var(--muted);">2025-08</span></div><p style="font-size:12.8px;">Avoid raw corner Wall Jump/Skyhigh—Sagat&#x27;s 5f LP DP and 16f 6HK (air-invuln f14-19) punish them (save OD Skyhigh for whiffed throws). Respect charged 623HP (HKD +23) oki; use OD WWS (17f) + Run to close space.</p><p style="margin:0;font-size:11.5px;color:var(--muted);border-top:1px solid var(--border);padding-top:5px;"><strong style="color:var(--accent-good);">Verified:</strong> Sagat 623LP st=5 air-invuln f1-14, 6HK st=16 air-invuln f14-19, 623HP (hold) oH=HKD +23; Rashid 236KK st=17.</p></div></div></div></div>
-<div class="topic-sec" id="t2-mental" data-group="adaptations"><div class="sec-head"><span class="sec-toggle" aria-hidden="true">▾</span><span class="sec-num">MENTAL STACK</span><h2>Reaction-Window Grouping (60 FPS + ~3.5f Lag)</h2><span class="sec-sub">Group threats by human reactability</span></div><div class="topic-body"><div class="grid-3"><div class="card"><div class="card-title">Default Block / Read (≤15f)</div><ul><li><strong>Throw</strong> <span class="mono" style="color:var(--muted);">(LP+LK)</span> <span class="mono">(5f, oB Tech)</span></li><li><strong>Stand LK</strong> <span class="mono" style="color:var(--muted);">(5LK)</span> <span class="mono">(7f, oB -4)</span></li><li><strong>Crouch MK</strong> <span class="mono" style="color:var(--muted);">(2MK)</span> <span class="mono">(9f, oB -2)</span></li><li><strong>Stand HP</strong> <span class="mono" style="color:var(--muted);">(5HP)</span> <span class="mono">(15f, oB -5)</span></li><li><strong>Stand HK</strong> <span class="mono" style="color:var(--muted);">(5HK)</span> <span class="mono">(10*12f, oB -5(-7))</span></li></ul></div><div class="card"><div class="card-title">Mental-Stack Sensitive (19–26f)</div><ul><li><strong>Tiger Heavy Elbow [Overhead]</strong> <span class="mono" style="color:var(--muted);">(6MP)</span> <span class="mono">(22f, oB -3)</span></li><li><strong>OD High Tiger Shot</strong> <span class="mono" style="color:var(--muted);">(236MPHP)</span> <span class="mono">(21f, oB +6)</span></li><li><strong>HK Tiger Knee Crush</strong> <span class="mono" style="color:var(--muted);">(236HK)</span> <span class="mono">(22f, oB -5(5))</span></li><li><strong>OD Tiger Knee Crush</strong> <span class="mono" style="color:var(--muted);">(236KK)</span> <span class="mono">(19f, oB -2(2))</span></li><li><strong>MK Tiger Nexus</strong> <span class="mono" style="color:var(--muted);">(214MK)</span> <span class="mono">(20f, oB -5)</span></li></ul></div><div class="card"><div class="card-title">Reliably Reactable (≥30f / Flash)</div><ul><li><strong>HP Tiger Uppercut (hold)</strong> <span class="mono" style="color:var(--muted);">(623HP (hold))</span> <span class="mono">(35(8)f, oB -45)</span></li><li><strong>Forward Jump</strong> <span class="mono" style="color:var(--muted);">(9)</span> <span class="mono">(~45f, oB AA w/ 236HP / 236MP / j.MP)</span></li></ul></div></div></div></div>
+<div class="topic-sec" id="t2-mental" data-group="adaptations"><div class="sec-head"><span class="sec-toggle" aria-hidden="true">▾</span><span class="sec-num">MENTAL STACK</span><h2>Reaction-Window Grouping (60 FPS + ~3.5f Lag)</h2><span class="sec-sub">Group threats by human reactability</span></div><div class="topic-body"><div class="grid-3"><div class="card"><div class="card-title">Default Block / Read (≤15f)</div><ul><li><strong>Throw</strong> <span class="mono" style="color:var(--muted);">(LP+LK)</span> <span class="mono">(5f, oB Tech)</span></li><li><strong>Stand LK</strong> <span class="mono" style="color:var(--muted);">(5LK)</span> <span class="mono">(7f, oB -4)</span></li><li><strong>Crouch MK</strong> <span class="mono" style="color:var(--muted);">(2MK)</span> <span class="mono">(9f, oB -2)</span></li><li><strong>Stand HP</strong> <span class="mono" style="color:var(--muted);">(5HP)</span> <span class="mono">(15f, oB -5)</span></li><li><strong>Stand HK</strong> <span class="mono" style="color:var(--muted);">(5HK)</span> <span class="mono">(10*12f, oB -5(-7))</span></li></ul></div><div class="card"><div class="card-title">Mental-Stack Sensitive (19–26f)</div><ul><li><strong>Tiger Heavy Elbow [Overhead]</strong> <span class="mono" style="color:var(--muted);">(6MP)</span> <span class="mono">(22f, oB -3)</span> <span style="font-size:11px;color:var(--muted);">[Online: Reactable (22F) · DI Viable (check HP)]</span></li><li><strong>OD High Tiger Shot</strong> <span class="mono" style="color:var(--muted);">(236MPHP)</span> <span class="mono">(21f, oB +6)</span> <span style="font-size:11px;color:var(--muted);">[Online: Reactable (21F) · DI Viable (check HP)]</span></li><li><strong>HK Tiger Knee Crush</strong> <span class="mono" style="color:var(--muted);">(236HK)</span> <span class="mono">(22f, oB -5(5))</span> <span style="font-size:11px;color:var(--muted);">[Online: Reactable (22F) · DI Viable (check HP)]</span></li><li><strong>OD Tiger Knee Crush</strong> <span class="mono" style="color:var(--muted);">(236KK)</span> <span class="mono">(19f, oB -2(2))</span> <span style="font-size:11px;color:var(--muted);">[Online: Hard (19F)]</span></li><li><strong>MK Tiger Nexus</strong> <span class="mono" style="color:var(--muted);">(214MK)</span> <span class="mono">(20f, oB -5)</span> <span style="font-size:11px;color:var(--muted);">[Online: Reactable (20F) · DI Viable (check HP)]</span></li></ul></div><div class="card"><div class="card-title">Reliably Reactable (≥30f / Flash)</div><ul><li><strong>HP Tiger Uppercut (hold)</strong> <span class="mono" style="color:var(--muted);">(623HP (hold))</span> <span class="mono">(35(8)f, oB -45)</span> <span style="font-size:11px;color:var(--muted);">[Online: Easy (35F) · DI Loses (3+ Hits)]</span></li><li><strong>Forward Jump</strong> <span class="mono" style="color:var(--muted);">(9)</span> <span class="mono">(~45f, oB AA w/ 236HP / 236MP / j.MP)</span></li></ul></div></div></div></div>
 <div class="topic-sec" id="t2-modern" data-group="adaptations"><div class="sec-head"><span class="sec-toggle" aria-hidden="true">▾</span><span class="sec-num">MODERN DELTA</span><h2>Modern Controls Delta vs. Sagat</h2><span class="sec-sub">4–7f faster DP · 6–10f faster Super reactions</span></div><div class="topic-body"><div class="card callout-warn"><p><strong>1-Button Reaction Threats:</strong> 1-button SA2 Savage Tiger (10f, 6–10f faster reaction) threatens charged 236K / raw Ysaar; 1-button SP specials cut 4–7f off reversal &amp; AA reactions.</p><p style="margin:0;"><strong>Kit &amp; Shortcut Differences:</strong> Expect 1-button SP shortcuts (80% damage scaling), instant Super checks on charged projectiles, and Auto-Combo hit-confirms.</p></div></div></div>
 <div class="topic-sec" id="t2-apex" data-group="adaptations"><div class="sec-head"><span class="sec-toggle" aria-hidden="true">▾</span><span class="sec-num">APEX OS</span><h2>Cognitive Compression &amp; Drive Gauge Governance</h2><span class="sec-sub">Mizen 2-Choice + Other · Nikotaro Drive Zones · Null_8ll Post-DRC EV</span></div><div class="topic-body"><div class="grid-2"><div class="card"><div class="card-title">2-Choice vs. Other Oki Compression &amp; Tempo Exposure</div><p style="margin:0 0 6px;"><strong>Primary Binary:</strong> Throw vs. Shimmy &nbsp;·&nbsp; <strong>Other:</strong> Wakeup Jump / 4f Check</p><p style="margin:0;font-size:12.5px;color:var(--muted);">Probe R1 wakeup with meaty Throw or Shimmy (isolates Sagat&#x27;s Delay Tech immediately; meaty strike hides it). Compress tempo with 2-beat Raw DR (vs. 3-beat 2MK DRC) to expose automatic teguse.</p></div><div class="card"><div class="card-title">Drive Governance Zones &amp; Post-DRC Non-Linear Mixup</div><ul style="margin:0;font-size:12.5px;"><li><strong>Green (5–6 bars):</strong> Safe window for 3-bar DRC &amp; OD reversal buffer. <strong>Yellow (3–4 bars):</strong> Skip raw 3-bar DRC; use 2-bar OD (2.0s cooldown) or 1-bar Raw DR.</li><li><strong>Parry Cliff (≤1.5 bars):</strong> Never fish read-PP (PC Throw = 1.5 bars → instant Burnout). <strong>Opp ~2 bars:</strong> Burnout Engineering zone (self-BO checkmate viable if opp 1,400–2,000 HP &amp; you hold ~4+ bars).</li><li><strong>Post-DRC EV &amp; Dec 2026 DI:</strong> Attacker 0–1 bar spikes Throw EV; Shimmy spikes again at opp 0–0.5 bars (panic parry → Burnout). Never fish PP vs. corner DI (-3F safe since Dec 17, 2026).</li></ul></div></div></div></div>
   </section>
@@ -1091,7 +1204,7 @@ tr.bucket-row td {
     "online_blocked": true,
     "require_runtime_safety_lua": true
   },
-  "generated_at": "2026-12-31 03:30:00",
+  "generated_at": "2027-01-01 13:13:55",
   "opponent_profile": {
     "player": "HighMR_Sagat",
     "character": "Sagat",
@@ -1375,6 +1488,8 @@ tr.bucket-row td {
   document.querySelectorAll('.tab-btn').forEach(b => {
     b.addEventListener('click', () => setTier(b.getAttribute('data-tier')));
   });
+  const hashTier = location.hash && location.hash.match(/^#tier-([123])$/);
+  if (hashTier) setTier(hashTier[1]);
   document.querySelectorAll('.aud-btn').forEach(b => {
     b.addEventListener('click', () => {
       const a = b.getAttribute('data-aud');

@@ -3,115 +3,180 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Rashid vs. Ingrid — SF6 3-Tier Matchup Cheatsheet</title>
+<title>Rashid vs. Ingrid | SF6 Matchup Cheatsheet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root {
-  /* Japanese CRT / Arcade Service-Manual Charcoal (low-glare, zero neon) */
-  --bg: #131416;
-  --surface: #1a1c1f;
-  --surface-2: #222529;
-  --surface-hover: #272b30;
-  --border: #2c3036;
-  --border-hi: #434952;
-  --text: #d8dce2;
-  --text-strong: #f2f4f7;
-  --muted: #8b929c;
-  /* Max 3 colorblind-safe semantic accents (muted printed-manual ink) */
-  --accent-good: #5ca4cf;       /* Blueprint Steel Blue: Punish / Rashid Advantage */
-  --accent-good-bg: rgba(92, 164, 207, 0.11);
-  --accent-danger: #e06b42;     /* Service-Manual Vermilion: Danger / Opp Plus */
-  --accent-danger-bg: rgba(224, 107, 66, 0.12);
-  --warn: #c79a3b;              /* Archival Ochre: Warning / Spaced-Safe */
-  --warn-bg: rgba(199, 154, 59, 0.12);
-  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
-  --font-mono: 'Cascadia Mono', 'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
-  --topbar-h: 42px;
-  --sticky-offset: 112px;
+  /* Turbulent Studio Editorial — Deep Obsidian Ink (zero muddy slate or neon purple) */
+  --bg: #0d1015;
+  --surface: #141920;
+  --surface-2: #1b222c;
+  --surface-hover: #212a36;
+  --topbar-bg: rgba(13, 16, 21, 0.88);
+  --border: #242d3a;
+  --border-hi: #364356;
+  --text: #d7dfe9;
+  --text-strong: #f4f7fb;
+  --muted: #8fa0b5;
+  /* Max 3 colorblind-safe semantic accents (Wind Cyan / Signal Vermilion / Amber Gold) */
+  --accent-good: #38bdf8;
+  --accent-good-bg: rgba(56, 189, 248, 0.11);
+  --accent-danger: #f97352;
+  --accent-danger-bg: rgba(249, 115, 82, 0.12);
+  --warn: #eab308;
+  --warn-bg: rgba(234, 179, 8, 0.11);
+  /* Strictly 2 font families: Space Grotesk (display/headings) + Inter (body & tabular data) */
+  --font-display: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  /* 4-step compact data-workspace type scale (zero < 13px text above the fold) */
+  --text-h2: 1.0625rem;
+  --text-body: 0.9375rem;
+  --text-sm: 0.8125rem;
+  --text-xs: 0.75rem;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --topbar-h: 54px;
+  --sticky-offset: 132px;
 }
 [data-theme="light"] {
-  /* Warm Archival Newsprint / Laminated Arcade Binder */
-  --bg: #f2ede3;
-  --surface: #faf7f0;
-  --surface-2: #ece5d8;
-  --surface-hover: #e5ddc9;
-  --border: #d4cbb8;
-  --border-hi: #a39780;
-  --text: #22201c;
-  --text-strong: #11100d;
-  --muted: #615b50;
-  --accent-good: #185a82;
-  --accent-good-bg: rgba(24, 90, 130, 0.09);
-  --accent-danger: #b83a14;
-  --accent-danger-bg: rgba(184, 58, 20, 0.09);
-  --warn: #8a600e;
-  --warn-bg: rgba(138, 96, 14, 0.10);
+  /* Crisp Architectural Stone & Gallery Paper (zero warm beige) */
+  --bg: #f4f6f9;
+  --surface: #ffffff;
+  --surface-2: #eaeef4;
+  --surface-hover: #e2e8f0;
+  --topbar-bg: rgba(244, 246, 249, 0.9);
+  --border: #dce2eb;
+  --border-hi: #b8c4d4;
+  --text: #1e293b;
+  --text-strong: #0b111c;
+  --muted: #475569;
+  --accent-good: #0369a1;
+  --accent-good-bg: rgba(3, 105, 161, 0.09);
+  --accent-danger: #c2410c;
+  --accent-danger-bg: rgba(194, 65, 12, 0.09);
+  --warn: #a16207;
+  --warn-bg: rgba(161, 98, 7, 0.10);
 }
 * { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
 body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-sans);
-  font-size: 13.5px;
-  line-height: 1.44;
+  font-size: var(--text-body);
+  line-height: 1.52;
   font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
-a { color: var(--accent-good); text-decoration: none; }
+a {
+  color: var(--accent-good);
+  text-decoration: none;
+  transition: color 160ms var(--ease-out);
+}
 a:hover { text-decoration: underline; }
 code {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.92em;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
   background: var(--surface-2);
-  padding: 1px 4px;
-  border-radius: 2px;
+  color: var(--text-strong);
+  padding: 1px 6px;
+  border-radius: 4px;
 }
 
-/* Sticky Service-Manual Topbar */
+/* Single-Line Sticky Topbar with Clean Surface Separation */
 .topbar {
   position: sticky;
   top: 0;
   z-index: 100;
   min-height: var(--topbar-h);
-  background: var(--surface);
-  border-bottom: 1px solid var(--border-hi);
-  padding: 6px 16px;
+  background: var(--topbar-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+  padding: 8px 24px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 10px 16px;
 }
-.topbar-group { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+.topbar-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .brand-mark {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
   color: var(--text-strong);
-  padding-right: 8px;
+  padding-right: 14px;
   margin-right: 4px;
   border-right: 1px solid var(--border-hi);
+  white-space: nowrap;
 }
+/* Connected Segmented Control Track (replaces clusters of separate bordered buttons) */
+.seg-track {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.seg-track .tab-btn,
+.seg-track .seg-btn {
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 5px 11px;
+  background: transparent;
+  color: var(--muted);
+  font-weight: 600;
+}
+.seg-track .tab-btn:hover,
+.seg-track .seg-btn:hover {
+  background: transparent;
+  border-color: transparent;
+  color: var(--text-strong);
+}
+.seg-track .tab-btn.active,
+.seg-track .seg-btn.active {
+  background: var(--surface);
+  color: var(--text-strong);
+  border-color: var(--border-hi);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.22);
+}
+[data-theme="light"] .seg-track .tab-btn.active,
+[data-theme="light"] .seg-track .seg-btn.active {
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+}
+
 .nav-btn, .tab-btn, .seg-btn {
   background: transparent;
   color: var(--text);
-  border: 1px solid var(--border-hi);
-  border-radius: 2px;
-  padding: 4px 9px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 6px 11px;
   font-family: var(--font-sans);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.01em;
+  font-size: var(--text-sm);
+  font-weight: 600;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
+  white-space: nowrap;
+  transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), color 160ms var(--ease-out);
 }
 .nav-btn:hover, .tab-btn:hover, .seg-btn:hover {
   background: var(--surface-2);
-  border-color: var(--accent-good);
+  border-color: var(--border-hi);
   color: var(--text-strong);
   text-decoration: none;
 }
@@ -121,100 +186,134 @@ code {
   border-color: var(--text-strong);
 }
 .quick-select {
-  background: var(--surface-2);
+  background: var(--surface);
   color: var(--text-strong);
-  border: 1px solid var(--border-hi);
-  border-radius: 2px;
-  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 6px 10px;
   font-family: var(--font-sans);
-  font-size: 12px;
+  font-size: var(--text-sm);
   font-weight: 600;
+  cursor: pointer;
+  transition: border-color 160ms var(--ease-out);
+}
+.quick-select:hover, .quick-select:focus {
+  border-color: var(--accent-good);
+  outline: none;
 }
 .search-wrap {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 10px;
+  gap: 10px;
+  margin-bottom: 14px;
 }
 .search-input {
   flex: 1;
-  max-width: 420px;
+  max-width: 460px;
   background: var(--surface);
   color: var(--text-strong);
   border: 1px solid var(--border-hi);
-  border-radius: 2px;
-  padding: 6px 10px;
-  font-family: var(--font-mono);
-  font-size: 12.5px;
+  border-radius: var(--radius-sm);
+  padding: 9px 14px;
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
   outline: none;
+  transition: border-color 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
 }
 .search-input:focus {
   border-color: var(--accent-good);
+  box-shadow: 0 0 0 3px var(--accent-good-bg);
 }
-.search-input::placeholder { color: var(--muted); font-family: var(--font-sans); }
+.search-input::placeholder { color: var(--muted); }
 .kbd {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  opacity: 0.78;
-  padding: 0 3px;
-  border-radius: 2px;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 700;
+  opacity: 0.72;
+  padding: 0 5px;
+  border-radius: 4px;
   border: 1px solid currentColor;
+  line-height: 1.4;
 }
 
-.wrap { max-width: 1240px; margin: 0 auto; padding: 14px 16px 40px; }
+.wrap { max-width: 1260px; margin: 0 auto; padding: 20px 24px 56px; }
 
-/* Archival Spec Sheet Header (Hero) */
+/* Borderless Editorial Masthead (opens directly into live workspace) */
 .hero {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-bottom: 2px solid var(--border-hi);
-  border-radius: 2px;
-  padding: 12px 16px;
-  margin-bottom: 14px;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  padding: 4px 0 18px 0;
+  margin-bottom: 20px;
 }
-.hero-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 14px; }
+.hero-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px 20px;
+}
 .hero h1 {
   margin: 0;
-  font-size: 20px;
-  font-weight: 800;
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 3.2vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.035em;
   color: var(--text-strong);
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
 }
 .hero h1 .r { color: var(--accent-good); }
-.hero h1 .vs { color: var(--muted); font-weight: 600; font-size: 13px; margin: 0 6px; text-transform: lowercase; }
-.hero h1 .o { color: var(--accent-danger); }
-.hero-badges { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.hero h1 .vs {
+  color: var(--muted);
+  font-weight: 500;
+  font-size: 0.58em;
+  margin: 0 8px;
+  letter-spacing: 0;
+}
+.hero h1 .o { color: var(--text-strong); }
+.hero-lead {
+  margin: 8px 0 0 0;
+  max-width: 65ch;
+  font-size: var(--text-body);
+  color: var(--muted);
+  line-height: 1.5;
+}
+.hero-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  align-items: center;
+}
 
-/* Status Tags: reserve bordered tags strictly for reversal status & hard frame/trap states */
+/* Semantic Status Indicators (bordered only for critical reversal / hard trap states) */
 .badge {
-  display: inline-block;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.03em;
-  padding: 1.5px 6px;
-  border-radius: 2px;
-  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 5px;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
 .badge-good { background: var(--accent-good-bg); color: var(--accent-good); border: none; }
 .badge-danger { background: var(--accent-danger-bg); color: var(--accent-danger); border: none; }
 .badge-warn { background: var(--warn-bg); color: var(--warn); border: none; }
-.badge-neutral { background: transparent; color: var(--muted); border: none; padding: 1px 0; }
-.badge-rev { border: 1px solid currentColor; padding: 2px 7px; font-weight: 800; }
-.badge-hard { border: 1px solid currentColor; padding: 1.5px 6px; font-weight: 800; }
+.badge-neutral { background: transparent; color: var(--muted); border: none; padding: 2px 0; font-weight: 500; }
+.badge-rev { border: 1px solid currentColor; padding: 2px 9px; font-weight: 700; }
+.badge-hard { border: 1px solid currentColor; padding: 2px 8px; font-weight: 700; }
 
 .stats-strip {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 16px;
-  margin-top: 9px;
-  padding-top: 8px;
+  gap: 6px 24px;
+  margin-top: 12px;
+  padding-top: 12px;
   border-top: 1px solid var(--border);
-  font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: var(--text-sm);
   color: var(--muted);
 }
 .stat-pill {
@@ -224,14 +323,14 @@ code {
   color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
-.stat-pill strong { color: var(--text-strong); font-weight: 700; }
+.stat-pill strong { color: var(--text-strong); font-weight: 600; }
 
 /* Matchup Hub Ledger Table */
 .ledger-wrap {
   position: relative;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 2px;
+  border-radius: var(--radius-md);
   overflow-x: auto;
   overflow-y: visible;
   -webkit-overflow-scrolling: touch;
@@ -241,21 +340,19 @@ code {
 }
 .mu-ledger {
   width: 100%;
-  min-width: 680px;
+  min-width: 720px;
   border-collapse: separate;
   border-spacing: 0;
-  font-size: 13px;
+  font-size: var(--text-body);
   font-variant-numeric: tabular-nums;
 }
 .mu-ledger thead th {
   background: var(--surface-2);
   color: var(--muted);
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  padding: 7px 10px;
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  padding: 10px 14px;
   border-bottom: 1px solid var(--border-hi);
   white-space: nowrap;
 }
@@ -277,114 +374,108 @@ code {
 .mu-ledger tbody tr.mu-row {
   cursor: pointer;
 }
+.mu-ledger tbody tr.mu-row td {
+  transition: background-color 140ms var(--ease-out);
+}
 .mu-ledger tbody tr.mu-row:hover td,
 .mu-ledger tbody tr.mu-row:hover td:first-child { background: var(--surface-hover); }
 .mu-ledger tbody td {
-  padding: 6px 10px;
+  padding: 10px 14px;
   vertical-align: middle;
   border-bottom: 1px solid var(--border);
 }
 .mu-ledger tbody tr.mu-row:last-child td { border-bottom: none; }
 .mu-char-link {
-  font-weight: 800;
+  font-family: var(--font-display);
+  font-weight: 700;
   color: var(--text-strong);
-  font-size: 13.5px;
+  font-size: 0.96875rem;
 }
-.mu-ledger tbody tr.mu-row:hover .mu-char-link { color: var(--accent-good); text-decoration: underline; }
+.mu-ledger tbody tr.mu-row:hover .mu-char-link { color: var(--accent-good); text-decoration: none; }
 .mu-arch {
   display: block;
-  font-size: 11px;
+  font-size: var(--text-sm);
   color: var(--muted);
   font-weight: 400;
-  line-height: 1.25;
+  line-height: 1.3;
+  margin-top: 1px;
 }
-.num-col { text-align: right; font-family: var(--font-mono); white-space: nowrap; }
-.wr-main { font-weight: 800; color: var(--text-strong); }
-.wr-ci { color: var(--muted); font-size: 11.5px; margin-left: 4px; }
+.num-col { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.wr-main { font-weight: 700; color: var(--text-strong); }
+.wr-ci { color: var(--muted); font-size: var(--text-sm); margin-left: 5px; }
 .elo-pos { color: var(--accent-good); font-weight: 700; }
 .elo-neg { color: var(--accent-danger); font-weight: 700; }
 .elo-flat { color: var(--muted); }
 .exp-mark {
-  font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: var(--text-xs);
+  font-weight: 600;
   color: var(--warn);
   margin-left: 5px;
-  text-transform: uppercase;
 }
-.hp-sample { color: var(--muted); }
+.hp-sample { color: var(--muted); font-size: var(--text-sm); }
 .scroll-hint {
   display: none;
   align-items: center;
   justify-content: flex-end;
   gap: 6px;
-  font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: var(--text-xs);
   color: var(--muted);
-  margin: 0 0 4px 0;
+  margin: 0 0 6px 0;
 }
 .scroll-hint.visible { display: flex; }
-@media (max-width: 720px) {
-  .mu-ledger { font-size: 12.5px; min-width: 640px; }
-  .mu-ledger thead th { padding: 6px 8px; font-size: 10px; }
-  .mu-ledger tbody td { padding: 6px 8px; }
-  .mu-char-link { font-size: 13px; }
-  .mu-arch { font-size: 10.5px; }
-}
 
 /* Tier Panels */
 .tier-panel { display: none; }
 .tier-panel.active { display: block; }
 
-/* Tier 1 VS-Screen — Laminated Arcade Cabinet Sticker (1080p/2nd-monitor distance) */
-#tier-1 { font-size: 15.5px; }
+/* Tier 1 VS-Screen — High-Speed Tournament Brief (<=10s Glanceability) */
+#tier-1 { font-size: var(--text-body); }
 #tier-1 #vs-general-gameplan {
   border-left: 3px solid var(--accent-good);
-  padding: 10px 14px;
-  margin-bottom: 10px;
+  padding: 14px 18px;
+  margin-bottom: 14px;
 }
 #tier-1 #vs-round-start {
-  padding: 8px 14px;
-  margin-bottom: 10px;
+  padding: 12px 18px;
+  margin-bottom: 14px;
   background: var(--surface);
   border: 1px solid var(--border);
 }
 #tier-1 #vs-wakeup-rise {
-  padding: 8px 14px;
-  margin-top: 10px;
+  padding: 12px 18px;
+  margin-top: 14px;
 }
-#tier-1 #vs-wakeup-rise .chip-list { gap: 5px 7px; margin-top: 3px; align-items: center; }
-#tier-1 #vs-wakeup-rise .chip { font-size: 12.5px; padding: 2.5px 8px; }
+#tier-1 #vs-wakeup-rise .chip-list { gap: 6px 8px; margin-top: 6px; align-items: center; }
+#tier-1 #vs-wakeup-rise .chip { font-size: var(--text-sm); padding: 4px 10px; }
 #tier-1 #vs-wakeup-rise .wu-sep {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 800;
+  font-size: var(--text-sm);
+  font-weight: 700;
   color: var(--muted);
-  text-transform: uppercase;
-  padding-left: 6px;
+  padding-left: 10px;
   border-left: 1px solid var(--border-hi);
 }
 #tier-1 .trigger-card {
   background: var(--surface);
-  border: 1.5px solid var(--border-hi);
-  border-radius: 2px;
-  padding: 11px 14px;
-  margin-bottom: 10px;
+  border: 1px solid var(--border-hi);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  margin-bottom: 14px;
 }
-#tier-1 .trigger-list { list-style: none; margin: 6px 0 0 0; padding: 0; display: grid; gap: 6px; }
+#tier-1 .trigger-list { list-style: none; margin: 10px 0 0 0; padding: 0; display: grid; gap: 8px; }
 #tier-1 .trigger-list li {
   background: var(--surface-2);
-  border-left: 4px solid var(--accent-good);
-  border-radius: 0;
-  padding: 8px 12px;
-  font-size: 17px;
-  line-height: 1.32;
+  border-left: 3px solid var(--accent-good);
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+  font-size: 1.0625rem;
+  line-height: 1.38;
 }
 #tier-1 .trigger-list li.trigger-item {
   cursor: pointer;
-  transition: background 0.14s ease, border-color 0.14s ease;
+  transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out);
 }
 #tier-1 .trigger-list li.trigger-item:hover {
-  background: var(--surface-3, rgba(148, 163, 184, 0.14));
+  background: var(--surface-hover);
 }
 #tier-1 .trigger-list li.trigger-item.open {
   border-left-color: var(--accent-danger);
@@ -393,45 +484,46 @@ code {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 10px;
+  gap: 12px;
 }
 #tier-1 .trig-chev {
   flex: 0 0 auto;
-  font-size: 13px;
+  font-size: var(--text-sm);
   color: var(--muted);
   margin-top: 3px;
-  transition: transform 0.16s ease, color 0.16s ease;
+  transition: transform 180ms var(--ease-out), color 180ms var(--ease-out);
   user-select: none;
 }
 #tier-1 .trigger-item:hover .trig-chev,
 #tier-1 .trigger-item.open .trig-chev { color: var(--accent-good); }
 #tier-1 .trigger-item.open .trig-chev { transform: rotate(180deg); }
 #tier-1 .trig-explain {
-  margin-top: 8px;
-  padding-top: 8px;
-  border-top: 1px dashed var(--border);
-  font-size: 13.5px;
-  line-height: 1.5;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  font-size: var(--text-body);
+  line-height: 1.55;
   color: var(--text);
   font-weight: 400;
+  max-width: 65ch;
 }
 #tier-1 .trig-explain-meta {
-  margin-top: 5px;
-  font-family: var(--font-mono);
-  font-size: 11.5px;
+  margin-top: 6px;
+  font-size: var(--text-sm);
   color: var(--muted);
 }
-#tier-1 .trigger-if { font-weight: 800; color: var(--accent-danger); }
-#tier-1 .trigger-then { font-weight: 700; color: var(--text-strong); }
+#tier-1 .trigger-if { font-weight: 700; color: var(--accent-danger); }
+#tier-1 .trigger-then { font-weight: 600; color: var(--text-strong); }
 
 /* Audience Mode */
 body[data-audience="elite"] .ranked-only { display: none; }
 .ranked-only {
-  margin-top: 6px;
-  padding: 6px 10px;
+  margin-top: 10px;
+  padding: 10px 14px;
   border-left: 3px solid var(--warn);
   background: var(--warn-bg);
-  font-size: 12.5px;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-size: var(--text-body);
 }
 
 /* Sticky Tier Jump Index & Pillar Organization (Tier 2 & Tier 3) */
@@ -439,23 +531,25 @@ body[data-audience="elite"] .ranked-only { display: none; }
   position: sticky;
   top: var(--topbar-h);
   z-index: 60;
-  background: var(--surface);
-  border: 1px solid var(--border-hi);
-  border-radius: 2px;
-  padding: 7px 10px;
-  margin-bottom: 14px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+  background: var(--topbar-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 10px 14px;
+  margin-bottom: 20px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.24);
 }
 [data-theme="light"] .tier-toc {
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
 }
 .toc-top {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 6px 10px;
-  padding-bottom: 6px;
+  gap: 8px 12px;
+  padding-bottom: 8px;
   border-bottom: 1px solid var(--border);
 }
 .toc-groups {
@@ -467,41 +561,42 @@ body[data-audience="elite"] .ranked-only { display: none; }
 .toc-actions {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 6px;
 }
 .toc-group-btn {
   background: transparent;
-  color: var(--text);
-  border: 1px solid var(--border);
-  border-radius: 2px;
-  padding: 3px 8px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 700;
+  color: var(--muted);
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  padding: 4px 10px;
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
+  transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out), border-color 160ms var(--ease-out);
 }
 .toc-group-btn:hover {
   background: var(--surface-2);
-  border-color: var(--accent-good);
   color: var(--text-strong);
 }
 .toc-group-btn.active {
-  background: var(--text-strong);
-  color: var(--bg);
-  border-color: var(--text-strong);
+  background: var(--surface-2);
+  color: var(--text-strong);
+  border-color: var(--border-hi);
 }
 .toc-util-btn {
   background: transparent;
   color: var(--muted);
   border: 1px solid var(--border);
-  border-radius: 2px;
-  padding: 3px 7px;
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  font-weight: 700;
+  border-radius: var(--radius-sm);
+  padding: 4px 9px;
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
+  transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out), border-color 160ms var(--ease-out);
 }
 .toc-util-btn:hover {
   background: var(--surface-2);
@@ -512,98 +607,83 @@ body[data-audience="elite"] .ranked-only { display: none; }
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 4px 5px;
-  padding-top: 6px;
+  gap: 5px 6px;
+  padding-top: 8px;
 }
 .toc-label {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  font-size: var(--text-sm);
+  font-weight: 600;
   color: var(--muted);
-  margin-right: 2px;
+  margin-right: 4px;
   white-space: nowrap;
 }
 .toc-sep {
   width: 1px;
   height: 14px;
   background: var(--border-hi);
-  margin: 0 3px;
+  margin: 0 4px;
   flex: 0 0 auto;
 }
 .toc-chip {
   display: inline-flex;
   align-items: center;
-  padding: 2px 7px;
-  border-radius: 2px;
-  background: var(--surface-2);
+  padding: 3px 9px;
+  border-radius: var(--radius-sm);
+  background: transparent;
   border: 1px solid transparent;
-  color: var(--text);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 600;
+  color: var(--muted);
+  font-size: var(--text-sm);
+  font-weight: 500;
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
+  transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out), border-color 160ms var(--ease-out);
 }
 .toc-chip:hover {
-  border-color: var(--accent-good);
+  background: var(--surface-2);
   color: var(--text-strong);
   text-decoration: none;
 }
 .toc-chip.active {
   background: var(--accent-good-bg);
-  border-color: var(--accent-good);
+  border-color: transparent;
   color: var(--accent-good);
-  font-weight: 800;
-}
-@media (max-width: 760px) {
-  .tier-toc { padding: 6px 8px; }
-  .toc-top { flex-wrap: nowrap; gap: 6px; padding-bottom: 5px; }
-  .toc-groups { flex: 1 1 auto; min-width: 0; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
-  .toc-groups::-webkit-scrollbar { display: none; }
-  .toc-actions { flex: 0 0 auto; }
-  .toc-links { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-top: 5px; }
-  .toc-links::-webkit-scrollbar { display: none; }
+  font-weight: 600;
 }
 
 .pillar-banner {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: 8px;
-  margin: 22px 0 8px 0;
-  padding: 5px 10px;
-  background: var(--surface-2);
+  gap: 6px 14px;
+  margin: 30px 0 12px 0;
+  padding: 12px 0 8px 14px;
+  background: transparent;
+  border: none;
   border-left: 3px solid var(--accent-good);
   border-top: 1px solid var(--border);
-  border-right: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-  border-radius: 2px;
 }
-.pillar-banner:first-of-type { margin-top: 6px; }
+.pillar-banner:first-of-type { margin-top: 8px; border-top: none; }
 .pillar-title {
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  font-weight: 800;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
+  font-family: var(--font-display);
+  font-size: 1.1875rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
   color: var(--text-strong);
 }
 .pillar-idx {
-  color: var(--accent-good);
-  margin-right: 6px;
+  display: none;
 }
 .pillar-desc {
-  font-size: 11.5px;
+  font-size: var(--text-sm);
   color: var(--muted);
 }
 .topic-sec {
   scroll-margin-top: var(--sticky-offset);
 }
 .topic-sec .sec-head {
-  margin-top: 14px;
+  margin-top: 18px;
   cursor: pointer;
   user-select: none;
 }
@@ -612,17 +692,16 @@ body[data-audience="elite"] .ranked-only { display: none; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 18px;
-  height: 18px;
-  border-radius: 2px;
+  width: 22px;
+  height: 22px;
+  border-radius: var(--radius-sm);
   background: var(--surface-2);
   border: 1px solid var(--border);
   color: var(--muted);
-  font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: var(--text-sm);
   line-height: 1;
   flex: 0 0 auto;
-  transition: transform 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+  transition: transform 160ms var(--ease-out), color 160ms var(--ease-out), border-color 160ms var(--ease-out);
 }
 .topic-sec .sec-head:hover .sec-toggle {
   color: var(--accent-good);
@@ -635,59 +714,58 @@ body[data-audience="elite"] .ranked-only { display: none; }
   display: none;
 }
 .topic-sec.collapsed .sec-head {
-  margin-bottom: 4px;
-  opacity: 0.86;
+  margin-bottom: 6px;
+  opacity: 0.84;
 }
 .topic-sec.is-hidden,
 .pillar-banner.is-hidden {
   display: none;
 }
 
-/* Editorial / Ledger Section Headers */
+/* Editorial Section Headers */
 .sec-head {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 6px 10px;
-  margin: 22px 0 8px 0;
-  padding-bottom: 5px;
-  border-bottom: 1.5px solid var(--border-hi);
+  gap: 6px 12px;
+  margin: 26px 0 12px 0;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
 }
 .sec-num {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   background: transparent;
   color: var(--accent-good);
   border: none;
-  font-weight: 800;
-  font-size: 10.5px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-weight: 600;
+  font-size: var(--text-sm);
   padding: 0;
 }
 .sec-head h2 {
   margin: 0;
-  font-size: 14.5px;
-  font-weight: 800;
+  font-family: var(--font-display);
+  font-size: var(--text-h2);
+  font-weight: 700;
   color: var(--text-strong);
-  letter-spacing: 0.01em;
+  letter-spacing: -0.02em;
+  transition: color 160ms var(--ease-out);
 }
 .sec-sub {
   margin-left: auto;
-  font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: var(--text-sm);
   color: var(--muted);
 }
 
-/* Grids & Ledger Panels (zero border-top: 3px card-soup) */
-.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+/* Grids & Clean Surface Panels (whitespace + 1px rules, zero card-in-card clutter) */
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 @media (max-width: 860px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
 
 .card {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 2px;
-  padding: 10px 13px;
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
   min-width: 0;
 }
 .card.c-good, .card.c-danger, .card.c-warn { border-top: 1px solid var(--border); }
@@ -696,78 +774,80 @@ body[data-audience="elite"] .ranked-only { display: none; }
 .card.callout-warn { border-left: 3px solid var(--warn); }
 
 .card-title {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: 700;
   color: var(--muted);
-  padding-bottom: 5px;
-  margin-bottom: 8px;
+  padding-bottom: 8px;
+  margin-bottom: 10px;
   border-bottom: 1px solid var(--border);
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
 }
 .card-title strong, .card-title > span:first-child { color: var(--text-strong); }
-.card ul { margin: 4px 0 0 0; padding-left: 16px; }
-.card li { margin-bottom: 4px; }
-.card p { margin: 0 0 6px 0; }
+.card ul { margin: 6px 0 0 0; padding-left: 18px; font-size: var(--text-body); }
+.card li { margin-bottom: 6px; max-width: 65ch; }
+.card p { margin: 0 0 8px 0; font-size: var(--text-body); max-width: 65ch; }
 .kv {
   display: flex;
   justify-content: space-between;
-  gap: 8px;
-  padding: 4px 0;
+  gap: 10px;
+  padding: 6px 0;
   border-bottom: 1px solid var(--border);
-  font-size: 12.5px;
+  font-size: var(--text-sm);
 }
 .kv:last-child { border-bottom: none; }
-.mono { font-family: var(--font-mono); font-size: 12px; font-variant-numeric: tabular-nums; }
+.mono {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "ss01" 1;
+}
 .plus {
   color: var(--accent-danger);
-  font-weight: 800;
-  font-family: var(--font-mono);
+  font-weight: 700;
   background: var(--accent-danger-bg);
-  padding: 0 4px;
-  border-radius: 2px;
+  padding: 1px 6px;
+  border-radius: 4px;
 }
 .minus {
   color: var(--accent-good);
-  font-weight: 800;
-  font-family: var(--font-mono);
+  font-weight: 700;
   background: var(--accent-good-bg);
-  padding: 0 4px;
-  border-radius: 2px;
+  padding: 1px 6px;
+  border-radius: 4px;
 }
-.warn-txt { color: var(--warn); font-weight: 700; }
+.warn-txt { color: var(--warn); font-weight: 600; }
 
 /* Combo Ledger Entries (index.html Tab 2) */
 .combo-card {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 10px;
 }
 .combo-head {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 8px;
+  gap: 10px;
 }
 .combo-title {
-  font-size: 13px;
-  font-weight: 800;
+  font-family: var(--font-display);
+  font-size: var(--text-body);
+  font-weight: 700;
   color: var(--text-strong);
 }
 .combo-route {
-  font-family: var(--font-mono);
-  font-size: 13.5px;
-  font-weight: 700;
-  line-height: 1.4;
+  font-size: var(--text-body);
+  font-weight: 600;
+  line-height: 1.45;
   color: var(--text-strong);
   background: var(--surface-2);
   border-left: 3px solid var(--accent-good);
-  padding: 7px 10px;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  padding: 10px 14px;
   margin: 0;
   word-break: break-word;
 }
@@ -775,24 +855,22 @@ body[data-audience="elite"] .ranked-only { display: none; }
 .combo-card.c-warn .combo-route { border-left-color: var(--warn); }
 .combo-when {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--text-sm);
   color: var(--muted);
 }
 .combo-meta {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 3px 12px;
-  padding-top: 6px;
+  gap: 4px 14px;
+  padding-top: 8px;
   border-top: 1px solid var(--border);
-  font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: var(--text-sm);
   color: var(--muted);
 }
 .combo-meta strong { color: var(--text-strong); }
 .combo-fd {
-  font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: var(--text-xs);
   color: var(--muted);
 }
 
@@ -806,77 +884,72 @@ body[data-audience="elite"] .ranked-only { display: none; }
   scrollbar-color: var(--border-hi) transparent;
 }
 .table-wrap > table {
-  min-width: 600px;
+  min-width: 620px;
 }
-table { width: 100%; border-collapse: collapse; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
 th {
   text-align: left;
   background: var(--surface-2);
   color: var(--muted);
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  padding: 6px 9px;
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  padding: 9px 12px;
   border-bottom: 1px solid var(--border-hi);
   white-space: nowrap;
 }
-td { padding: 5px 9px; border-bottom: 1px solid var(--border); vertical-align: top; }
+td { padding: 8px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
 tbody tr:last-child td { border-bottom: none; }
 tr.bucket-row td {
   background: var(--surface-2);
-  font-family: var(--font-mono);
-  font-weight: 800;
+  font-weight: 700;
   color: var(--text-strong);
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  padding: 5px 9px;
+  font-size: var(--text-sm);
+  padding: 7px 12px;
 }
 
 /* Common 0-100% Scale Horizontal Bars */
-.bar-row { display: grid; grid-template-columns: minmax(115px, 164px) 1fr 48px; align-items: center; gap: 8px; margin-bottom: 5px; font-size: 12px; }
+.bar-row { display: grid; grid-template-columns: minmax(115px, 168px) 1fr 50px; align-items: center; gap: 10px; margin-bottom: 7px; font-size: var(--text-sm); }
 .bar-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.bar-track { background: var(--surface-2); height: 8px; border-radius: 1px; overflow: hidden; border: 1px solid var(--border); }
-.bar-fill { height: 100%; border-radius: 0; background: var(--accent-good); }
+.bar-track { background: var(--surface-2); height: 8px; border-radius: 4px; overflow: hidden; border: none; }
+.bar-fill { height: 100%; border-radius: 4px; background: var(--accent-good); }
 .bar-fill.danger { background: var(--accent-danger); }
 .bar-fill.warn { background: var(--warn); }
-.bar-val { text-align: right; font-weight: 700; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
-.bar-sub { font-size: 11px; color: var(--muted); margin-top: 6px; font-family: var(--font-mono); }
+.bar-val { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+.bar-sub { font-size: var(--text-xs); color: var(--muted); margin-top: 8px; line-height: 1.45; }
 
-/* Borderless Inline Ledger Tokens */
-.chip-list { display: flex; flex-wrap: wrap; gap: 4px 6px; margin-top: 4px; }
+/* Inline Data Tokens (clean borderless surface tint) */
+.chip-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
 .chip {
   background: var(--surface-2);
   border: none;
-  border-radius: 2px;
-  padding: 2px 7px;
-  font-family: var(--font-mono);
-  font-size: 11.5px;
+  border-radius: 5px;
+  padding: 4px 9px;
+  font-size: var(--text-sm);
   color: var(--text);
+  font-variant-numeric: tabular-nums;
 }
 
 /* SVG Spacing Ruler */
 .ruler-wrap { overflow: visible; }
 .ruler-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .spacing-ruler { width: 100%; min-width: 520px; height: auto; display: block; color: var(--muted); }
-.ruler-help { margin-bottom: 8px; }
+.ruler-help { margin-bottom: 10px; }
 .ruler-help > summary {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
   cursor: pointer;
   list-style: none;
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  font-weight: 700;
+  font-size: var(--text-sm);
+  font-weight: 600;
   color: var(--muted);
   background: var(--surface-2);
   border: 1px solid var(--border);
-  border-radius: 2px;
-  padding: 3px 8px;
+  border-radius: var(--radius-sm);
+  padding: 5px 10px;
   user-select: none;
+  transition: color 160ms var(--ease-out), border-color 160ms var(--ease-out);
 }
 .ruler-help > summary::-webkit-details-marker { display: none; }
 .ruler-help > summary:hover, .ruler-help[open] > summary { color: var(--text-strong); border-color: var(--accent-good); }
@@ -884,88 +957,126 @@ tr.bucket-row td {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 15px;
-  height: 15px;
-  border-radius: 2px;
+  width: 17px;
+  height: 17px;
+  border-radius: 4px;
   background: var(--accent-good-bg);
   color: var(--accent-good);
-  font-size: 11px;
-  font-weight: 800;
+  font-size: var(--text-xs);
+  font-weight: 700;
 }
 .ruler-help-body {
-  margin-top: 6px;
-  padding: 7px 10px;
+  margin-top: 8px;
+  padding: 10px 14px;
   background: var(--surface-2);
   border-left: 3px solid var(--accent-good);
-  font-size: 12px;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-size: var(--text-sm);
   color: var(--text);
 }
 .ruler-help-body ul { margin: 0; padding-left: 16px; }
-.ruler-help-body li { margin-bottom: 3px; }
+.ruler-help-body li { margin-bottom: 4px; }
 .ruler-help-body li:last-child { margin-bottom: 0; }
 
-/* Callouts & Training Drill Slots */
+/* Callouts & Training Drill Slots (flat tint, no nested border cages) */
 .cue-box {
-  margin-top: 8px;
-  padding: 7px 10px;
+  margin-top: 10px;
+  padding: 10px 14px;
   border-left: 3px solid var(--accent-good);
   background: var(--accent-good-bg);
-  font-size: 12.5px;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-size: var(--text-body);
 }
 .dont-box {
-  margin-top: 8px;
-  padding: 7px 10px;
+  margin-top: 10px;
+  padding: 10px 14px;
   border-left: 3px solid var(--accent-danger);
   background: var(--accent-danger-bg);
-  font-size: 12.5px;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-size: var(--text-body);
 }
-.dont-box ul { margin: 4px 0 0 0; padding-left: 16px; }
-.dont-box li { margin-bottom: 3px; }
+.dont-box ul { margin: 6px 0 0 0; padding-left: 18px; }
+.dont-box li { margin-bottom: 4px; }
 .slot-card {
   background: var(--surface-2);
-  border: 1px solid var(--border);
-  border-radius: 2px;
-  padding: 8px 10px;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
 }
 .slot-head {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 6px;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 800;
+  gap: 8px;
+  font-size: var(--text-sm);
+  font-weight: 700;
   color: var(--text-strong);
-  margin-bottom: 3px;
+  margin-bottom: 4px;
 }
 .export-btn {
-  background: var(--text-strong);
-  color: var(--bg);
-  border: 1px solid var(--text-strong);
-  border-radius: 2px;
-  padding: 4px 10px;
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  font-weight: 800;
+  background: var(--accent-good);
+  color: #0b111c;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  padding: 6px 13px;
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: 700;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
+  transition: opacity 160ms var(--ease-out), transform 160ms var(--ease-out);
 }
-.export-btn:hover { opacity: 0.88; }
-.sub-note { font-size: 11.5px; color: var(--muted); margin-top: 6px; }
+[data-theme="light"] .export-btn { color: #ffffff; }
+.export-btn:hover { opacity: 0.9; }
+.export-btn:active { transform: translateY(1px); }
+.sub-note { font-size: var(--text-xs); color: var(--muted); margin-top: 8px; line-height: 1.45; }
 
 .footer {
-  margin-top: 22px;
-  padding-top: 9px;
-  border-top: 1px solid var(--border-hi);
-  font-family: var(--font-mono);
-  font-size: 11px;
+  margin-top: 32px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  font-size: var(--text-xs);
   color: var(--muted);
   display: flex;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 8px;
+}
+
+@media (max-width: 760px) {
+  .topbar { padding: 8px 12px; gap: 6px; max-width: 100%; }
+  .topbar-group { min-width: 0; max-width: 100%; gap: 6px; }
+  .seg-track { min-width: 0; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .seg-track::-webkit-scrollbar { display: none; }
+  .seg-track .tab-btn, .seg-track .seg-btn { padding: 5px 9px; font-size: 0.78rem; }
+  .nav-btn, .quick-select { padding: 5px 8px; font-size: 0.78rem; }
+  .wrap { padding: 14px 12px 44px; max-width: 100%; }
+  .card { padding: 14px; overflow-wrap: break-word; }
+  #tier-1 .trigger-list { grid-template-columns: minmax(0, 1fr); }
+  #tier-1 .trigger-list li { min-width: 0; overflow-wrap: break-word; font-size: 0.95rem; }
+  .badge { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+  .brand-mark { border-right: none; padding-right: 0; }
+  .tier-toc { padding: 8px 10px; }
+  .toc-top { flex-wrap: nowrap; gap: 6px; padding-bottom: 6px; }
+  .toc-groups { flex: 1 1 auto; min-width: 0; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .toc-groups::-webkit-scrollbar { display: none; }
+  .toc-actions { flex: 0 0 auto; }
+  .toc-links { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-top: 6px; }
+  .toc-links::-webkit-scrollbar { display: none; }
+  .mu-ledger { font-size: var(--text-sm); min-width: 640px; }
+  .mu-ledger thead th { padding: 8px 10px; }
+  .mu-ledger tbody td { padding: 8px 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 @media print {
@@ -982,7 +1093,7 @@ tr.bucket-row td {
 </style>
 </head>
 <body data-audience="elite">
-<div class="topbar">
+<header class="topbar">
   <div class="topbar-group">
     <a class="nav-btn" href="index.html">← All 32 Matchups</a>
     <a class="nav-btn" href="index.html#combos" title="Open all 38 frame-validated Rashid combos">Combos (38) ↗</a>
@@ -990,23 +1101,25 @@ tr.bucket-row td {
       <option value="index.html">Roster Hub (All 32)</option><option value="rashid_vs_aki.html">vs. A.K.I.</option><option value="rashid_vs_akuma.html">vs. Akuma</option><option value="rashid_vs_alex.html">vs. Alex</option><option value="rashid_vs_arjun.html">vs. Arjun</option><option value="rashid_vs_blanka.html">vs. Blanka</option><option value="rashid_vs_c_viper.html">vs. C.Viper</option><option value="rashid_vs_cammy.html">vs. Cammy</option><option value="rashid_vs_chun_li.html">vs. Chun-Li</option><option value="rashid_vs_dee_jay.html">vs. Dee Jay</option><option value="rashid_vs_dhalsim.html">vs. Dhalsim</option><option value="rashid_vs_e_honda.html">vs. E.Honda</option><option value="rashid_vs_ed.html">vs. Ed</option><option value="rashid_vs_elena.html">vs. Elena</option><option value="rashid_vs_guile.html">vs. Guile</option><option value="rashid_vs_ingrid.html" selected>vs. Ingrid</option><option value="rashid_vs_jp.html">vs. JP</option><option value="rashid_vs_jamie.html">vs. Jamie</option><option value="rashid_vs_juri.html">vs. Juri</option><option value="rashid_vs_ken.html">vs. Ken</option><option value="rashid_vs_kimberly.html">vs. Kimberly</option><option value="rashid_vs_lily.html">vs. Lily</option><option value="rashid_vs_luke.html">vs. Luke</option><option value="rashid_vs_m_bison.html">vs. M.Bison</option><option value="rashid_vs_mai.html">vs. Mai</option><option value="rashid_vs_manon.html">vs. Manon</option><option value="rashid_vs_marisa.html">vs. Marisa</option><option value="rashid_vs_rashid.html">vs. Rashid</option><option value="rashid_vs_ryu.html">vs. Ryu</option><option value="rashid_vs_sagat.html">vs. Sagat</option><option value="rashid_vs_terry.html">vs. Terry</option><option value="rashid_vs_yasmine.html">vs. Yasmine</option><option value="rashid_vs_zangief.html">vs. Zangief</option>
     </select>
   </div>
-  <div class="topbar-group" role="tablist" aria-label="Cheatsheet Tiers">
+  <div class="seg-track" role="tablist" aria-label="Cheatsheet Tiers">
     <button class="tab-btn active" data-tier="1" role="tab"><span class="kbd">1</span> VS Screen (≤10s)</button>
     <button class="tab-btn" data-tier="2" role="tab"><span class="kbd">2</span> Between Games</button>
     <button class="tab-btn" data-tier="3" role="tab"><span class="kbd">3</span> Lab &amp; Telemetry</button>
   </div>
   <div class="topbar-group">
-    <button class="seg-btn aud-btn active" data-aud="elite" title="Terse tournament triggers">Elite</button>
-    <button class="seg-btn aud-btn" data-aud="ranked" title="Adds Ranked <1700 MR explanations">Ranked (&lt;1700)</button>
+    <div class="seg-track" role="group" aria-label="Audience Mode">
+      <button class="seg-btn aud-btn active" data-aud="elite" title="Terse tournament triggers">Elite</button>
+      <button class="seg-btn aud-btn" data-aud="ranked" title="Adds Ranked <1700 MR explanations">Ranked (&lt;1700)</button>
+    </div>
     <button class="nav-btn" id="theme-toggle" type="button">☀ Light</button>
     <button class="nav-btn" type="button" onclick="window.print()">Print / PDF</button>
   </div>
-</div>
+</header>
 
 <div class="wrap">
   <div class="hero">
     <div class="hero-top">
-      <h1><span class="r">RASHID</span><span class="vs">vs.</span><span class="o">INGRID</span></h1>
+      <h1><span class="r">Rashid</span><span class="vs">vs.</span><span class="o">Ingrid</span></h1>
       <div class="hero-badges">
         <span class="badge badge-danger badge-rev">⛔ 1F OD COUNTER (22KK)</span>
         <span class="badge badge-good">WR: 56.4% (95% CI 52.7–60.0%)</span>
@@ -1025,7 +1138,7 @@ tr.bucket-row td {
 
   <!-- TIER 1: VS SCREEN (<=40w core triggers, full General Gameplan + round start, NO raw engine units) -->
   <section id="tier-1" class="tier-panel active" aria-label="VS Screen Brief">
-    <div class="card callout-good" id="vs-general-gameplan"><div class="card-title"><span>Rashid General Gameplan</span><span style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;"><span class="badge badge-warn mono">WWS: MOD (1.9/rnd)</span><span class="badge badge-warn">Space-Control Projectile Zoner</span></span></div><p style="margin:0;font-size:15px;font-weight:600;color:var(--text-strong);line-height:1.42;">Winning Rashids walk Ingrid down aggressively and take decisive forward jumps over Sun Shot/pokes instead of camping WWS or burning Drive on early 214PP/gapped Cyclones, anti-air Vanishing Sun on reaction with 2MP xx 214MK, and beat 1f OD Sun Veil with +40~42 safejumps or knockdown WWS oki.</p></div>
+    <div class="card callout-good" id="vs-general-gameplan"><div class="card-title"><span>Rashid General Gameplan</span><span style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;"><span class="badge badge-warn mono">WWS: MOD (1.9/rnd)</span><span class="badge badge-warn">Space-Control Projectile Zoner</span></span></div><p style="margin:0;font-size:15px;font-weight:600;color:var(--text-strong);line-height:1.42;">Winning Rashids walk Ingrid down aggressively and take decisive forward jumps over Sun Shot/pokes instead of camping WWS or burning Drive on early 214PP/gapped Cyclones, anti-air Vanishing Sun on reaction with 2MP xx 214MK, and beat 1f OD Sun Veil with +40~42 safejumps or knockdown WWS oki.</p><div style="margin-top:10px;padding-top:8px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:var(--text-sm);"><span style="font-weight:700;color:var(--muted);">Best Neutral Buttons:</span><span class="chip" title="0.82/rnd · Impact +874 · Hit 33%"><strong>5HP</strong></span><span class="chip" title="0.57/rnd · Impact +768 · Hit 28%"><strong>5MP</strong></span><span class="chip" title="0.41/rnd · Impact +521 · Hit 40%"><strong>2MP</strong></span><span class="chip" title="0.57/rnd · Impact +457 · Hit 25%"><strong>5MK</strong></span></div></div>
     <div class="card" id="vs-round-start">
       <div class="card-title">Round-Start Tendencies</div>
       <div class="grid-2" style="gap:6px 14px;font-size:13.5px;">
@@ -1056,7 +1169,7 @@ tr.bucket-row td {
 <div class="pillar-banner" data-group="gameplan"><span class="pillar-title"><span class="pillar-idx">01</span>Gameplan &amp; Neutral</span><span class="pillar-desc">Macro neutral blueprint, WWS/Ysaar rules &amp; opponent kit summary</span></div>
 <div class="topic-sec" id="t2-playstyle" data-group="gameplan"><div class="sec-head"><span class="sec-toggle" aria-hidden="true">▾</span><span class="sec-num">PLAYSTYLE</span><h2>Empirical Playstyle &amp; Winning Telemetry vs. Ingrid</h2><span class="sec-sub">60-FPS Replay Fingerprint (292 replays · 713 rounds · Ranks 1–32)</span></div><div class="topic-body"><div class="grid-2"><div class="card"><div class="card-title">Winning Rashid Telemetry</div><p style="margin:0;font-size:13px;">Top-impact Rashid tools: <strong>2MK</strong> (+258 — <span style="color:var(--muted);">44% midrange poke, 30% pressure/frame trap, 20% close neutral</span>); <strong>Drive Rush</strong> (+243 — <span style="color:var(--muted);">71% raw neutral, 27% DRC/pressure</span>) · Equal-HP Neutral WR Lift (HP ≥ 90%, n=712): Walk-Fwd <strong>+10.7%</strong> · Raw DR <strong>-1.8%</strong> · Fwd Jump <strong>+5.4%</strong> · Cyclone <strong>-18.6%</strong> · Parry <strong>-3.5%</strong> · Ingrid cornered <strong>+13.1%</strong> more in Rashid wins (34.3% vs 21.2%).</p><div style="margin-top:8px;padding-top:7px;border-top:1px solid var(--border);font-size:12.5px;"><span class="badge badge-warn" style="margin-right:6px;">WWS USAGE: MODERATE (Vol #21/32)</span><span class="mono">1.87/rnd (W 2.05 vs L 1.65) · EqHP +1.0% (Lv3 -0.2%, OD +6.7%) · NeuPun 9.0% · Net +13 / OD +227 · Lv3 32%</span><div class="sub-note" style="margin-top:3px;">Use WWS selectively at safe midrange &amp; post-knockdown; avoid predictable raw charges.</div></div><div class="sub-note" style="margin-top:6px;"><em>Methodology:</em> Equal-HP Neutral WR Lift is measured before either player drops below 90% HP (de-confounded from snowball/winning-state pressure).</div></div><div class="card"><div class="card-title"><span>How Ingrid Empirically Plays</span><span class="badge badge-warn">Space-Control Projectile Zoner</span></div><div class="chip-list"><span class="chip">Walk-Back: <strong>13.8%</strong> <span style="color:var(--muted);">#26</span></span><span class="chip">Walk-Fwd: <strong>7.3%</strong> <span class="minus">#28</span></span><span class="chip">Retreat Ratio: <strong>65.3%</strong></span><span class="chip">Avg Range: <strong>2.38 sq</strong> <span style="color:var(--muted);">#9</span></span><span class="chip">Projectiles: <strong>3.07/rnd</strong> <span class="plus">#4</span></span><span class="chip">Raw DR: <strong>0.67/rnd</strong> <span style="color:var(--muted);">#17</span></span><span class="chip">Fwd Jumps: <strong>1.11/rnd</strong> <span style="color:var(--muted);">#12</span></span><span class="chip">Whiff-Punishes: <strong>0.63/rnd</strong> (6.9% <span style="color:var(--muted);">#17</span>)</span><span class="chip">Poke Volume: <strong>5.98/rnd</strong> <span class="minus">#31</span></span></div><div class="sub-note">Ranks are #1 (highest) to #32 (lowest) across all SF6 matchups vs. Classic Rashid.</div></div></div><div class="card" id="rashid-neutral-blueprint" style="margin-top:12px;"><div class="card-title"><span>Rashid Neutral Movement, Best Buttons &amp; Pro Outlier Edge vs. Ingrid</span><span><span class="badge badge-warn" style="margin-right:6px;">Hybrid Space-Control &amp; Run/Air</span><span class="badge badge-good">⚡ Walk-Down Rewarded (Eq-HP +10.8%)</span></span></div><div class="chip-list" style="margin-bottom:8px;"><span class="chip">Walk Fwd/Back: <strong>8.9% / 17.8%</strong> (WFR <strong>33.5%</strong>)</span><span class="chip">Spacing: <strong>2.39u</strong></span><span class="chip">Fwd Dash: <strong>1.48/rnd</strong> · Run: <strong>0.97/rnd</strong> (66%)</span><span class="chip">Backdash: <strong>0.55/rnd</strong></span><span class="chip">Raw DR vs DRC: <strong>0.85</strong> vs <strong>1.03/rnd</strong></span><span class="chip">Fwd Jump: <strong>1.10/rnd</strong> · Skyhigh: <strong>0.15/rnd</strong></span><span class="chip">Neutral Parry: <strong>1.46/rnd</strong></span></div><p style="margin:0 0 4px 0;font-size:13px;"><strong>Most-Used Footsie Normals:</strong> <strong>2MK</strong> (0.89/rnd), <strong>5HP</strong> (0.82/rnd), <strong>5MP</strong> (0.57/rnd), <strong>5MK</strong> (0.57/rnd)</p><p style="margin:0 0 6px 0;font-size:13px;"><strong>Highest-Impact Normals (4s Net HP + Drive + Push):</strong> <strong>2HK</strong> (+1040, hit 58%), <strong>5HP</strong> (+874, hit 33%), <strong>6HP</strong> (+825, hit 36%)</p><ul style="margin:4px 0 0 18px;font-size:12.5px;"><li><strong>Gamer01</strong> — 8x Air-Throw (1.61/10 rds) + 3.3x Backup (66&gt;6P) cross-under (2.68/10 rds): Shut down air-to-air escapes and corner jump-outs with Air Throw, and add 66&gt;6P cross-under to the neutral/oki mental stack.</li></ul><div class="sub-note" style="margin-top:6px;"><strong>Matchup-Controlled 2100+ MR Edge (vs 1800–1999 MR):</strong> WF Ratio <strong>+4.7pp</strong> · Raw DR <strong>-0.33/rnd</strong> · DRC <strong>+0.34/rnd</strong> · Fwd Jump <strong>-0.38/rnd</strong> · Dash→Run <strong>-15.4pp</strong> · More 5HP/2MK/5HK/2HP/2MP, fewer 5LP whiffs.</div></div></div></div>
 <div class="topic-sec" id="t2-playbook" data-group="gameplan"><div class="sec-head"><span class="sec-toggle" aria-hidden="true">▾</span><span class="sec-num">RASHID PLAYBOOK</span><h2>Rashid-Specific Matchup Rules (WWS/Ysaar · Air · Guard · System)</h2><span class="sec-sub">Situation → Exact Rashid Answer · SF6 2026-12-17 Patch</span></div><div class="topic-body"><div class="grid-2"><div class="card"><div class="card-title">Whirlwind Shot (236K) &amp; Ysaar (SA2) Rules</div><p style="margin:0;font-size:13px;">Charged WWS oki shuts down OD Sun Veil completely. Never raw backdash Ysaar when she has SA3 (236236P), and avoid fullscreen charged WWS into her 6KKK teleport.</p></div><div class="card"><div class="card-title">Air, Anti-Air &amp; Wall-Jump Rules</div><p style="margin:0;font-size:13px;">Anti-air Vanishing Sun teleports (6KKK &amp; 2KKK overhead) on reaction with 2MP xx 214MK (M Spike) or 236HP Mixer.</p></div><div class="card"><div class="card-title">Default Guard &amp; Neutral Pokes</div><p style="margin:0;font-size:13px;">Interrupt 6HP xx Solar Burst (214P air) gap on block with 4f 5LP/5LK or 236HP Mixer. Respect H/OD Sun Shot&#x27;s extended front hitbox (12/17 patch) before jumping over it.</p></div><div class="card"><div class="card-title">SF6 System Counterplay (Parry · DI · DRev · Supers)</div><p style="margin:0;font-size:13px;">Shimmy OD Sun Veil for massive 35f whiff PC. Block and max-punish SA1 Shining Sun (-99 oB!) with whiff OD WWS3 &gt; PC Wind H Spike &gt; Ysaar.</p></div></div></div></div>
-<div class="topic-sec" id="t2-kit" data-group="gameplan"><div class="sec-head"><span class="sec-toggle" aria-hidden="true">▾</span><span class="sec-num">KIT &amp; GIMMICKS</span><h2>Ingrid Kit Summary, Matchup Traps &amp; Wakeup Protocol</h2><span class="sec-sub">Plain-English kit guide + canonical SF6FrameData.json reversals</span></div><div class="topic-body"><div class="grid-2"><div class="card"><div class="card-title">What Ingrid&#x27;s Kit Does (Plain English)</div><ul><li>OD Sun Veil (22KK): 1-frame counter stance (NOT a DP!) that absorbs strikes, throws, AND projectiles — loses to +40~42 safejumps and leaves 35f whiff recovery on shimmy!</li><li>Vanishing Sun (6KKK / 2KKK): Air teleport (2KKK is an overhead) that is vulnerable before hitting — anti-air it on reaction.</li><li>Sun Stock &amp; Solar Burst (214P air): Powered-up Sun Flares and air follow-ups — 6HP xx Solar Burst has an interruptible gap.</li></ul><div class="dont-box"><strong>Don&#x27;t Do This (Matchup Traps):</strong><ul><li>Don&#x27;t run mindless meaties into 1f OD Sun Veil (22KK) — use +40~42 safejumps, charged WWS oki, or shimmy for 35f whiff PC.</li><li>Don&#x27;t raw backdash Ysaar when Ingrid has SA3 (fullscreen tracking projectile), and don&#x27;t charge fullscreen WWS into 6KKK teleport.</li><li>Don&#x27;t use 214HK after 2MP anti-airing 6KKK (it drops) — use 2MP xx 214MK.</li></ul></div></div><div class="card"><div class="card-title"><span>Reversal, Oki &amp; Post-Throw Protocol</span> <span class="badge badge-danger badge-rev">⛔ 1F OD COUNTER (22KK)</span></div><p><strong>OD Reversal:</strong> <strong>OD Sun Veil</strong> (22KK) <span class="mono">1f counter · absorbs strikes/throws/proj f1–20 · 35f whiff rec · -3 oB counter-attack</span></p><p><strong>Invuln Supers:</strong> <span class="badge badge-neutral">SA1</span> <strong>Shining Sun</strong> <span class="mono" style="color:var(--muted);">(236236K)</span> (11f, -99) · <span class="badge badge-neutral">SA3</span> <strong>Cosmic Ray</strong> <span class="mono" style="color:var(--muted);">(236236P)</span> (20f, -45)</p><p style="margin:6px 0 0 0;"><strong>Oki Rule:</strong> OD Sun Veil is a 1f counter (not a DP): +40~42 safejumps block the 6f counter-attack at -3; shimmy for full 35f whiff PC.</p><p style="margin:6px 0 0 0;"><strong>Post-Throw &amp; Wakeup Truth:</strong> OD Sun Veil is a 1f counter: run +40/+41/+42 safejumps (blocks the 6f counter-attack at -3) or charged WWS oki (absorbing projectiles triggers no counter and leaves her minus!). Safejab her slow SA1/SA3; max-punish blocked SA1 (-99 oB!) with full wind combos.</p></div></div></div></div>
+<div class="topic-sec" id="t2-kit" data-group="gameplan"><div class="sec-head"><span class="sec-toggle" aria-hidden="true">▾</span><span class="sec-num">KIT &amp; GIMMICKS</span><h2>Ingrid Kit Summary, Matchup Traps &amp; Wakeup Protocol</h2><span class="sec-sub">Plain-English kit guide + canonical SF6FrameData.json reversals</span></div><div class="topic-body"><div class="grid-2"><div class="card"><div class="card-title">What Ingrid&#x27;s Kit Does (Plain English)</div><ul><li>OD Sun Veil (22KK): 1-frame counter stance (NOT a DP!) that absorbs strikes, throws, AND projectiles — loses to +40~42 safejumps and leaves 35f whiff recovery on shimmy!</li><li>Vanishing Sun (6KKK / 2KKK): Air teleport (2KKK is an overhead) that is vulnerable before hitting — anti-air it on reaction.</li><li>Sun Stock &amp; Solar Burst (214P air): Powered-up Sun Flares and air follow-ups — 6HP xx Solar Burst has an interruptible gap.</li></ul><div class="dont-box"><strong>Don&#x27;t Do This (Matchup Traps):</strong><ul><li>Don&#x27;t run mindless meaties into 1f OD Sun Veil (22KK) — use +40~42 safejumps, charged WWS oki, or shimmy for 35f whiff PC.</li><li>Don&#x27;t raw backdash Ysaar when Ingrid has SA3 (fullscreen tracking projectile), and don&#x27;t charge fullscreen WWS into 6KKK teleport.</li><li>Don&#x27;t use 214HK after 2MP anti-airing 6KKK (it drops) — use 2MP xx 214MK.</li></ul></div></div><div class="card"><div class="card-title"><span>Reversal, Oki &amp; Post-Throw Protocol</span> <span class="badge badge-danger badge-rev">⛔ 1F OD COUNTER (22KK)</span></div><p><strong>OD Reversal:</strong> <strong>OD Sun Veil</strong> (22KK) <span class="mono">1f counter · absorbs strikes/throws/proj f1–20 · 35f whiff rec · -3 oB counter-attack</span></p><p><strong>Invuln Supers:</strong> <span class="badge badge-neutral">SA1</span> <strong>Shining Sun</strong> <span class="mono" style="color:var(--muted);">(236236K)</span> (11f, -99) · <span class="badge badge-neutral">SA3</span> <strong>Cosmic Ray</strong> <span class="mono" style="color:var(--muted);">(236236P)</span> (20f, -45)</p><p style="margin:6px 0 0 0;"><strong>Oki Rule:</strong> OD Sun Veil is a 1f counter (not a DP): +40~42 safejumps block the 6f counter-attack at -3; shimmy for full 35f whiff PC.</p><p style="margin:6px 0 0 0;"><strong>Post-Throw &amp; Wakeup Truth:</strong> OD Sun Veil is a 1f counter: run +40/+41/+42 safejumps (blocks the 6f counter-attack at -3) or charged WWS oki (absorbing projectiles triggers no counter and leaves her minus!). Safejab her slow SA1/SA3; max-punish blocked SA1 (-99 oB!) with full wind combos.</p><div style="margin-top:8px;padding:8px 10px;border-radius:8px;background:var(--surface-2,rgba(128,128,128,0.08));border:1px solid var(--border);font-size:12px;"><div style="font-weight:700;margin-bottom:4px;">Verified 6KK (Side Flip) Oki Setups <span style="font-weight:400;opacity:0.75;">(from 214MK KD +52)</span></div><ul style="margin:0 0 5px 16px;padding:0;line-height:1.45;"><li><strong>Midscreen &amp; Corner:</strong> <code>214MK → 6KK</code> (<strong>+20f</strong>) → Meaty <code>6HP</code> overhead (22f), Walk-Throw, or <code>Dash → 2LK</code>/Shimmy <span style="opacity:0.75;">(n=1,413; +356 mid / +323 corner net HP)</span></li><li><strong>Corner Frame-Kill:</strong> <code>214MK → 2LK (whiff, 15f) → 6KK</code> (<strong>+5f</strong>) → Throw, Meaty <code>2MP</code>, or Layer-2 neutral-jump <code>j.HK</code> <span style="opacity:0.75;">(n=268 Exploratory; +362 overall / +538 at 2k+ MR)</span></li></ul><div style="font-size:11.5px;opacity:0.9;"><strong>Safe Reversal Bait:</strong> <code>6KK</code> (32f) finishes 5f before wakeup — hold down-back after <code>2LK → 6KK</code> to block frame-1 OD reversals &amp; Supers.</div></div></div></div></div></div>
 <div class="pillar-banner" data-group="defense"><span class="pillar-title"><span class="pillar-idx">02</span>Defense &amp; Counterplay</span><span class="pillar-desc">Plus frames, blockstrings, specials, gimmicks &amp; wakeup recovery</span></div>
 <div class="topic-sec" id="t2-plus" data-group="defense"><div class="sec-head"><span class="sec-toggle" aria-hidden="true">▾</span><span class="sec-num">PLUS FRAMES</span><h2>Do Not Mash (Grounded Plus-on-Block) &amp; Top Replay Threats</h2><span class="sec-sub">Canonical SF6FrameData.json · Hover any chip for move property</span></div><div class="topic-body"><div class="grid-2"><div class="card"><div class="card-title">Do Not Mash — Grounded Plus-on-Block</div><div class="chip-list plus-on-block-list"><span class="chip" title="4-hit OD projectile hitbox">OD Sun Flare (2 stock) <span class="mono" style="color:var(--muted);">(214PP (2 stock))</span> <span class="plus">+9</span> <span style="color:var(--muted);">(18f)</span></span><span class="chip" title="3-hit projectile hitbox">HP Sun Flare (2 stock) <span class="mono" style="color:var(--muted);">(214HP (2 stock))</span> <span class="plus">+5</span> <span style="color:var(--muted);">(18f)</span></span><span class="chip" title="3-hit OD projectile hitbox">OD Sun Flare (1 stock) <span class="mono" style="color:var(--muted);">(214PP (1 stock))</span> <span class="plus">+5</span> <span style="color:var(--muted);">(18f)</span></span><span class="chip" title="4-hit OD projectile hitbox">OD Solar Burst (2 stock) <span class="mono" style="color:var(--muted);">(214PP (air 2 stock))</span> <span class="plus">4(19)</span> <span style="color:var(--muted);">(22f)</span></span><span class="chip" title="2-hit projectile hitbox">HP Sun Flare (1 stock) <span class="mono" style="color:var(--muted);">(214HP (1 stock))</span> <span class="plus">+4</span> <span style="color:var(--muted);">(18f)</span></span><span class="chip" title="2-hit OD projectile hitbox">OD Sun Flare <span class="mono" style="color:var(--muted);">(214PP)</span> <span class="plus">+4</span> <span style="color:var(--muted);">(18f)</span></span><span class="chip" title="Fully invincible on frames 13-27">Vanishing Sun (air) <span class="mono" style="color:var(--muted);">(2KKK)</span> <span class="plus">+2</span> <span style="color:var(--muted);">(43f)</span></span><span class="chip" title="2-hit OD projectile">OD Sun Shot <span class="mono" style="color:var(--muted);">(236PP)</span> <span class="plus">1(2)</span> <span style="color:var(--muted);">(17(15)f)</span></span></div></div><div class="card"><div class="card-title">Top Empirical Threats Hitting Rashid</div><div class="kv"><span><strong>Fwd Throw</strong></span><span class="mono">0.44/rnd · 1458 dmg</span></div><div class="kv"><span><strong>Sun Veil Counter (22K/22KK)</strong></span><span class="mono">0.42/rnd · 1206 dmg</span></div><div class="kv"><span><strong>236K H</strong></span><span class="mono">0.33/rnd · 496 dmg</span></div><div class="kv"><span><strong>LP Sun Shot</strong></span><span class="mono">0.33/rnd · 965 dmg</span></div></div></div></div></div>
 <div class="topic-sec" id="t2-blockstrings" data-group="defense"><div class="sec-head"><span class="sec-toggle" aria-hidden="true">▾</span><span class="sec-num">BLOCKSTRINGS</span><h2>Common Ingrid Blockstrings &amp; High-MMR Counters</h2><span class="sec-sub">Mined from 292 high-MMR replays · End frames from SF6FrameData.json</span></div><div class="topic-body"><div class="card table-wrap"><table><thead><tr><th>Blockstring</th><th>Seen</th><th>Frame Truth</th><th>High-MMR Rashid Defense</th><th>Verified Counter</th></tr></thead><tbody><tr><td><strong class="mono">2MK → Sunburst</strong></td><td class="mono">65x</td><td class="minus">End: -14 oB</td><td style="font-size:12px;color:var(--muted);">Block &amp; Reset 63%, Drive Parry 18%</td><td>Punish on block w/ 13f 5HK PC / 9f 5HP PC (verify range if spaced).</td></tr><tr><td><strong class="mono">2HP → Sunburst</strong></td><td class="mono">43x</td><td class="minus">End: -14 oB</td><td style="font-size:12px;color:var(--muted);">Block &amp; Reset 93%, Drive Parry 7%</td><td>Punish on block w/ 13f 5HK PC / 9f 5HP PC (verify range if spaced).</td></tr><tr><td><strong class="mono">5HK → Throw</strong></td><td class="mono">41x <span style="color:var(--accent-danger);">(41 hit)</span></td><td class="mono">Tick-Throw</td><td style="font-size:12px;color:var(--muted);">Delay Tech / Backdash</td><td>Delay tech, backdash, or jump throw timing (watch shimmy).</td></tr><tr><td><strong class="mono">5MK → Sunburst</strong></td><td class="mono">39x</td><td class="minus">End: -14 oB</td><td style="font-size:12px;color:var(--muted);">Block &amp; Reset 64%, Perfect Parry 15%</td><td>Punish on block w/ 13f 5HK PC / 9f 5HP PC (verify range if spaced).</td></tr><tr><td><strong class="mono">H Arm of Justice → Sun Shot</strong></td><td class="mono">32x</td><td class="minus">End: -6 oB</td><td style="font-size:12px;color:var(--muted);">Block &amp; Reset 59%, Drive Parry 19%</td><td>Punish on block w/ 6f 5MP/2MP (verify range if spaced).</td></tr><tr><td><strong class="mono">5HK → 5MP → 5MP TC</strong></td><td class="mono">31x <span style="color:var(--accent-danger);">(6 hit)</span></td><td class="mono">Tight string</td><td style="font-size:12px;color:var(--muted);">Block &amp; Reset 92%, Drive Impact 8%</td><td>Block through string patiently, then take your turn or Drive Reversal.</td></tr></tbody></table></div></div></div>
@@ -1070,7 +1183,7 @@ tr.bucket-row td {
 <div class="topic-sec" id="t2-burnout" data-group="offense"><div class="sec-head"><span class="sec-toggle" aria-hidden="true">▾</span><span class="sec-num">BURNOUT +4F</span><h2>Burnout Protocol &amp; Corner DI Checkmate</h2><span class="sec-sub">Burnout adds +4f blockstun (+8f with Drive Rush)</span></div><div class="topic-body"><div class="grid-2"><div class="card"><div class="card-title">Rashid Offense (Ingrid in Burnout)</div><p style="font-size:12.5px;">These Rashid moves flip from minus/even to <strong>plus on block</strong>; DR normals → Corner DI checkmate unless Ingrid spends an invincible Super:</p><div class="chip-list"><span class="chip"><strong>236LP</strong> (-3 → <span class="minus">+1</span>)</span><span class="chip"><strong>236K (lvl 2)</strong> (0 → <span class="minus">+4</span>)</span><span class="chip"><strong>236KK</strong> (-2 → <span class="minus">+2</span>)</span><span class="chip"><strong>214HP</strong> (-2 → <span class="minus">+2</span>)</span><span class="chip"><strong>5LP</strong> (-1 → <span class="minus">+3</span>)</span><span class="chip"><strong>5LK</strong> (-1 → <span class="minus">+3</span>)</span><span class="chip"><strong>2LP</strong> (-1 → <span class="minus">+3</span>)</span></div><p style="margin-top:8px;font-size:12.5px;"><strong>Ingrid Corner DI Escapes:</strong> <strong>SA1 Shining Sun</strong> <span class="mono" style="color:var(--muted);">(236236K)</span> (11f), <strong>SA3 Cosmic Ray</strong> <span class="mono" style="color:var(--muted);">(236236P)</span> (20f)</p></div><div class="card"><div class="card-title">Ingrid Loops (Rashid in Burnout)</div><p style="font-size:12.5px;">Watch these Ingrid moves flipping to <strong>plus on block</strong> if Rashid burns out:</p><div class="chip-list"><span class="chip"><strong>214HP (air 2 stock)</strong> (-3 → <span class="plus">+1</span>)</span><span class="chip"><strong>236KK</strong> (-3 → <span class="plus">+1</span>)</span><span class="chip"><strong>22K</strong> (-3 → <span class="plus">+1</span>)</span><span class="chip"><strong>22KK</strong> (-3 → <span class="plus">+1</span>)</span><span class="chip"><strong>6KKK</strong> (-3 → <span class="plus">+1</span>)</span><span class="chip"><strong>5MP</strong> (0 → <span class="plus">+4</span>)</span></div></div></div></div></div>
 <div class="pillar-banner" data-group="adaptations"><span class="pillar-title"><span class="pillar-idx">04</span>Tech &amp; Situational Adaptations</span><span class="pillar-desc">Discord lab tech, mental stack, Modern delta &amp; Drive zones</span></div>
 <div class="topic-sec" id="t2-discord" data-group="adaptations"><div class="sec-head"><span class="sec-toggle" aria-hidden="true">▾</span><span class="sec-num">DISCORD LAB</span><h2>Verified Rashid Matchup Tech vs. Ingrid</h2><span class="sec-sub">Cross-checked against SF6FrameData.json + 2026-12-17 Patch</span></div><div class="topic-body"><div class="grid-2"><div class="card"><div class="card-title" style="text-transform:none;font-size:12.5px;"><span><span class="badge badge-good" style="margin-right:6px;">ANTI_AIR</span>Anti-air Vanishing Sun teleports with 2MP xx 214MK</span><span class="mono" style="color:var(--muted);">2026-11</span></div><p style="font-size:12.8px;">Ingrid is vulnerable before active on both 6KKK (36f, -3 oB, 8f vuln) and 2KKK overhead (43f, +2 oB, 15f vuln). Anti-air with 2MP (6f) xx 214MK (M Spike—214HK drops on 6KKK) or 236HP (6f, air-invuln f5-12).</p><p style="margin:0;font-size:11.5px;color:var(--muted);border-top:1px solid var(--border);padding-top:5px;"><strong style="color:var(--accent-good);">Verified:</strong> Ingrid 6KKK: st=36, invuln f13-27 (8f vuln), airborne strike; 2KKK: st=43, invuln f13-27 (15f vuln), airborne strike. Rashid 2MP=6f, 236HP air-invuln f5-12.</p></div><div class="card"><div class="card-title" style="text-transform:none;font-size:12.5px;"><span><span class="badge badge-good" style="margin-right:6px;">OKI</span>Beat OD Sun Veil with +40~42 safejumps or WWS oki</span><span class="mono" style="color:var(--muted);">2026-05</span></div><p style="font-size:12.8px;">OD Sun Veil (22KK, 1f counter) loses to +40/+41/+42 safejumps (3f leniency to block its 6f counter; +39 fails). Against charged WWS oki, absorbing projectiles triggers no counter-attack and leaves her -4 to -7 for Wind OD Mixer (4f).</p><p style="margin:0;font-size:11.5px;color:var(--muted);border-top:1px solid var(--border);padding-top:5px;"><strong style="color:var(--accent-good);">Verified:</strong> Ingrid 22KK: st=1, counter-attack st=6 (-3 oB, blockable by safejumps with 3f leniency); absorbing projectiles gives no counter-attack (up to 9f invuln + 15f vuln). Rashid Wind 236PP st=4.</p></div><div class="card"><div class="card-title" style="text-transform:none;font-size:12.5px;"><span><span class="badge badge-good" style="margin-right:6px;">OKI</span>Safejab Ingrid&#x27;s slow supers; max-punish SA1 (-99)</span><span class="mono" style="color:var(--muted);">2026-11</span></div><p style="font-size:12.8px;">Ingrid&#x27;s invincible supers are slow (SA1 11f, SA3 20f)—meaty 5LP/2LP (14f tot) recover in time to block both. On blocked SA1 (-99 oB!), run full wind punishes (whiff OD WWS3 &gt; PC Wind H Spike &gt; Ysaar).</p><p style="margin:0;font-size:11.5px;color:var(--muted);border-top:1px solid var(--border);padding-top:5px;"><strong style="color:var(--accent-good);">Verified:</strong> Ingrid SA1 (236236K): st=11, oB=-99; SA3 (236236P): st=20, oB=-45. Rashid 5LP/2LP tot=14 (recovers &lt;=10f after meaty f1).</p></div><div class="card"><div class="card-title" style="text-transform:none;font-size:12.5px;"><span><span class="badge badge-good" style="margin-right:6px;">YSAAR</span>Avoid raw backdash Ysaar vs SA3 and fullscreen WWS vs TP</span><span class="mono" style="color:var(--muted);">2026-05</span></div><p style="font-size:12.8px;">Do not raw backdash Ysaar (214214K, 33f tot) on knockdown when Ingrid has SA3 (236236P, 20f, full-screen tracking projectile, invuln f1-22). Avoid fullscreen charged WWS (88f tot) into 6KKK teleport (36f, invuln f13-27).</p><p style="margin:0;font-size:11.5px;color:var(--muted);border-top:1px solid var(--border);padding-top:5px;"><strong style="color:var(--accent-good);">Verified:</strong> Ingrid SA3: st=20, invuln f1-22, tracks anywhere on screen. 6KKK: st=36, invuln f13-27. Rashid Ysaar tot=33, WWS lvl3 tot=88.</p></div><div class="card"><div class="card-title" style="text-transform:none;font-size:12.5px;"><span><span class="badge badge-good" style="margin-right:6px;">GAP</span>Interrupt 6HP xx Solar Burst; respect 12/17 H Sun Shot</span><span class="mono" style="color:var(--muted);">2026-06</span></div><p style="font-size:12.8px;">When Ingrid cancels 6HP (-4 oB) into Solar Burst (214P air) on block, interrupt the gap with 5LP/5LK (4f) or 236HP (6f, air-invuln f5-12). Post-12/17, H/OD H Sun Shot has an extended front hitbox—respect jump-ins over it.</p><p style="margin:0;font-size:11.5px;color:var(--muted);border-top:1px solid var(--border);padding-top:5px;"><strong style="color:var(--accent-good);">Verified:</strong> Ingrid 6HP: oB=-4, cancel into Solar Burst is interruptible on block by 4-5f normals or air-invuln reversals. 2026-12-17: H/OD H Sun Shot extended front hitbox on startup/rise.</p></div></div></div></div>
-<div class="topic-sec" id="t2-mental" data-group="adaptations"><div class="sec-head"><span class="sec-toggle" aria-hidden="true">▾</span><span class="sec-num">MENTAL STACK</span><h2>Reaction-Window Grouping (60 FPS + ~3.5f Lag)</h2><span class="sec-sub">Group threats by human reactability</span></div><div class="topic-body"><div class="grid-3"><div class="card"><div class="card-title">Default Block / Read (≤15f)</div><ul><li><strong>Throw</strong> <span class="mono" style="color:var(--muted);">(LP+LK)</span> <span class="mono">(5f, oB Tech)</span></li><li><strong>Stand LK</strong> <span class="mono" style="color:var(--muted);">(5LK)</span> <span class="mono">(5f, oB -3)</span></li><li><strong>Crouch MK</strong> <span class="mono" style="color:var(--muted);">(2MK)</span> <span class="mono">(8f, oB -6)</span></li><li><strong>Stand HP</strong> <span class="mono" style="color:var(--muted);">(5HP)</span> <span class="mono">(12f, oB -5)</span></li><li><strong>Stand HK</strong> <span class="mono" style="color:var(--muted);">(5HK)</span> <span class="mono">(9f, oB -2)</span></li></ul></div><div class="card"><div class="card-title">Mental-Stack Sensitive (19–26f)</div><ul><li><strong>Sun Bright [Overhead]</strong> <span class="mono" style="color:var(--muted);">(6MP)</span> <span class="mono">(21f, oB -3)</span></li><li><strong>MP Sun Flare</strong> <span class="mono" style="color:var(--muted);">(214MP)</span> <span class="mono">(21f, oB -4)</span></li><li><strong>MP Solar Burst</strong> <span class="mono" style="color:var(--muted);">(214MP (air))</span> <span class="mono">(22f, oB -5(6))</span></li><li><strong>HP Solar Burst (1 stock)</strong> <span class="mono" style="color:var(--muted);">(214HP (air 1 stock))</span> <span class="mono">(22f, oB -4(13))</span></li><li><strong>HP Solar Burst (2 stock)</strong> <span class="mono" style="color:var(--muted);">(214HP (air 2 stock))</span> <span class="mono">(22f, oB -3(15))</span></li></ul></div><div class="card"><div class="card-title">Reliably Reactable (≥30f / Flash)</div><ul><li><strong>Vanishing Sun (air) [Overhead]</strong> <span class="mono" style="color:var(--muted);">(2KKK)</span> <span class="mono">(43f, oB +2)</span></li><li><strong>Vanishing Sun (forward)</strong> <span class="mono" style="color:var(--muted);">(6KKK)</span> <span class="mono">(36f, oB -3)</span></li><li><strong>Forward Jump</strong> <span class="mono" style="color:var(--muted);">(9)</span> <span class="mono">(~45f, oB AA w/ 236HP / 236MP / j.MP)</span></li></ul></div></div></div></div>
+<div class="topic-sec" id="t2-mental" data-group="adaptations"><div class="sec-head"><span class="sec-toggle" aria-hidden="true">▾</span><span class="sec-num">MENTAL STACK</span><h2>Reaction-Window Grouping (60 FPS + ~3.5f Lag)</h2><span class="sec-sub">Group threats by human reactability</span></div><div class="topic-body"><div class="grid-3"><div class="card"><div class="card-title">Default Block / Read (≤15f)</div><ul><li><strong>Throw</strong> <span class="mono" style="color:var(--muted);">(LP+LK)</span> <span class="mono">(5f, oB Tech)</span></li><li><strong>Stand LK</strong> <span class="mono" style="color:var(--muted);">(5LK)</span> <span class="mono">(5f, oB -3)</span></li><li><strong>Crouch MK</strong> <span class="mono" style="color:var(--muted);">(2MK)</span> <span class="mono">(8f, oB -6)</span></li><li><strong>Stand HP</strong> <span class="mono" style="color:var(--muted);">(5HP)</span> <span class="mono">(12f, oB -5)</span></li><li><strong>Stand HK</strong> <span class="mono" style="color:var(--muted);">(5HK)</span> <span class="mono">(9f, oB -2)</span></li></ul></div><div class="card"><div class="card-title">Mental-Stack Sensitive (19–26f)</div><ul><li><strong>Sun Bright [Overhead]</strong> <span class="mono" style="color:var(--muted);">(6MP)</span> <span class="mono">(21f, oB -3)</span> <span style="font-size:11px;color:var(--muted);">[Online: Reactable (21F) · DI Viable (check HP)]</span></li><li><strong>MP Sun Flare</strong> <span class="mono" style="color:var(--muted);">(214MP)</span> <span class="mono">(21f, oB -4)</span> <span style="font-size:11px;color:var(--muted);">[Online: Reactable (21F) · DI Viable (check HP)]</span></li><li><strong>MP Solar Burst</strong> <span class="mono" style="color:var(--muted);">(214MP (air))</span> <span class="mono">(22f, oB -5(6))</span> <span style="font-size:11px;color:var(--muted);">[Online: Reactable (22F) · DI Viable (check HP)]</span></li><li><strong>HP Solar Burst (1 stock)</strong> <span class="mono" style="color:var(--muted);">(214HP (air 1 stock))</span> <span class="mono">(22f, oB -4(13))</span> <span style="font-size:11px;color:var(--muted);">[Online: Reactable (22F) · DI Viable (check HP)]</span></li><li><strong>HP Solar Burst (2 stock)</strong> <span class="mono" style="color:var(--muted);">(214HP (air 2 stock))</span> <span class="mono">(22f, oB -3(15))</span> <span style="font-size:11px;color:var(--muted);">[Online: Reactable (22F) · DI Viable (check HP)]</span></li></ul></div><div class="card"><div class="card-title">Reliably Reactable (≥30f / Flash)</div><ul><li><strong>Vanishing Sun (air) [Overhead]</strong> <span class="mono" style="color:var(--muted);">(2KKK)</span> <span class="mono">(43f, oB +2)</span> <span style="font-size:11px;color:var(--muted);">[Online: Easy (43F) · DI Viable (check HP)]</span></li><li><strong>Vanishing Sun (forward)</strong> <span class="mono" style="color:var(--muted);">(6KKK)</span> <span class="mono">(36f, oB -3)</span> <span style="font-size:11px;color:var(--muted);">[Online: Easy (36F) · DI Viable (check HP)]</span></li><li><strong>Forward Jump</strong> <span class="mono" style="color:var(--muted);">(9)</span> <span class="mono">(~45f, oB AA w/ 236HP / 236MP / j.MP)</span></li></ul></div></div></div></div>
 <div class="topic-sec" id="t2-modern" data-group="adaptations"><div class="sec-head"><span class="sec-toggle" aria-hidden="true">▾</span><span class="sec-num">MODERN DELTA</span><h2>Modern Controls Delta vs. Ingrid</h2><span class="sec-sub">4–7f faster DP · 6–10f faster Super reactions</span></div><div class="topic-body"><div class="card callout-warn"><p><strong>1-Button Reaction Threats:</strong> 1-button SA1 Shining Sun (11f) and 1-button full-screen tracking SA3 Cosmic Ray (20f) punish charged 236K (Whirlwind Shot) and raw backdash SA2 (Ysaar) on reaction; 1-button OD Sun Veil (22KK, 1f counter) checks sloppy strings.</p><p style="margin:0;"><strong>Kit &amp; Shortcut Differences:</strong> Loses only Classic 5HP (retains all specials and all 3 versions of SA2); shortcuts: 5SP Sun Shot, j.SP Solar Burst, 4SP Sun Flare.</p></div></div></div>
 <div class="topic-sec" id="t2-apex" data-group="adaptations"><div class="sec-head"><span class="sec-toggle" aria-hidden="true">▾</span><span class="sec-num">APEX OS</span><h2>Cognitive Compression &amp; Drive Gauge Governance</h2><span class="sec-sub">Mizen 2-Choice + Other · Nikotaro Drive Zones · Null_8ll Post-DRC EV</span></div><div class="topic-body"><div class="grid-2"><div class="card"><div class="card-title">2-Choice vs. Other Oki Compression &amp; Tempo Exposure</div><p style="margin:0 0 6px;"><strong>Primary Binary:</strong> Throw vs. Shimmy &nbsp;·&nbsp; <strong>Other:</strong> Wakeup Jump / 4f Check</p><p style="margin:0;font-size:12.5px;color:var(--muted);">Probe R1 wakeup with meaty Throw or Shimmy (isolates Ingrid&#x27;s Delay Tech immediately; meaty strike hides it). Compress tempo with 2-beat Raw DR (vs. 3-beat 2MK DRC) to expose automatic teguse.</p></div><div class="card"><div class="card-title">Drive Governance Zones &amp; Post-DRC Non-Linear Mixup</div><ul style="margin:0;font-size:12.5px;"><li><strong>Green (5–6 bars):</strong> Safe window for 3-bar DRC &amp; OD reversal buffer. <strong>Yellow (3–4 bars):</strong> Skip raw 3-bar DRC; use 2-bar OD (2.0s cooldown) or 1-bar Raw DR.</li><li><strong>Parry Cliff (≤1.5 bars):</strong> Never fish read-PP (PC Throw = 1.5 bars → instant Burnout). <strong>Opp ~2 bars:</strong> Burnout Engineering zone (self-BO checkmate viable if opp 1,400–2,000 HP &amp; you hold ~4+ bars).</li><li><strong>Post-DRC EV &amp; Dec 2026 DI:</strong> Attacker 0–1 bar spikes Throw EV; Shimmy spikes again at opp 0–0.5 bars (panic parry → Burnout). Never fish PP vs. corner DI (-3F safe since Dec 17, 2026).</li></ul></div></div></div></div>
   </section>
@@ -1091,7 +1204,7 @@ tr.bucket-row td {
     "online_blocked": true,
     "require_runtime_safety_lua": true
   },
-  "generated_at": "2026-12-31 03:29:59",
+  "generated_at": "2027-01-01 13:13:55",
   "opponent_profile": {
     "player": "HighMR_Ingrid",
     "character": "Ingrid",
@@ -1375,6 +1488,8 @@ tr.bucket-row td {
   document.querySelectorAll('.tab-btn').forEach(b => {
     b.addEventListener('click', () => setTier(b.getAttribute('data-tier')));
   });
+  const hashTier = location.hash && location.hash.match(/^#tier-([123])$/);
+  if (hashTier) setTier(hashTier[1]);
   document.querySelectorAll('.aud-btn').forEach(b => {
     b.addEventListener('click', () => {
       const a = b.getAttribute('data-aud');
