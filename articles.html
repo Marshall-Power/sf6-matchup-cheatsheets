@@ -1127,24 +1127,20 @@ tr.bucket-row td {
   text-align: left;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-top: 3px solid transparent;
   border-radius: var(--radius-md);
   padding: 0;
   overflow: hidden;
   cursor: pointer;
   color: var(--text);
+  text-decoration: none;
   font-family: var(--font-sans);
   transition: border-color 180ms var(--ease-out), background-color 180ms var(--ease-out), transform 180ms var(--ease-out);
 }
 .art-pick:hover {
-  border-color: var(--border-hi);
+  border-color: var(--accent-good);
   background: var(--surface-2);
+  text-decoration: none;
   transform: translateY(-2px);
-}
-.art-pick.active {
-  border-color: var(--border-hi);
-  border-top-color: var(--accent-good);
-  background: var(--surface);
 }
 .art-pick-media {
   width: 100%;
@@ -1194,24 +1190,58 @@ tr.bucket-row td {
 }
 .art-pick-state {
   margin-top: auto;
-  padding-top: 8px;
+  padding-top: 10px;
   font-size: var(--text-sm);
   font-weight: 600;
-  color: var(--muted);
-}
-.art-pick.active .art-pick-state {
   color: var(--accent-good);
 }
 
 /* Full-Length Editorial Reader Layout */
-.art-panel {
-  display: none;
-}
-.art-panel.active {
+.art-reader {
   display: grid;
   grid-template-columns: 240px minmax(0, 1fr);
-  gap: 40px;
+  gap: 44px;
   align-items: start;
+  padding-top: 8px;
+}
+.art-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--muted);
+  text-decoration: none;
+  margin-bottom: 14px;
+  transition: color 150ms var(--ease-out);
+}
+.art-back-link:hover {
+  color: var(--accent-good);
+  text-decoration: none;
+}
+.art-next-box {
+  margin-top: 40px;
+  padding-top: 22px;
+  border-top: 1px solid var(--border);
+  max-width: 65ch;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px 24px;
+}
+.art-next-label {
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+.art-next-link {
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--text-strong);
+}
+.art-next-link:hover {
+  color: var(--accent-good);
 }
 
 /* Sticky Left Rail (TOC + Metadata + Primary X Link) */
@@ -1355,6 +1385,7 @@ tr.bucket-row td {
 }
 .art-cover-figure img {
   width: 100%;
+  height: auto;
   aspect-ratio: 16 / 9;
   object-fit: cover;
   display: block;
@@ -1662,7 +1693,7 @@ tr.bucket-row td {
 
 /* Mobile & Tablet Responsive */
 @media (max-width: 920px) {
-  .art-panel.active {
+  .art-reader {
     grid-template-columns: minmax(0, 1fr);
     gap: 24px;
   }
@@ -1729,10 +1760,12 @@ tr.bucket-row td {
 }
 @media print {
   .art-index,
-  .art-rail {
+  .art-rail,
+  .art-back-link,
+  .art-next-box {
     display: none !important;
   }
-  .art-panel.active {
+  .art-reader {
     display: block !important;
   }
   .art-article {
@@ -1753,7 +1786,6 @@ tr.bucket-row td {
   </div>
   <div class="topbar-group">
     <button class="nav-btn" id="theme-toggle" type="button">☀ Light</button>
-    <button class="nav-btn" type="button" onclick="window.print()">Print / PDF</button>
   </div>
 </header>
 
@@ -1763,424 +1795,9 @@ tr.bucket-row td {
     <p>Data-backed Street Fighter 6 studies published on X by <a href="https://x.com/Marshall_Power" target="_blank" rel="noopener noreferrer"><strong>@Marshall_Power</strong></a>, cross-linked to the 32-matchup Rashid cheatsheets.</p>
   </section>
 
-  <section class="art-index" aria-label="Select an article">
-    <button type="button" class="art-pick active" data-art="backroll" aria-pressed="true">  <div class="art-pick-media"><img src="assets/article_backroll.jpg" alt="Rashid wakeup recovery illustration: Quick Rise or Backroll" width="1200" height="675"></div>  <div class="art-pick-body">    <h2 class="art-pick-title">Stop Self-Cornering: When to Backroll in SF6</h2>    <p class="art-meta-line">December 28, 2026 · English · 13,174 replays</p>    <p class="art-pick-desc">60-FPS RE Engine analysis of 13,174 ranked replays exposing the Near-Corner Self-Cornering Cliff and a 3-zone wakeup system.</p>    <span class="art-pick-state">Reading now</span>  </div></button><button type="button" class="art-pick" data-art="archetypes" aria-pressed="false">  <div class="art-pick-media"><img src="assets/article_archetypes.jpg" alt="SF6 opponent archetypes illustration: Juega contra el piloto, no el personaje" width="1200" height="675"></div>  <div class="art-pick-body">    <h2 class="art-pick-title">Los 4 arquetipos de SF6 y cómo leerlos en 20 segundos</h2>    <p class="art-meta-line">December 27, 2026 · Español · 62,500 rounds</p>    <p class="art-pick-desc">Análisis de 62.500 rondas reales en Master alto sobre los 3 ejes independientes, los 4 perfiles de rival y qué pistas de la Ronda 1 son fiables.</p>    <span class="art-pick-state">Read article →</span>  </div></button>
+  <section class="art-index" aria-label="Published articles">
+    <a class="art-pick" href="article_backroll.html">  <div class="art-pick-media"><img src="assets/article_backroll.jpg" alt="Rashid wakeup recovery illustration: Quick Rise or Backroll" width="1200" height="675"></div>  <div class="art-pick-body">    <h2 class="art-pick-title">Stop Self-Cornering: When to Backroll in SF6</h2>    <p class="art-meta-line">December 28, 2026 · English · 13,174 replays</p>    <p class="art-pick-desc">60-FPS RE Engine analysis of 13,174 ranked replays exposing the Near-Corner Self-Cornering Cliff and a 3-zone wakeup system.</p>    <span class="art-pick-state">Read article →</span>  </div></a><a class="art-pick" href="article_archetypes.html">  <div class="art-pick-media"><img src="assets/article_archetypes.jpg" alt="SF6 opponent archetypes illustration: Juega contra el piloto, no el personaje" width="1200" height="675"></div>  <div class="art-pick-body">    <h2 class="art-pick-title">Los 4 arquetipos de SF6 y cómo leerlos en 20 segundos</h2>    <p class="art-meta-line">December 27, 2026 · Español · 62,500 rounds</p>    <p class="art-pick-desc">Análisis de 62.500 rondas reales en Master alto sobre los 3 ejes independientes, los 4 perfiles de rival y qué pistas de la Ronda 1 son fiables.</p>    <span class="art-pick-state">Read article →</span>  </div></a>
   </section>
-
-  
-<article id="panel-backroll" class="art-panel active" lang="en" aria-label="Stop Self-Cornering: When to Backroll in SF6">
-  <aside class="art-rail" aria-label="Article navigation and source">
-    <div class="art-rail-block">
-      <div class="art-rail-heading">On this page</div>
-      <ul class="art-toc">
-        <li><a href="#br-myth" class="active">1. Kill the SFV Myth</a></li>
-        <li><a href="#br-zones">2. The 3-Zone Law</a></li>
-        <li><a href="#br-buckets">3. The 4 Matchup Buckets</a></li>
-        <li><a href="#br-offense">4. Rashid on Offense</a></li>
-        <li><a href="#br-checklist">5. 4-Rule Ranked Checklist</a></li>
-      </ul>
-    </div>
-    <div class="art-rail-block">
-      <div class="art-rail-heading">Article details</div>
-      <dl class="art-facts">
-        <div class="art-fact-row"><dt>Author</dt><dd>@Marshall_Power</dd></div>
-        <div class="art-fact-row"><dt>Published</dt><dd>Dec 28, 2026</dd></div>
-        <div class="art-fact-row"><dt>Language</dt><dd>English</dd></div>
-        <div class="art-fact-row"><dt>Dataset</dt><dd>13,174 replays</dd></div>
-      </dl>
-    </div>
-    <div class="art-rail-block">
-      <a class="art-cta-primary" href="https://x.com/Marshall_Power/status/2137539813079183780" target="_blank" rel="noopener noreferrer">Read original on X ↗</a>
-    </div>
-  </aside>
-
-  <div class="art-article">
-    <header class="art-header">
-      <h2>Stop Self-Cornering: When to Backroll in SF6</h2>
-      <p class="art-subtitle">Stop Self-Cornering: The 13,000-Replay Data Guide to Backroll vs. Rise-in-Place (for Rashid Players)</p>
-      <p class="art-byline">By <a href="https://x.com/Marshall_Power" target="_blank" rel="noopener noreferrer">Khronus (@Marshall_Power)</a> · December 28, 2026 · 6,818 Classic Rashid replays &amp; 26,348 defender perspectives</p>
-    </header>
-
-    <figure class="art-cover-figure">
-      <img src="assets/article_backroll.jpg" alt="Rashid wakeup recovery illustration: Quick Rise or Backroll" width="1200" height="675">
-    </figure>
-
-    <div class="art-prose">
-      <p>Every Street Fighter 6 player has a knockdown autopilot.</p>
-      <p>You get swept, thrown, or hit with a combo ender, and before your character even touches the floor your fingers have already decided: mash two buttons to Backroll out of habit, or hold back and Rise in Place.</p>
-      <p>Ask ten Master players when to choose one over the other and you&#x27;ll hear ten folk rules — most of them holdovers from Street Fighter V.</p>
-      <p>So we stopped guessing and measured it.</p>
-      <p>Using 60-FPS RE Engine frame traces from 13,174 ranked replays (6,818 Classic Rashid replays and 26,348 defender perspectives across all 32 matchups), we tracked every non-hard knockdown, every wakeup displacement, every meaty attempt, every Drive Rush chase, and every 3-second HP and corner-trap outcome.</p>
-      <p>The data exposed one massive habit quietly costing Rashids hundreds of rounds. Here&#x27;s a simple 3-zone system that fixes it immediately.</p>
-
-      <h3 id="br-myth">1. First, Kill the SFV Myth: What Backroll Actually Does in SF6</h3>
-      <p>Before talking strategy, here is the engine ground truth verified directly on 60-FPS wakeup traces:</p>
-      <ul>
-        <li><strong>Recovery timing difference: 0 frames.</strong> Backroll and Rise-in-Place stand up on the exact same frame. Unlike SFV, Backroll never changes the attacker&#x27;s meaty timing.</li>
-        <li><strong>Spatial displacement:</strong> Backroll moves you exactly <code>-1.20</code> training-mode squares toward your own corner (<code>0.00</code> squares if you&#x27;re already pinned within <code>0.40</code> squares of the wall).</li>
-        <li><strong>Clean data:</strong> All 167 universal Hard Knockdown moves (SA3s, command-grab HKDs, Punish Counter sweeps, etc.) and all Punish Counter Throws were stripped out so forced wakeups never distort Rise-in-Place stats.</li>
-      </ul>
-      <p>Because the timing difference is zero, every knockdown in SF6 is a single economic trade:</p>
-      <blockquote>Is breaking your opponent&#x27;s meterless oki (or forcing them to spend 1 Drive bar on Raw Drive Rush) worth paying 1.20 squares of stage position?</blockquote>
-      <p>Once you see wakeup through that lens, the entire decision snaps into focus.</p>
-
-      <h3 id="br-zones">2. The 3-Zone Law — and the &quot;Self-Cornering Cliff&quot;</h3>
-      <p>Split the stage by how far your back is from your own corner (measured in training-mode squares):</p>
-
-      <div class="art-visual" aria-label="3-Zone Stage Distance Ruler">
-        <div class="art-visual-title">Distance from your own corner (training-mode squares)</div>
-        <div class="zone-ruler">
-          <div class="zone-seg z-corner">
-            <span class="zone-seg-label">Zone 3 · Cornered</span>
-            <span class="zone-seg-range">&lt; 0.4 sq</span>
-            <span class="zone-seg-action">0.00 sq · Don&#x27;t mash BR</span>
-          </div>
-          <div class="zone-seg z-cliff">
-            <span class="zone-seg-label">Zone 2 · Near-Corner Cliff</span>
-            <span class="zone-seg-range">0.4 – 2.2 sq</span>
-            <span class="zone-seg-action">Rise in Place default</span>
-          </div>
-          <div class="zone-seg z-mid">
-            <span class="zone-seg-label">Zone 1 · Midscreen</span>
-            <span class="zone-seg-range">2.2+ sq</span>
-            <span class="zone-seg-action">Backroll default</span>
-          </div>
-        </div>
-      </div>
-
-      <h4>Zone 1 — Midscreen (2.2+ squares from your corner): Default to Backroll</h4>
-      <p>When you have room behind you, Backroll does real work. Across 24,424 midscreen Rashid knockdowns (Rise in Place → Backroll):</p>
-      <ul>
-        <li>Cuts opponent meterless oki from <strong>36.4% → 28.6%</strong> (<code>-7.8 pp</code>)</li>
-        <li>Cuts free opponent setups from <strong>22.8% → 17.0%</strong> (<code>-5.8 pp</code>)</li>
-        <li>Forces <strong>+10.1 pp</strong> more Raw Drive Rush chases (<strong>20.0% → 30.1%</strong>)</li>
-      </ul>
-      <p>And look at 2000+ MR Legend Rashids (n = 2,815) compared to sub-2000 Masters: Legends backroll <strong>73.0%</strong> midscreen (vs. 66.1% sub-2000), slicing opponent meterless oki by a massive <code>-16.8 pp</code> (<strong>45.2% → 28.4%</strong>) and forcing <code>+12.2 pp</code> more Raw DR chases (<strong>17.9% → 30.1%</strong>).</p>
-      <p>Midscreen, making the opponent pay Drive gauge just to touch you is how Rashid stays healthy long enough to build Level 2 Ysaar.</p>
-
-      <h4>Zone 2 — Near-Corner (0.4 to 2.2 squares from your corner): The Self-Cornering Cliff</h4>
-      <p>This is where most Rashids quietly throw rounds away.</p>
-      <p>When we slice Rashid&#x27;s knockdowns every 0.5 squares near his own wall, look at what happens right at 1.5 to 2.0 squares from the corner (n = 1,294):</p>
-      <ul>
-        <li>Rashids hit their HIGHEST backroll rate on the entire stage: <strong>73.0%</strong></li>
-        <li>Meterless oki barely moves: <strong>37.0% → 33.9%</strong> (only <code>-3.1 pp</code>)</li>
-        <li>Corner-trapped rate explodes from <strong>65.6% → 97.7%</strong> (<code>+32.1 pp!</code>)</li>
-        <li>3-second net HP swings <strong>-121 HP</strong> against Rashid</li>
-      </ul>
-
-      <div class="art-visual" aria-label="Corner-trapped rate comparison on a 0 to 100 percent scale">
-        <div class="art-visual-title">Corner-trapped rate: Rise in Place vs. Backroll (0–100% scale)</div>
-        <div class="bar-group">
-          <div>
-            <div class="bar-item-head"><span class="bar-item-label">1.5–2.0 sq · Rise in Place</span><span class="bar-item-val">65.6%</span></div>
-            <div class="bar-track"><div class="bar-fill good" style="width:65.6%"></div></div>
-          </div>
-          <div>
-            <div class="bar-item-head"><span class="bar-item-label">1.5–2.0 sq · Backroll (-121 net HP)</span><span class="bar-item-val val-danger">97.7%</span></div>
-            <div class="bar-track"><div class="bar-fill danger" style="width:97.7%"></div></div>
-          </div>
-          <div>
-            <div class="bar-item-head"><span class="bar-item-label">Near-Corner Fwd Throw · Rise in Place (+10 HP)</span><span class="bar-item-val">73.9%</span></div>
-            <div class="bar-track"><div class="bar-fill good" style="width:73.9%"></div></div>
-          </div>
-          <div>
-            <div class="bar-item-head"><span class="bar-item-label">Near-Corner Fwd Throw · Backroll (-151 HP)</span><span class="bar-item-val val-danger">99.6%</span></div>
-            <div class="bar-track"><div class="bar-fill danger" style="width:99.6%"></div></div>
-          </div>
-        </div>
-        <div class="bar-scale-axis"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>
-      </div>
-
-      <p>At 1.0 to 1.5 squares (n = 1,349), cornering jumps from 80.7% → 98.6% (-39 net HP). At 2.0 to 2.5 squares (n = 1,339), cornering jumps from 52.3% → 88.3% (-60 net HP).</p>
-      <div class="art-danger-note">
-        <strong>Worst autopilot leak — Near-Corner Forward Throw (n = 678):</strong> Rashids backroll 79.6% of near-corner forward throws, cutting meterless oki by a negligible -2.3 pp (23.2% → 20.9%), spiking self-cornering from 73.9% → 99.6%, and bleeding -161 net HP (+10 on Rise-in-Place vs. -151 on Backroll).
-      </div>
-      <p><strong>The rule:</strong> Once your back is roughly 0.5 to 2.2 squares from your corner (about one dash length from the wall), turn off autopilot Backroll. Rise in Place and make your opponent earn the corner.</p>
-
-      <h4>Zone 3 — Already Cornered (&lt; 0.4 squares): Stop Mashing Backroll</h4>
-      <p>Once your back is glued to the wall, Backroll moves 0.00 squares and changes 0 frames. Don&#x27;t burn mental stack or risk accidental button inputs trying to backroll in the corner — put 100% of your focus on block, delay tech, parry, or reversal.</p>
-
-      <h3 id="br-buckets">3. When to Break the Default: The 4 Matchup Buckets</h3>
-      <p>Raw Backroll vs. Rise-in-Place HP averages suffer from Simpson&#x27;s Paradox — players naturally rise in place against harmless far knockdowns and backroll desperately against scary close ones. So every matchup verdict below is Mantel-Haenszel move-matched (comparing Rise-in-Place → Backroll on the exact same knockdown move).</p>
-      <p>You don&#x27;t need to memorize 32 matchups. Just sort the exceptions into 4 buckets — two for Midscreen, two for Near-Corner:</p>
-
-      <h4>Bucket A — Midscreen Rise in Place: Space Resets &amp; Long Throws</h4>
-      <p>These knockdowns already push you 2.5–4.2 squares away with minimal meterless oki. Rolling just donates free space and setups:</p>
-      <ul>
-        <li><a class="art-char-link" href="rashid_vs_jp.html">JP</a> (Rise in Place default — Rashid BR 25.7%): MK Torbalan (3.9 sq, -113 HP), Embrace (4.2 sq, -69 HP), and Fwd Throw (3.4 sq, -86 HP). Only backroll rare close knockdowns like 4HK (37% → 14% oki).</li>
-        <li><a class="art-char-link" href="rashid_vs_jamie.html">Jamie</a> (Mix / Rise vs. Setups — Rashid BR 42.6%): Every extra square is a free drink. Rise in Place vs. Swagger Step / Palm (214P, 2.8 sq, -600 HP), Arrow Kick (623K, -271 HP), SA1 Drink (3.3 sq, -260 HP), and Fwd Throw (2.5 sq). Save Backroll for close enders like LK Bakkai (236LK, 60% → 49% oki, +286 HP) and Freeflow Strikes (236P&gt;6P&gt;6P).</li>
-        <li><a class="art-char-link" href="rashid_vs_arjun.html">Arjun</a> (Mix / Rise vs. Setups — Rashid BR 55.3%): Rise in Place vs. Arm of Justice Follow-up (236P&gt;6P, 4.1 sq, -755 HP) and Indomitable Defense Counter (22HK, 2.8 sq, -240 HP). Backroll Fwd Throw (43% → 5% oki), Breathing Ring (236K, 43% → 9%), and Divine Pillar (214K, 59% → 35%, +579 HP).</li>
-        <li><a class="art-char-link" href="rashid_vs_ed.html">Ed</a> &amp; <a class="art-char-link" href="rashid_vs_juri.html">Juri</a> Forward Throws: Unlike pressure throws (<a class="art-char-link" href="rashid_vs_chun_li.html">Chun-Li</a> -47 pp oki, <a class="art-char-link" href="rashid_vs_mai.html">Mai</a> -25 pp, <a class="art-char-link" href="rashid_vs_c_viper.html">C.Viper</a> -24 pp, <a class="art-char-link" href="rashid_vs_akuma.html">Akuma</a> -23 pp, <a class="art-char-link" href="rashid_vs_blanka.html">Blanka</a> -22 pp), Ed (3.2 sq, 6.7% oki) and Juri (2.8 sq, 6.5% oki) Fwd Throws already separate you — hold your ground. (Midscreen Back Throws are the opposite: backroll gives Rashid a +264 net HP swing!)</li>
-      </ul>
-
-      <h4>Bucket B — Midscreen Rise in Place: &quot;Zero Oki Saved&quot; Trap Moves</h4>
-      <p>Even in standard Backroll matchups, certain enders leave the opponent&#x27;s meterless oki virtually unchanged (Rise in Place → Backroll) — either because their dash/special chases you down anyway, or because neither wakeup gives real meterless oki. Skip the roll and save 1.20 squares:</p>
-      <ul>
-        <li><a class="art-char-link" href="rashid_vs_akuma.html">Akuma</a>: HP Adamant Flame (214HP) — 46% → 49% oki (-284 HP)</li>
-        <li><a class="art-char-link" href="rashid_vs_ken.html">Ken</a>: OD Dragonlash (623KK) — 75% → 72% oki (-434 HP) &amp; M.Tatsu (63% → 62%)</li>
-        <li><a class="art-char-link" href="rashid_vs_cammy.html">Cammy</a>: LK Spiral Arrow (236LK) — 57% → 56% oki (-172 HP)</li>
-        <li><a class="art-char-link" href="rashid_vs_chun_li.html">Chun-Li</a>: HK Spinning Bird Kick — 62% → 59% oki (-310 HP) &amp; Tensho Kicks (28% → 25%, -164 HP)</li>
-        <li><a class="art-char-link" href="rashid_vs_ryu.html">Ryu</a>: Air Tatsumaki — 46% → 52% oki (-557 HP) &amp; Shoryuken (44% → 45%, -451 HP)</li>
-        <li><a class="art-char-link" href="rashid_vs_c_viper.html">C.Viper</a>: OD Air Burning Kick — 56% → 53% oki (-628 HP) &amp; HP Thunder Dash (65% → 72%, -162 HP)</li>
-        <li><a class="art-char-link" href="rashid_vs_aki.html">A.K.I.</a>: HP Serpent Lash (236HP) — 42% → 51% oki (-108 HP)</li>
-        <li><a class="art-char-link" href="rashid_vs_m_bison.html">M.Bison</a>: Devil Reverse — 47% → 57% oki (-470 HP), OD Psycho Crusher (60% → 59%, -231 HP), &amp; SA1 (3.8 sq reset, -330 HP)</li>
-        <li><a class="art-char-link" href="rashid_vs_mai.html">Mai</a>: HK Hissatsu Shinobi Bachi (236HK) — 54% → 66% oki (-478 HP)</li>
-        <li><a class="art-char-link" href="rashid_vs_kimberly.html">Kimberly</a>: Sprint &gt; Slide/Arc (68% → 64% oki, -91 HP) &amp; Fwd Throw (21% → 20%, -413 HP)</li>
-        <li><a class="art-char-link" href="rashid_vs_terry.html">Terry</a>: OD Power Charge (236KK) — 64% → 64% oki (-313 HP) &amp; Rising Tackle (20% → 22%, -101 HP)</li>
-        <li><a class="art-char-link" href="rashid_vs_zangief.html">Zangief</a>: Double Lariat (9% → 9% oki, -251 HP) &amp; OD Lariat (22% → 23%, -187 HP) — DO backroll Gief&#x27;s 2HK (50% → 3% oki, +65 pp DR chase!) and Spinebuster (58% → 24%)</li>
-      </ul>
-      <div class="art-note">
-        <strong>Burnout footnote:</strong> if the opponent is in Burnout or under 1 Drive bar midscreen, ignore Bucket B and Backroll anyway — they can&#x27;t DR-chase you [3.4%], and Backroll cuts meterless oki -16.4 pp cast-wide [-12.7 pp for Rashid].
-      </div>
-
-      <h4>Bucket C — Near-Corner Hold Ground (0.4–2.2 sq)</h4>
-      <p>Autopilot-backrolling inside 2.2 squares of your own wall bleeds massive move-matched 3-second HP against these 15 characters (Rise in Place → Backroll cornered rate):</p>
-      <div class="art-table-wrap">
-        <table class="art-table">
-          <thead>
-            <tr>
-              <th>Matchup</th>
-              <th class="num">3s Net HP</th>
-              <th class="num">Cornered (RIP → BR)</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td><a class="art-char-link" href="rashid_vs_alex.html">Alex</a></td><td class="num val-danger">-451 HP</td><td class="num">87% → 100%</td></tr>
-            <tr><td><a class="art-char-link" href="rashid_vs_arjun.html">Arjun</a></td><td class="num val-danger">-382 HP</td><td class="num">76% → 96%</td></tr>
-            <tr><td><a class="art-char-link" href="rashid_vs_dee_jay.html">Dee Jay</a></td><td class="num val-danger">-357 HP</td><td class="num">84% → 100%</td></tr>
-            <tr><td><a class="art-char-link" href="rashid_vs_sagat.html">Sagat</a></td><td class="num val-danger">-303 HP</td><td class="num">80% → 100%</td></tr>
-            <tr><td><a class="art-char-link" href="rashid_vs_e_honda.html">E.Honda</a></td><td class="num val-danger">-290 HP</td><td class="num">79% → 99%</td></tr>
-            <tr><td><a class="art-char-link" href="rashid_vs_c_viper.html">C.Viper</a></td><td class="num val-danger">-284 HP</td><td class="num">80% → 100%</td></tr>
-            <tr><td><a class="art-char-link" href="rashid_vs_cammy.html">Cammy</a></td><td class="num val-danger">-235 HP</td><td class="num">90% → 100%</td></tr>
-            <tr><td><a class="art-char-link" href="rashid_vs_terry.html">Terry</a></td><td class="num val-danger">-212 HP</td><td class="num">88% → 100%</td></tr>
-            <tr><td><a class="art-char-link" href="rashid_vs_aki.html">A.K.I.</a></td><td class="num val-danger">-202 HP</td><td class="num">83% → 100%</td></tr>
-            <tr><td><a class="art-char-link" href="rashid_vs_guile.html">Guile</a></td><td class="num val-danger">-184 HP</td><td class="num">69% → 98%</td></tr>
-            <tr><td><a class="art-char-link" href="rashid_vs_kimberly.html">Kimberly</a></td><td class="num val-danger">-184 HP</td><td class="num">88% → 100%</td></tr>
-            <tr><td><a class="art-char-link" href="rashid_vs_mai.html">Mai</a></td><td class="num val-danger">-181 HP</td><td class="num">84% → 100%</td></tr>
-            <tr><td><a class="art-char-link" href="rashid_vs_juri.html">Juri</a></td><td class="num val-danger">-169 HP</td><td class="num">84% → 100%</td></tr>
-            <tr><td><a class="art-char-link" href="rashid_vs_akuma.html">Akuma</a></td><td class="num val-danger">-154 HP</td><td class="num">89% → 100%</td></tr>
-            <tr><td><a class="art-char-link" href="rashid_vs_chun_li.html">Chun-Li</a></td><td class="num val-danger">-112 HP</td><td class="num">90% → 100%</td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <h4>Bucket D — Near-Corner Exception: Backroll EVEN Near-Corner</h4>
-      <p>Against a handful of characters, staying put at 0.4–2.2 squares hands them point-blank meterless mix or command-grab pressure that hurts MORE than touching the wall:</p>
-      <ul>
-        <li><a class="art-char-link" href="rashid_vs_manon.html">Manon</a>: <span class="val-good">+550 HP</span> near-corner (cuts meterless oki -42.0 pp — never give Manon free close wakeup!)</li>
-        <li><a class="art-char-link" href="rashid_vs_ken.html">Ken</a>: <span class="val-good">+225 HP</span> near-corner</li>
-        <li><a class="art-char-link" href="rashid_vs_dhalsim.html">Dhalsim</a>: <span class="val-good">+155 HP</span> near-corner (cuts meterless oki -24.9 pp)</li>
-        <li>Also positive near-corner: <a class="art-char-link" href="rashid_vs_jp.html">JP</a> (+98 HP), <a class="art-char-link" href="rashid_vs_blanka.html">Blanka</a> (+84), <a class="art-char-link" href="rashid_vs_marisa.html">Marisa</a> (+82), <a class="art-char-link" href="rashid_vs_jamie.html">Jamie</a> (+82), <a class="art-char-link" href="rashid_vs_elena.html">Elena</a> (+75), <a class="art-char-link" href="rashid_vs_lily.html">Lily</a> (+75, -18.3 pp oki), and <a class="art-char-link" href="rashid_vs_luke.html">Luke</a> (+67, -21.7 pp oki)</li>
-      </ul>
-
-      <h3 id="br-offense">4. Flip the Script: Reading Opponent Backrolls When Rashid Is on Offense</h3>
-      <p>Our dataset also tracks thousands of midscreen knockdowns caused BY Rashid against the entire cast (with canonical SF6 frame data, Rise in Place → Backroll):</p>
-      <ul>
-        <li><strong>M.Eagle Spike (214MK, KD +52 · n = 4,190):</strong> Opponents backroll 47.7% of the time — and it&#x27;s a trap for THEM. Rashid still keeps meterless oki 67.2% → 62.4% (-4.8 pp), while they push themselves into the corner +11.7 pp more (26.8% → 38.5%). Keep chasing!</li>
-        <li><strong>OD Spinning Mixer (236PP, KD +9 · n = 3,023):</strong> 70.2% of opponents backroll it, dropping Rashid&#x27;s meterless oki from 53.4% → 3.2% (-50.2 pp) at 2.88 sq. Don&#x27;t waste Drive chasing a phantom meaty — take the free Wind / Whirlwind setup (free setup rate jumps 13.3% → 32.9%).</li>
-        <li><strong>L.Eagle Spike (214LK, KD +30 · n = 1,960) &amp; Crouch HK (2HK, KD +31 · n = 1,137):</strong> Backroll genuinely shaves -12.6 pp (58.1% → 45.5%) to -18.9 pp (64.7% → 45.8%) off Rashid&#x27;s meterless oki. Watch the wakeup before committing to a short-range meaty button.</li>
-        <li><strong>SA2 Ysaar Tornado-Hit KD (n = 1,086):</strong> When the tornado lands the final hit midscreen, rising in place eats 86.8% meterless pressure vs. 31.0% on backroll (-55.8 pp, +236 HP saved). In the <a class="art-char-link" href="rashid_vs_rashid.html">Rashid</a> mirror, ALWAYS backroll opponent Ysaar knockdowns.</li>
-      </ul>
-
-      <h3 id="br-checklist">5. The 4-Rule Ranked Checklist</h3>
-      <p>Take this into your very next ranked session:</p>
-      <ol>
-        <li><strong>Midscreen (2.2+ sq from your corner):</strong> Backroll by default.</li>
-        <li><strong>Midscreen Exceptions (Rise in Place):</strong> Skip the roll against JP / Jamie / Arjun space resets, long-pushback Fwd Throws (JP, Ed, Juri, Jamie), and Bucket B moves where meterless oki barely changes — unless they&#x27;re under 1 Drive bar.</li>
-        <li><strong>Near-Corner (0.4–2.2 sq from your corner):</strong> Turn off autopilot Backroll — especially after Forward Throws (-161 HP, 99.6% cornered). Exceptions: Bucket D characters (especially Manon, Ken, Dhalsim, plus JP, Blanka, Marisa, Jamie, Elena, Lily, Luke).</li>
-        <li><strong>Already Cornered (&lt; 0.4 sq):</strong> Don&#x27;t bother pressing backroll (0f timing diff, 0.00 sq movement). Put 100% of your focus on wakeup defense.</li>
-      </ol>
-      <p>Every matchup&#x27;s at-a-glance Rise-in-Place exception moves (plus the Near-Corner Hold Ground badge) are now live right on the VS Screen tab of the <a href="index.html">32-matchup Rashid cheatsheets</a>.</p>
-    </div>
-  </div>
-</article>
-
-  
-<article id="panel-archetypes" class="art-panel" lang="es" aria-label="Los 4 arquetipos de SF6 y cómo leerlos en 20 segundos">
-  <aside class="art-rail" aria-label="Navegación del artículo y fuente original">
-    <div class="art-rail-block">
-      <div class="art-rail-heading">En este artículo</div>
-      <ul class="art-toc">
-        <li><a href="#ar-ejes" class="active">Las 3 variables</a></li>
-        <li><a href="#ar-cuatro">Los 4 arquetipos</a></li>
-        <li><a href="#ar-ronda1">Pistas de Ronda 1</a></li>
-        <li><a href="#ar-preguntas">3 preguntas en 25 s</a></li>
-      </ul>
-    </div>
-    <div class="art-rail-block">
-      <div class="art-rail-heading">Datos del estudio</div>
-      <dl class="art-facts">
-        <div class="art-fact-row"><dt>Autor</dt><dd>@Marshall_Power</dd></div>
-        <div class="art-fact-row"><dt>Fecha</dt><dd>27 dic 2026</dd></div>
-        <div class="art-fact-row"><dt>Idioma</dt><dd>Español</dd></div>
-        <div class="art-fact-row"><dt>Muestra</dt><dd>62.500 rondas</dd></div>
-        <div class="art-fact-row"><dt>Mediana</dt><dd>1.967 MR</dd></div>
-      </dl>
-    </div>
-    <div class="art-rail-block">
-      <a class="art-cta-primary" href="https://x.com/Marshall_Power/status/2137094434986549579" target="_blank" rel="noopener noreferrer">Leer original en X ↗</a>
-    </div>
-  </aside>
-
-  <div class="art-article">
-    <header class="art-header">
-      <h2>Los 4 arquetipos de SF6 y cómo leerlos en 20 segundos</h2>
-      <p class="art-subtitle">Análisis de 62.500 rondas reales (12.650 replays, los 32 personajes, mediana de 1.967 MR) para distinguir al piloto del personaje.</p>
-      <p class="art-byline">Por <a href="https://x.com/Marshall_Power" target="_blank" rel="noopener noreferrer">Khronus (@Marshall_Power)</a> · 27 de diciembre de 2026 · 12.650 replays en Master alto</p>
-    </header>
-
-    <figure class="art-cover-figure">
-      <img src="assets/article_archetypes.jpg" alt="SF6 opponent archetypes illustration: Juega contra el piloto, no el personaje" width="1200" height="675">
-    </figure>
-
-    <div class="art-prose">
-      <p>En Street Fighter 6 tendemos a jugar contra el personaje y nos olvidamos de quién lleva el mando. Ves a un Guile y das por hecho que se va a quedar atrás; ves a una Kimberly y esperas los random teleport y slides el primer segundo.</p>
-      <p>Para ver cuánto hay de verdad en eso, analicé 62.500 rondas reales (12.650 replays, los 32 personajes, mediana de 1.967 MR) y seguí a jugadores a lo largo de varias partidas con el mismo personaje.</p>
-      <p>Lo primero que dejan claro los datos es que en una sola ronda influyen mil cosas (vida, barra de Drive, esquina, matchup...), pero a lo largo de varias partidas sí que se nota claramente quién lleva el mando, sobre todo en cómo se mueve y cómo gasta el Drive:</p>
-      <ul>
-        <li>Cuánto avanza en neutral, cuánto abusa del Raw Drive Rush, cuántos especiales tira y cuánto salta son hábitos muy propios del jugador, no solo del muñeco.</li>
-        <li>En cambio, la distancia media y el uso del Drive Parry cambian muchísimo según contra qué personaje estés jugando.</li>
-      </ul>
-
-      <h3 id="ar-ejes">Las 3 variables que separan a un jugador de otro</h3>
-      <p>Si quitamos la media de cada personaje y agrupamos a miles de jugadores de Master alto solo por sus hábitos, no salen estilos puros y cerrados. La gente se reparte a lo largo de 3 ejes independientes:</p>
-      <ol>
-        <li><strong>Postura en neutral (Brawler vs. Controlador de espacio):</strong> si busca acercarse y meter pokes o si prefiere abrir distancia, tirar especiales y saltar.</li>
-        <li><strong>Uso de mecánicas de sistema (DR + Parry vs. footsies clásicos):</strong> si vive de la barra de Drive (Drive Rush, Drive Parry, Drive Impact) o si prefiere caminar y controlar el suelo.</li>
-        <li><strong>Juego en corta distancia (Agarre/tech vs. escapes):</strong> cuando llegas al cuerpo a cuerpo o al wakeup, si apuesta por agarres y delay-tech o si intenta salir con backdash y saltos.</li>
-      </ol>
-      <p>De ahí salen los 4 arquetipos: el primer eje se parte en sus dos extremos (Brawler y Controlador de espacio), y los otros dos forman su propio perfil cuando sobresalen por encima de la media (Especialista de sistema y Especialista en strike/throw).</p>
-      <blockquote>Y ojo, como los tres ejes son independientes, un mismo rival puede mezclarlos. Te puedes cruzar perfectamente con un Brawler que se te echa encima en neutral y que, cuando lo tiras al suelo, defiende a base de delay-tech como un especialista en strike/throw. Estos 4 perfiles no son compartimentos estancos, solo el rasgo que más canta en cada jugador.</blockquote>
-
-      <h3 id="ar-cuatro">Los 4 arquetipos de rival en SF6</h3>
-
-      <div class="art-visual" aria-label="Distribución de los 4 arquetipos en Master alto sobre escala 0 a 100 por ciento">
-        <div class="art-visual-title">Distribución en Master alto (escala real 0–100%)</div>
-        <div class="stack-bar" role="img" aria-label="Brawler 35,7%, Controlador de espacio 29,9%, Especialista de sistema 19,3%, Especialista en strike/throw 15,1%">
-          <div class="stack-seg" style="width:35.7%;background:var(--accent-danger);"></div>
-          <div class="stack-seg" style="width:29.9%;background:var(--accent-good);"></div>
-          <div class="stack-seg" style="width:19.3%;background:var(--warn);"></div>
-          <div class="stack-seg" style="width:15.1%;background:var(--muted);"></div>
-        </div>
-        <div class="stack-legend">
-          <div class="stack-legend-item"><span class="stack-swatch" style="background:var(--accent-danger);"></span><span class="stack-legend-name">1. Brawler / Poker de suelo</span><span class="stack-legend-pct">35,7%</span></div>
-          <div class="stack-legend-item"><span class="stack-swatch" style="background:var(--accent-good);"></span><span class="stack-legend-name">2. Controlador de espacio</span><span class="stack-legend-pct">29,9%</span></div>
-          <div class="stack-legend-item"><span class="stack-swatch" style="background:var(--warn);"></span><span class="stack-legend-name">3. Especialista de sistema</span><span class="stack-legend-pct">19,3%</span></div>
-          <div class="stack-legend-item"><span class="stack-swatch" style="background:var(--muted);"></span><span class="stack-legend-name">4. Especialista en strike/throw</span><span class="stack-legend-pct">15,1%</span></div>
-        </div>
-      </div>
-
-      <div class="archetype-block">
-        <h4><span>1. El Brawler / Poker de suelo</span><span class="archetype-share">35,7% de los jugadores</span></h4>
-        <p>Es el perfil más común en Master alto. Lleve el personaje que lleve, le gusta pelear pegado, caminar hacia delante todo el rato y llenar la pantalla de golpes normales en rango medio.</p>
-        <ul>
-          <li><strong>Qué le delata:</strong> mete muchísimos pokes, juega muy cerca, avanza mucho más que la media de su personaje y apenas usa Drive Parry.</li>
-          <li><strong>Cómo verlo en 20 segundos:</strong> casi nunca recula al empezar la ronda. Si das un paso atrás, te come ese espacio al instante y te obliga a cubrirte.</li>
-          <li><strong>Qué hacer contra él:</strong> deja de regalarte avanzando hacia sus golpes. Mantén tu sitio, usa micro-pasos atrás o backdash para salirte de su rango y castiga sus avances con counter-pokes y whiff punishes.</li>
-        </ul>
-      </div>
-
-      <div class="archetype-block">
-        <h4><span>2. El Controlador de espacio / Saltador</span><span class="archetype-share">29,9% de los jugadores</span></h4>
-        <p>El típico rival que evita pelear el neutral a base de botones en rango medio. Prefiere ceder terreno, hacer backdash, tirar especiales o proyectiles desde lejos y, en cuanto nota que te impacientas, saltar hacia delante para robar el turno.</p>
-        <ul>
-          <li><strong>Qué le delata:</strong> neutral muy abierto, mucho especial, backdash y salto hacia delante, y muy pocos pokes en el suelo.</li>
-          <li><strong>Cómo verlo en 20 segundos:</strong> al empezar la ronda da pasos atrás o mete backdash. No quiere pelear por el centro; quiere que pierdas la paciencia.</li>
-          <li><strong>Qué hacer contra él:</strong> no te impacientes tirando Drive Impact desde lejos. Empújale hacia la esquina caminando con calma, mantén una distancia controlada y estate atento a los anti-airs y al Drive Parry.</li>
-        </ul>
-      </div>
-
-      <div class="archetype-block">
-        <h4><span>3. El Especialista de sistema: Raw DR + Parry</span><span class="archetype-share">19,3% de los jugadores</span></h4>
-        <p>El perfil más puro de SF6. Todo su juego gira en torno a la barra de Drive: busca abrirte con Raw Drive Rush explosivos y recupera barra o roba turnos con Drive Parry constantes (incluidos intentos de Perfect Parry).</p>
-        <ul>
-          <li><strong>Qué le delata:</strong> usa muchísimo tanto el Raw Drive Rush como el Drive Parry, mezclado con ataques rápidos en neutral.</li>
-          <li><strong>Cómo verlo en 20 segundos:</strong> ves el verde del Drive Rush en cuanto hay un respiro y el azul del Parry casi cada vez que tiras un proyectil o un poke al mismo ritmo.</li>
-          <li><strong>Qué hacer contra él:</strong> céntrate en cortar el Drive Rush con pokes rápidos en neutral y castiga el Parry caminando a agarrar o con empty jump a agarre. Deja de repetir el mismo timing porque solo le estás regalando barra.</li>
-        </ul>
-      </div>
-
-      <div class="archetype-block">
-        <h4><span>4. El Especialista en strike/throw</span><span class="archetype-share">15,1% de los jugadores</span></h4>
-        <p>Un jugador metódico y más bien conservador en defensa que vive del clásico strike/throw. Cerca agarra mucho más que la media y, cuando le toca defender en el suelo, confía en el delay-tech para cubrirse.</p>
-        <ul>
-          <li><strong>Qué le delata:</strong> porcentaje altísimo de wakeup delay-tech y de agarres en corta distancia, con muy pocos saltos o backdashes para escapar.</li>
-          <li><strong>Cómo verlo:</strong> nada más tirarle al suelo o entrar en rango corto te rompe el primer agarre sin problema y casi nunca intenta salir saltando. En ataque va directo al throw loop.</li>
-          <li><strong>Qué hacer contra él:</strong> agarra menos de cerca —insistir en agarrar contra alguien que ya ha enseñado tech en Ronda 1 es la forma más rápida de regalar rondas— y pasa a shimmies y meaties retrasados.</li>
-        </ul>
-      </div>
-
-      <h3 id="ar-ronda1">Qué pistas de la Ronda 1 sirven y cuáles te la juegan</h3>
-      <p>Solo con la Ronda 1 aciertas el perfil de las rondas 2 y 3 casi la mitad de las veces (47%, casi el doble que el azar). Pero no todas las pistas valen lo mismo, sobre todo porque en una sola ronda apenas hay 2 o 3 derribos y unas pocas secuencias en guardia: con tan poca muestra es muy fácil ver patrones donde no los hay.</p>
-
-      <h4>Hábitos fiables (de estos sí puedes fiarte tras la R1)</h4>
-      <div class="art-table-wrap">
-        <table class="art-table">
-          <thead>
-            <tr>
-              <th>Señal observada en R1</th>
-              <th class="num">Si aparece en R1 → R2–R3</th>
-              <th class="num">Si no aparece → R2–R3</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td>Avance en neutral (top 25% vs. pasivos)</td><td class="num val-good">57% avance</td><td class="num">37% avance</td></tr>
-            <tr><td>Uso de Raw Drive Rush</td><td class="num val-good">11,5 / min</td><td class="num">5,9 / min</td></tr>
-            <tr><td>Saltos hacia delante</td><td class="num val-good">68,7%</td><td class="num">51,0%</td></tr>
-            <tr><td>Backdash</td><td class="num val-good">56,3%</td><td class="num">29,2%</td></tr>
-            <tr><td>Reversal invencible en wakeup (OD DP / Super)</td><td class="num val-danger">19,4% (19×)</td><td class="num">1,0%</td></tr>
-            <tr><td>Drive Reversal en wakeup</td><td class="num val-danger">9,7%</td><td class="num">4,6%</td></tr>
-            <tr><td>Drive Impact</td><td class="num val-danger">26,4%</td><td class="num">18,6%</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <ul>
-        <li><strong>Cómo camina (adelante o atrás):</strong> es lo que menos cambia en SF6. Entre el 25% que más avanza en Ronda 1, la media se mantiene en un 57% de avance en R2 y R3, frente al 37% de los más pasivos.</li>
-        <li><strong>Uso de Raw Drive Rush:</strong> uno de los hábitos más constantes a lo largo de un set entero. Si abusa en Ronda 1, seguirá haciéndolo todo el set (11,5/min frente a 5,9/min).</li>
-        <li><strong>Saltos hacia delante y backdashes:</strong> si salta en Ronda 1, vuelve a saltar en R2/3 el 68,7% de las veces (frente al 51,0% si no lo ha hecho). Con el backdash pasa igual: 56,3% frente al 29,2%.</li>
-        <li><strong>Jugadas de riesgo en wakeup y DI (raras, pero cantan mucho cuando aparecen):</strong> Reversal invencible en wakeup (OD DP / Super con barra) salta de 1,0% a 19,4% (19 veces más); Drive Reversal en wakeup pasa del 4,6% al 9,7%; Drive Impact pasa del 18,6% al 26,4%.</li>
-      </ul>
-
-      <h4>Por qué no fiarse de una sola Ronda 1 en defensa</h4>
-      <ul>
-        <li><strong>Un delay-tech o un agarre suelto en oki:</strong> entre partidas distintas apenas se mantiene fijo por jugador, y con solo 2 o 3 derribos por ronda un tech aislado puede ser puro azar. Espera a ver un patrón claro antes de jugarte la ronda a shimmies.</li>
-        <li><strong>Pulsar botones al salir de guardia:</strong> en una sola ronda hay muy pocos bloqueos y es fácil confundir recuperar turno contra algo negativo con mashear de verdad. Necesitas varias secuencias para confirmar si realmente no respeta tus frames.</li>
-      </ul>
-
-      <div class="art-note">
-        <strong>Qué cambia cuando pierden la Ronda 1:</strong> Muchos creemos que al ir 0–1 abajo la gente empieza a soltar Drive Impact o OD Reversal a lo loco, pero en Master alto no pasa eso. El único cambio consistente tras perder la primera ronda es que avanzan más al principio de la segunda (sube del 46,7% al 49,7%). Si ganas la R1, cuenta con que van a salir a comerte terreno desde el primer segundo.
-      </div>
-
-      <h3 id="ar-preguntas">3 preguntas para los primeros 25 segundos</h3>
-      <p>Un perfil completo del rival necesita al menos un FT2 o FT3, no 20 segundos. Pero al arrancar la primera ronda fíjate en estas tres cosas:</p>
-      <ol>
-        <li>
-          <strong>¿Avanza o se echa atrás?</strong>
-          <ul>
-            <li>Si se te echa encima (Brawler): no avances a ciegas, aguanta tu sitio, mezcla micro-pasos atrás o backdash y busca counter-pokes. Si ganas la R1, prepárate para más presión todavía.</li>
-            <li>Si recula (Controlador de espacio): llévale hacia la esquina con paciencia y no tires DI de lejos.</li>
-          </ul>
-        </li>
-        <li>
-          <strong>¿Cómo intenta entrar?</strong>
-          <ul>
-            <li>Si abusa del Raw Drive Rush: céntrate en cortárselo con pokes rápidos.</li>
-            <li>Si salta bastante: acorta un poco la distancia y prioriza anti-air y Parry.</li>
-          </ul>
-        </li>
-        <li>
-          <strong>¿Qué ha enseñado bajo presión?</strong>
-          <ul>
-            <li>Si has visto OD Reversal, DI o Parry frecuente: respeta el reversal con opciones seguras (shimmy, delay throw o safe jump) cuando tenga 2 o más barras de Drive, castiga el Parry con walk-up throw y usa pokes cancelables si abusa del DI.</li>
-            <li>Si te ha roto varios agarres: baja tu frecuencia de agarres de cerca en lugar de insistir en el throw loop.</li>
-          </ul>
-        </li>
-      </ol>
-      <p>Al final, leer al rival en SF6 no va de adivinar el futuro ni de encasillar a nadie en 10 segundos. Va de distinguir qué hábitos son de verdad del jugador (postura en neutral, Raw DR, saltos) y cuáles necesitan varias rondas para confirmarse, para ajustar tu plan sin volverte loco por lo que pase en una sola ronda.</p>
-    </div>
-  </div>
-</article>
-
 
   <footer class="footer">
     <span>Made by <a href="https://x.com/Marshall_Power" target="_blank" rel="noopener noreferrer"><strong>@Marshall_Power</strong></a> · Single Source: SF6FrameData.json + Engine Geometry + 9,500 Replays</span>
@@ -2511,89 +2128,12 @@ tr.bucket-row td {
 })();
 
 (function() {
-  const picks = Array.from(document.querySelectorAll('.art-pick'));
-  const panels = Array.from(document.querySelectorAll('.art-panel'));
-  const validIds = new Set(picks.map(p => p.getAttribute('data-art')));
-
-  function setArticle(id, opts) {
-    if (!validIds.has(id)) return;
-    picks.forEach(p => {
-      const active = p.getAttribute('data-art') === id;
-      p.classList.toggle('active', active);
-      p.setAttribute('aria-pressed', active ? 'true' : 'false');
-      const stateEl = p.querySelector('.art-pick-state');
-      if (stateEl) stateEl.textContent = active ? 'Reading now' : 'Read article →';
-    });
-    panels.forEach(panel => {
-      panel.classList.toggle('active', panel.id === 'panel-' + id);
-    });
-    if (opts && opts.updateHash) {
-      history.replaceState(null, '', '#' + id);
-    }
-    if (opts && opts.scrollToReader) {
-      const activePanel = document.getElementById('panel-' + id);
-      if (activePanel) {
-        const y = activePanel.getBoundingClientRect().top + window.scrollY - 72;
-        window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
-      }
-    }
-    syncTocSpy();
+  const h = (location.hash || '').replace(/^#/, '');
+  if (h === 'backroll' || h.startsWith('br-')) {
+    location.replace('article_backroll.html' + (h.startsWith('br-') ? '#' + h : ''));
+  } else if (h === 'archetypes' || h.startsWith('ar-')) {
+    location.replace('article_archetypes.html' + (h.startsWith('ar-') ? '#' + h : ''));
   }
-
-  picks.forEach(p => {
-    p.addEventListener('click', () => {
-      setArticle(p.getAttribute('data-art'), { updateHash: true, scrollToReader: true });
-    });
-  });
-
-  // Keyboard shortcuts: 1 / 2 switch articles
-  document.addEventListener('keydown', (e) => {
-    if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT' || e.target.tagName === 'TEXTAREA')) return;
-    if (e.metaKey || e.ctrlKey || e.altKey) return;
-    if (e.key === '1') setArticle('backroll', { updateHash: true, scrollToReader: false });
-    if (e.key === '2') setArticle('archetypes', { updateHash: true, scrollToReader: false });
-  });
-
-  // Scroll-spy for the active article's Table of Contents
-  function syncTocSpy() {
-    const activePanel = document.querySelector('.art-panel.active');
-    if (!activePanel) return;
-    const links = Array.from(activePanel.querySelectorAll('.art-toc a'));
-    if (!links.length) return;
-    let currentId = links[0].getAttribute('href').slice(1);
-    for (const link of links) {
-      const target = document.getElementById(link.getAttribute('href').slice(1));
-      if (!target) continue;
-      if (target.getBoundingClientRect().top <= 120) {
-        currentId = target.id;
-      }
-    }
-    links.forEach(link => {
-      link.classList.toggle('active', link.getAttribute('href') === '#' + currentId);
-    });
-  }
-  window.addEventListener('scroll', syncTocSpy, { passive: true });
-
-  // Support direct hash links (#backroll, #archetypes, or section IDs like #br-buckets, #ar-ronda1)
-  function applyInitialHash() {
-    const h = (location.hash || '').replace(/^#/, '');
-    if (!h) return;
-    if (validIds.has(h)) {
-      setArticle(h, { updateHash: false, scrollToReader: false });
-      return;
-    }
-    const target = document.getElementById(h);
-    if (target) {
-      const parentPanel = target.closest('.art-panel');
-      if (parentPanel && parentPanel.id.startsWith('panel-')) {
-        setArticle(parentPanel.id.replace('panel-', ''), { updateHash: false, scrollToReader: false });
-        target.scrollIntoView({ behavior: 'auto', block: 'start' });
-      }
-    }
-  }
-  applyInitialHash();
-  window.addEventListener('hashchange', applyInitialHash);
-  syncTocSpy();
 })();
 </script>
 </body>
